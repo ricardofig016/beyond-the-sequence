@@ -26,10 +26,10 @@
 - Starting/max resource values, loss/recovery rates and pathway complexity tuning.
 - Between-run persistence and unlocks.
 
-## Mysteries and additional systems
+## Items and additional systems
 
 - Characteristic passive abilities and whether they accumulate or evolve.
-- Mystery acquisition, rarity, stacking, removal/replacement and drawback rules (removal explicitly deferred).
+- Item acquisition, rarity, stacking, removal/replacement and drawback rules (removal explicitly deferred).
 - Trades/sacrifices: available costs, rewards and where offered.
 - Materials, crafting economy, consumables and dedicated curses: deferred until core mechanics justify them.
 - Specific pathway-dependent Safe Haven activities and whether they require resources.

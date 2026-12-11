@@ -22,7 +22,7 @@
 - Reshuffle discard pile when the draw pile is exhausted.
 - Five cards per turn is a starting hypothesis, subject to playtesting.
 - Spirituality is spent to play cards; replenishment each turn is the baseline.
-- No unlimited free cycling. Additional draw, retention and limited cycling may be introduced through cards or Mysteries.
+- No unlimited free cycling. Additional draw, retention and limited cycling may be introduced through cards or items.
 
 ## Acquisition and upgrades
 
