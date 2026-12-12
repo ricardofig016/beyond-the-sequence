@@ -2,7 +2,8 @@
 
 ## Shared rules
 
-- Target five distinct strategic encounter types for the MVP.
+- Start with three encounter types. Add more as design matures.
+- Combat and Social are the first two. The third is undecided.
 - All encounters use the shared unfiltered deck, Spirituality and turn structure.
 - Every pathway must be able to win every encounter type. Strengths and efficiency may differ.
 - Every encounter type can end a run.
@@ -17,7 +18,7 @@ The latest working taxonomy is Combat, Investigation, Ritual, Social and Acting.
 - [Combat](combat.md): Overcome hostile entities. Rewards: loot, items, money and sometimes foreign abilities.
 - [Investigation](investigation.md): Interact with unknown phenomena. Rewards: items and other rewards.
 - [Ritual](ritual.md): Interact with supernatural forces. Rewards: items and other rewards.
-- [Social](social.md): Interact with people or groups. Reward identity is not finalized.
+- [Social](social.md): Win over three opponents. Rewards: one per opponent that ends friendly.
 - [Acting](acting.md): Develop native abilities. Rewards: card upgrades and possibly new native cards.
 
 ## Between encounters
