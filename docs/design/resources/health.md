@@ -3,4 +3,4 @@
 - Purpose: physical survival.
 - Lifetime: run.
 - Zero ends the run.
-- Recovered by Rest at a [Safe Haven](../encounters/safe-havens.md).
+- Recovered by Rest at a [Safe Haven](../rooms/safe/safe-havens.md).

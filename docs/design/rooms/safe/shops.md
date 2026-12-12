@@ -1,6 +1,6 @@
 # Shops
 
-Spend money on advantages between encounters.
+Spend money on advantages. Safe room.
 
 ## Services
 
