@@ -71,6 +71,5 @@ These mechanics appear across archetypes. They are not archetypes themselves.
 ## Open risks
 
 - Investigation, Ritual and Acting mechanics are not designed yet, so this coverage is a reasoned assessment, not a proven minimum.
-- Some placements are debatable. Death could be Control, Demoness could be Mysticism, and Paragon could be Adaptation.
 - Direct access to the full wiki articles was blocked. Pathway descriptions come from indexed overviews, and introductory paragraphs were not fully verified.
 - Playtesting may show that two archetypes should merge, or that another needs representation.
