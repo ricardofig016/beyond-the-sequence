@@ -12,6 +12,13 @@
 - [Spirituality](spirituality.md)
 - [Money](money.md)
 
+## Starting values
+
+- Health: 100.
+- Stability: 100.
+- Money: 100.
+- Maximum Spirituality: 3.
+
 ## Shared rules
 
 - Powerful benefits may carry meaningful costs or persistent drawbacks.
