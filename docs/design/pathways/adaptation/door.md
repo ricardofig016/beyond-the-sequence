@@ -17,7 +17,3 @@
 ## Validates
 
 - Not assessed. Not in MVP.
-
-## Open questions
-
-- Potentially introduces movement and copying mechanics.

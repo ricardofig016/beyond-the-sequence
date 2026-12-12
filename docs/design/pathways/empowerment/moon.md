@@ -20,7 +20,3 @@
 ## Validates
 
 - Recovery, buffs and resource balance.
-
-## Open questions
-
-- None yet.

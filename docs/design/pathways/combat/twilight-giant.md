@@ -20,7 +20,3 @@
 ## Validates
 
 - The baseline card and encounter engine.
-
-## Open questions
-
-- None yet.

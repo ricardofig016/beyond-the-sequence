@@ -21,7 +21,3 @@
 
 - Non-combat gameplay.
 - Indirect control.
-
-## Open questions
-
-- None yet.

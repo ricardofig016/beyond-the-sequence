@@ -17,8 +17,3 @@
 ## Validates
 
 - Not assessed. Not in MVP.
-
-## Open questions
-
-- Can summoned entities take part in non-combat encounters meaningfully?
-- Summoning is covered here, but it is deferred from the MVP.

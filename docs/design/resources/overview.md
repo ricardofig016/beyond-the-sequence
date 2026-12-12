@@ -22,7 +22,7 @@
 ## Shared rules
 
 - Powerful benefits may carry meaningful costs or persistent drawbacks.
-- Candidate costs: current or maximum Health or Stability, money and reduced recovery. Exact trade rules are open.
+- Candidate costs: current or maximum Health or Stability, money and reduced recovery.
 - Cards and items are not resources. See [Possessions](../possessions/overview.md).
 - All encounter types can end a run. Death need not occur through Stability.
 - Materials and a dedicated curse system are deferred. Do not introduce either as an implicit requirement of progression or rituals.

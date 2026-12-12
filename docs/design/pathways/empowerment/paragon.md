@@ -17,7 +17,3 @@
 ## Validates
 
 - Not assessed. Not in MVP.
-
-## Open questions
-
-- Materials and crafting are deferred.

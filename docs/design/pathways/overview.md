@@ -68,8 +68,7 @@ These mechanics appear across archetypes. They are not archetypes themselves.
 - 15 sequence-specific card pools: 5 pathways times 3 sequences.
 - These sequences give enough progression to test evolving decks without committing to hundreds of card pools.
 
-## Open risks
+## Coverage and research limitations
 
 - Investigation, Ritual and Acting mechanics are not designed yet, so this coverage is a reasoned assessment, not a proven minimum.
 - Direct access to the full wiki articles was blocked. Pathway descriptions come from indexed overviews, and introductory paragraphs were not fully verified.
-- Playtesting may show that two archetypes should merge, or that another needs representation.

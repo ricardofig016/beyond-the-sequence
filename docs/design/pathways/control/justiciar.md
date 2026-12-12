@@ -17,7 +17,3 @@
 ## Validates
 
 - Not assessed. Not in MVP.
-
-## Open questions
-
-- Better implemented once encounter mechanics are established.

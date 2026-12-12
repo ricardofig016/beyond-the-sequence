@@ -17,7 +17,3 @@
 ## Validates
 
 - Not assessed. Not in MVP.
-
-## Open questions
-
-- Needs careful design of randomness and determinism.

@@ -7,3 +7,5 @@
 - Combat and non-combat encounters must offer comparable strategic depth and meaningful stakes.
 - Every pathway uses the same encounter systems and must be capable of winning every encounter type; relative strengths differ.
 - One deck serves the entire run. Specialization trades consistency across encounters for power within them.
+
+See [Open questions](open-questions.md) for outstanding design decisions.

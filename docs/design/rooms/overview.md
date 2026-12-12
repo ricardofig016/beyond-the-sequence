@@ -9,15 +9,14 @@
 
 ## Shared rules
 
-- Start with three challenge rooms. Add more as design matures.
-- Combat and Social are the first two. The third is undecided.
+- Start with three challenge rooms, including Combat and Social. Add more as design matures.
 - All challenge rooms use the shared unfiltered deck, Spirituality and turn structure.
 - Every pathway must be able to win every challenge room. Strengths and efficiency may differ.
 - Every challenge room can end a run.
 - Safe rooms cannot end a run.
 - Challenge rooms are full strategic challenges, not random narrative events or disguised combat health bars.
 - Room mechanics must be understandable and replayable. Theme does not require player-led deduction.
-- Rewards distinguish room purposes. Exact reward distributions are open.
+- Rewards distinguish room purposes.
 
 ## Challenge rooms
 

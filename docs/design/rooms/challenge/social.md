@@ -79,9 +79,3 @@ Personalities create opponent interactions without a separate relationship syste
 - All three opponents friendly: the player may end the challenge with a button. The room does not end on its own.
 - Timer ends after turn 5: challenge ends.
 - Challenge end: rewards from each friendly opponent, at its tier.
-
-## Open questions
-
-- Vengeful: how much harder after hostile.
-- Order and cascade rules when several personalities trigger.
-- Card effects on dispositions. Deferred.

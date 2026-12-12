@@ -20,7 +20,3 @@
 ## Validates
 
 - Deck versatility.
-
-## Open questions
-
-- None yet.

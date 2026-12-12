@@ -10,4 +10,3 @@ Develop native abilities. Rewards: card upgrades and possibly new native cards.
 ## Status
 
 - Mechanics are deferred.
-- Acting may be a dedicated challenge room or an objective or reward within other challenge rooms. This is open.

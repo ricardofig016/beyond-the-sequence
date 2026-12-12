@@ -15,4 +15,3 @@ Limited recovery and development. Safe room.
 ## Rules
 
 - No generic Practice or card-upgrade action. Upgrades belong to [Acting](../challenge/acting.md).
-- Exact action limits, effects and availability are open.

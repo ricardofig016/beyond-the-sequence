@@ -17,7 +17,3 @@
 ## Validates
 
 - Not assessed. Not in MVP.
-
-## Open questions
-
-- A complex extension of the foreign card system.

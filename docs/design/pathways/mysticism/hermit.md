@@ -20,7 +20,3 @@
 ## Validates
 
 - Stability and dangerous power.
-
-## Open questions
-
-- None yet.
