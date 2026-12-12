@@ -1,16 +1,17 @@
 # Resources
 
-| Resource     | Purpose                                              | Lifetime  |
-| ------------ | ---------------------------------------------------- | --------- |
-| Health       | Physical survival. Zero ends the run.                | Run       |
-| Stability    | Mental and supernatural survival. Zero ends the run. | Run       |
-| Spirituality | Mana for playing cards. Baseline refresh each turn.  | Encounter |
-| Money        | Buying goods and services.                           | Run       |
+## Run resources
 
-- [Health](health.md)
-- [Stability](stability.md)
-- [Spirituality](spirituality.md)
-- [Money](money.md)
+- [Health](health.md) tracks physical survival.
+- [Stability](stability.md) tracks mental and supernatural survival.
+- [Money](money.md) buys goods and services.
+
+The run ends if Health or Stability reaches zero.
+
+## Encounter resources
+
+- [Spirituality](spirituality.md) is spent to play cards.
+- By default, Spirituality refreshes each turn.
 
 ## Starting values
 

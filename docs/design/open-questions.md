@@ -14,20 +14,20 @@ This file tracks outstanding design decisions for all design documents.
 
 ## Cards
 
-- Exact shared starting deck; initial native-card count and offer algorithm; final general-card terminology.
+- Initial native-card count and offer algorithm; final general-card terminology.
 - Native card reward cadence across all encounters versus Acting-specific rewards; upgrade-versus-acquisition choice.
 - Dynamic upgrade formulas, mastery caps, sequence scaling, and treatment of general/foreign cards.
-- Hand size, Spirituality refresh, draw/cycle/retention rules and other card-engine parameters.
+- Hand size, draw/cycle/retention rules and other card-engine parameters.
 - Card rarity, removal, skipping, transformation, duplication and persistent modifiers.
 - Foreign card eligibility, rewards and exact Stability costs.
 - Card pools and build archetypes for each pathway/sequence; breadth of MVP content.
 
 ## Progression and survival
 
-- Convergence thresholds, difficulty modifiers, unlock conditions, and maximum playable sequences per tier.
-- Sequence length, encounter count, advancement transition, final potion handling and run duration.
+- Convergence difficulty modifiers and unlock conditions.
+- Encounter count per sequence, advancement transition, final potion handling and final run duration.
 - Health/Stability recovery between sequences (explicitly deferred).
-- Starting/max resource values, loss/recovery rates and pathway complexity tuning.
+- Resource loss/recovery rates and pathway complexity tuning.
 - Between-run persistence and unlocks.
 
 ## Items and additional systems
