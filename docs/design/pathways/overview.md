@@ -10,7 +10,7 @@ Archetypes are gameplay classifications of canonical abilities, not official Lor
 
 - Step 1: Twilight Giant, Visionary, Hermit.
 - Step 2: Fool, Moon.
-- For the next few weeks, only step 1 is considered.
+- Both steps ship in the MVP. Step 1 is built first.
 
 ## Archetypes
 
@@ -43,6 +43,7 @@ Each pathway belongs to exactly one archetype.
 ### Empowerment
 
 - Pathways: [Moon](empowerment/moon.md) (step 2), [Mother](empowerment/mother.md), [Sun](empowerment/sun.md), [Paragon](empowerment/paragon.md).
+
 ## Why five pathways
 
 - One pathway per archetype covers each strategic identity once. Five archetypes is the lowest count that keeps those identities separate.
@@ -69,7 +70,7 @@ These mechanics appear across archetypes. They are not archetypes themselves.
 
 ## Open risks
 
-- Non-combat encounter mechanics are not designed yet, so this coverage is a reasoned assessment, not a proven minimum.
+- Investigation, Ritual and Acting mechanics are not designed yet, so this coverage is a reasoned assessment, not a proven minimum.
 - Some placements are debatable. Death could be Control, Demoness could be Mysticism, and Paragon could be Adaptation.
 - Direct access to the full wiki articles was blocked. Pathway descriptions come from indexed overviews, and introductory paragraphs were not fully verified.
 - Playtesting may show that two archetypes should merge, or that another needs representation.
