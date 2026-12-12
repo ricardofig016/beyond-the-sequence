@@ -11,7 +11,15 @@
 ## Card effects
 
 - A card may have different effects in different encounter types.
-- Versatile cards provide moderate value across several encounter types; specialized cards can be much stronger in one type but unusable elsewhere.
+- Cards sit on a spectrum from specialized to versatile, measured by how many encounter types a card works in.
+- Specialized (simple) cards:
+  - Usable in one encounter type only.
+  - Strong in that type and unusable in all others.
+  - Example (illustrative): Seer's dream divination, usable only in Investigation.
+- Versatile cards:
+  - Usable in almost all encounter types.
+  - Acceptable in each, never great.
+  - Example: Clown's card throwing. Deals damage in Combat, performs tarot divination in Investigation, and plays cards in Social.
 - Unusable draws are an intentional cost of specialization, not something to automatically eliminate.
 - Some combat encounters against Beyonders can reward foreign pathway/sequence cards.
 - Foreign abilities may threaten Stability; recurring Stability costs when played are a proposed implementation.
