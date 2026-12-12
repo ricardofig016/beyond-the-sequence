@@ -6,8 +6,8 @@
 
 ## Characteristic item
 
-- Every pathway begins with its Sequence 9 Beyonder Characteristic (e.g. Fool Beyonder Characteristic).
-- On potion advancement, it evolves into the next characteristic (e.g. Clown Beyonder Characteristic), with corresponding passive abilities.
+- Every pathway begins with its Sequence 9 characteristic item (e.g. "Sequence 9: Seer").
+- On potion advancement, it evolves into the next sequence's characteristic item (e.g. "Sequence 8: Clown"), with corresponding passive abilities.
 - Characteristic effects should reflect pathway and sequence identity.
 - Whether effects accumulate or evolve/replace earlier effects remains open.
 
