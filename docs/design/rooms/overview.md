@@ -22,7 +22,7 @@
 ## Challenge rooms
 
 - [Combat](challenge/combat.md): Overcome hostile entities. Rewards: loot, items, money and sometimes foreign abilities.
-- [Social](challenge/social.md): Win over three opponents. Rewards: one per opponent that ends friendly.
+- [Social](challenge/social.md): Win over three opponents. Rewards: one per friendly opponent when the challenge ends.
 - [Investigation](challenge/investigation.md): Interact with unknown phenomena. Rewards: items and other rewards.
 - [Ritual](challenge/ritual.md): Interact with supernatural forces. Rewards: items and other rewards.
 - [Acting](challenge/acting.md): Deferred. Develop native abilities. Rewards: card upgrades and possibly new native cards.
