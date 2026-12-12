@@ -17,7 +17,6 @@ This file tracks outstanding design decisions for all design documents.
 - Initial native-card count and offer algorithm.
 - Native card reward cadence across all encounters versus Acting-specific rewards; upgrade-versus-acquisition choice.
 - Dynamic upgrade formulas, mastery caps, sequence scaling, and treatment of generic/foreign cards.
-- Hand size, draw/cycle/retention rules and other card-engine parameters.
 - Card rarity, removal, skipping, transformation, duplication and persistent modifiers.
 - Foreign card eligibility, rewards and exact Stability costs.
 - Card pools and build archetypes for each pathway/sequence; breadth of MVP content.

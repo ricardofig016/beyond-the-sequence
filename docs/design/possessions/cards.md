@@ -27,11 +27,14 @@
 
 ## Turns
 
-- Full hand rotation: discard remaining hand at end of turn and draw a fresh hand next turn.
+- Draw an opening hand of five cards at the start of each encounter.
+- Draw one card at the start of each turn.
+- The hand size limit is 12 cards.
+- Keep unplayed cards in hand at the end of the turn.
+- Clear the hand at the end of the encounter.
 - Reshuffle discard pile when the draw pile is exhausted.
-- Five cards per turn is a starting hypothesis, subject to playtesting.
 - Spirituality is spent to play cards; replenishment each turn is the baseline.
-- No unlimited free cycling. Additional draw, retention and limited cycling may be introduced through cards or items.
+- No unlimited free cycling. Cards and items may provide additional draws or limited cycling.
 
 ## Acquisition and upgrades
 
