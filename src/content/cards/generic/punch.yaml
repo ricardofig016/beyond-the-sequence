@@ -1,0 +1,7 @@
+name: Punch
+cost: 1
+category: generic
+combat:
+  text: Deal 6 damage.
+social:
+  text: Decrease disposition by 1. Draw 1 card.

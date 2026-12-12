@@ -1,7 +1,0 @@
-name: Revolver
-cost: 2
-category: general
-text:
-  combat: Deal 11 damage.
-  social: Cancel intention.
-  investigation: null

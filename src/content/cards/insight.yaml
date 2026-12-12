@@ -1,7 +1,0 @@
-name: Insight
-cost: 1
-category: general
-text:
-  combat: Gain 5 block.
-  social: Double the next disposition change this turn.
-  investigation: null

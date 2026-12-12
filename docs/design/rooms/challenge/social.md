@@ -50,7 +50,7 @@ Rewards come from each opponent that ends friendly, at its tier. Values are illu
 | Identity     | Reward type        | +2            | +3            | +4            |
 | ------------ | ------------------ | ------------- | ------------- | ------------- |
 | Patron       | Money              | 30-35         | 40-45         | 50-55         |
-| Informant    | General card       | Choose from 2 | Choose from 3 | Choose from 4 |
+| Informant    | Generic card       | Choose from 2 | Choose from 3 | Choose from 4 |
 | Collector    | Item               | Choose from 1 | Choose from 2 | Choose from 3 |
 | Physician    | Health recovery    | 5 HP          | 10 HP         | 15 HP         |
 | Spiritualist | Stability recovery | 5             | 10            | 15            |

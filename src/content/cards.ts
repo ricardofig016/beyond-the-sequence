@@ -1,26 +1,43 @@
 import { parse } from 'yaml';
-import punch from './cards/punch.yaml?raw';
-import revolver from './cards/revolver.yaml?raw';
-import caution from './cards/caution.yaml?raw';
-import insight from './cards/insight.yaml?raw';
 
 export type EncounterType = 'combat' | 'social' | 'investigation';
 
-export interface CardDefinition {
+interface CardOrigin {
+  pathway: string;
+  sequence: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+}
+
+type CardCategory =
+  | { category: 'generic'; origin?: never }
+  | { category: 'pathway'; origin: readonly CardOrigin[] };
+
+export type CardDefinition = CardCategory & {
   name: string;
   cost: number;
-  category: 'general';
-  text: Readonly<Record<EncounterType, string | null>>;
+} & Partial<Record<EncounterType, { text: string }>>;
+
+export type CardId = string;
+
+const cardSources = import.meta.glob<string>('./cards/**/*.yaml', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+
+const cardDefinitions = new Map<CardId, CardDefinition>();
+
+for (const [path, source] of Object.entries(cardSources)) {
+  const id = path.slice(path.lastIndexOf('/') + 1, -'.yaml'.length);
+  if (cardDefinitions.has(id)) {
+    throw new Error(`Duplicate card ID "${id}" in ${path}`);
+  }
+  cardDefinitions.set(id, parse(source) as CardDefinition);
 }
-
-const cardSources = { punch, revolver, caution, insight };
-
-export type CardId = keyof typeof cardSources;
 
 export function getCardDefinition(id: CardId): CardDefinition {
-  return cardDefinitions[id];
+  const definition = cardDefinitions.get(id);
+  if (!definition) {
+    throw new Error(`Unknown card ID "${id}"`);
+  }
+  return definition;
 }
-
-const cardDefinitions = Object.fromEntries(
-  Object.entries(cardSources).map(([id, source]) => [id, parse(source)]),
-) as Record<CardId, CardDefinition>;

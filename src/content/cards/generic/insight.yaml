@@ -1,0 +1,7 @@
+name: Insight
+cost: 1
+category: generic
+combat:
+  text: Gain 5 block.
+social:
+  text: Double the next disposition change this turn.
