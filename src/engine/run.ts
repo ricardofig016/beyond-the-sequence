@@ -1,9 +1,10 @@
 // Pure game engine: no DOM, no Svelte, no I/O.
 
-export interface Card {
+import type { CardId } from '../content/cards';
+
+export interface CardInstance {
   id: string;
-  name: string;
-  cost: number;
+  cardId: CardId;
 }
 
 export interface Run {
@@ -13,25 +14,22 @@ export interface Run {
   stability: number;
   money: number;
   spirituality: number;
-  drawPile: Card[];
-  discardPile: Card[];
-  hand: Card[];
+  drawPile: CardInstance[];
+  discardPile: CardInstance[];
+  hand: CardInstance[];
 }
 
 export const HAND_SIZE = 5;
 export const MAX_SPIRITUALITY = 3;
 
-const STARTING_DECK: Card[] = [
-  { id: 'revolver', name: 'Revolver', cost: 1 },
-  { id: 'dodge', name: 'Dodge', cost: 1 },
-  { id: 'run', name: 'Run', cost: 1 },
-  { id: 'observe', name: 'Observe', cost: 1 },
-  { id: 'revolver-2', name: 'Revolver', cost: 1 },
-  { id: 'dodge-2', name: 'Dodge', cost: 1 },
-  { id: 'run-2', name: 'Run', cost: 1 },
-  { id: 'observe-2', name: 'Observe', cost: 1 },
-  { id: 'revolver-3', name: 'Revolver', cost: 1 },
-  { id: 'dodge-3', name: 'Dodge', cost: 1 },
+const STARTING_DECK: readonly CardId[] = [
+  'punch',
+  'punch',
+  'revolver',
+  'caution',
+  'caution',
+  'insight',
+  'insight',
 ];
 
 // Small seeded PRNG (mulberry32) so a seed always produces the same run.
@@ -56,13 +54,16 @@ function shuffle<T>(items: readonly T[], rand: () => number): T[] {
 }
 
 export function createRun(seed: number): Run {
-  const deck = shuffle(STARTING_DECK, mulberry32(seed));
+  const deck = shuffle(
+    STARTING_DECK.map((cardId, index) => ({ id: `${cardId}-${index + 1}`, cardId })),
+    mulberry32(seed),
+  );
   return {
     seed,
     turn: 1,
-    health: 20,
-    stability: 10,
-    money: 0,
+    health: 100,
+    stability: 100,
+    money: 100,
     spirituality: MAX_SPIRITUALITY,
     drawPile: deck.slice(HAND_SIZE),
     discardPile: [],

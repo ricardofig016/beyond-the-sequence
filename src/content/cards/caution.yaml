@@ -1,0 +1,7 @@
+name: Caution
+cost: 1
+category: general
+text:
+  combat: Gain 8 block. Discard 1 card.
+  social: Repeat intention twice.
+  investigation: null

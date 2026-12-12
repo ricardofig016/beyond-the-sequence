@@ -4,22 +4,17 @@
 
 - One persistent, unfiltered deck across all encounter types.
 - No separate encounter decks or automatic removal of incompatible cards.
-- General cards represent ordinary actions (e.g. Revolver, Dodge, Run, Observe); they need not be exclusively mundane.
+- General cards represent ordinary actions and need not be exclusively mundane.
 - All pathways start with essentially the same general deck, then acquire chosen Sequence 9 abilities.
 - Native card pools are defined per pathway and sequence; previous sequence cards remain in the deck after advancement.
+- Each card has one YAML file under `src/content/cards/`.
 
 ## Card effects
 
 - A card may have different effects in different encounter types.
 - Cards sit on a spectrum from specialized to versatile, measured by how many encounter types a card works in.
-- Specialized (simple) cards:
-  - Usable in one encounter type only.
-  - Strong in that type and unusable in all others.
-  - Example (illustrative): Seer's dream divination, usable only in Investigation.
-- Versatile cards:
-  - Usable in almost all encounter types.
-  - Acceptable in each, never great.
-  - Example: Clown's card throwing. Deals damage in Combat, performs tarot divination in Investigation, and plays cards in Social.
+- Specialized cards work in one encounter type and are strong there.
+- Versatile cards work in almost all encounter types and are acceptable in each.
 - Unusable draws are an intentional cost of specialization, not something to automatically eliminate.
 - Some combat encounters against Beyonders can reward foreign pathway/sequence cards.
 - Foreign abilities may threaten Stability; recurring Stability costs when played are a proposed implementation.

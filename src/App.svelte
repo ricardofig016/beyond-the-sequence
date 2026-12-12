@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { getCardDefinition } from './content/cards';
   import { createRun, endTurn } from './engine/run';
 
   let run = $state(createRun(42));
@@ -12,7 +13,8 @@
   <h2>Hand</h2>
   <ul>
     {#each run.hand as card (card.id)}
-      <li>{card.name} (cost {card.cost})</li>
+      {@const definition = getCardDefinition(card.cardId)}
+      <li>{definition.name} (cost {definition.cost})</li>
     {:else}
       <li>No cards</li>
     {/each}
