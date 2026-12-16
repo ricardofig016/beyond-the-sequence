@@ -1,0 +1,2874 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Item",
+  "$comment": "Draft 2020-12. This is a fan-researched data model, not an official ontology. See LOTM Ch. 257 and CoI Ch. 30 for the distinction between dangerous characteristic-bearing objects and empowered objects. CoI Ch. 30: https://www.webnovel.com/book/lord-of-mysteries-2-circle-of-inevitability_25759730405792805/lent-begins_69550453670599982; Lore references: https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Sefirot; https://lordofmysteries.wiki.gg/wiki/Potion_System; https://lordofmysteries.wiki.gg/wiki/Pathways; https://lordofmysteries.wiki.gg/wiki/Activation.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Required field. Stable, non-empty application identifier for this object. Use a consistent convention, e.g. snake_case. This is not a church artifact code: record canonical numbers in canon.danger.classifications.code. Keep the ID unchanged when display names, possession or states change. File-level uniqueness cannot be enforced by this schema.",
+      "title": "Item identifier",
+      "examples": ["slumber_charm", "artifact_2_166"]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Item display name",
+      "description": "Required field. The object's established name or a neutral descriptive label where no canonical proper name is known. Do not invent a canonical title. Different names for the same object belong in canon.alternativeNames; not separate object records unless they truly refer to separate items.",
+      "examples": ["Slumber Charm", "2-166"]
+    },
+    "gameplay": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "canon": {
+      "type": "object",
+      "description": "Canon metadata for an item as described in the novel. Boons, blessings granted directly to a person, and other non-item phenomena are outside this section unless represented by an actual item.\n\nAUTHORING WORKFLOW:\n1. Select all applicable item types using ItemType. Classifications can overlap, and translation/context can make 'mystical item' ambiguous; record the most specific supported tags rather than inferring them from appearance.\n2. Identify what the object actually contains or embodies (composition.constituents), then what supplies its powers (composition.powerSources). These are independent. Distinguish a Characteristic, a Uniqueness, a Sefirah, and power derived from them.\n3. Describe its formation history (origin), appearance and individual functions. Do not equate the physical form of an object with its nature.\n4. Record known disadvantages in danger.downsides and any documented in-world grade separately. An ungraded artifact is not automatically safe; a grade is not a game rarity or the object's exact Sequence.\n5. Add the relevant optional sections: Pathway associations, operating conditions, ingredient and Potion information, living characteristics, corruption, handling, possession, state and lore references. Omit irrelevant or undocumented optional fields. Use an empty object for a required object whose details are unavailable; populate any required nested keys with null when allowed.\n6. Validate the parsed YAML against this JSON Schema, then verify item-specific facts against the available evidence. This schema is a guide to classification, not a way to infer unstated item facts.\n\nUNKNOWN VS EMPTY VS FALSE:\n- A required nullable field (types, functions, origin.formationMethods, danger.downsides) must be present. null means insufficient information to provide a list. [] means no entries identified or applicable in the documented record; for downsides this is appropriate only where the information supports an absence of drawbacks, not merely silence.\n- An omitted optional field means unknown, not applicable, or deliberately not catalogued. An omitted optional list is not the same as a documented empty list.\n- A boolean false is a documented negative assertion, not a substitute for missing information. Omit unknown optional booleans. Zero is never an unknown Sequence or grade.\n- Do not use prose placeholders such as 'unknown' for closed enumerations or number fields. Do not invent classifications or exact values.\n\nCANON VS DATA MODEL:\nThe schema's field names, grouping, IDs and open-vocabulary snake_case tokens are authoring conventions; the novel does not publish this complete ontology. Closed enums encode the documented catalogue or grading system indicated in their definitions. Open vocabularies list known values in examples, without pretending to exhaust the setting. The sources in $comment are background references, not requirements that the author reread the entire wiki. The root examples are partial records or explicitly illustrative templates; do not copy any sample fact into an unrelated item.\n\nLORE INVARIANTS: A Characteristic is conserved and not erased when its vessel is destroyed; a Uniqueness is singular for its corresponding Standard Pathway; each Standard Pathway has three Sequence 1 Characteristics; convergence is a tendency, with stronger effects under particular mystical conditions, not a guaranteed event. These setting-wide invariants, cross-file identifiers and references, and the truth of the item's facts require application-level or editorial checks. JSON Schema verifies structure, types and selected local consistency rules.\n\nJSON Schema annotations are explanatory, not automatic values or commands. There are deliberately no gameplay weights, rarity tiers or default canonical facts.",
+      "properties": {
+        "types": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ItemType",
+                "title": "Item classification",
+                "description": "One entry. See the Item classification definition for detailed classifications and authoring rules."
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null",
+              "title": "Unknown",
+              "description": "The information is insufficient to supply a value. This does not mean zero, false, a documented empty collection, or a harmless item."
+            }
+          ],
+          "title": "Item classifications",
+          "description": "Required field. All applicable supported item type labels. Use an array even if there is only one entry. Select tags using ItemType's detailed definitions. A raw Characteristic is not the same thing as its host vessel; a weapon or ingredient can have several descriptors, and a tag by itself does not establish composition or grade. Null means known information is insufficient to classify; an empty list means no named types have been identified.",
+          "examples": [
+            ["extraordinary_item", "charm"],
+            ["weapon", "sealed_artifact"],
+            null
+          ]
+        },
+        "composition": {
+          "$ref": "#/$defs/Composition",
+          "title": "Composition",
+          "description": "Required field. What constitutes the item and what powers it. Record conscious identity or metaphysical standing only in the relevant component/activation fields; a ring made of silver and drawing on an external authority differs from a ring actually containing a Characteristic. Required even if only an empty object can be supplied.",
+          "examples": [
+            {},
+            {
+              "constituents": [
+                {
+                  "kind": "material",
+                  "name": "silver"
+                }
+              ]
+            }
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "title": "Origin",
+          "description": "Required field. Creation/formation information at the level of this object. Distinguish the natural history of an ingredient from the formation of the finished item; recording creation is independent of its powers, appearance and present owner. formationMethods must be supplied, using null when unknown.",
+          "examples": [
+            {
+              "formationMethods": null
+            },
+            {
+              "formationMethods": ["ritualistic_magic", "power_infusion"]
+            }
+          ]
+        },
+        "appearance": {
+          "$ref": "#/$defs/Appearance",
+          "title": "Appearance",
+          "description": "Required field. Physical, supernatural or conceptual manifestations and visual descriptions. Does not determine the object type. A book-shaped Sealed Artifact may not be a usable book, for example. Supply an empty object if the description is unavailable.",
+          "examples": [
+            {},
+            {
+              "forms": [
+                {
+                  "name": "box",
+                  "description": "A gold-colored box marked with mystical symbols."
+                }
+              ]
+            }
+          ]
+        },
+        "functions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Function",
+                "title": "Item function or ability",
+                "description": "One entry. See the Item function or ability definition for detailed classifications and authoring rules."
+              }
+            },
+            {
+              "type": "null",
+              "title": "Unknown",
+              "description": "The information is insufficient to supply a value. This does not mean zero, false, a documented empty collection, or a harmless item."
+            }
+          ],
+          "title": "Functions and beneficial powers",
+          "description": "Required field. List the distinct documented abilities, purposes or non-supernatural functions of the item. Keep each meaningfully separate; include how the effect works, its target, constraints and active/passive mode where known. Record adverse effects in danger.downsides even when they are related to a function. Null means functions are unknown; [] means none identified or applicable. Do not encode game-specific buffs or assume every Pathway ability is granted.",
+          "examples": [
+            [
+              {
+                "description": "Maintains the temperature inside the container."
+              }
+            ],
+            null
+          ]
+        },
+        "danger": {
+          "$ref": "#/$defs/Danger",
+          "title": "Danger and drawbacks",
+          "description": "Required field. Document intrinsic harmful effects, side effects and any official or organizational risk classifications. This field is required for every item, even mundane ones. Use downsides: null when unknown; a known absence of drawbacks is represented by []. Optional grade records must come from an actual in-world classification or documented equivalence, not a developer's rarity estimate.",
+          "examples": [
+            {
+              "downsides": null
+            },
+            {
+              "downsides": []
+            }
+          ]
+        },
+        "alternativeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Alternative names",
+          "description": "Optional field. Other attested names, titles, translations or aliases for this same item. Use only actual recognized alternatives; not distinct objects with similar names. Do not repeat the primary name.",
+          "examples": [["Alternative translated name"]]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Item overview",
+          "description": "Optional field. Free prose summarizing the item, what makes it notable and relevant context. Do not copy entire canon passages, and do not replace structured fields with a single description. Keep lore facts distinct from any proposed gameplay implementation.",
+          "examples": [
+            "A container used to preserve its contents at a consistent temperature."
+          ]
+        },
+        "mysticalAssociations": {
+          "$ref": "#/$defs/MysticalAssociations",
+          "title": "Mystical associations",
+          "description": "Optional field. Document Pathways, Sequences, domains, authorities, symbolisms, Sefirot and entities connected to the item. Association is not the same as a material component, possession or exact power source. Include only established connections.",
+          "examples": [
+            {
+              "pathways": [
+                {
+                  "pathway": "sun",
+                  "relationship": "Corresponding supernatural powers"
+                }
+              ]
+            }
+          ]
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage",
+          "title": "Operational details",
+          "description": "Optional field. How the item is used, triggered, expended, charged, renewed and restricted. Describes the operation of its powers, not the deeper process by which a Characteristic or Uniqueness becomes conscious. No default mechanics are supplied when this section is omitted.",
+          "examples": [
+            {
+              "consumable": true,
+              "maximumUses": 1,
+              "powerDissipates": true
+            }
+          ]
+        },
+        "ingredient": {
+          "$ref": "#/$defs/Ingredient",
+          "title": "Ingredient roles",
+          "description": "Optional field. Use when the item is or can be used as a mystical material in a preparation, ritual, medicine or manufactured object. The role may coexist with a standalone use, item type, or a Characteristic. This describes what it is used to make, whereas potion describes the preparation itself.",
+          "examples": [
+            {
+              "potionUses": [
+                {
+                  "pathway": "fool",
+                  "sequence": 9,
+                  "role": "main_ingredient"
+                }
+              ]
+            }
+          ]
+        },
+        "potion": {
+          "$ref": "#/$defs/Potion",
+          "title": "Potion metadata",
+          "description": "Optional field. Use for an actual Potion in the Pathway advancement system, with target Pathway and Sequence required when this section is present. Document the preparation/recipe, not the item as an ingredient in another Potion. Not intended for arbitrary magical beverages or ordinary therapeutic medicine.",
+          "examples": [
+            {
+              "pathway": "fool",
+              "targetSequence": 9
+            }
+          ]
+        },
+        "livingCharacteristics": {
+          "$ref": "#/$defs/LivingCharacteristics",
+          "title": "Living characteristics and Activation",
+          "description": "Optional field. Use when the item or its mystical constituent exhibits, lacks or may exhibit documented traits of life, will, consciousness or metaphysical Activation. These characteristics are not synonymous with a normal timed ability. Omit if unestablished; do not assume personality just because an item has drawbacks.",
+          "examples": [
+            {
+              "present": true,
+              "sentient": false
+            }
+          ]
+        },
+        "corruption": {
+          "$ref": "#/$defs/Corruption",
+          "title": "Corruption and imprints",
+          "description": "Optional field. Record externally introduced supernatural corruption, residual mental imprints and known True Godhood influences separately. An adverse effect may be documented here and in danger.downsides when it actually endangers a user; do not treat all side effects as corruption.",
+          "examples": [
+            {
+              "externalCorruption": [
+                {
+                  "description": "A documented influence from a higher existence."
+                }
+              ]
+            }
+          ]
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment",
+          "title": "Containment and handling",
+          "description": "Optional field. Describe the measures needed to store, seal, release and handle this particular object safely and the permissions governing access, if known. This is not an alternative to recording the danger or the officially assigned artifact grade. If sealed is stated here and in state, the two statements must agree.",
+          "examples": [
+            {
+              "sealed": true,
+              "storageRequirements": ["Store in its prescribed containment."]
+            }
+          ]
+        },
+        "possession": {
+          "$ref": "#/$defs/Possession",
+          "title": "Possession and accommodation",
+          "description": "Optional field. The documented holders, prior holders, accommodation and location of this item at the time represented by the record. Its owner is not necessarily its creator, wielder, source of power or accommodator. Omit unknowable details and specify chronology in prose if important.",
+          "examples": [
+            {
+              "currentPossessors": ["Church of the Lord of Storms"]
+            }
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/ItemState",
+          "title": "Current state",
+          "description": "Optional field. Record individually supported current conditions such as loss, destruction, expenditure, accommodation, sealing or depletion. The flags can coexist and represent a particular time in the narrative or catalogue. An omitted flag is unknown/inapplicable, not false. Ensure sealed agrees with containment.sealed if both are given.",
+          "examples": [
+            {
+              "sealed": true,
+              "lost": false
+            }
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference",
+            "title": "Lore source reference",
+            "description": "One entry. See the Lore source reference definition for detailed classifications and authoring rules."
+          },
+          "title": "Lore references",
+          "description": "Optional field. Record the sources of the item's own facts, such as a novel chapter, reliable wiki article or other author-supported material. This is separate from the schema's background classification references. Do not cite a page you did not use; notes may identify which claims were verified and any uncertainty.",
+          "examples": [
+            [
+              {
+                "source": "Lord of Mysteries",
+                "chapter": 526,
+                "url": "https://lordofmysteries.wiki.gg/wiki/2-166",
+                "notes": "Item appearance, ability and drawback information."
+              }
+            ]
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["types", "composition", "origin", "appearance", "functions", "danger"],
+      "allOf": [
+        {
+          "if": {
+            "required": ["containment", "state"],
+            "properties": {
+              "containment": {
+                "required": ["sealed"],
+                "properties": {
+                  "sealed": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "properties": {
+                  "sealed": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["containment", "state"],
+            "properties": {
+              "containment": {
+                "required": ["sealed"],
+                "properties": {
+                  "sealed": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "properties": {
+                  "sealed": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": ["id", "name", "gameplay"],
+  "$defs": {
+    "ItemType": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Open vocabulary of labels describing what the catalogued object is or how it is conventionally classified. Several tags can coexist; neither a strict inheritance tree nor a single mutually exclusive genre is intended. Use the specific supported label and add broader labels only where they convey information. Exact snake_case tokens below are authoring conventions, not official in-world taxonomy.\n\n- ordinary_item: An object without inherent supernatural abilities in its current state. Its use during a mystical ritual does not automatically make it an empowered item. Can overlap with mysticism_ingredient or ritual_implement.\n- mysticism_ingredient: A substance, creature part, material or other object useful in mystical preparation, including Potion ingredients, medicines and ritual materials. It describes a use, not a source species or a proof of Characteristic content; use ingredient to specify its role.\n- beyonder_characteristic: A Characteristic itself as the catalogued object, normally a precipitated or separated supernatural constituent; record its Pathway and Sequence 1–9 in composition. A vessel containing one is not automatically identical to the Characteristic: normally tag the vessel according to its own type and record the Characteristic as a constituent.\n- uniqueness: The individual embodiment of a Pathway's authority/symbolism, rather than an item merely influenced by that authority. A Uniqueness can itself manifest as an object, be accommodated, or possess living characteristics. Record the relevant Pathway, and do not assign it a conventional Sequence 0 Characteristic.\n- mystical_item: A historically/contextually ambiguous supernatural-item label. LOTM uses the term broadly for empowered objects, including dangerous ones; CoI Ch. 30 also uses it specifically of objects fused with Characteristics. The wiki uses this same label for many extraordinary items. Tag when appropriate, but never use this word alone to establish the item's composition, grading or danger.\n- extraordinary_item: An empowered Beyonder item in the stricter explanation of CoI Ch. 30: it has supernatural effects produced through infused abilities, spirituality, assistance from the Spirit World, or an entity's response, without containing a Beyonder Characteristic. Its stored power can diminish, and its effects may be limited in use. Do not infer this tag merely because an object's Characteristic content is unknown.\n- sealed_artifact: A supernatural object with significant adverse effects that calls for containment or special handling; often originates in fusion with a Characteristic or a main Potion ingredient. This designation does not prove that the object is currently sealed or that a public grade/code exists. A particularly dangerous powered object need not be a conventional Characteristic-bearing vessel; record the known constitution separately.\n- amulet: An object intended to protect or provide a sustained passive benefit to its bearer, typically prepared through ritual engraving and infusion. Unlike a conventional charm, it normally does not require a separate spoken activation. Its appearance as jewelry alone does not establish that it is an amulet.\n- charm: A prepared supernatural vessel with a power stabilized through corresponding mystical symbols and usually activated by a specified incantation. Conventional charms are expended by use and their spirituality diminishes; they may be renewable before use. The form need not be a pendant, and a curse or passive blessing is not automatically a charm.\n- weapon: Any object intended to be used as a weapon, regardless of its constitution; can be an ordinary weapon, a Beyonder Weapon or a Sealed Artifact. Weapon-shaped does not imply a specific type of supernatural power.\n- beyonder_weapon: A weapon carrying supernatural abilities through infused power or spiritual ingredients, distinct from a Characteristic-bearing dangerous artifact in the stricter terminology. Often usable repeatedly for more sustained periods than a charm; can have active and passive properties. Classify a dangerous Characteristic-bearing weapon as weapon plus sealed_artifact when supported, rather than treating every magical weapon as a Beyonder Weapon.\n- ammunition: A projectile or expendable round used with a weapon; can be ordinary or mystically empowered. It can overlap with charm when the item's documented construction/usage supports that classification. Ammunition describes use/physical form, not a guaranteed mystical power source.\n- potion: A preparation used within the Potion System for accommodating Characteristic power and advancing on a Pathway. The main and supplementary ingredients and target Sequence matter. Use potion for its formula, not for every liquid possessing a supernatural effect.\n- medicine: A restorative or pharmacological preparation made from ordinary or spiritual ingredients or ritual assistance. Can have temporary supernatural effects but is not necessarily a Sequence-advancement Potion. Use ingredient.potionUses only for ingredients of actual advancement formulas.\n- mysticism_book: A written object containing knowledge of mystical subjects, rites, symbols, formulae or the supernatural. A book can convey knowledge without being independently empowered, or can additionally be a supernatural artifact with characteristic-induced dangers. The physical shape of a book does not establish its powers.\n- ritual_implement: An object used to perform, support, sanctify or stabilize Ritualistic Magic. An ordinary candle, vessel or blade is not automatically an extraordinary item because it participates in a rite. Record its own powers only if independently documented.\n- sefirah: A Sefirah itself, if your item catalog intentionally represents its manifestation as an obtainable object. Sefirot are sources of symbols, authority and higher-order power, generally not ordinary portable inventory objects. A token containing only a trace or influence from a Sefirah is not the Sefirah itself; use composition.powerSources or mysticalAssociations.sefirot for that connection.\n\nThe known labels are provided as examples rather than an enum, since the novel has no exhaustive list of item types. Do not introduce your own lore classification merely to avoid an unknown; use null at the parent field if classification is undetermined. The narrower phrase 'extraordinary item' is preferred for a confirmed non-Characteristic empowered object.",
+      "examples": [
+        "ordinary_item",
+        "mysticism_ingredient",
+        "beyonder_characteristic",
+        "uniqueness",
+        "mystical_item",
+        "extraordinary_item",
+        "sealed_artifact",
+        "amulet",
+        "charm",
+        "weapon",
+        "beyonder_weapon",
+        "ammunition",
+        "potion",
+        "medicine",
+        "mysticism_book",
+        "ritual_implement",
+        "sefirah"
+      ],
+      "title": "Item classification",
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Sefirot; https://lordofmysteries.wiki.gg/wiki/List_of_Mysticism_Ingredients; https://lordofmysteries.wiki.gg/wiki/Potion_System; https://lordofmysteries.wiki.gg/wiki/Category:Items. The terminology is clarified in CoI Ch. 30: https://www.webnovel.com/book/lord-of-mysteries-2-circle-of-inevitability_25759730405792805/lent-begins_69550453670599982"
+    },
+    "StandardPathway": {
+      "enum": [
+        "fool",
+        "error",
+        "door",
+        "visionary",
+        "sun",
+        "tyrant",
+        "white_tower",
+        "hanged_man",
+        "darkness",
+        "death",
+        "twilight_giant",
+        "demoness",
+        "red_priest",
+        "hermit",
+        "paragon",
+        "wheel_of_fortune",
+        "moon",
+        "mother",
+        "chained",
+        "abyss",
+        "black_emperor",
+        "justiciar"
+      ],
+      "description": "One of the 22 Standard Pathways present on Earth. The token uses the Sequence 0 title, not a lower-Sequence potion name. The parenthetical name is the Sequence 9 identity for recognition. The short domain notes help disambiguate labels and are neither exhaustive ability lists nor sufficient proof of affiliation.\n\n- fool: Fool (Seer at Sequence 9); Lord of Mysteries group. Includes divination, disguise, marionettes, history and miracles.\n- error: Error (Marauder); Lord of Mysteries group. Includes theft, deception, parasitism and time-related powers.\n- door: Door (Apprentice); Lord of Mysteries group. Includes doors, recording abilities, traversal and spatial powers.\n- visionary: Visionary (Spectator); God Almighty group. Includes observation, mind, dreams and influence.\n- sun: Sun (Bard); God Almighty group. Includes light, purification, exorcism and sacred power.\n- tyrant: Tyrant (Sailor); God Almighty group. Includes weather, water, storms and lightning.\n- white_tower: White Tower (Reader); God Almighty group. Includes reasoning, knowledge, analysis and prophecy.\n- hanged_man: Hanged Man (Secrets Suppliant); God Almighty group. Includes flesh, shadow, sacrifice and corruption.\n- darkness: Darkness (Sleepless); Eternal Darkness group. Includes dreams, concealment, night and spirituality-related effects.\n- death: Death (Corpse Collector); Eternal Darkness group. Includes the dead, spirits, the Underworld and death.\n- twilight_giant: Twilight Giant (Warrior); Eternal Darkness group. Includes martial mastery, defense, light and decay.\n- demoness: Demoness (Assassin); Calamity of Destruction group. Includes curses, disease, threads and catastrophe.\n- red_priest: Red Priest (Hunter); Calamity of Destruction group. Includes fire, tactics, war and weather.\n- hermit: Hermit (Mystery Pryer); Demon of Knowledge group. Includes mysticism, esoteric knowledge and information.\n- paragon: Paragon (Savant); Demon of Knowledge group. Includes machinery, appraisal, supernatural crafting and technology.\n- wheel_of_fortune: Wheel of Fortune (Monster); Key of Light group. Includes probability, luck, misfortune and fate.\n- moon: Moon (Apothecary); Goddess of Origin group. Includes medicine, blood, beasts, reproduction and life.\n- mother: Mother (Planter); Goddess of Origin group. Includes growth, nature, healing and life.\n- chained: Chained (Prisoner); Father of Devils group. Includes transformation, curses, restraint and undead forms.\n- abyss: Abyss (Criminal); Father of Devils group. Includes demonic abilities, desire, corruption and danger perception.\n- black_emperor: Black Emperor (Lawyer); The Anarchy group. Includes distortion, exploitation of rules and disorder.\n- justiciar: Justiciar (Arbiter); The Anarchy group. Includes laws, prohibitions, judgment and order.\n\nA source naming a lower Sequence should be translated to the matching Pathway token and a separate numeric Sequence. Use the actual documented Pathway of the constituent or effect, not a guess based on a shared theme; several Pathways have overlapping abilities. See the Sequence definition for the complete numeric lookup by lower-Sequence title.",
+      "title": "Standard Pathway",
+      "examples": ["fool", "sun", "paragon"],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Pathways; https://lordofmysteries.wiki.gg/wiki/Pathways/List_of_Sequence_Names."
+    },
+    "KnownNonStandardPathway": {
+      "enum": [
+        "eternal_aeon",
+        "chaos_primogenitor",
+        "patriarch",
+        "chaos_mist",
+        "tail_devourer",
+        "condenser",
+        "everlasting",
+        "second_law",
+        "sublunary_eye",
+        "eternal_edict"
+      ],
+      "description": "Named Non-Standard Pathways catalogued by the English wiki. These values identify the pathway as described for Earth-based advancement. Some grants combine multiple component Pathways; a grant by an Outer Deity is not necessarily a material Characteristic of the named Pathway. The lower Sequence labels and patron identities are disambiguation aids.\n\n- eternal_aeon: Associated with Circle of Inevitability; Dancer at Sequence 9. Fate, contracts and cycles are identifying themes.\n- chaos_primogenitor: Associated with Mother Goddess of Depravity; Villain at Sequence 9. The catalogued grant combines influences of original sin/corruption and reality/procreation.\n- patriarch: Associated with Mother Tree of Desire; Scrooge at Sequence 9. Desires and blathering are component themes.\n- chaos_mist: Associated with Uncertain Mist; Broker at Sequence 9. Deals, transactions and influence are identifying themes.\n- tail_devourer: Associated with Primordial Hunger; Tramp at Sequence 9. Hunger and devouring are identifying themes.\n- condenser: Associated with Supernova Dominator; Astronomy Aficionado at Sequence 9. Astronomical and stellar powers are identifying themes.\n- everlasting: Associated with Inextinguishable Ravings; Initiator at Sequence 9. The grant involves philosophy, consciousness and spirit.\n- second_law: Associated with Monarch of Decay; Patient at Sequence 9. The grant involves decay, time and disease.\n- sublunary_eye: Associated with High-Dimensional Overseer; Shaman at Sequence 9. The grant involves dimension and fantasy.\n- eternal_edict: Associated with Goddess of Fate; Dreamless at Sequence 9. Fate perception and influence are identifying themes.\n\nNon-Standard advancement on Earth generally occurs through Boons from Outer Deities; a Boon is not a Characteristic. In the Cosmos, Characteristic-based advancement is possible for non-Standard Pathways. These ten names are not asserted to exhaust every Pathway in the universe; use the documented label and update the schema catalogue if a new name is established. See the Sequence definition for the numeric lookup of the catalogued Boon series.",
+      "title": "Known Non-Standard Pathway",
+      "examples": ["eternal_aeon", "chaos_mist", "second_law"],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Pathways; https://lordofmysteries.wiki.gg/wiki/Category:Non-Standard_Pathways; https://lordofmysteries.wiki.gg/wiki/Boon_System."
+    },
+    "Pathway": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/StandardPathway",
+          "title": "Standard Pathway",
+          "description": "Use the Standard Pathway definition for the permitted structure and classification guidance."
+        },
+        {
+          "$ref": "#/$defs/KnownNonStandardPathway",
+          "title": "Known Non-Standard Pathway",
+          "description": "Use the Known Non-Standard Pathway definition for the permitted structure and classification guidance."
+        }
+      ],
+      "description": "The canonical pathway identifier corresponding to an item's constituent, sourced power, creator's ability, effect or mystical affiliation (as specified by the enclosing field). Use one of the 22 Standard or 10 catalogued Non-Standard Pathway tokens. Canonical associations may be compound; use an array of associations or constituents rather than concatenating names. The schema deliberately rejects unregistered pathway strings; omit an optional value when unknown, and extend the catalogue only when justified by evidence. Do not substitute a patron deity, a Sequence name or a generic supernatural domain. See the Sequence definition for the complete 9-to-0 lookup of the 32 catalogued Pathway/Boon Pathway names.",
+      "title": "Beyonder Pathway",
+      "examples": ["darkness", "fool", "eternal_edict"],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Pathways."
+    },
+    "Sequence": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "title": "Beyonder Sequence",
+      "description": "An integer from 0 to 9, with lower numbers denoting higher levels of advancement. Record the documented corresponding level, not the item's grade, an item rarity or the wielder's own progression unless that is explicitly what the surrounding field asks for.\n\n- 9: Initial/lowest Beyonder Sequence; Low-Sequence.\n- 8: Low-Sequence.\n- 7: Mid-Sequence.\n- 6: Mid-Sequence.\n- 5: Mid-Sequence.\n- 4: High-Sequence/demigod, Saint-level.\n- 3: High-Sequence/demigod, Saint-level.\n- 2: High-Sequence, Angel-level.\n- 1: High-Sequence, Angel-level; King of Angels requires additional factors beyond a bare Sequence number.\n- 0: True God-level. Not a synonym for Grade 0 or a single conventional Characteristic.\n\nAbove the Sequence is outside this integer range; use correspondingLevel for a higher-order power description. An unknown optional Sequence is omitted, never 0.\n\nNAMED SEQUENCE LOOKUP (catalogued English names; numeric key is authoritative for this schema). Alternate translations may be used in the novel. Do not equate every shared ability with a particular Sequence just because a name matches.\n\nStandard Pathways:\n- fool: 9=Seer, 8=Clown, 7=Magician, 6=Faceless, 5=Marionettist, 4=Bizarro Sorcerer, 3=Scholar of Yore, 2=Miracle Invoker, 1=Attendant of Mysteries, 0=Fool.\n- error: 9=Marauder, 8=Swindler, 7=Cryptologist, 6=Prometheus, 5=Dream Stealer, 4=Parasite, 3=Mentor of Deceit, 2=Trojan Horse of Destiny, 1=Worm of Time, 0=Error.\n- door: 9=Apprentice, 8=Trickmaster, 7=Astrologer, 6=Scribe, 5=Traveler, 4=Secrets Sorcerer, 3=Wanderer, 2=Planeswalker, 1=Key of Stars, 0=Door.\n- visionary: 9=Spectator, 8=Telepathist, 7=Psychiatrist, 6=Hypnotist, 5=Dreamwalker, 4=Manipulator, 3=Dream Weaver, 2=Discerner, 1=Author, 0=Visionary.\n- sun: 9=Bard, 8=Light Suppliant, 7=Solar High Priest, 6=Notary, 5=Priest of Light, 4=Unshadowed, 3=Justice Mentor, 2=Lightseeker, 1=White Angel, 0=Sun.\n- tyrant: 9=Sailor, 8=Folk of Rage, 7=Seafarer, 6=Wind-blessed, 5=Ocean Songster, 4=Cataclysmic Interrer, 3=Sea King, 2=Calamity, 1=Thunder God, 0=Tyrant.\n- white_tower: 9=Reader, 8=Student of Ratiocination, 7=Detective, 6=Polymath, 5=Mysticism Magister, 4=Prophet, 3=Cognizer, 2=Wisdom Angel, 1=Omniscient Eye, 0=White Tower.\n- hanged_man: 9=Secrets Suppliant, 8=Listener, 7=Shadow Ascetic, 6=Rose Bishop, 5=Shepherd, 4=Black Knight, 3=Trinity Templar, 2=Profane Presbyter, 1=Dark Angel, 0=Hanged Man.\n- darkness: 9=Sleepless, 8=Midnight Poet, 7=Nightmare, 6=Soul Assurer, 5=Spirit Warlock, 4=Nightwatcher, 3=Horror Bishop, 2=Servant of Concealment, 1=Knight of Misfortune, 0=Darkness.\n- death: 9=Corpse Collector, 8=Gravedigger, 7=Spirit Medium, 6=Spirit Guide, 5=Gatekeeper, 4=Undying, 3=Ferryman, 2=Death Consul, 1=Pale Emperor, 0=Death.\n- twilight_giant: 9=Warrior, 8=Pugilist, 7=Weapon Master, 6=Dawn Paladin, 5=Guardian, 4=Demon Hunter, 3=Silver Knight, 2=Glory, 1=Hand of God, 0=Twilight Giant.\n- demoness: 9=Assassin, 8=Instigator, 7=Witch, 6=Pleasure, 5=Affliction, 4=Despair, 3=Unaging, 2=Catastrophe, 1=Apocalypse, 0=Demoness.\n- red_priest: 9=Hunter, 8=Provoker, 7=Pyromaniac, 6=Conspirer, 5=Reaper, 4=Iron-blooded Knight, 3=War Bishop, 2=Weather Warlock, 1=Conqueror, 0=Red Priest.\n- hermit: 9=Mystery Pryer, 8=Melee Scholar, 7=Warlock, 6=Scrolls Professor, 5=Constellations Master, 4=Mysticologist, 3=Clairvoyant, 2=Sage, 1=Knowledge Emperor, 0=Hermit.\n- paragon: 9=Savant, 8=Archaeologist, 7=Appraiser, 6=Artisan, 5=Astronomer, 4=Alchemist, 3=Arcane Scholar, 2=Knowledge Magister, 1=Illuminator, 0=Paragon.\n- wheel_of_fortune: 9=Monster, 8=Robot, 7=Lucky One, 6=Calamity Priest, 5=Winner, 4=Misfortune Mage, 3=Chaoswalker, 2=Soothsayer, 1=Snake of Mercury, 0=Wheel of Fortune.\n- moon: 9=Apothecary, 8=Beast Tamer, 7=Vampire, 6=Potions Professor, 5=Scarlet Scholar, 4=Shaman King, 3=High Summoner, 2=Life-Giver, 1=Beauty Goddess, 0=Moon.\n- mother: 9=Planter, 8=Doctor, 7=Harvest Priest, 6=Biologist, 5=Druid, 4=Ancient Alchemist, 3=Pallbearer, 2=Desolate Matriarch, 1=Naturewalker, 0=Mother.\n- chained: 9=Prisoner, 8=Lunatic, 7=Werewolf, 6=Zombie, 5=Wraith, 4=Puppet, 3=Disciple of Silence, 2=Ancient Bane, 1=Abomination, 0=Chained.\n- abyss: 9=Criminal, 8=Unwinged Angel, 7=Serial Killer, 6=Devil, 5=Desire Apostle, 4=Demon, 3=Blatherer, 2=Bloody Archduke, 1=Filthy Monarch, 0=Abyss.\n- black_emperor: 9=Lawyer, 8=Barbarian, 7=Briber, 6=Baron of Corruption, 5=Mentor of Disorder, 4=Earl of the Fallen, 3=Frenzied Mage, 2=Duke of Entropy, 1=Prince of Abolition, 0=Black Emperor.\n- justiciar: 9=Arbiter, 8=Sheriff, 7=Interrogator, 6=Judge, 5=Disciplinary Paladin, 4=Imperative Mage, 3=Chaos Hunter, 2=Balancer, 1=Hand of Order, 0=Justiciar.\n\nCatalogued Non-Standard Boon Pathways on Earth (not a guarantee that every name is a distinct Characteristic-based component Pathway):\n- eternal_aeon: 9=Dancer, 8=Alms Monk, 7=Contractee, 6=Ascetic, 5=Fate Appropriator, 4=Circle Inhabitant, 3=Sufferer, 2=Sinner, 1=Angel of Redemption, 0=Eternal Aeon.\n- chaos_primogenitor: 9=Villain, 8=Gardener, 7=Heretic Spellmaster, 6=Sower, 5=Banshee, 4=Madame, 3=Divine Mother, 2=The Supreme, 1=Valley God, 0=Chaos Primogenitor.\n- patriarch: 9=Scrooge, 8=Sex Addict, 7=Actor, 6=Recipient, 5=Fallen Tree Spirit, 4=Tree Supplicant, 3=Desire Priest, 2=Cupid, 1=Leviathan, 0=Patriarch.\n- chaos_mist: 9=Broker, 8=Shadow Merchant, 7=Prosecutor, 6=Ambitionist, 5=Under the Table, 4=Overseer, 3=Vortex Weaver, 2=Blasphemer, 1=Truth, 0=Chaos Mist.\n- tail_devourer: 9=Tramp, 8=Glutton, 7=Gourmet, 6=Chef, 5=Depriver, 4=Sea Monster, 3=Hydra, 2=Angel of Devouring, 1=Chaos Gastric Juices, 0=Tail-Devourer.\n- condenser: 9=Astronomy Aficionado, 8=Star Worshipper, 7=Star Sacrificer, 6=Navigator, 5=Tidal Scholar, 4=Heavybringer, 3=Star Shepherd, 2=Radiant Angel, 1=Star Dragon, 0=Condenser.\n- everlasting: 9=Initiator, 8=Commentator, 7=Orator, 6=Singer, 5=Secret Transmitter, 4=Philosopher, 3=Messenger of God, 2=Great Old One Attendant, 1=Voice of the Heart, 0=Everlasting.\n- second_law: 9=Patient, 8=Secretary, 7=Vermin, 6=Disease Envoy, 5=Child of Decay, 4=Doomed One, 3=Left Hand of Decay, 2=Time Giant, 1=God of Decay, 0=Second Law.\n- sublunary_eye: 9=Shaman, 8=Reporter, 7=Painter, 6=Literature Enthusiast, 5=Pixie, 4=Visitor, 3=String Player, 2=Dimensional Shadow, 1=Observer, 0=Sublunary Eye.\n- eternal_edict: 9=Dreamless, 8=Musician, 7=Fate Pryer, 6=Mute, 5=Deceased, 4=Fatebender, 3=Fate's Attendant, 2=Web Weaver, 1=Blade of Fate, 0=Eternal Edict.\n\nSome Non-Standard grants are compositions of several component pathways, and source terminology/alternative names may differ. This is a label-to-number aid, not a declaration that all formulae or component identities are known.",
+      "examples": [9, 6, 4, 2, 0],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Pathways; https://lordofmysteries.wiki.gg/wiki/Angels; https://lordofmysteries.wiki.gg/wiki/Above_the_Sequence. Named Sequence lookup references: https://lordofmysteries.wiki.gg/wiki/Pathways/List_of_Sequence_Names; https://lordofmysteries.wiki.gg/wiki/Justiciar_Pathway/Sequences."
+    },
+    "CharacteristicSequence": {
+      "type": "integer",
+      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "An integer from 1 through 9 for a conventional Beyonder Characteristic. The scale is the same as Sequence, but excludes 0 because the full divinity of Sequence 0 involves the corresponding Uniqueness and three Sequence 1 Characteristics rather than a single ordinary Sequence 0 component in this data model. For mixed or inherited Characteristics, identify separately the supported component Sequences and Pathways when known. Do not derive the Sequence of a Characteristic from its holder's level, or assume a high-level object has all lower powers as distinct physical components without evidence. See Sequence for the named Sequence cross-reference. In the case of Non-Standard Boon Pathways do not confuse a Boon sequence with a corresponding Characteristic.",
+      "title": "Characteristic Sequence",
+      "examples": [9, 5, 1],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Potion_System."
+    },
+    "PowerLevel": {
+      "enum": [
+        "low_sequence",
+        "mid_sequence",
+        "high_sequence",
+        "saint",
+        "angel",
+        "king_of_angels",
+        "true_god",
+        "above_the_sequence"
+      ],
+      "description": "A named power-level description used when an effect is characterized generally rather than by a precise numeric Sequence. A single value is stored per function. These categories overlap in meaning; choose the most specific supported label.\n\n- low_sequence: Sequence 8–9.\n- mid_sequence: Sequence 5–7.\n- high_sequence: General demigod-level or greater category, usually Sequence 4–1; use Saint or Angel where known.\n- saint: Sequence 3–4.\n- angel: Sequence 1–2. The term may refer to a broad angel-level effect without an exact number.\n- king_of_angels: A special level beyond a normal Angel, typically through additional Sequence 1 Characteristics or accommodation of a Uniqueness; not synonymous with every Sequence 1.\n- true_god: Sequence 0-level power; the effect need not originate in a fully accommodated True God.\n- above_the_sequence: Power beyond Sequence 0, related to higher-order cosmology and Sefirot; does not by itself prove the item is a complete Great Old One.\n\nGrade 0–3 and these levels have rough correlations, not a one-to-one mapping. Avoid inferring one solely from the other.",
+      "title": "Power level",
+      "examples": ["mid_sequence", "saint", "angel"],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Pathways; https://lordofmysteries.wiki.gg/wiki/Angels; https://lordofmysteries.wiki.gg/wiki/Above_the_Sequence; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact."
+    },
+    "KnownTerrestrialSefirah": {
+      "enum": [
+        "sefirah_castle",
+        "chaos_sea",
+        "river_of_eternal_darkness",
+        "brood_hive",
+        "knowledge_moor",
+        "tenebrous_world",
+        "key_of_light",
+        "city_of_calamity",
+        "nation_of_disorder"
+      ],
+      "description": "Closed catalogue of the nine Sefirot associated with Earth's Standard Pathways. A Sefirah is a higher-order source of authority and symbolism, not an ordinary magical material or an additional conventional Sequence.\n\n- sefirah_castle: Sefirah Castle; Lord of Mysteries group (Fool, Error, Door).\n- chaos_sea: Chaos Sea; God Almighty group (Visionary, Sun, Tyrant, White Tower, Hanged Man).\n- river_of_eternal_darkness: River of Eternal Darkness; Eternal Darkness group (Darkness, Death, Twilight Giant).\n- brood_hive: Brood Hive; Goddess of Origin group (Moon, Mother).\n- knowledge_moor: Knowledge Moor; Demon of Knowledge group (Hermit, Paragon).\n- tenebrous_world: Tenebrous World; Father of Devils group (Chained, Abyss).\n- key_of_light: Key of Light; Key of Light group (Wheel of Fortune).\n- city_of_calamity: City of Calamity; Calamity of Destruction group (Demoness, Red Priest).\n- nation_of_disorder: Nation of Disorder; The Anarchy group (Black Emperor, Justiciar).\n\nThese named associations help distinguish the Sefirot; they are not claims that every item with a similar ability contains or is empowered by that Sefirah.",
+      "title": "Known terrestrial Sefirah",
+      "examples": ["sefirah_castle", "chaos_sea"],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sefirot; https://lordofmysteries.wiki.gg/wiki/Above_the_Sequence."
+    },
+    "Sefirah": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Open identifier for a Sefirah, allowing documented non-terrestrial Sefirot or extensions to the setting without requiring a second enum. Use the following established tokens for the terrestrial nine.\n\n- sefirah_castle: Sefirah Castle; Lord of Mysteries group (Fool, Error, Door).\n- chaos_sea: Chaos Sea; God Almighty group (Visionary, Sun, Tyrant, White Tower, Hanged Man).\n- river_of_eternal_darkness: River of Eternal Darkness; Eternal Darkness group (Darkness, Death, Twilight Giant).\n- brood_hive: Brood Hive; Goddess of Origin group (Moon, Mother).\n- knowledge_moor: Knowledge Moor; Demon of Knowledge group (Hermit, Paragon).\n- tenebrous_world: Tenebrous World; Father of Devils group (Chained, Abyss).\n- key_of_light: Key of Light; Key of Light group (Wheel of Fortune).\n- city_of_calamity: City of Calamity; Calamity of Destruction group (Demoness, Red Priest).\n- nation_of_disorder: Nation of Disorder; The Anarchy group (Black Emperor, Justiciar).\n\nOnly record a Sefirah in composition.constituents when the item actually embodies or contains the Sefirah itself. If the item channels its power, record a PowerSource and/or association instead. A Sefirah's fragment, aura, influence or an object linked to it is not automatically the complete Sefirah.",
+      "examples": [
+        "sefirah_castle",
+        "chaos_sea",
+        "river_of_eternal_darkness",
+        "brood_hive",
+        "knowledge_moor",
+        "tenebrous_world",
+        "key_of_light",
+        "city_of_calamity",
+        "nation_of_disorder"
+      ],
+      "title": "Sefirah reference",
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sefirot; https://lordofmysteries.wiki.gg/wiki/Above_the_Sequence; https://lordofmysteries.wiki.gg/wiki/Uniquenesses."
+    },
+    "PowerSourceOrigin": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Open classification of the mechanism or source from which a supernatural effect is derived. Distinct from formation methods (how the item was made) and from physical constituents (what remains inside it).\n\n- beyonder_characteristic: A Characteristic furnishes the relevant supernatural ability. This alone does not describe the vessel's shape or origin; include a constituent if the Characteristic is actually present.\n- uniqueness: The powers are grounded in the authority of a particular Uniqueness, whether through its own manifestation or a documented connection; identify the source in description/entity and record actual containment separately.\n- sefirah: The source is a Sefirah or its documented influence or channel. Record the specific identity where relevant in mysticalAssociations.sefirot; distinguish influence from the complete Sefirah.\n- spirituality: Spirituality stored in a material, infused into a vessel or supplied as mystical energy is the relevant basis. Spirituality is not synonymous with a Characteristic.\n- beyonder_ability: An ability deliberately applied by a Beyonder, producing a supernatural property without necessarily transferring the maker's Characteristic.\n- bestowed_power: Power supplied by a higher or other responding existence, for example through a ritual response. A resulting item is not itself a Boon recipient merely because divine assistance supplied its power.\n- spirit_world: The power is received or sustained through a documented connection to the Spirit World. Do not tag simply because the item can affect a spirit or travel through that realm.\n\nUse overlapping entries in composition.powerSources where multiple mechanisms are documented. Do not infer the source just from effect similarity or the item's name.",
+      "examples": [
+        "beyonder_characteristic",
+        "uniqueness",
+        "sefirah",
+        "spirituality",
+        "beyonder_ability",
+        "bestowed_power",
+        "spirit_world"
+      ],
+      "title": "Origin of supernatural power",
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Boon_System; https://lordofmysteries.wiki.gg/wiki/Sefirot."
+    },
+    "FormationMethod": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Open vocabulary of documented processes by which an item comes into existence or acquires its present mystical nature. An origin can involve multiple processes; none of these implies a complete history.\n\n- natural_formation: The object acquired its supernatural state without a documented deliberate manufacturing or infusion process. A natural source material does not automatically mean the assembled finished item formed naturally.\n- beyonder_characteristic_precipitation: A Characteristic emerged from a Beyonder or Beyonder creature (especially on death). This describes the production of that constituent; record it for the item itself only when it is the Characteristic or its formation directly involved precipitation.\n- characteristic_fusion: A Characteristic combined with a vessel, body part or surrounding object, producing an item that can manifest associated abilities and adverse effects. Can happen naturally or deliberately during crafting.\n- craftsmanship: An intentional manufacturing process. Includes Paragon Pathway Artisans' documented production of Beyonder Items or Sealed Artifacts using abilities or suitable materials. It does not imply a particular creator or Characteristic.\n- ritualistic_magic: The item was prepared, sanctified, engraved, infused or otherwise created through an actual mystical ritual. Use it alongside divine_response or power_infusion when they also participated.\n- power_infusion: An existing or manufactured object was imbued with spirituality or a supernatural ability, without necessarily being fused with a Characteristic. Describes the act of infusion, not the precise power source.\n- divine_response: A ritual/prayer received an entity's mystical response that participated in producing the item. Record the responding being in sourceEntities only if known; the ritual performer belongs in creators.\n- potion_concoction: An actual advancement Potion was formulated from its main and supplementary ingredients. Not every brewed medicine is a Potion in the stricter sense.\n- experimentation: The item's formation is attributed to an experimental procedure, including accidents with supernatural materials. Do not assume that an unexplained dangerous artifact is an experiment.\n\nOmit unsupported origin details, or set origin.formationMethods to null when no reliable process is known. A material's earlier history belongs in the relevant constituent/source item, not automatically in this finished item's origin.",
+      "examples": [
+        "natural_formation",
+        "beyonder_characteristic_precipitation",
+        "characteristic_fusion",
+        "craftsmanship",
+        "ritualistic_magic",
+        "power_infusion",
+        "divine_response",
+        "potion_concoction",
+        "experimentation"
+      ],
+      "title": "Item formation method",
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Potion_System; https://lordofmysteries.wiki.gg/wiki/Ritualistic_Magic; https://lordofmysteries.wiki.gg/wiki/Paragon_Pathway/Abilities."
+    },
+    "Constituent": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "material",
+            "beyonder_characteristic",
+            "uniqueness",
+            "sefirah"
+          ],
+          "title": "Constituent kind",
+          "description": "Required field. The fundamental nature of this component. Exactly one category per entry; represent a composite item as multiple entries.\n\n- material: Physical material, ordinary or having spirituality, including a bodily part, mineral, plant, metal or spiritual ingredient that is not established to be a discrete Characteristic, Uniqueness or Sefirah.\n- beyonder_characteristic: The conserved supernatural constituent originating from the Original Creator that supplies most Beyonder abilities. A corresponding Sequence is 1–9, where known. If a potion's main ingredient contains a Characteristic, record that supernatural portion separately when established.\n- uniqueness: The singular Pathway-specific authority/characteristic required for Sequence 0 and related accommodation; a complete Uniqueness is not an ordinary Sequence 0 Characteristic. Identify its Pathway if known.\n- sefirah: A Sefirah itself, a higher-order source of power and symbols associated with Above the Sequence. Do not use for a mere trace, bestowed effect, connection or symbol representing it.\n\nA single material entry may carry spirituality. That is a documented property (containsSpirituality), not an additional constituent kind. Use a separate PowerSource when the component has supernatural power from an external source.",
+          "examples": [
+            "material",
+            "beyonder_characteristic",
+            "uniqueness",
+            "sefirah"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Constituent name",
+          "description": "Optional field. Name or concise description of this particular substance or component. Examples include a named metal, animal material, or the name of a documented lower-Sequence Characteristic. For a Characteristic, a name does not replace the structured Pathway and Sequence when both are known.",
+          "examples": ["silver", "Seer Beyonder Characteristic"]
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Constituent quantity",
+          "description": "Optional field. Positive numeric amount of this constituent specified by the source. It may be fractional where meaningful; use unit to make the value interpretable. Do not assume every fraction of a Characteristic can independently exist; its conservation and convergence impose setting-level limits. Omit if uncertain.",
+          "examples": [1, 0.5]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Constituent quantity unit",
+          "description": "Optional field. Unit in which quantity is measured, such as grams, milliliters or a count of complete components. Keep the source's precision and units. Do not enter a numeric amount in this field or infer units from the material type.",
+          "examples": ["grams", "complete characteristics"]
+        },
+        "containsSpirituality": {
+          "type": "boolean",
+          "title": "Constituent has spirituality",
+          "description": "Optional field. Whether the constituent is documented as containing spirituality or being imbued with it, including spiritual ingredients that do not contain Beyonder Characteristics. Spirituality is not proof of Characteristic content, and absence of documentation does not imply false.",
+          "examples": [true, false]
+        },
+        "pathway": {
+          "$ref": "#/$defs/Pathway",
+          "title": "Constituent Pathway",
+          "description": "Optional field. The documented Pathway of this component, especially a Characteristic or Uniqueness, or another material explicitly associated with a Pathway. Use the registered Pathway tokens rather than the Sequence/potion name. A Pathway affiliation of the finished object need not describe each material.",
+          "examples": ["fool", "sun"]
+        },
+        "sequence": {
+          "$ref": "#/$defs/CharacteristicSequence",
+          "title": "Characteristic Sequence",
+          "description": "Optional field. Numeric Sequence (1–9) of this specific Characteristic. Allowed only when kind is beyonder_characteristic. Do not enter 0 for a Uniqueness, unknown data or Grade 0. Mixed lower-level constituents may require separate documented entries.",
+          "examples": [9, 6, 1]
+        },
+        "sefirah": {
+          "$ref": "#/$defs/Sefirah",
+          "title": "Constituent Sefirah identity",
+          "description": "Optional field. Name of the particular Sefirah actually represented by this component. Allowed only for kind sefirah. For a power merely derived from a Sefirah, use powerSources and mysticalAssociations.sefirot instead.",
+          "examples": ["sefirah_castle", "chaos_sea"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Constituent details",
+          "description": "Optional field. Supporting information about its actual constitution, condition, provenance, combination or unusual form. Use prose for uncertainty or limitations not captured by the structured fields; do not assert unverified metaphysical details.",
+          "examples": [
+            "The source identifies the vessel material but not its internal supernatural components."
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["kind"],
+      "description": "A discrete material or fundamental supernatural portion that the item actually contains or embodies. Multiple entries describe composite objects and mixed Pathway/Sequence Characteristics. Do not insert a constituent solely because a being made the item or an ability resembles that being's power. Sequence is valid only for a conventional Beyonder Characteristic; sefirah is valid only for a Sefirah constituent. Omit details that are unverified.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "not": {
+                  "const": "beyonder_characteristic"
+                }
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "not": {
+              "required": ["sequence"]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "not": {
+                  "const": "sefirah"
+                }
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "not": {
+              "required": ["sefirah"]
+            }
+          }
+        }
+      ],
+      "title": "Constituent",
+      "examples": [
+        {
+          "kind": "material",
+          "name": "silver"
+        },
+        {
+          "kind": "beyonder_characteristic",
+          "pathway": "fool",
+          "sequence": 9
+        },
+        {
+          "kind": "uniqueness",
+          "pathway": "fool"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Sefirot."
+    },
+    "PowerSource": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Power source description",
+          "description": "Required field. Explain how the source supplies or sustains the item or an effect, e.g. embedded Characteristic, applied ability, stored spirituality or responding existence. State the actual relationship so the author does not confuse presence with channeling. If the source is unknown, avoid inventing a PowerSource record.",
+          "examples": ["Power is stored in the spiritually infused vessel."]
+        },
+        "origin": {
+          "$ref": "#/$defs/PowerSourceOrigin",
+          "title": "Mechanism of power",
+          "description": "Optional field. Open token from PowerSourceOrigin, such as spirituality, a Characteristic, an applied ability or bestowed power. Distinguish this mechanism from formationMethods; one describes the source of the effect and the other how the object was created. Values are descriptive schema labels rather than an exhaustive in-world taxonomy.",
+          "examples": ["spirituality", "bestowed_power"]
+        },
+        "entity": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Source entity",
+          "description": "Optional field. The named Beyonder, deity, spirit or other being from whom the power originates or is supplied. This is not necessarily the ritual performer, maker, current owner or target. Omit if the identity is unknown; describe a relevant uncertainty in description.",
+          "examples": ["Eternal Blazing Sun"]
+        },
+        "pathway": {
+          "$ref": "#/$defs/Pathway",
+          "title": "Power source Pathway",
+          "description": "Optional field. The established Pathway associated with the power's source. A bestowed effect may correspond to a Pathway without containing its Characteristic. Do not infer from a broad domain shared by several Pathways.",
+          "examples": ["sun", "darkness"]
+        },
+        "sequence": {
+          "$ref": "#/$defs/Sequence",
+          "title": "Power source Sequence",
+          "description": "Optional field. Numeric corresponding Sequence of the underlying ability/power if documented. This can be 0 for a True God-level power source, but is independent of artifact grade and of the wielder's own Sequence. Omit if information only establishes a broad domain.",
+          "examples": [7, 4, 0]
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Power source domain",
+          "description": "Optional field. Open text for the directly relevant supernatural sphere, such as purification, dream effects or fate. Use the novel's established domain or a faithful descriptive term rather than a forced universal taxonomy. A domain can overlap across Pathways.",
+          "examples": ["purification", "dreams"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["description"],
+      "description": "Mechanism, entity or mystical basis supplying an item's ability. The source does not necessarily remain in the object, unlike a constituent. The required description explains the actual connection; use origin as a known mechanism label, and entity/Pathway/Sequence/domain to record attributable particulars only. The same item can have several sources.",
+      "title": "Power source",
+      "examples": [
+        {
+          "description": "An ability applied to a vessel through a ritual.",
+          "origin": "beyonder_ability"
+        },
+        {
+          "description": "Power provided by a responding existence.",
+          "origin": "bestowed_power"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Boon_System; https://lordofmysteries.wiki.gg/wiki/Ritualistic_Magic."
+    },
+    "Composition": {
+      "type": "object",
+      "properties": {
+        "constituents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Constituent",
+            "title": "Constituent",
+            "description": "One entry. See the Constituent definition for detailed classifications and authoring rules."
+          },
+          "title": "Actual constituents",
+          "description": "Optional field. List one record per identified constituent, such as the base material, one or more Characteristics, a Uniqueness or a Sefirah actually embodied in the item. Include only known components; an omitted array does not establish that the object lacks Characteristics. Do not record a mystical influence as if it were contained matter.",
+          "examples": [
+            [
+              {
+                "kind": "material",
+                "name": "silver"
+              }
+            ],
+            [
+              {
+                "kind": "beyonder_characteristic",
+                "pathway": "fool",
+                "sequence": 9
+              }
+            ]
+          ]
+        },
+        "powerSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PowerSource",
+            "title": "Power source",
+            "description": "One entry. See the Power source definition for detailed classifications and authoring rules."
+          },
+          "title": "Sources of supernatural power",
+          "description": "Optional field. One record per relevant documented or distinguishable source. An effect can be granted through a ritual, generated by a component or sustained by an external connection. Do not use this as a list of the item's abilities; those belong in functions.",
+          "examples": [
+            [
+              {
+                "description": "An externally granted supernatural effect.",
+                "origin": "bestowed_power"
+              }
+            ]
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "A two-axis view of what is in the item (constituents) and what supplies its effects (powerSources). Physical materials can coexist with a Characteristic, or hold bestowed power without one. A characteristic-bearing vessel can lose its physical form while the Characteristic persists under the Law of Indestructibility. A known empty array is distinct from an omitted unknown array.",
+      "title": "Composition",
+      "examples": [
+        {},
+        {
+          "constituents": [
+            {
+              "kind": "material",
+              "name": "silver"
+            }
+          ],
+          "powerSources": [
+            {
+              "description": "Stored spirituality.",
+              "origin": "spirituality"
+            }
+          ]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Uniquenesses."
+    },
+    "Origin": {
+      "type": "object",
+      "properties": {
+        "formationMethods": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FormationMethod",
+                "title": "Item formation method",
+                "description": "One entry. See the Item formation method definition for detailed classifications and authoring rules."
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null",
+              "title": "Unknown",
+              "description": "The information is insufficient to supply a value. This does not mean zero, false, a documented empty collection, or a harmless item."
+            }
+          ],
+          "title": "Formation mechanisms",
+          "description": "Required field. List the established creation mechanisms from FormationMethod. Several can describe successive or overlapping processes. This is not a classification by material or danger. Use null if no mechanism is known, not natural_formation by default; [] means no applicable/identified methods.",
+          "examples": [
+            null,
+            ["characteristic_fusion"],
+            ["craftsmanship", "power_infusion"]
+          ]
+        },
+        "creators": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Creators",
+          "description": "Optional field. Names of people, organizations or other beings who intentionally created, crafted, prepared or commissioned the item where documented. A craftsperson is not necessarily the source of the infused power. The deceased original owner of a precipitated Characteristic is not automatically its creator.",
+          "examples": [["A documented Artisan"]]
+        },
+        "sourceEntities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Source entities",
+          "description": "Optional field. Beings whose remains, Characteristic, bestowed effect, response or other contribution supplied the item's formation. A source may be distinct from the creator. Identify actual participants rather than simply listing every deity relevant to its Pathway.",
+          "examples": [["A documented donor or responding entity"]]
+        },
+        "sourceItems": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Source items",
+          "description": "Optional field. Names or application IDs of predecessor objects, vessels or consumed ingredients directly involved in formation or transformation. Distinguish the source object from its constituents and later holders. No cross-file reference resolution is performed by JSON Schema.",
+          "examples": [["silver_vessel"]]
+        },
+        "creationLocation": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Creation location",
+          "description": "Optional field. The known place of formation, manufacturing or ritual, not the current containment site. May be a real-world location within the setting, a supernatural region, or a location described by the source; omit if undetermined.",
+          "examples": ["Backlund"]
+        },
+        "creationDate": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Creation date",
+          "description": "Optional field. Known date or narrative time of formation using the setting's own calendar or a prose description. This is a non-empty string, not an ISO Gregorian date requirement. Avoid inventing an exact day or year from historical context.",
+          "examples": ["Late Fourth Epoch"]
+        },
+        "creationEpoch": {
+          "type": "integer",
+          "title": "Creation epoch",
+          "description": "Optional field. Integer referring to the numbered Epoch of formation when the source explicitly identifies it (e.g. 4 for Fourth Epoch, 5 for Fifth Epoch). Use creationDate or creationProcess for Pre-Epoch or uncertain dates rather than assuming a numeric sentinel.",
+          "examples": [4, 5]
+        },
+        "creationProcess": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Creation process details",
+          "description": "Optional field. Narrative explanation of the item's formation steps, relevant circumstances, or known uncertainty. Use this to qualify a broad formationMethods tag (e.g. whether a fusion occurred spontaneously or during intentional crafting). Do not provide fabricated procedures for undisclosed rituals.",
+          "examples": [
+            "The origin of the item is documented only as a result of a failed experiment."
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["formationMethods"],
+      "title": "Origin and formation",
+      "description": "How the object took its present form or acquired its mystical state. The same item may have a natural material history followed by deliberate crafting and ritual empowerment. Track creators and sources independently. All details other than the nullable formationMethods list are optional.",
+      "examples": [
+        {
+          "formationMethods": null
+        },
+        {
+          "formationMethods": [
+            "craftsmanship",
+            "ritualistic_magic",
+            "power_infusion"
+          ]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Potion_System; https://lordofmysteries.wiki.gg/wiki/Paragon_Pathway/Abilities."
+    },
+    "PhysicalForm": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Form name",
+          "description": "Required field. Short recognizable physical or conceptual form label, such as ring, blade, book, mirror, liquid, body part or conceptual manifestation. Appearance is not proof of a use, type, grade or power source. Open text, since no exhaustive canonical appearance taxonomy exists.",
+          "examples": ["ring", "book", "conceptual form"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Form description",
+          "description": "Optional field. Visual or other perceptible details of this manifestation: color, shape, marks, dimensions, texture or conceptual appearance. Do not infer the material or identity if it merely resembles something. Keep distinct manifestations in separate form entries.",
+          "examples": ["A small metal vessel marked with unfamiliar symbols."]
+        },
+        "manifestationCondition": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Manifestation condition",
+          "description": "Optional field. Describe the documented circumstances under which this particular form appears or changes, such as activation, accommodation, use of an ability or a transformation. Distinguish a change in appearance from actual metaphysical Activation.",
+          "examples": ["Appears only while its supernatural effect is active."]
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Materials of this form",
+          "description": "Optional field. Visible or documented material substances for this manifestation. This is an appearance-oriented description; the composition.constituents section is the authority for actual contents and metaphysical constituents. Avoid recording an apparent gold-colored surface as verified solid gold.",
+          "examples": [["silver", "glass"]]
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Mystical symbols",
+          "description": "Optional field. Known ritual, divine, Pathway or other symbols visible on the form. Record precisely what is supported; generic decoration is not automatically a mystical symbol. Do not infer actual Pathway content solely from an engraved symbol.",
+          "examples": [["Symbol of the Sun"]]
+        },
+        "magicalLabels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Magic labels and markings",
+          "description": "Optional field. Named mystical labels, diagrams or other inscribed magical markings distinct from ordinary text, as documented. These can be part of a ritual object's construction and are not an inventory tag or gameplay label.",
+          "examples": [["Documented ritual magic label"]]
+        },
+        "inscriptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Written inscriptions",
+          "description": "Optional field. Attested text, short incantation fragments or descriptions of writing on the object. When the exact text is not established, describe it rather than inventing an authentic-looking phrase. Activation incantation belongs in usage if it actually triggers a power.",
+          "examples": [["Inscribed ritual text; exact wording unreported."]]
+        },
+        "inscriptionLanguage": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Inscription language",
+          "description": "Optional field. Language in which the inscriptions are written, if known, e.g. Hermes, ancient Hermes, Jotun, Dragonese or Elvish. This need not equal the language in which an activation incantation must be spoken.",
+          "examples": ["Hermes", "Ancient Hermes"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["name"],
+      "description": "A single manifestation of the object. Its form could be a piece of jewelry, a tool, a book, a substance, a body part, an abstract/conceptual manifestation or a different state entirely. Named forms and materials are open-ended; multiple entries represent actual distinct manifestations, not mutually exclusive metaphysical categories.",
+      "title": "Physical or conceptual form",
+      "examples": [
+        {
+          "name": "box",
+          "materials": ["gold"],
+          "description": "A box with engraved mystical markings."
+        },
+        {
+          "name": "conceptual form",
+          "description": "A non-conventional manifestation."
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Category:Items_by_appearance; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Cards_of_Blasphemy."
+    },
+    "Appearance": {
+      "type": "object",
+      "properties": {
+        "forms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PhysicalForm",
+            "title": "Physical or conceptual form",
+            "description": "One entry. See the Physical or conceptual form definition for detailed classifications and authoring rules."
+          },
+          "title": "Known manifestations",
+          "description": "Optional field. All documented distinct forms in which the object appears; each may have its own description and conditions. Use one entry for a stable form, additional entries when an actual transformation is established, and omit when undocumented.",
+          "examples": [
+            [
+              {
+                "name": "box"
+              },
+              {
+                "name": "conceptual manifestation",
+                "manifestationCondition": "During a documented transformation."
+              }
+            ]
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Overall appearance",
+          "description": "Optional field. Concise description common to the item's manifestations or visual information known without a precise form label. Use forms for distinct, conditional appearances; do not repeat or contradict individual entries.",
+          "examples": ["The item's surface has a metallic appearance."]
+        }
+      },
+      "additionalProperties": false,
+      "description": "The observed form or forms of an item, including changes in manifestation. The general description can provide information that applies across forms. Physical appearance and metaphysical classification are independent.",
+      "title": "Item appearance",
+      "examples": [
+        {},
+        {
+          "forms": [
+            {
+              "name": "box",
+              "description": "A gold-colored box with markings."
+            }
+          ]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Category:Items_by_appearance; https://lordofmysteries.wiki.gg/wiki/Uniquenesses."
+    },
+    "Function": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Function description",
+          "description": "Required field. Describe the effect concretely in plain language: what it does, when it applies and what result is observed when supported. Avoid vague gameplay language such as 'buff' or 'utility' as a substitute for the actual lore power. Use danger.downsides for adverse consequences, and limits/conditions here only when they govern successful operation.",
+          "examples": ["Maintains a specified internal temperature."]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Function label",
+          "description": "Optional field. Optional short descriptive name for this individual effect, either its documented ability name or a clearly descriptive label. Do not invent an official ability title. Different effects can have different names within the same item.",
+          "examples": ["Temperature preservation"]
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": ["active", "passive"],
+            "title": "Mode",
+            "description": "One operational mode: active requires deliberate activation or a triggering action; passive operates automatically while conditions are satisfied."
+          },
+          "uniqueItems": true,
+          "title": "Use modes",
+          "description": "Optional field. Array of operational mode identifiers, not a canonical grading system. Select one or both according to the documented behavior.\n\n- active: The user or another trigger deliberately initiates the particular effect, e.g. speaking a charm's incantation, expending spirituality, or performing a defined action.\n- passive: The effect occurs automatically while the relevant condition is satisfied, such as carrying/wearing the object, proximity, continuous operation or an event that requires no deliberate activation of this power.\n\nThe same item can have separate active and passive functions, or an individual function with both behaviors when documented. Duration, charge count and cost are separate fields; passive does not mean permanent or harmless.",
+          "examples": [["active"], ["passive"], ["active", "passive"]]
+        },
+        "pathway": {
+          "$ref": "#/$defs/Pathway",
+          "title": "Function Pathway",
+          "description": "Optional field. Pathway to which this particular power corresponds, when explicitly established. It need not match every other function, source, constituent or wielder. Overlapping thematic powers are not sufficient evidence to classify a Pathway.",
+          "examples": ["sun", "darkness"]
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Function domain",
+          "description": "Optional field. Relevant domain or sphere of effect, e.g. purification, dreams, fate, concealment or weather. The field is open because such domains overlap and the setting does not establish a universal discrete list of item functions.",
+          "examples": ["purification", "concealment"]
+        },
+        "correspondingSequence": {
+          "$ref": "#/$defs/Sequence",
+          "title": "Function Sequence correspondence",
+          "description": "Optional field. Number of the Sequence whose ability this effect is documented to resemble or reproduce. It can be independent of the creator, item grade and Characteristic Sequence, e.g. a weaker manifestation of a higher Sequence ability. Do not assert exact equivalence without supporting evidence.",
+          "examples": [7, 4, 2]
+        },
+        "correspondingLevel": {
+          "$ref": "#/$defs/PowerLevel",
+          "title": "Function power-level correspondence",
+          "description": "Optional field. General level of the function's actual power or effect when known; consult PowerLevel. A function may be described as angel-level without a precise Sequence; this does not establish that the item contains an Angel's Characteristic. If both level and Sequence are supplied, they should not contradict the documented effect.",
+          "examples": ["saint", "angel"]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Function target",
+          "description": "Optional field. What the ability acts upon: user, another entity, a soul, objects, environment, an area, or another stated target. Describe target restrictions where known. This can differ from the adverse-effect target in danger.downsides.",
+          "examples": ["Contents of the container"]
+        },
+        "range": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Function range",
+          "description": "Optional field. Documented distance, area, reach or relational range within which the power operates. Use source units, bounds or qualitative descriptions if numerical values are unavailable. Do not extrapolate ranges from Sequence or grade.",
+          "examples": [
+            "Objects inside the container",
+            "A documented radius around the wearer"
+          ]
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Function duration",
+          "description": "Optional field. Time for which this individual effect persists after activation or while its condition holds, in the source's units or a qualitative rule. Not the item's lifespan, charging interval, or time before drawbacks start.",
+          "examples": [
+            "While the item is worn",
+            "Until the incantation's effect ends"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Function conditions",
+          "description": "Optional field. Facts that must hold for the effect to work, such as target restrictions, activation, proximity, possession or a relevant mystical connection. Place the overall operating steps in usage and the adverse-effect triggers in danger.downsides.",
+          "examples": [["The item must be in contact with the target."]]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Function limitations",
+          "description": "Optional field. Documented constraints, exceptions or cases where the effect cannot work, including resistance, bounded scope or limitations of the mechanism. Do not turn every restriction into a danger or invent balance caps. The number of uses of the item as a whole belongs in usage.maximumUses.",
+          "examples": [["Only affects targets inside the vessel."]]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["description"],
+      "description": "A single documented effect or useful role of the item, mundane or supernatural. Use description to state what happens and optional fields to explain who/what it affects, its activation style, duration, conditions, limitations and correspondence to specific powers. Separate distinct powers and drawbacks. Active/passive are operational descriptors rather than a comprehensive canonical power taxonomy.",
+      "title": "Item function or ability",
+      "examples": [
+        {
+          "description": "Maintains the internal temperature of the container."
+        },
+        {
+          "description": "Affects the target's dreams.",
+          "modes": ["active"],
+          "pathway": "darkness",
+          "domain": "dreams"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Pathways."
+    },
+    "PathwayAssociation": {
+      "type": "object",
+      "properties": {
+        "pathway": {
+          "$ref": "#/$defs/Pathway",
+          "title": "Associated Pathway",
+          "description": "Required field. One registered Pathway identifier. Record separate entries for different Pathways or meaningfully different documented relationships instead of using a composite string.",
+          "examples": ["fool", "sun"]
+        },
+        "sequences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Sequence",
+            "title": "Beyonder Sequence",
+            "description": "One entry. See the Beyonder Sequence definition for detailed classifications and authoring rules."
+          },
+          "uniqueItems": true,
+          "title": "Associated Sequences",
+          "description": "Optional field. Zero or more corresponding Sequences related to the stated association. This is not a requirement that every lower Sequence is also recorded or contained. Exact numbers must be supported; omit if only the Pathway is known.",
+          "examples": [[9], [4, 3]]
+        },
+        "relationship": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Association type or relationship",
+          "description": "Optional field. Open prose describing why this Pathway is associated. Common descriptions include constituent identity, corresponding ability, source power, creator's power, symbolic affiliation, or a known mystical link. Do not use this field as proof of physical Characteristic presence; record presence in composition.constituents.",
+          "examples": ["Corresponding ability", "Creator's Pathway"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["pathway"],
+      "description": "A documented relationship between the item and one Pathway. The relationship explains whether it describes a contained constituent, source power, creator's ability, function, symbolic affiliation or other established connection. More than one Pathway may be relevant; a relationship does not certify actual Characteristic content.",
+      "title": "Pathway association",
+      "examples": [
+        {
+          "pathway": "fool",
+          "sequences": [9],
+          "relationship": "Corresponding Characteristic"
+        },
+        {
+          "pathway": "sun",
+          "relationship": "Associated supernatural effect"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Pathways; https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics."
+    },
+    "MysticalAssociations": {
+      "type": "object",
+      "properties": {
+        "pathways": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PathwayAssociation",
+            "title": "Pathway association",
+            "description": "One entry. See the Pathway association definition for detailed classifications and authoring rules."
+          },
+          "title": "Associated Pathways",
+          "description": "Optional field. One or more documented PathwayAssociation records. Specify sequence numbers and relationships when known; mixed influences and cross-Pathway objects are possible. Do not mechanically infer every association from a creator, label or thematically similar effect.",
+          "examples": [
+            [
+              {
+                "pathway": "sun",
+                "relationship": "Corresponding supernatural power"
+              }
+            ]
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Mystical domains",
+          "description": "Optional field. Open list of spheres of supernatural power relevant to this object, such as dreams, purification, weather or fate. Domains may be referenced in ritual symbols and effects and are not necessarily unique to a Pathway. Do not invent a closed taxonomy or confuse domain with rarity.",
+          "examples": [["purification", "light"]]
+        },
+        "authorities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Mystical authorities",
+          "description": "Optional field. Named governing powers or deeper aspects of the setting's supernatural cosmology explicitly associated with the item, often connected with high Sequence powers or Uniquenesses. An ordinary ability resembling an authority does not prove control over it; omit if not established. Use a lore-supported name.",
+          "examples": [["Concealment"]]
+        },
+        "symbolisms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Metaphysical symbolisms",
+          "description": "Optional field. Documented higher-order symbolic meanings or conceptual identities represented by or connected with the object (such as a relevant symbolism of fate or death). These are metaphysical associations, not merely engraved symbols or visual motifs. Record those markings in appearance.forms.symbols.",
+          "examples": [["Fate"]]
+        },
+        "sefirot": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Sefirah",
+            "title": "Sefirah reference",
+            "description": "One entry. See the Sefirah reference definition for detailed classifications and authoring rules."
+          },
+          "uniqueItems": true,
+          "title": "Associated Sefirot",
+          "description": "Optional field. Known Sefirot linked to, supplying or influencing the object. Use the Sefirah tokens in the definition. An association does not establish actual accommodation, ownership or containment of the Sefirah; only composition.constituents represents the latter concept.",
+          "examples": [["sefirah_castle"]]
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Associated entities",
+          "description": "Optional field. Named personages, spirits, deities or other existences with a documented mystical relationship to the item, such as a ritual link, historical origin or sustained influence. Possession, source and creation each have dedicated fields and can be recorded there when that is the precise role.",
+          "examples": [["Eternal Blazing Sun"]]
+        }
+      },
+      "additionalProperties": false,
+      "title": "Mystical associations",
+      "description": "Catalogue of broader established mystical connections beyond the item's individual structure and functions. The arrays can overlap without implying equivalence; a Pathway is a progression of powers, a domain is a sphere of effects, an authority is a deeper governing power, and a symbolism is a metaphysical representation. A Sefirah or entity can be linked without residing within the object.",
+      "examples": [
+        {
+          "pathways": [
+            {
+              "pathway": "sun",
+              "relationship": "Associated power"
+            }
+          ],
+          "domains": ["purification"]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Pathways; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Sefirot; https://lordofmysteries.wiki.gg/wiki/Above_the_Sequence."
+    },
+    "Downside": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Adverse effect description",
+          "description": "Required field. State the actual adverse consequence in plain language. Examples can include mental changes, unwanted supernatural attention, injury, corruption, environmental effects or compelled behavior. Do not infer the downside just from its Artifact grade, and do not replace it with a generic statement like 'dangerous'.",
+          "examples": ["Objects placed inside can develop sentience."]
+        },
+        "triggeringConditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Downside triggers",
+          "description": "Optional field. Conditions and circumstances under which the downside occurs, including contact, carrying, activation, prolonged use, proximity, timing, targeted actions or interaction with other items. An effect need not require active use. Omit if the trigger is unknown rather than assuming it is always on.",
+          "examples": [["Prolonged contact with the item."]]
+        },
+        "affectedTargets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Affected targets",
+          "description": "Optional field. Identity or category of beings/objects subjected to the disadvantage: holder, wielder, nearby third parties, target, surroundings or stored objects. Separate who is harmed from the user or beneficiary of a function.",
+          "examples": [["Holder"], ["Objects inside the container"]]
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Downside duration",
+          "description": "Optional field. Documented time window or persistence of the adverse effect, e.g. until contact ends, for a known period, or irreversible. If the source only says it occurs during use, preserve that uncertainty. Do not infer that sealing reverses past harm.",
+          "examples": ["Persists while the condition holds."]
+        },
+        "cumulative": {
+          "type": "boolean",
+          "title": "Cumulative downside",
+          "description": "Optional field. True when the harm builds with repeated/prolonged exposure or repeated activation and this is established; false only when there is an established absence of cumulative behavior. Distinguish cumulative intensity/exposure from repeated independent risks. Omit if the mechanism is unknown.",
+          "examples": [true, false]
+        },
+        "mitigationMethods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Downside mitigation",
+          "description": "Optional field. Measures specifically documented to reduce, avert or suppress this adverse consequence, not generic proposed precautions. These can depend on sealing, a compatible wielder, powers or special conditions. Some artifact drawbacks are reduced by affinity or abilities, but not every drawback can be removed. Record overall containment separately.",
+          "examples": [["Minimize documented exposure to the item."]]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["description"],
+      "title": "Adverse effect",
+      "description": "One documented deleterious effect of the item. Includes physical, psychological, spiritual, behavioral or environmental consequences, harmful interactions or exposure risks. Record when it occurs, whom it affects, how it accumulates/dissipates, and countermeasures only when established. A harmful effect can occur even when the item is not actively used. Distinguish a downside from a limitation that merely prevents an ability working.",
+      "examples": [
+        {
+          "description": "Objects stored within the container may gain sentience.",
+          "triggeringConditions": ["Placing an object inside it"]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Mystical_Item."
+    },
+    "OrthodoxArtifactClassification": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "const": "orthodox_churches",
+          "title": "Grading system",
+          "description": "Required field. Fixed discriminator orthodox_churches. Select this branch only for the churches' established 0–3 system (including a documented use of that system), not another civilization's descriptive grading vocabulary.",
+          "examples": ["orthodox_churches"]
+        },
+        "grade": {
+          "enum": [0, 1, 2, 3, null],
+          "description": "Required field. The four official orthodox-church grades are ordered inversely: 0 is the greatest danger, 3 the least dangerous of the four. The classification reflects danger, power and containment requirements; the broad power correspondences below are usual, not equations between Sequence and grade.\n\n- 0: Extremely dangerous; highly restricted information and access. Often Angel-level (Sequence 1–2), sometimes capable of deity-level effects or stronger. Unsealing may pose risks even for very powerful beings.\n- 1: Highly dangerous; generally Saint-level (Sequence 3–4), usable subject to substantial restrictions.\n- 2: Dangerous; generally Mid-Sequence (Sequence 5–7), use requires caution and controlled circumstances.\n- 3: Still materially dangerous; broadly Low-Sequence (Sequence 8–9), careful use and handling are required.\n- null: The item is associated with this grading system but its grade is unknown or not disclosed. Null is not a fifth grade, safe status, or placeholder for Grade 0.\n\nDo not infer an official grade from raw strength, a potion level, danger alone, or intended game rarity. Some dangerous artifacts are never assigned a known church grade. Record only a supported formal classification; otherwise omit classifications or leave their grade null if a known assignment is incomplete.",
+          "title": "Orthodox Sealed Artifact grade",
+          "examples": [0, 1, 2, 3, null]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional field. String in the church's grade-number format, starting with 0–3, a hyphen, then one or more digits. Preserve serial formatting and leading zeros, e.g. 2-081; the prefix must match grade when grade is known. A code is optional when no identifier is available. The final numeric part is a serial, not an independent danger rank; older Grade 0 numbers have historical nuances but must not be used as universally comparable power scores. Grades 0–1 coordinate codes between churches; codes for grades 2–3 may collide across churches.",
+          "pattern": "^[0-3]-[0-9]+$",
+          "title": "Official artifact identifier",
+          "examples": ["0-01", "2-081", "3-1328"]
+        },
+        "assigningChurch": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Assigning church",
+          "description": "Optional field. Name of the orthodox church responsible for the recorded classification/identifier if established. A holder, storage location or wielder is not necessarily the assigning church. This field is especially useful for distinguishing repeated Grade 2/3 codes. Do not infer the church from Pathway alone.",
+          "examples": ["Church of the Lord of Storms"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["system", "grade"],
+      "description": "A formal danger classification in the shared four-grade system established by the orthodox churches. One record identifies the system and grade, with the canonical identifier and responsible church when known. Grade 0 and 1 codes are coordinated across churches, but their confidential details are not necessarily shared. Grade 2 and 3 codes may be repeated by different churches. Codes are not globally unique item IDs in every grade. The validator checks grade legality and whether the known numeric grade matches the supplied code's prefix.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "grade": {
+                "const": 0
+              }
+            },
+            "required": ["grade"]
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "pattern": "^0-[0-9]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "grade": {
+                "const": 1
+              }
+            },
+            "required": ["grade"]
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "pattern": "^1-[0-9]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "grade": {
+                "const": 2
+              }
+            },
+            "required": ["grade"]
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "pattern": "^2-[0-9]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "grade": {
+                "const": 3
+              }
+            },
+            "required": ["grade"]
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "pattern": "^3-[0-9]+$"
+              }
+            }
+          }
+        }
+      ],
+      "title": "Orthodox-church artifact classification",
+      "examples": [
+        {
+          "system": "orthodox_churches",
+          "grade": 2,
+          "code": "2-166"
+        },
+        {
+          "system": "orthodox_churches",
+          "grade": null
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact/Confidential_Information. Primary textual basis: LOTM Ch. 257 and CoI Ch. 30."
+    },
+    "CityOfSilverClassification": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "const": "city_of_silver",
+          "title": "Grading system",
+          "description": "Required field. Fixed discriminator city_of_silver. Select it for the documented City of Silver classification labels, rather than a generic descriptor of the function's strength.",
+          "examples": ["city_of_silver"]
+        },
+        "grade": {
+          "enum": ["god_level", "saint_level"],
+          "title": "City of Silver danger level",
+          "description": "Required field. The known local classification labels in this schema.\n\n- god_level: God-level artifact: broadly associated with the most dangerous artifact category (compare church Grade 0). Does not mean that every item manifests a full True God's power.\n- saint_level: Saint-level artifact: broadly associated with the highly dangerous Saint-tier category (compare church Grade 1). The classification should originate from the documented local designation, not an inferred church identifier.\n\nThese are historical/local classifications, not the exact same numerical rules as the orthodox churches.",
+          "examples": ["god_level", "saint_level"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["system", "grade"],
+      "title": "City of Silver artifact classification",
+      "description": "A classification using the City of Silver's historical danger terminology rather than the orthodox churches' numerical codes. The two labels represented here broadly correspond to the most dangerous and highly dangerous grades, but the City of Silver's vocabulary predates the formal church system. Do not manufacture a numerical identifier or assert a church's official classification solely by translating the local label.",
+      "examples": [
+        {
+          "system": "city_of_silver",
+          "grade": "god_level"
+        },
+        {
+          "system": "city_of_silver",
+          "grade": "saint_level"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact."
+    },
+    "OtherClassification": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "enum": ["orthodox_churches", "city_of_silver"]
+          },
+          "title": "Other classification system",
+          "description": "Required field. A non-empty, stable label for a separately attested classification system. The reserved tokens orthodox_churches and city_of_silver are excluded and must use their dedicated definitions. Do not create a system name just to store an unsupported numeric grading guess.",
+          "examples": ["another_documented_organization"]
+        },
+        "grade": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Other system designation",
+          "description": "Required field. Use the exact supported classification label or numeric designation represented as a non-empty string in the other system. Its ordering and meaning come from that system, not automatically from the orthodox grades. Do not use 'unknown' as a fabricated category.",
+          "examples": ["documented_local_label"]
+        },
+        "assigningOrganization": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Assigning organization",
+          "description": "Optional field. Name of the organization or authority assigning the local classification, if documented. This can differ from present custody or the entity whose power is associated with the item.",
+          "examples": ["A documented secret organization"]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Other system code",
+          "description": "Optional field. Exact known identifier under this classification, including letters and leading zeros as appropriate. This is intentionally unrestricted by the orthodox numeric code pattern.",
+          "examples": ["LOCAL-001"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["system", "grade"],
+      "description": "An independently named in-world organization or system's documented designation when the orthodox or City of Silver branches do not apply. This branch is intentionally extensible, not permission to invent a grading system for an artifact or bypass the restrictions of the two known systems. A generic descriptive power level alone is not a recorded institutional danger grade.",
+      "title": "Other documented danger classification",
+      "examples": [
+        {
+          "system": "another_documented_organization",
+          "grade": "documented_local_label"
+        }
+      ],
+      "$comment": "Illustrative schema example only; not a claim that the sample organization/classification is canonical. Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact."
+    },
+    "DangerClassification": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/OrthodoxArtifactClassification",
+          "title": "Orthodox-church artifact classification",
+          "description": "Use the Orthodox-church artifact classification definition for the permitted structure and classification guidance."
+        },
+        {
+          "$ref": "#/$defs/CityOfSilverClassification",
+          "title": "City of Silver artifact classification",
+          "description": "Use the City of Silver artifact classification definition for the permitted structure and classification guidance."
+        },
+        {
+          "$ref": "#/$defs/OtherClassification",
+          "title": "Other documented danger classification",
+          "description": "Use the Other documented danger classification definition for the permitted structure and classification guidance."
+        }
+      ],
+      "title": "Danger classification record",
+      "description": "Choose exactly one of three alternatives: orthodox_churches with grade 0–3 or null, city_of_silver with god_level or saint_level, or another documented system with its own textual grade. The system discriminator separates the branches, and a classification records an attested designation, not an author's speculative rating. An item without a formal grade still has a danger record. Multiple designations may coexist across organizations or periods when documentation supports them.",
+      "examples": [
+        {
+          "system": "orthodox_churches",
+          "grade": 2,
+          "code": "2-166"
+        },
+        {
+          "system": "city_of_silver",
+          "grade": "saint_level"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact."
+    },
+    "Danger": {
+      "type": "object",
+      "properties": {
+        "downsides": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Downside",
+                "title": "Adverse effect",
+                "description": "One entry. See the Adverse effect definition for detailed classifications and authoring rules."
+              }
+            },
+            {
+              "type": "null",
+              "title": "Unknown",
+              "description": "The information is insufficient to supply a value. This does not mean zero, false, a documented empty collection, or a harmless item."
+            }
+          ],
+          "title": "Documented adverse effects",
+          "description": "Required field. List individual known drawbacks, side effects, activation costs that are harmful, unwanted supernatural attention or other negative consequences. Separate effects according to their triggers or targets. null means unknown/insufficient information; [] means none documented or applicable with sufficient evidence. If some but not all drawbacks are known, list known entries and state incompleteness in danger.description. Absence of a published list is not proof of harmlessness.",
+          "examples": [
+            null,
+            [],
+            [
+              {
+                "description": "Long exposure has a documented psychological effect."
+              }
+            ]
+          ]
+        },
+        "classifications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DangerClassification",
+            "title": "Danger classification record",
+            "description": "One entry. See the Danger classification record definition for detailed classifications and authoring rules."
+          },
+          "title": "In-world danger classifications",
+          "description": "Optional field. List actual classifications assigned under one or more established systems. Each record must identify its system and appropriate grade, following DangerClassification. Omit if no classification is documented; [] can explicitly indicate none has been identified. No value is inferred from power, rarity, type or Sequence.",
+          "examples": [
+            [
+              {
+                "system": "orthodox_churches",
+                "grade": 2,
+                "code": "2-166"
+              }
+            ],
+            [
+              {
+                "system": "city_of_silver",
+                "grade": "saint_level"
+              }
+            ]
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Risk context",
+          "description": "Optional field. General danger context not captured by a single side effect, such as confidentiality, combination risks, uncertainty, or disagreements between actual and assigned grades. Do not invent a hidden grade or assert every adverse effect has been discovered.",
+          "examples": [
+            "Known drawbacks are documented, but the complete risk profile is not established."
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["downsides"],
+      "description": "Separates what harmful effects the item produces from the formal risk designations used to manage it. Items with no known formal grade may retain significant drawbacks. Record downsides as null when information is insufficient to evaluate them; use an empty array when the item is documented to have no identifiable disadvantages in the scope of the record. Include official grade only if actually assigned/attested rather than inventing a number. The same item can have multiple harmful effects and classifications.",
+      "title": "Danger and adverse consequences",
+      "examples": [
+        {
+          "downsides": null
+        },
+        {
+          "downsides": []
+        },
+        {
+          "downsides": [
+            {
+              "description": "Objects inside can develop sentience."
+            }
+          ],
+          "classifications": [
+            {
+              "system": "orthodox_churches",
+              "grade": 2,
+              "code": "2-166"
+            }
+          ]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Mystical_Item."
+    },
+    "Containment": {
+      "type": "object",
+      "properties": {
+        "sealed": {
+          "type": "boolean",
+          "title": "Currently sealed",
+          "description": "Optional field. True if the item's dangerous power is currently subject to an established seal or containment; false if known to be unsealed. This is not a type tag and does not determine whether an item is called a Sealed Artifact. Omit if state is unknown. If state.sealed is present it must agree.",
+          "examples": [true, false]
+        },
+        "sealingMethods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Sealing procedures",
+          "description": "Optional field. Known methods to contain, suppress or restrain this artifact, including documented ritual techniques, prescribed storage surroundings, items, entities or mystical conditions. Enter faithful summaries, not invented generalized prescriptions. Seal operation is distinct from destroying the physical vessel.",
+          "examples": [
+            ["Place in the prescribed specially prepared containment."]
+          ]
+        },
+        "unsealingMethods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Unsealing procedures",
+          "description": "Optional field. Documented ways to access or release powers by lifting or modifying a seal, including authorization or required preparatory steps when actually specified. Do not assume simply opening the storage container safely unseals it.",
+          "examples": [["Release only through the specified ritual."]]
+        },
+        "storageRequirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Storage requirements",
+          "description": "Optional field. Sustained environmental and procedural conditions for keeping the item contained or reducing its effect while stored, such as dedicated space, periodic relocation or isolation. These requirements may continue when the item is not in active use.",
+          "examples": [["Store in the documented restricted vault."]]
+        },
+        "handlingRequirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Handling requirements",
+          "description": "Optional field. Positive rules for safe transportation, touch, temporary use, monitoring and supervision. Include conditions the authorized handler must fulfill when supported. A handling requirement is different from the trigger of an adverse effect, though both may relate to one another.",
+          "examples": [["Follow the documented exposure limit."]]
+        },
+        "handlingProhibitions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Handling prohibitions",
+          "description": "Optional field. Forbidden actions or circumstances established for this particular item, e.g. speaking, reading, observing, opening, approaching or transporting it under a stated condition. Describe only attested restrictions; some rules exist because knowledge or observation can itself be dangerous in the fiction.",
+          "examples": [
+            ["Do not expose the item outside its prescribed containment."]
+          ]
+        },
+        "securityClearance": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Security clearance",
+          "description": "Optional field. In-world access authorization, organizational role, confidentiality category or rank required to access the item or its records. Free text because church-specific protocols and organizations differ. Do not infer a universal clearance from grade alone.",
+          "examples": ["Access restricted to authorized personnel."]
+        },
+        "permittedUse": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Permitted use",
+          "description": "Optional field. Documented circumstances under which an organization permits the item to be unsealed, transported or employed. Distinct from how the ability physically works or whether a character can use it.",
+          "examples": [
+            "Authorized use under the recorded containment protocol."
+          ]
+        },
+        "containmentLocation": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Containment location",
+          "description": "Optional field. Location of the prescribed or actual storage/sealing site when known. Distinguish this from where the object formed and from the current holder's location; document if the location is historical or prescribed rather than current.",
+          "examples": ["A documented church containment vault"]
+        }
+      },
+      "additionalProperties": false,
+      "title": "Sealing, storage and handling",
+      "description": "Instructions and current containment status of the item, commonly important for Sealed Artifacts and hazardous Characteristic-bearing objects. Distinguish the canonical designation Sealed Artifact from the current state of being sealed. Measures are specific to the item and may reduce risks without eliminating its intrinsic drawbacks; do not generalize one artifact's sealing method to another.",
+      "examples": [
+        {
+          "sealed": true,
+          "sealingMethods": ["Use the prescribed barrier."],
+          "securityClearance": "Authorized personnel only."
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact/Confidential_Information."
+    },
+    "Usage": {
+      "type": "object",
+      "properties": {
+        "activationMethods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Methods of activating the item",
+          "description": "Optional field. List established operational triggers such as spoken incantation, spirituality infusion, wearing/carrying, direct touch, a ritual, or an initiating event. Describe actual behavior; active/passive function mode tells whether a given effect requires activation. If different powers are activated in different ways, qualify each method or put per-power conditions under functions.",
+          "examples": [
+            ["spoken activation incantation"],
+            ["wearing the object"]
+          ]
+        },
+        "activationIncantation": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Activation incantation",
+          "description": "Optional field. Documented spoken word, phrase or recitation required to invoke a power. Do not fabricate an incantation where the exact phrase is missing. Describe its existence in activationMethods/requirements instead. This is distinct from inscriptions, ritual texts used in creation and the living Activation concept.",
+          "examples": ["A documented activation phrase"]
+        },
+        "activationLanguage": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Activation language",
+          "description": "Optional field. Language required for the incantation or spoken mystical instruction, if established, such as Hermes or ancient Hermes. Language can matter in mystical interaction, but do not assume the standard language merely from the creator.",
+          "examples": ["Ancient Hermes"]
+        },
+        "activationRequirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Activation requirements",
+          "description": "Optional field. Other conditions required to activate the item: possession, a specific gesture, a ritual setting, suitable spirituality, target criteria or a mystical connection. Distinguish prerequisites from adverse-effect triggers and institutional restrictions.",
+          "examples": [["The bearer must utter the activation incantation."]]
+        },
+        "spiritualityRequired": {
+          "type": "boolean",
+          "title": "Requires spirituality",
+          "description": "Optional field. True if item use explicitly requires the user to expend or supply spirituality; false when it is established that the user need not do so. An item containing spirituality or being created through spiritual infusion does not automatically require the user to provide it. Omit if unspecified.",
+          "examples": [true, false]
+        },
+        "spiritualityRequirement": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Spirituality requirement details",
+          "description": "Optional field. Describe the amount, threshold, ongoing expenditure, or qualitative condition for the user's spirituality where known. This is source-oriented text, not an arbitrary game-mana numeric cost. If the cost is uncertain, state the documented qualitative behavior instead of inventing a fixed amount.",
+          "examples": ["Requires the user to infuse some spirituality."]
+        },
+        "consumable": {
+          "type": "boolean",
+          "title": "Consumed by use",
+          "description": "Optional field. Whether the item itself or its operative charge is normally expended through use (e.g. a conventional charm or advancement Potion). Distinguish single-use property from temporary lifespan, charge depletion and destruction. A renewable object may have an expended charge without its vessel being permanently destroyed; clarify in renewalMethods or description.",
+          "examples": [true, false]
+        },
+        "maximumUses": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Maximum uses",
+          "description": "Optional field. Documented maximum number of uses available in the represented lifetime or charge cycle. Nonnegative integer; a standard single-use charm is 1. Clarify a replenishable cycle if relevant; 0 should represent a genuinely zero-use capacity, not unknown, unlimited, or the number of remaining uses after depletion. Omit for unspecified or indefinitely repeatable usage. This is not a gameplay cooldown or current remaining uses counter.",
+          "examples": [1, 3]
+        },
+        "lifespan": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Effective lifespan",
+          "description": "Optional field. The documented duration for which the item's supernatural power remains available before expiry/depletion absent renewal, not the duration of a specific activated effect. A Characteristic is conserved even if its vessel is destroyed; temporary infused abilities may dissipate. Use source time units or qualitative explanation rather than assuming all extraordinary items last the same duration.",
+          "examples": [
+            "Approximately two weeks for a low-grade charm before renewal, when documented for the item.",
+            "Several years, when supported by the source."
+          ]
+        },
+        "powerDissipates": {
+          "type": "boolean",
+          "title": "Supernatural power dissipates",
+          "description": "Optional field. True when the item's operative supernatural power naturally dwindles or expires over time; false when its continuing power is documented not to dissipate in that manner. Conventional infused items lose spirituality, while a Characteristic itself persists under indestructibility. A dormant, sealed, exhausted or destroyed item is not automatically an item whose underlying Characteristic dissipates.",
+          "examples": [true, false]
+        },
+        "renewalMethods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Renewal or recharging methods",
+          "description": "Optional field. Established procedures to restore, reinforce or replenish the item's operative power or renew an unspent item's spirituality. A used single-use charm may require a new preparation rather than being rechargeable; do not assume all consumables can be renewed.",
+          "examples": [
+            ["Repeat the documented reinforcement ritual before expiry."]
+          ]
+        },
+        "renewalInterval": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Renewal interval",
+          "description": "Optional field. Time or condition at which renewal needs to occur when the source provides it, such as a recurring ritual reinforcement schedule. Express source duration or condition as text; distinguish scheduled maintenance from a cooldown between activations.",
+          "examples": [
+            "Every two weeks, if prescribed for the particular item."
+          ]
+        },
+        "compatibleUsers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Compatible users",
+          "description": "Optional field. Known categories of wielder or conditions enabling use, such as ordinary holders, Beyonders of a given Pathway, a certain Sequence level, or a suitable spiritual connection. Record specific restrictions when stated, not guesses based on apparent power or the maker's Pathway.",
+          "examples": [["A bearer who knows the correct incantation."]]
+        },
+        "requiredAffinity": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Mystical affinity requirement",
+          "description": "Optional field. Documented affinity or compatibility condition affecting access or adverse effects. In particular, some high-level artifacts respond differently to a psyche resembling their residual imprint. Shared Pathway alone does not guarantee affinity or safe use. Do not infer an affinity requirement for every item.",
+          "examples": [
+            "Affinity with the item's documented residual mental imprint."
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Describes how its abilities are made available, which users can access them, the cost or consumption model, the time the effect-bearing object stays effective, and renewal. This is not a combat design field, exact mana formula, or metaphysical Activation record. Charms are generally expended by use, and extraordinary objects can lose stored spirituality over time; the Characteristic itself obeys different conservation rules.",
+      "title": "Item operation and persistence",
+      "examples": [
+        {
+          "activationMethods": ["spoken activation incantation"],
+          "consumable": true,
+          "maximumUses": 1,
+          "powerDissipates": true
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Ritualistic_Magic."
+    },
+    "PotionIngredientUse": {
+      "type": "object",
+      "properties": {
+        "pathway": {
+          "$ref": "#/$defs/Pathway",
+          "title": "Formula Pathway",
+          "description": "Required field. Pathway to which the relevant Potion formula belongs, not necessarily the Pathway of the ingredient itself. This is particularly important for ordinary supplementary materials that do not possess a Pathway.",
+          "examples": ["fool", "darkness"]
+        },
+        "sequence": {
+          "$ref": "#/$defs/Sequence",
+          "title": "Formula target Sequence",
+          "description": "Required field. Sequence attained/intended by the Potion formula that uses this ingredient. A material may be useful at various levels. Do not infer target level from its dangerous properties or the Pathway of its source creature.",
+          "examples": [9, 6, 0]
+        },
+        "role": {
+          "enum": ["main_ingredient", "supplementary_ingredient"],
+          "title": "Potion ingredient role",
+          "description": "Required field. Exactly one of the two roles within this particular formula, as established in the Potion System.\n\n- main_ingredient: The primary supernatural ingredient supplying the relevant Beyonder power or accommodation requirement. A corresponding Characteristic can often replace the requisite main materials; high-level advancement can require specific Uniquenesses and Sequence 1 Characteristics. A material being rare, spiritual or large does not itself make it a main ingredient.\n- supplementary_ingredient: An auxiliary ingredient which helps prepare or stabilize the Potion and reduce the relevant mystical danger during advancement, not the principal source of the formula's Beyonder Characteristic. It can be an ordinary substance or a supernatural material.\n\nSome formulas offer alternatives rather than requiring every named option simultaneously. Specify the role from the actual formula for this use; do not use these labels for unrelated rituals or medicine recipes.",
+          "examples": ["main_ingredient", "supplementary_ingredient"]
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Formula quantity",
+          "description": "Optional field. Positive numeric amount of this ingredient in the documented recipe, using unit for measurement. If the source describes an inexact or symbolic amount, omit the number and record the prose in the corresponding potion.formula or relevant source notes. Do not invent quantitative precision.",
+          "examples": [1, 80]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Formula quantity unit",
+          "description": "Optional field. The unit used by the recipe, such as a count, milliliters or grams; pair it with the specified quantity if known. Preserve the source's units, and distinguish count from volume/mass.",
+          "examples": ["milliliters", "grams", "pieces"]
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Ingredient alternatives",
+          "description": "Optional field. Other documented ingredients or alternatives that can occupy this role in this formula. Enter names or application IDs; list only established substitutions, not arbitrary materials with similar themes. A formula can have alternative groups of several main ingredients, which the flat array cannot express fully: use potion.formula for the grouping.",
+          "examples": [["A corresponding Beyonder Characteristic"]]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["pathway", "sequence", "role"],
+      "title": "Ingredient role in a Potion",
+      "description": "One documented use of a material in a particular Pathway's advancement formula. It specifies Pathway, target Sequence and main/supplementary role. The same tangible component can be used in several formulas or have a separate ritual function; list each supported usage rather than forcing one universal ingredient category.",
+      "examples": [
+        {
+          "pathway": "fool",
+          "sequence": 9,
+          "role": "main_ingredient"
+        },
+        {
+          "pathway": "darkness",
+          "sequence": 9,
+          "role": "supplementary_ingredient"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Potion_System; https://lordofmysteries.wiki.gg/wiki/List_of_Mysticism_Ingredients; https://lordofmysteries.wiki.gg/wiki/Potion_System/List_of_Potion_Formulas."
+    },
+    "Ingredient": {
+      "type": "object",
+      "properties": {
+        "potionUses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PotionIngredientUse",
+            "title": "Ingredient role in a Potion",
+            "description": "One entry. See the Ingredient role in a Potion definition for detailed classifications and authoring rules."
+          },
+          "title": "Advancement Potion uses",
+          "description": "Optional field. List each known PotionIngredientUse with formula Pathway, target Sequence and main/supplementary role. An ordinary material may serve as a supplementary ingredient without holding any Characteristic. Omit if not used in advancement Potions or the use is undocumented.",
+          "examples": [
+            [
+              {
+                "pathway": "darkness",
+                "sequence": 9,
+                "role": "supplementary_ingredient",
+                "quantity": 80,
+                "unit": "milliliters"
+              }
+            ]
+          ]
+        },
+        "ritualUses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Ritual uses",
+          "description": "Optional field. Describe documented roles in Ritualistic Magic, e.g. suitable offering, carrier of spirituality, symbolic material, incense, ritual oil or vessel. These are purposes, not separate fundamental substances, and the same ingredient can have several uses.",
+          "examples": [["Used as a spiritual medium in a documented ritual."]]
+        },
+        "medicineUses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Medical preparation uses",
+          "description": "Optional field. Named medicine recipes or established roles in the preparation of mystical medicine, such as a calming, restorative or protective substance. This refers to fictional lore, not a medical or pharmaceutical instruction for real-world use.",
+          "examples": [
+            ["A documented ingredient of a restorative preparation."]
+          ]
+        },
+        "manufacturingUses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Manufacturing uses",
+          "description": "Optional field. How the material is used in the production of a charm, amulet, Beyonder Weapon, other vessel or object, when established. Record the role rather than claiming any material can form any artifact.",
+          "examples": [["Used as the vessel material for ritual inscription."]]
+        },
+        "extractionMethod": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Ingredient acquisition or extraction",
+          "description": "Optional field. A description of how the ingredient is naturally obtained, harvested, separated or processed in-world, when applicable and established. Distinguish ordinary harvesting from precipitation/extraction of a Characteristic. Use origin to describe how the item itself formed.",
+          "examples": ["Collected from the documented source organism."]
+        },
+        "storageRequirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Ingredient storage",
+          "description": "Optional field. Documented preservation or storage conditions needed to maintain the ingredient's suitability, spirituality, integrity or prevent undesired convergence. Distinct from restrictions for containing an entire dangerous artifact, though overlap is possible.",
+          "examples": [["Store in the container specified by the source."]]
+        }
+      },
+      "additionalProperties": false,
+      "title": "Mysticism ingredient information",
+      "description": "The item's documented role as an ingredient in Potions, rites, medicine or manufacturing. An ingredient may be spiritual or mundane, and may also be another named type of item. Potion uses are structured by formula role; other uses are open prose, because the lore does not establish a universal exhaustive classification.",
+      "examples": [
+        {
+          "potionUses": [
+            {
+              "pathway": "darkness",
+              "sequence": 9,
+              "role": "supplementary_ingredient"
+            }
+          ],
+          "ritualUses": ["A documented ritual preparation role."]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/List_of_Mysticism_Ingredients; https://lordofmysteries.wiki.gg/wiki/Potion_System; https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Ritualistic_Magic."
+    },
+    "IngredientReference": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Required field. Stable application ID or unambiguous in-world name of an ingredient described in the formula. Prefer project IDs for local linking. The schema does not prove that the linked item exists, matches the Pathway or has the correct role; application/editorial validation is needed.",
+          "title": "Referenced ingredient",
+          "examples": ["hard_liquor", "sleepless_characteristic"]
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Referenced ingredient amount",
+          "description": "Optional field. Positive documented amount for this ingredient within the formula. Omit for unquantified or symbolic requirements. If several distinct components are alternatives, preserve the formula's logical relationship separately rather than flattening them into mandatory totals.",
+          "examples": [1, 80]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Referenced ingredient unit",
+          "description": "Optional field. Measurement unit or count label matching quantity (e.g. milliliters, grams, pieces). Use the source's terms and avoid adding assumed conversions where the setting does not specify them.",
+          "examples": ["milliliters", "pieces"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["item"],
+      "title": "Potion formula ingredient reference",
+      "description": "A reference to a single item used by a Potion formula, optionally specifying amount and unit. This schema does not resolve references across YAML files. Main ingredients may have alternative combinations; this structure is a flat list, so an exact recipe with AND/OR groupings should preserve those details in potion.formula instead of pretending all alternatives are simultaneously required.",
+      "examples": [
+        {
+          "item": "hard_liquor",
+          "quantity": 80,
+          "unit": "milliliters"
+        },
+        {
+          "item": "sleepless_characteristic"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Potion_System/List_of_Potion_Formulas."
+    },
+    "Potion": {
+      "type": "object",
+      "properties": {
+        "pathway": {
+          "$ref": "#/$defs/Pathway",
+          "title": "Potion Pathway",
+          "description": "Required field. Pathway whose advancement the Potion is intended to confer. Use the Sequence 0 Pathway identifier; store its target numeric Sequence separately rather than using a lower-Sequence potion name as the Pathway token.",
+          "examples": ["darkness", "fool"]
+        },
+        "targetSequence": {
+          "$ref": "#/$defs/Sequence",
+          "title": "Potion target Sequence",
+          "description": "Required field. Numeric Sequence from 9 to 0 which the Potion is intended to facilitate. This represents advancement target rather than ingredient level, creation date, grade or current user level. High-level formulae can require special combinations or rituals.",
+          "examples": [9, 4, 0]
+        },
+        "mainIngredients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IngredientReference",
+            "title": "Potion formula ingredient reference",
+            "description": "One entry. See the Potion formula ingredient reference definition for detailed classifications and authoring rules."
+          },
+          "title": "Main ingredients",
+          "description": "Optional field. Known materials providing the advancement power/requirement. A corresponding Characteristic can often replace the main-material combination. Sequence 0 advancement requires the relevant Uniqueness and three Sequence 1 Characteristics in the standard system. Preserve alternatives and grouping in formula rather than requiring every listed item simultaneously. A main material is not required merely because it appears in the source.",
+          "examples": [
+            [
+              {
+                "item": "sleepless_characteristic"
+              }
+            ]
+          ]
+        },
+        "supplementaryIngredients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IngredientReference",
+            "title": "Potion formula ingredient reference",
+            "description": "One entry. See the Potion formula ingredient reference definition for detailed classifications and authoring rules."
+          },
+          "title": "Supplementary ingredients",
+          "description": "Optional field. Auxiliary formula ingredients used to assist preparation and reduce the dangers of Characteristic accommodation, rather than supplying the main Sequence power. Preserve known quantities. Use an omitted field for an undocumented list; an empty list means no known applicable ingredients, not a universal rule that high-level Potion preparation lacks them.",
+          "examples": [
+            [
+              {
+                "item": "hard_liquor",
+                "quantity": 80,
+                "unit": "milliliters"
+              }
+            ]
+          ]
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Full or partial formula description",
+          "description": "Optional field. Source-supported recipe for this exact Pathway/Sequence, including logical combinations, alternatives, any non-material requirements and distinctions not expressible using the flat ingredient arrays. Explicitly identify a partial formula and missing details rather than inventing a complete list. This is in-world fictional information, not real preparation advice.",
+          "examples": [
+            "Partial formula record; a matching Characteristic is an alternative to the documented combination of main materials."
+          ]
+        },
+        "concoctionProcess": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Concoction process",
+          "description": "Optional field. Documented preparation procedure and ordering distinguishing the mixing/formulation of the Potion from the act of consuming, digesting or performing an advancement ritual. Lower-Sequence and higher-Sequence requirements differ. If no details are given, omit instead of inventing a process.",
+          "examples": ["Follow the documented formula's preparation sequence."]
+        },
+        "advancementRitual": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Advancement ritual",
+          "description": "Optional field. Any documented ritual necessary to support advancement to the target level, distinct from making the Potion. Higher Sequence advancement may require specific ritual conditions; absence of a description does not establish that no ritual exists. Record the actual lore condition, not an invented game quest.",
+          "examples": [
+            "The advancement ritual is documented separately in the formula."
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["pathway", "targetSequence"],
+      "title": "Advancement Potion metadata",
+      "description": "A Potion is the specific preparation in the advancement system intended to help a recipient accommodate supernatural Characteristic power with reduced risk compared with raw acquisition. This section identifies its exact Pathway and target Sequence and optionally records material components, preparation and ritual. Supplementary ingredients, digestion and advancement ritual have distinct roles. A non-advancement medicine or mystical beverage is not automatically a Potion.",
+      "examples": [
+        {
+          "pathway": "darkness",
+          "targetSequence": 9,
+          "mainIngredients": [
+            {
+              "item": "sleepless_characteristic"
+            }
+          ],
+          "supplementaryIngredients": [
+            {
+              "item": "hard_liquor",
+              "quantity": 80,
+              "unit": "milliliters"
+            }
+          ],
+          "formula": "Partial illustrative recipe record: this listing is not a complete formula; the Sleepless Characteristic can substitute for the appropriate main materials."
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Potion_System; https://lordofmysteries.wiki.gg/wiki/Potion_System/List_of_Potion_Formulas. Illustrative partial recipe metadata is deliberately not a full potion formula."
+    },
+    "LivingCharacteristics": {
+      "type": "object",
+      "properties": {
+        "present": {
+          "type": "boolean",
+          "title": "Living characteristics present",
+          "description": "Optional field. True if the item's own nature is documented to display living characteristics, such as autonomous tendencies associated with its supernatural constituent; false only if their absence is established. This is distinct from the ability of an object to bestow sentience on another object. Omit if evidence is inconclusive.",
+          "examples": [true, false]
+        },
+        "sentient": {
+          "type": "boolean",
+          "title": "Sentience",
+          "description": "Optional field. True when the relevant item or component is established to possess consciousness/sentience; false only when the evidence establishes it does not. Living characteristics can exist without full independent cognition. Do not infer sentience from speech, movement or negative effects alone, and do not use false for an unknown state.",
+          "examples": [true, false]
+        },
+        "activationState": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Metaphysical Activation state",
+          "description": "Optional field. Describe the documented degree or condition of awakening/Activation, e.g. dormant, showing limited living characteristics, partially activated or fully activated. These are explanatory phrases, not a universal canonical discrete enumeration. Greater Activation can bring greater expression of relevant powers and wills. Do not describe the ordinary on/off state of a charm here.",
+          "examples": [
+            "Showing limited living characteristics",
+            "Partially activated"
+          ]
+        },
+        "consciousness": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Consciousness description",
+          "description": "Optional field. Documented evidence of self-awareness, independent thought, communication, awareness or limitations of consciousness. This describes what can be established rather than speculating on internal feelings. Distinguish residual imprints and programmed or recurring behavior from confirmed independent consciousness.",
+          "examples": [
+            "Displays autonomous responses; full sentience has not been confirmed."
+          ]
+        },
+        "personality": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Personality traits",
+          "description": "Optional field. Established temperament or recurring behavioral tendencies of the item's living component, if described. Do not invent a personality solely because the object is dangerous or possesses a residual mental imprint.",
+          "examples": [
+            "Tendency to follow its documented recurring behavioral pattern."
+          ]
+        },
+        "intentions": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intentions or inclinations",
+          "description": "Optional field. Documented goals, urges or autonomous intentions attributed to a living or activated item. Convergence, influence of a mental imprint and deliberate intention are distinct; state which has been established and avoid conjecture about motives.",
+          "examples": [
+            "Shows a documented inclination to converge with compatible components."
+          ]
+        },
+        "activationMethods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Metaphysical Activation methods",
+          "description": "Optional field. Established stimuli, processes or rituals that promote/suppress awakening or the expression of living characteristics of a supernatural constituent. Distinct from usage.activationMethods, which invokes a particular item ability. Do not fabricate a universal recipe for Activation.",
+          "examples": [
+            ["A documented ritual that influences the object's awakening."]
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Records whether the item or its underlying Characteristic, Uniqueness or Sefirah expresses life-like characteristics, whether it is conscious/sentient, how far Activation has progressed when known, and its behavior. Life-like tendencies, a residual will and complete independent sentience are not equivalent. The lore describes gradual Activation, not a universal fixed discrete scale, so activationState is open prose. Do not conflate activating an ability (usage) with the emergence of consciousness.",
+      "title": "Living characteristics and metaphysical Activation",
+      "examples": [
+        {
+          "present": true,
+          "sentient": false,
+          "activationState": "Living characteristics observed; full self-awareness not established."
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Activation; https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Sefirot."
+    },
+    "CorruptionSource": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "External corruption description",
+          "description": "Required field. Explain the documented corrupting influence and its relationship to the object. External power may contaminate an existing Characteristic or affect its user through exposure; do not subsume every intrinsic mental imprint or general downside here.",
+          "examples": [
+            "A documented foreign spiritual influence associated with the object."
+          ]
+        },
+        "sourceEntity": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Corrupting entity",
+          "description": "Optional field. Identity of the existence responsible for the corrupting influence, only if established. Do not equate any source of supernatural power with a corruptor or infer the culprit solely from shared domains.",
+          "examples": ["A documented higher existence"]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Corruption exposure conditions",
+          "description": "Optional field. Known conditions through which this specific external corruption manifests or is transmitted, such as contact, a spiritual link, prolonged exposure or particular ritual conditions. Preserve uncertainty when only the effect or source is established.",
+          "examples": [["Prolonged contact, if documented."]]
+        },
+        "consequences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Corruption consequences",
+          "description": "Optional field. Established manifestations or harmful changes arising from this influence, physical, mental, spiritual or otherwise. If the consequence is an operational risk of using the item, also record it in danger.downsides with the relevant triggers.",
+          "examples": [["Documented changes to the holder's mental state."]]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["description"],
+      "title": "External corruption source",
+      "description": "A documented supernatural influence that corrupts the item, its holder or a connected entity from an external source. Record its nature, source, triggering exposure and consequences. Do not assume every damage effect, spiritual decline or residual imprint is external corruption; the latter has its own field.",
+      "examples": [
+        {
+          "description": "Influence of a documented external existence.",
+          "sourceEntity": "A named source from the novel"
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Boon_System; https://lordofmysteries.wiki.gg/wiki/Activation."
+    },
+    "MentalImprint": {
+      "type": "object",
+      "properties": {
+        "previousOwner": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Source of residual imprint",
+          "description": "Optional field. Name of the former Beyonder, Beyonder creature or other documented prior holder whose remnant influenced the Characteristic. Do not infer identity based on an artifact's present possessor. Multiple former holders may contribute; record separate known imprints.",
+          "examples": ["A documented former owner"]
+        },
+        "intensity": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Imprint intensity",
+          "description": "Optional field. Open prose describing the established strength, persistence or severity of this mental imprint, e.g. strong or weakened as described. There is no universal canonical numeric rarity/strength scale for mental imprints. Omit unmeasured intensity rather than providing a gameplay score.",
+          "examples": ["Strong residual influence"]
+        },
+        "emotionalState": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Former holder's emotional state",
+          "description": "Optional field. Known disposition or emotions of the former holder associated with the imprint, particularly at precipitation/death, where documented. These can contribute to the effects and strength of the remnants. Do not project an imagined mental state from the object's current behavior.",
+          "examples": ["Resentment, where explicitly documented."]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Imprint effects",
+          "description": "Optional field. Observed consequences of the remnant, such as mental influence, resistance during accommodation, behavior of an artifact or a documented affinity effect. Avoid attributing an otherwise unexplained drawback to a specific imprint without evidence.",
+          "examples": [["Interferes with safe accommodation."]]
+        }
+      },
+      "additionalProperties": false,
+      "title": "Residual mental imprint",
+      "description": "A remnant of the mind, spirit or emotions of a former holder associated with a Characteristic, which can influence later accommodation or an artifact's behavior. Its detectability, strength and effects depend on circumstances, including previous holder, recency and emotional condition; no universal numeric intensity scale is available. Distinguish ordinary residual imprints from True Godhood of primordial existences and external contamination.",
+      "examples": [
+        {
+          "previousOwner": "A documented former Beyonder",
+          "intensity": "Strong, according to the source",
+          "effects": ["Interferes with accommodation."]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Activation."
+    },
+    "Corruption": {
+      "type": "object",
+      "properties": {
+        "externalCorruption": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CorruptionSource",
+            "title": "External corruption source",
+            "description": "One entry. See the External corruption source definition for detailed classifications and authoring rules."
+          },
+          "title": "External corruption records",
+          "description": "Optional field. One entry per established corrupting source or process. A corrupting effect may stem from a separate powerful being rather than solely the Characteristic's original nature. Omit an unknown list; an empty list should mean none identified with sufficient information.",
+          "examples": [
+            [
+              {
+                "description": "An identified foreign corrupting influence."
+              }
+            ]
+          ]
+        },
+        "mentalImprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MentalImprint",
+            "title": "Residual mental imprint",
+            "description": "One entry. See the Residual mental imprint definition for detailed classifications and authoring rules."
+          },
+          "title": "Residual mental imprints",
+          "description": "Optional field. Record supported individual former-holder imprints, intensity, identity and effects when known. Unknown former owners should not be invented. The presence of a Characteristic does not require guessing every prior owner or their exact emotional state.",
+          "examples": [
+            [
+              {
+                "intensity": "Documented residual mental influence"
+              }
+            ]
+          ]
+        },
+        "trueGodhood": {
+          "type": "boolean",
+          "title": "True Godhood relevance",
+          "description": "Optional field. True when the item/constituent is documented to retain or express True Godhood: the primordial indelible will bound up with the supernatural foundations of a Pathway, increasingly consequential at high levels. It is not a claim that the object itself is a Sequence 0 True God, nor merely a previous owner's imprint. Do not use false for missing evidence or assume all ordinary empowered vessels contain that primordial constituent.",
+          "examples": [true]
+        },
+        "purificationMethods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Purification or removal methods",
+          "description": "Optional field. Documented methods that cleanse, separate or mitigate particular corruption or non-primordial residual imprints from the item. The setting allows multiple specialized purification powers, but their effectiveness depends on source and level; destroying a vessel is not erasing the Characteristic, and primordial True Godhood cannot simply be eliminated as ordinary contamination.",
+          "examples": [
+            [
+              "A documented purification ability effective against this specific influence."
+            ]
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "title": "Corruption, mental imprints and True Godhood",
+      "description": "Separate entries for externally introduced influence and residual former-holder imprints; record known True Godhood when relevant. The singular True Godhood concept refers to the indelible primordial will connected to Characteristics/Uniquenesses/Sefirot, not any strong mind or normal former owner's imprint. Use documented purification or separation approaches with their limits, not assumed universal cures.",
+      "examples": [
+        {
+          "mentalImprints": [
+            {
+              "intensity": "Strong",
+              "effects": ["Documented mental influence."]
+            }
+          ],
+          "trueGodhood": true
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Activation; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Sefirot."
+    },
+    "Possession": {
+      "type": "object",
+      "properties": {
+        "currentPossessors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Current possessors",
+          "description": "Optional field. Names of established holders, owners or organizations controlling custody at the time represented by this record. Several may have shared custody where documented. Do not infer the current holder from creation, Pathway or the last known event if later changes may be unknown.",
+          "examples": [["Church of the Lord of Storms"]]
+        },
+        "previousPossessors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "List entry",
+            "description": "One documented, non-empty value; follow the parent field's definition. Do not invent entries to fill an unknown list."
+          },
+          "uniqueItems": true,
+          "title": "Previous possessors",
+          "description": "Optional field. Names of documented earlier holders or organizations. This list is not asserted to be complete and does not inherently establish a chronological ordering unless the author documents one. Possession is not automatically accommodation or source of a mental imprint.",
+          "examples": [["A documented prior holder"]]
+        },
+        "currentAccommodator": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Current accommodator",
+          "description": "Optional field. Entity that has actually accommodated/merged with the supernatural constituent or conceptual object when established (e.g. a Uniqueness or Characteristic). A possessor holding or carrying it is not necessarily an accommodator. This model allows one current reference; if the lore has a more complicated state, explain it using description and references.",
+          "examples": ["A documented Beyonder accommodator"]
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Current location",
+          "description": "Optional field. Known physical or conceptual location of the object at the time represented by the record, which may be inside another being, a supernatural region or a storage site. Do not treat a historical formation location as current. If exact whereabouts are unknown, omit or describe only a supported broad location.",
+          "examples": ["A documented storage site"]
+        }
+      },
+      "additionalProperties": false,
+      "title": "Possession and provenance",
+      "description": "Information about current/past custody or ownership and actual accommodation. Distinguish possessing a vessel, carrying/using it, containing a Characteristic and accommodating a mystical constituent within a Beyonder. The values describe an identified point in the narrative or catalogue; do not assume a past owner remains current.",
+      "examples": [
+        {
+          "currentPossessors": ["Church of the Lord of Storms"]
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact/Confidential_Information; https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Uniquenesses."
+    },
+    "ItemState": {
+      "type": "object",
+      "properties": {
+        "destroyed": {
+          "type": "boolean",
+          "title": "Vessel or item destroyed",
+          "description": "Optional field. True if the catalogued object's current form/vessel is recorded as destroyed; false if known intact/not destroyed. For Characteristic-bearing objects, destruction of a vessel does not extinguish the conserved Characteristic. If the catalogue object is the Characteristic itself, do not claim it ceased to exist simply because it was shattered.",
+          "examples": [true, false]
+        },
+        "consumed": {
+          "type": "boolean",
+          "title": "Item or operative charge consumed",
+          "description": "Optional field. True if the item is expended/used up in the stated time context, e.g. a charm's operative charge. False only if documented not yet consumed. Distinguish this snapshot from usage.consumable, which describes whether the item is capable of being expended by use. A consumed Potion may lead to accommodation rather than erasure of its Characteristic.",
+          "examples": [true, false]
+        },
+        "lost": {
+          "type": "boolean",
+          "title": "Lost or unaccounted for",
+          "description": "Optional field. True when the object is documented as lost or its custodians no longer account for it; false when known not lost. Missing location data alone does not establish lost status.",
+          "examples": [true, false]
+        },
+        "accommodated": {
+          "type": "boolean",
+          "title": "Currently accommodated",
+          "description": "Optional field. True when actually accommodated by an entity in the metaphysical sense (e.g. Characteristic or Uniqueness incorporated into the bearer), not merely carried or contained in a bag. False only if known not accommodated. Record the accommodator in possession.currentAccommodator if known.",
+          "examples": [true, false]
+        },
+        "sealed": {
+          "type": "boolean",
+          "title": "Currently sealed",
+          "description": "Optional field. True when the object is currently subject to an established seal, false when known unsealed. This is a state, not the sealed_artifact type classification. Retained from the original schema; must be consistent with containment.sealed if both fields are supplied.",
+          "examples": [true, false]
+        },
+        "powerDepleted": {
+          "type": "boolean",
+          "title": "Operative power depleted",
+          "description": "Optional field. True if the item is documented to have exhausted its available supernatural power/charge in its current state; false if known still powered. Does not imply the Characteristic was destroyed. Distinguish depletion now from usage.powerDissipates (whether power naturally diminishes over time).",
+          "examples": [true, false]
+        }
+      },
+      "additionalProperties": false,
+      "title": "Item state flags",
+      "description": "Individual documented current states, not a single exclusive enum. An object can be lost and sealed at the same time; the vessel can be destroyed while the supernatural Characteristic persists. Use true/false only for facts known at the reference point. All flags optional. The duplicated sealed flag is retained for compatibility, but must agree with containment.sealed when both are given.",
+      "examples": [
+        {
+          "sealed": true,
+          "lost": false
+        },
+        {
+          "destroyed": true
+        }
+      ],
+      "$comment": "Lore references: https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact."
+    },
+    "Reference": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Source title",
+          "description": "Required field. Name of the novel, chapter collection, wiki article, author statement or other source actually used. Name the book explicitly where chapter numbers can overlap between works. An item record can cite both the novel and a wiki summary; distinguish primary evidence from secondary summaries.",
+          "examples": ["Lord of Mysteries", "Circle of Inevitability"]
+        },
+        "chapter": {
+          "type": "integer",
+          "minimum": 1,
+          "title": "Chapter number",
+          "description": "Optional field. Positive integer identifying the chapter of the work named in source. Omit when not a numbered chapter or when the number is unverified. Do not treat numbers from different books as the same source.",
+          "examples": [257, 526, 30]
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "title": "Source URL",
+          "description": "Optional field. Absolute URI locating the relevant reference or published text. Use stable page links where possible. A URL may point to a wiki summary and source/chapter identify the corresponding novel passage; notes should clarify this distinction rather than pretending the URL is the primary text.",
+          "examples": [
+            "https://lordofmysteries.wiki.gg/wiki/2-166",
+            "https://www.webnovel.com/book/lord-of-mysteries-2-circle-of-inevitability_25759730405792805/lent-begins_69550453670599982"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Source notes",
+          "description": "Optional field. Brief note identifying which fields/claims the source supports, uncertainty, conflicting descriptions or whether it is a secondary summary. Avoid pasting long copyrighted excerpts; paraphrase. A source may establish only some details of an item.",
+          "examples": [
+            "Secondary wiki summary of the powers and drawbacks; references LOTM Ch. 526."
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["source"],
+      "title": "Lore source reference",
+      "description": "A source supporting item-specific data, not merely a generic schema definition. Name the source, then add chapter, URL and a short note explaining supported facts or limitations. Use separate records for different sources or chapters. The full URL is optional; the schema requires a URI if provided. Do not fabricate a chapter number or cite a page you did not consult.",
+      "examples": [
+        {
+          "source": "Lord of Mysteries",
+          "chapter": 526,
+          "url": "https://lordofmysteries.wiki.gg/wiki/2-166",
+          "notes": "Supports the item's appearance and powers."
+        },
+        {
+          "source": "Circle of Inevitability",
+          "chapter": 30,
+          "url": "https://www.webnovel.com/book/lord-of-mysteries-2-circle-of-inevitability_25759730405792805/lent-begins_69550453670599982",
+          "notes": "Supports terminology for extraordinary items."
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "uncatalogued_item",
+      "name": "Uncatalogued item (illustrative template)",
+      "gameplay": {},
+      "canon": {
+        "types": null,
+        "composition": {},
+        "origin": {
+          "formationMethods": null
+        },
+        "appearance": {},
+        "functions": null,
+        "danger": {
+          "downsides": null
+        },
+        "description": "Illustrative minimum valid record for an object whose lore and classifications are not established. This is not a named object from the novel."
+      }
+    },
+    {
+      "id": "artifact_2_166",
+      "name": "2-166",
+      "gameplay": {},
+      "canon": {
+        "types": ["sealed_artifact"],
+        "composition": {},
+        "origin": {
+          "formationMethods": null
+        },
+        "appearance": {
+          "forms": [
+            {
+              "name": "box",
+              "description": "A golden box marked with mystical symbols and labels."
+            }
+          ]
+        },
+        "functions": [
+          {
+            "description": "Maintains the temperature inside the container."
+          },
+          {
+            "description": "Produces a shower of holy water associated with the Sun in the surrounding area.",
+            "pathway": "sun"
+          }
+        ],
+        "danger": {
+          "downsides": [
+            {
+              "description": "Objects put inside can develop sentience.",
+              "affectedTargets": ["Contained objects"]
+            },
+            {
+              "description": "Prolonged contact can compel a person toward worship of the Eternal Blazing Sun.",
+              "triggeringConditions": ["Prolonged contact"],
+              "affectedTargets": ["Exposed people"]
+            }
+          ],
+          "classifications": [
+            {
+              "system": "orthodox_churches",
+              "grade": 2,
+              "code": "2-166"
+            }
+          ]
+        },
+        "mysticalAssociations": {
+          "pathways": [
+            {
+              "pathway": "sun",
+              "relationship": "Corresponding Pathway according to the wiki item record."
+            }
+          ]
+        },
+        "references": [
+          {
+            "source": "Lord of Mysteries",
+            "chapter": 526,
+            "url": "https://lordofmysteries.wiki.gg/wiki/2-166",
+            "notes": "Secondary wiki summary of appearance, the corresponding Pathway, and effects; this is a partial record, not a full inventory of powers, composition, or containment."
+          }
+        ],
+        "possession": {
+          "currentPossessors": ["Church of the Lord of Storms"]
+        }
+      }
+    },
+    {
+      "id": "slumber_charm",
+      "name": "Slumber Charm",
+      "gameplay": {},
+      "canon": {
+        "types": ["extraordinary_item", "charm"],
+        "composition": {},
+        "origin": {
+          "formationMethods": null
+        },
+        "appearance": {},
+        "functions": [
+          {
+            "description": "Induces sleep in a target.",
+            "modes": ["active"],
+            "pathway": "darkness",
+            "domain": "sleep",
+            "correspondingSequence": 8
+          }
+        ],
+        "danger": {
+          "downsides": null
+        },
+        "usage": {
+          "activationMethods": ["Activation incantation"],
+          "consumable": true,
+          "maximumUses": 1,
+          "powerDissipates": true
+        },
+        "references": [
+          {
+            "source": "Lord of Mysteries Wiki: Mystical Item",
+            "url": "https://lordofmysteries.wiki.gg/wiki/Mystical_Item",
+            "notes": "Charm category, ordinary charm usage and listed Slumber Charm function. Specific creation details and drawbacks are left unknown."
+          }
+        ]
+      }
+    }
+  ]
+}
