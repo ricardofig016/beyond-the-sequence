@@ -2,7 +2,7 @@
 
 - Replaces Slay the Spire's Ascension terminology.
 - Higher Convergence increases challenge and extends the highest playable sequence.
-- Long-term target: at least Sequence 1. Full pathway scope is an ambition, not an MVP commitment.
+- Sequence 1 is the highest planned playable sequence.
 
 ## Run length
 

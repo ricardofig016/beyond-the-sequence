@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Card",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "cost": { "type": "number" },
+    "category": { "enum": ["generic", "pathway"] },
+    "origin": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CardOrigin" }
+    },
+    "combat": { "$ref": "#/$defs/Encounter" },
+    "social": { "$ref": "#/$defs/Encounter" },
+    "investigation": { "$ref": "#/$defs/Encounter" }
+  },
+  "required": ["name", "cost", "category"],
+  "additionalProperties": false,
+  "if": {
+    "required": ["category"],
+    "properties": { "category": { "const": "pathway" } }
+  },
+  "then": { "required": ["origin"] },
+  "else": { "not": { "required": ["origin"] } },
+  "$defs": {
+    "CardOrigin": {
+      "type": "object",
+      "properties": {
+        "pathway": { "type": "string" },
+        "sequence": { "type": "integer", "minimum": 1, "maximum": 9 }
+      },
+      "required": ["pathway", "sequence"],
+      "additionalProperties": false
+    },
+    "Encounter": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" }
+      },
+      "required": ["text"],
+      "additionalProperties": false
+    }
+  }
+}

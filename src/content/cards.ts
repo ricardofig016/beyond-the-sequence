@@ -4,7 +4,7 @@ export type EncounterType = 'combat' | 'social' | 'investigation';
 
 interface CardOrigin {
   pathway: string;
-  sequence: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  sequence: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 }
 
 type CardCategory =
