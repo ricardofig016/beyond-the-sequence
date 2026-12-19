@@ -15,7 +15,7 @@
 - Contextual card effects.
 - Information management.
 - Generalist decks.
-- Cards that work across encounter types.
+- Cards that work across challenge types.
 
 ## Validates
 

@@ -2,7 +2,7 @@
 
 - [Card](#card)
   - [CardOrigin](#cardorigin)
-  - [Encounter](#encounter)
+  - [Challenge](#challenge)
 
 | Field           | Type / allowed values       | Required  |
 | --------------- | --------------------------- | --------- |
@@ -10,9 +10,9 @@
 | `cost`          | number                      | Yes       |
 | `category`      | `generic`, `pathway`        | Yes       |
 | `origin`        | [CardOrigin](#cardorigin)[] | See below |
-| `combat`        | [Encounter](#encounter)     | No        |
-| `social`        | [Encounter](#encounter)     | No        |
-| `investigation` | [Encounter](#encounter)     | No        |
+| `combat`        | [Challenge](#challenge)     | No        |
+| `social`        | [Challenge](#challenge)     | No        |
+| `investigation` | [Challenge](#challenge)     | No        |
 
 - `origin` is required for `pathway` cards and forbidden for `generic` cards.
 
@@ -23,7 +23,7 @@
 | `pathway`  | string                | Yes      |
 | `sequence` | integer from 1 to 9   | Yes      |
 
-## Encounter
+## Challenge
 
 | Field  | Type / allowed values | Required |
 | ------ | --------------------- | -------- |

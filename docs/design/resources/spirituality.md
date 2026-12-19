@@ -1,6 +1,6 @@
 # Spirituality
 
 - Purpose: mana for playing cards.
-- Lifetime: encounter.
+- Lifetime: one challenge.
 - Spent to play cards.
-- Refreshed each turn. This is the baseline.
+- Refreshed each turn.

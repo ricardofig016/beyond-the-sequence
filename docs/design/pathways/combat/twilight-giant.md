@@ -15,8 +15,8 @@
 - Combat balance.
 - Low-complexity play.
 - Specialized cards.
-- Survival in non-combat encounters with a combat-heavy deck.
+- Survival in non-combat challenges with a combat-heavy deck.
 
 ## Validates
 
-- The baseline card and encounter engine.
+- The baseline card and challenge engine.

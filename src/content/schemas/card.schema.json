@@ -10,9 +10,9 @@
       "type": "array",
       "items": { "$ref": "#/$defs/CardOrigin" }
     },
-    "combat": { "$ref": "#/$defs/Encounter" },
-    "social": { "$ref": "#/$defs/Encounter" },
-    "investigation": { "$ref": "#/$defs/Encounter" }
+    "combat": { "$ref": "#/$defs/Challenge" },
+    "social": { "$ref": "#/$defs/Challenge" },
+    "investigation": { "$ref": "#/$defs/Challenge" }
   },
   "required": ["name", "cost", "category"],
   "additionalProperties": false,
@@ -32,7 +32,7 @@
       "required": ["pathway", "sequence"],
       "additionalProperties": false
     },
-    "Encounter": {
+    "Challenge": {
       "type": "object",
       "properties": {
         "text": { "type": "string" }

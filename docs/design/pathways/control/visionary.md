@@ -12,7 +12,7 @@
 
 ## Tests
 
-- Social encounters.
+- Social challenges.
 - Changing opposition intentions.
 - Non-damaging abilities.
 - Surviving combat through control rather than damage.

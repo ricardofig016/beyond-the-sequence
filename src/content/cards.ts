@@ -1,6 +1,6 @@
 import { parse } from 'yaml';
 
-export type EncounterType = 'combat' | 'social' | 'investigation';
+export type ChallengeType = 'combat' | 'social' | 'investigation';
 
 interface CardOrigin {
   pathway: string;
@@ -14,7 +14,7 @@ type CardCategory =
 export type CardDefinition = CardCategory & {
   name: string;
   cost: number;
-} & Partial<Record<EncounterType, { text: string }>>;
+} & Partial<Record<ChallengeType, { text: string }>>;
 
 export type CardId = string;
 

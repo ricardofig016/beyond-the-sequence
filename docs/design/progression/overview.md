@@ -12,8 +12,8 @@
 
 - Procedural branching map, inspired by Slay the Spire.
 - Usually one or two next-node options, occasionally three.
-- Players plan ahead and favour their pathway's strengths, but should meet almost all encounter types. A route may allow avoiding about one type.
-- Map generation and reward incentives enforce diversity. There is no separate mandatory encounter quota.
+- Players plan ahead and favour their pathway's strengths, but should meet almost all challenge types. A route may allow avoiding about one type.
+- Map generation and reward incentives enforce diversity. There is no separate mandatory challenge quota.
 
 ## Related
 

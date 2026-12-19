@@ -70,5 +70,5 @@ These mechanics appear across archetypes. They are not archetypes themselves.
 
 ## Coverage and research limitations
 
-- Investigation, Ritual and Acting mechanics are not designed yet, so this coverage is a reasoned assessment, not a proven minimum.
+- Playtesting across the three MVP challenge types is still needed to verify this coverage.
 - Direct access to the full wiki articles was blocked. Pathway descriptions come from indexed overviews, and introductory paragraphs were not fully verified.

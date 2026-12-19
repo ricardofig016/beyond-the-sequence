@@ -12,6 +12,6 @@
 
 ## Other items
 
-- Can be acquired through encounters, including combat and supernatural activities.
+- Can be acquired through challenges.
 - Powerful items may reduce Stability or introduce other drawbacks.
 - Benefits and drawbacks can create build synergies and meaningful risk/reward choices.

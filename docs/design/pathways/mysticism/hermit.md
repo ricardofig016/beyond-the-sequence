@@ -15,7 +15,7 @@
 - Stability as a central resource.
 - Powerful abilities with drawbacks.
 - Complex card interactions.
-- Mystical encounters.
+- Investigation challenges.
 
 ## Validates
 

@@ -2,12 +2,11 @@
 
 - Each playable sequence replaces a Slay the Spire-style act. Sequences are relatively short.
 - Each sequence has its own objective. Objectives escalate in difficulty and scale at higher sequences.
-- Objectives are encounter-driven, not separate gameplay systems.
 
 ## Advancement
 
 - Completing a sequence grants the next potion when further progression is available.
-- Formula and ingredient acquisition are abstracted away. There are no mandatory collection encounters.
+- Formula and ingredient acquisition are abstracted away. There are no mandatory collection challenges.
 - On advancement:
   - Keep the deck and acquired items.
   - Evolve the characteristic item.

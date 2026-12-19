@@ -1,7 +1,3 @@
 # Investigation
 
-Interact with unknown phenomena. Rewards: items and other rewards.
-
-## Status
-
-- Mechanics are deferred.
+MVP challenge type. Rules and rewards are not yet documented.

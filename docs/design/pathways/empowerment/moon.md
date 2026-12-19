@@ -15,7 +15,7 @@
 - Recovery balance.
 - Defensive strategies.
 - Buffs.
-- Whether prolonging an encounter becomes disproportionately rewarding.
+- Whether prolonging a challenge becomes disproportionately rewarding.
 
 ## Validates
 
