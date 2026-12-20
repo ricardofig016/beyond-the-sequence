@@ -34,7 +34,7 @@
 {/snippet}
 
 <main>
-  <h1>Beyond the Sequence</h1>
+  <h1>{run ? `${run.pathway.name} Pathway` : 'Beyond the Sequence'}</h1>
 
   {#if run}
     <h2>Sequence {run.sequence}: {run.pathway.sequences[run.sequence]}</h2>

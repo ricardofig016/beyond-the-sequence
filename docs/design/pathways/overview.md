@@ -1,6 +1,6 @@
 # Pathways
 
-The MVP starts with one pathway per archetype so playtesting covers each strategic identity. Summoning is a mechanic shared by several archetypes, not a sixth archetype.
+Summoning is a mechanic shared by several archetypes, not a sixth archetype.
 
 Pathways are named by their Sequence 0 name, following the [Standard Pathways category](https://lordofthemysteries.fandom.com/wiki/Category:Standard_Pathways) on the official English wiki.
 
@@ -10,7 +10,7 @@ Archetypes are gameplay classifications of canonical abilities, not official Lor
 
 - Step 1: Twilight Giant, Visionary, Hermit.
 - Step 2: Fool, Moon.
-- Only the pathways above are in the MVP.
+- Step 3: the rest
 
 ## Archetypes
 
