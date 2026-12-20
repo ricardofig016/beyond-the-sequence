@@ -5,7 +5,7 @@
 
 ## Advancement
 
-- Completing a sequence grants the next potion when further progression is available.
+- Clearing the final room completes the current sequence and advances the run to the next sequence, if one is available. The next potion is granted on advancement.
 - Formula and ingredient acquisition are abstracted away.
 - On advancement:
   - Keep the deck and acquired items.
