@@ -9,9 +9,3 @@
 - Every pathway begins with its Sequence 9 characteristic item (e.g. "Sequence 9: Seer").
 - On potion advancement, it evolves into the next sequence's characteristic item (e.g. "Sequence 8: Clown"), with corresponding passive abilities.
 - Characteristic effects should reflect pathway and sequence identity.
-
-## Other items
-
-- Can be acquired through challenges.
-- Powerful items may reduce Stability or introduce other drawbacks.
-- Benefits and drawbacks can create build synergies and meaningful risk/reward choices.

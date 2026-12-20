@@ -6,10 +6,8 @@
 ## Advancement
 
 - Completing a sequence grants the next potion when further progression is available.
-- Formula and ingredient acquisition are abstracted away. There are no mandatory collection challenges.
+- Formula and ingredient acquisition are abstracted away.
 - On advancement:
   - Keep the deck and acquired items.
-  - Evolve the characteristic item.
   - Switch native card rewards to the new sequence's pool.
-- Earlier abilities stay relevant.
-- Automatic scaling on advancement is a proposed balancing mechanism, not a finalized formula.
+- Automatic scaling of existing cards on advancement is proposed.

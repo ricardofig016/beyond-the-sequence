@@ -1,8 +1,6 @@
 # Hermit
 
 - Sequence 9 potion: Mystery Pryer
-- Archetype: Mysticism
-- Rollout: Step 1
 
 ## Sequences
 
@@ -10,13 +8,8 @@
 - Mid: Spellcasting, scrolls, celestial magic.
 - High: Weaponized knowledge and mystical phenomena.
 
-## Tests
+## Playtest focus
 
 - Stability as a central resource.
 - Powerful abilities with drawbacks.
-- Complex card interactions.
-- Investigation challenges.
-
-## Validates
-
-- Stability and dangerous power.
+- Complex card interactions in Investigation.

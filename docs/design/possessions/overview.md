@@ -1,9 +1,6 @@
 # Possessions
 
-- Cards and items are persistent possessions.
-- They are not spent by default.
-
-## Documents
+Possessions are not spent by default.
 
 - [Cards](cards.md)
 - [Items](items.md)

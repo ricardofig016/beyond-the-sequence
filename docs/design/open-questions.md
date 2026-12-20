@@ -11,8 +11,8 @@ This file tracks outstanding design decisions for all design documents.
 
 ## Cards
 
-- Initial native-card count and offer algorithm.
-- Native card reward cadence across challenges; whether to offer an upgrade instead of a new card.
+- Initial native-card count (three proposed) and offer algorithm (randomized offers preferred).
+- Native card reward cadence; whether to offer an upgrade instead of a new card.
 - Dynamic upgrade formulas, mastery caps, sequence scaling, and treatment of generic/foreign cards.
 - Card rarity, removal, skipping, transformation, duplication and persistent modifiers.
 - Foreign card eligibility, rewards and exact Stability costs.
@@ -24,6 +24,7 @@ This file tracks outstanding design decisions for all design documents.
 - Challenge count per sequence, advancement transition, final potion handling and final run duration.
 - Health/Stability recovery between sequences (explicitly deferred).
 - Resource loss/recovery rates and pathway complexity tuning.
+- Decide whether challenge completion represents potion digestion.
 - Between-run persistence and unlocks.
 
 ## Items and additional systems

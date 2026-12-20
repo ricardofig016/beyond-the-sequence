@@ -1,8 +1,8 @@
 # Pathways
 
-The MVP implements five pathways, one per archetype. Each archetype is a distinct strategic identity, so playtesting exercises each one once.
+The MVP starts with one pathway per archetype so playtesting covers each strategic identity. Summoning is a mechanic shared by several archetypes, not a sixth archetype.
 
-Pathways are named by their Sequence 0 name, following the [Standard Pathways category](https://lordofthemysteries.fandom.com/wiki/Category:Standard_Pathways) on the official English wiki. Each pathway document starts with its Sequence 9 potion name. Example: Fool, made from the Seer potion.
+Pathways are named by their Sequence 0 name, following the [Standard Pathways category](https://lordofthemysteries.fandom.com/wiki/Category:Standard_Pathways) on the official English wiki.
 
 Archetypes are gameplay classifications of canonical abilities, not official Lord of the Mysteries categories.
 
@@ -10,7 +10,7 @@ Archetypes are gameplay classifications of canonical abilities, not official Lor
 
 - Step 1: Twilight Giant, Visionary, Hermit.
 - Step 2: Fool, Moon.
-- Both steps ship in the MVP. Step 1 is built first.
+- Only the pathways above are in the MVP.
 
 ## Archetypes
 
@@ -26,28 +26,23 @@ Each pathway belongs to exactly one archetype.
 
 ### Combat
 
-- Pathways: [Twilight Giant](combat/twilight-giant.md) (MVP), [Tyrant](combat/tyrant.md), [Red Priest](combat/red-priest.md), [Demoness](combat/demoness.md), [Abyss](combat/abyss.md), [Chained](combat/chained.md).
+- Pathways: [Twilight Giant](combat/twilight-giant.md), [Tyrant](combat/tyrant.md), [Red Priest](combat/red-priest.md), [Demoness](combat/demoness.md), [Abyss](combat/abyss.md), [Chained](combat/chained.md).
 
 ### Control
 
-- Pathways: [Visionary](control/visionary.md) (MVP), [Black Emperor](control/black-emperor.md), [Justiciar](control/justiciar.md), [Darkness](control/darkness.md).
+- Pathways: [Visionary](control/visionary.md), [Black Emperor](control/black-emperor.md), [Justiciar](control/justiciar.md), [Darkness](control/darkness.md).
 
 ### Adaptation
 
-- Pathways: [Fool](adaptation/fool.md) (step 2), [White Tower](adaptation/white-tower.md), [Door](adaptation/door.md), [Error](adaptation/error.md), [Wheel of Fortune](adaptation/wheel-of-fortune.md).
+- Pathways: [Fool](adaptation/fool.md), [White Tower](adaptation/white-tower.md), [Door](adaptation/door.md), [Error](adaptation/error.md), [Wheel of Fortune](adaptation/wheel-of-fortune.md).
 
 ### Mysticism
 
-- Pathways: [Hermit](mysticism/hermit.md) (MVP), [Hanged Man](mysticism/hanged-man.md), [Death](mysticism/death.md).
+- Pathways: [Hermit](mysticism/hermit.md), [Hanged Man](mysticism/hanged-man.md), [Death](mysticism/death.md).
 
 ### Empowerment
 
-- Pathways: [Moon](empowerment/moon.md) (step 2), [Mother](empowerment/mother.md), [Sun](empowerment/sun.md), [Paragon](empowerment/paragon.md).
-
-## Why five pathways
-
-- One pathway per archetype covers each strategic identity once. Five archetypes is the lowest count that keeps those identities separate.
-- Summoning matters, but it does not justify a sixth pathway in the MVP. It is covered by [Death](mysticism/death.md), which is deferred.
+- Pathways: [Moon](empowerment/moon.md), [Mother](empowerment/mother.md), [Sun](empowerment/sun.md), [Paragon](empowerment/paragon.md).
 
 ## Cross-cutting mechanics
 
@@ -60,12 +55,10 @@ These mechanics appear across archetypes. They are not archetypes themselves.
 - Probability manipulation: Wheel of Fortune, Fool, Darkness.
 - Engine building: Paragon, Hermit, Moon, Death.
 - Information gathering: Fool, White Tower, Visionary, Red Priest.
-- Versatility: potentially every pathway.
 
 ## Scope
 
 - Sequences 9 to 7 only.
-- 15 sequence-specific card pools: 5 pathways times 3 sequences.
 - These sequences give enough progression to test evolving decks without committing to hundreds of card pools.
 
 ## Coverage and research limitations

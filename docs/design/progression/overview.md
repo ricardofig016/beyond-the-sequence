@@ -5,7 +5,7 @@
 1. Select pathway and [Convergence](convergence.md) level.
 2. Receive the shared starting deck of generic cards, possibly with some Sequence 9 cards.
 3. Consume the Sequence 9 potion and receive the characteristic item.
-4. Select initial Sequence 9 cards. Three is the proposed count. Randomized offers are preferred.
+4. Select initial Sequence 9 cards.
 5. Enter Sequence 9.
 
 ## Route selection

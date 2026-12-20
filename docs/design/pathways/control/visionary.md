@@ -1,8 +1,6 @@
 # Visionary
 
 - Sequence 9 potion: Spectator
-- Archetype: Control
-- Rollout: Step 1
 
 ## Sequences
 
@@ -10,14 +8,8 @@
 - Mid: Hypnosis, emotions, dreams.
 - High: Consciousness and reality manipulation.
 
-## Tests
+## Playtest focus
 
-- Social challenges.
-- Changing opposition intentions.
+- Social challenges and changing opposition intentions.
 - Non-damaging abilities.
 - Surviving combat through control rather than damage.
-
-## Validates
-
-- Non-combat gameplay.
-- Indirect control.

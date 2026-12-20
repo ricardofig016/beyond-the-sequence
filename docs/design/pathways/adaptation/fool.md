@@ -1,8 +1,6 @@
 # Fool
 
 - Sequence 9 potion: Seer
-- Archetype: Adaptation
-- Rollout: Step 2
 
 ## Sequences
 
@@ -10,13 +8,7 @@
 - Mid: Illusions, disguise, marionettes.
 - High: Historical projections, miracles, fooling.
 
-## Tests
+## Playtest focus
 
-- Contextual card effects.
-- Information management.
-- Generalist decks.
-- Cards that work across challenge types.
-
-## Validates
-
-- Deck versatility.
+- Contextual card effects and information management.
+- Generalist decks with cards that work across challenge types.

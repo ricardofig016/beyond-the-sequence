@@ -1,6 +1,6 @@
 # Combat
 
-Overcome hostile entities. Rewards: loot, items, money and sometimes foreign abilities.
+Overcome hostile entities.
 
 ## Rules
 
@@ -19,4 +19,3 @@ Overcome hostile entities. Rewards: loot, items, money and sometimes foreign abi
 ## Foreign abilities
 
 - Foreign abilities abstract the acquisition of supernatural power. They do not simulate safe characteristic consumption.
-- Foreign abilities may cost Stability. See [Stability](../resources/stability.md).

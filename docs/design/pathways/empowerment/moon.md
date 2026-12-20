@@ -1,8 +1,6 @@
 # Moon
 
 - Sequence 9 potion: Apothecary
-- Archetype: Empowerment
-- Rollout: Step 2
 
 ## Sequences
 
@@ -10,13 +8,8 @@
 - Mid: Potions, biological enhancement.
 - High: Life creation, summoning and spirituality manipulation.
 
-## Tests
+## Playtest focus
 
-- Recovery balance.
+- Recovery, buffs, and resource balance.
 - Defensive strategies.
-- Buffs.
 - Whether prolonging a challenge becomes disproportionately rewarding.
-
-## Validates
-
-- Recovery, buffs and resource balance.

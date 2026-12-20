@@ -1,6 +1,6 @@
 # Social
 
-Win over three opponents. Challenge room.
+Win over three opponents.
 
 ## Opponents
 
@@ -13,7 +13,7 @@ Each opponent has four public properties from the start of the room:
 
 ## Turn
 
-Five turns. Each turn runs in this order:
+Each turn runs in this order:
 
 1. Personalities: each opponent applies its personality, one at a time, clockwise.
 2. Player: plays cards.
@@ -76,6 +76,5 @@ Personalities create opponent interactions without a separate relationship syste
 
 - All three opponents hostile: run ends immediately.
 - All three opponents at +4: challenge ends immediately.
-- All three opponents friendly: the player may end the challenge with a button. The room does not end on its own.
-- Timer ends after turn 5: challenge ends.
-- Challenge end: rewards from each friendly opponent, at its tier.
+- All three opponents friendly: the player may end the challenge with a button.
+- If still active after turn 5, the challenge ends.
