@@ -1,3 +1,6 @@
+import { createDeck, STARTING_DECK } from './deck.ts';
+import type { Deck } from './deck.ts';
+
 export const pathways = [
   { id: 'twilight-giant', name: 'Twilight Giant', sequences: { 9: 'Warrior', 8: 'Pugilist' } },
   { id: 'visionary', name: 'Visionary', sequences: { 9: 'Spectator', 8: 'Telepathist' } },
@@ -51,6 +54,7 @@ interface RunResources {
   readonly health: number;
   readonly stability: number;
   readonly money: number;
+  readonly deck: Deck;
 }
 
 interface MapProgress {
@@ -73,6 +77,7 @@ export function startRoute(pathwayId: Pathway['id']): RouteRun {
 
   return {
     pathway, health: MAX_HEALTH, stability: 100, money: 100,
+    deck: createDeck(STARTING_DECK),
     phase: 'map', sequence: 9, current: conceptMap, cleared: [conceptMap.id],
   };
 }
@@ -87,14 +92,14 @@ export function enterRoom(run: RouteRun, nodeId: string): RouteRun {
 
 export function resolveRoom(run: RouteRun, nodeId: string, action: 'rest' | 'clear'): RouteRun {
   if (run.phase !== 'room' || run.active.id !== nodeId) return run;
-  const { active, pathway, stability, money, cleared } = run;
+  const { active, pathway, stability, money, deck, cleared } = run;
   const { room } = active;
   if (action !== (room.kind === 'safe-haven' ? 'rest' : 'clear')) return run;
 
   const health = room.kind === 'safe-haven'
     ? Math.min(MAX_HEALTH, run.health + REST_HEALING)
     : run.health - (room.healthCost ?? 0);
-  const resources = { pathway, health, stability, money };
+  const resources = { pathway, health, stability, money, deck };
 
   if (active.children.length === 0) return { ...resources, phase: 'advanced', sequence: 8 };
   return { ...resources, phase: 'map', sequence: 9, current: active, cleared: [...cleared, active.id] };

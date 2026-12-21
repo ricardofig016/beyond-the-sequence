@@ -11,6 +11,9 @@ test('only the Step 1 pathways can start a route', () => {
     assert.deepEqual(run.cleared, ['start']);
     assert.equal(run.sequence, 9);
     assert.deepEqual([run.health, run.stability, run.money], [100, 100, 100]);
+    assert.deepEqual(run.deck.map(({ id }) => id), [
+      'punch-1', 'punch-2', 'revolver-1', 'caution-1', 'caution-2', 'insight-1', 'insight-2',
+    ]);
   }
   assert.throws(() => startRoute('unknown'), RangeError);
   assert.throws(() => startRoute('fool'), RangeError);
@@ -58,7 +61,7 @@ test('Rest heals once and clearing the final room carries resources into Sequenc
   assert.equal(final.sequence, 9);
   const advanced = resolveRoom(final, 'final', 'clear');
   assert.deepEqual(advanced, {
-    phase: 'advanced', sequence: 8, pathway: start.pathway, health: 90, stability: 100, money: 100,
+    phase: 'advanced', sequence: 8, pathway: start.pathway, health: 90, stability: 100, money: 100, deck: start.deck,
   });
   assert.equal(enterRoom(advanced, 'final'), advanced);
   assert.equal(resolveRoom(advanced, 'final', 'clear'), advanced);
