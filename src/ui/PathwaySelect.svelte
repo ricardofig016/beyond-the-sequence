@@ -2,7 +2,7 @@
   import gsap from 'gsap';
   import { pathways } from '../engine/route.ts';
   import type { Pathway } from '../engine/route.ts';
-  import { pathwayAccent } from './theme.ts';
+  import { pathwayColors } from './theme.ts';
 
   let { onChoose }: { onChoose: (id: Pathway['id']) => void } = $props();
   let root: HTMLElement;
@@ -37,7 +37,7 @@
   <ul class="pathways">
     {#each pathways as pathway (pathway.id)}
       <li>
-        <button class="pathway" style:--accent={pathwayAccent[pathway.id]} onclick={(event) => choose(event, pathway.id)}>
+        <button class="pathway" style:--accent={pathwayColors[pathway.id]} onclick={(event) => choose(event, pathway.id)}>
           <span class="archetype">{pathway.archetype}</span>
           <span class="sigil" aria-hidden="true">
             <svg viewBox="0 0 60 60">

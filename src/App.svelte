@@ -7,7 +7,7 @@
   import PathwaySelect from './ui/PathwaySelect.svelte';
   import RoomView from './ui/RoomView.svelte';
   import TopBar from './ui/TopBar.svelte';
-  import { pathwayAccent } from './ui/theme.ts';
+  import { pathwayColors } from './ui/theme.ts';
   import './ui/motion.ts';
 
   let run = $state.raw<RouteRun | null>(null);
@@ -24,7 +24,7 @@
 </script>
 
 {#if run}
-  <div class="run" style:--accent={pathwayAccent[run.pathway.id]}>
+  <div class="run" style:--accent={pathwayColors[run.pathway.id]}>
     <TopBar {run} onDeck={() => (deckOpen = true)} onAbandon={restart} />
     <main>
       {#if run.phase === 'map'}
