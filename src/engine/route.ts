@@ -2,9 +2,9 @@ import { createDeck, STARTING_DECK } from './deck.ts';
 import type { Deck } from './deck.ts';
 
 export const pathways = [
-  { id: 'twilight-giant', name: 'Twilight Giant', sequences: { 9: 'Warrior', 8: 'Pugilist' } },
-  { id: 'visionary', name: 'Visionary', sequences: { 9: 'Spectator', 8: 'Telepathist' } },
-  { id: 'hermit', name: 'Hermit', sequences: { 9: 'Mystery Pryer', 8: 'Melee Scholar' } },
+  { id: 'twilight-giant', name: 'Twilight Giant', archetype: 'Combat', sequences: { 9: 'Warrior', 8: 'Pugilist' } },
+  { id: 'visionary', name: 'Visionary', archetype: 'Control', sequences: { 9: 'Spectator', 8: 'Telepathist' } },
+  { id: 'hermit', name: 'Hermit', archetype: 'Mysticism', sequences: { 9: 'Mystery Pryer', 8: 'Melee Scholar' } },
 ] as const;
 
 export type Pathway = (typeof pathways)[number];
