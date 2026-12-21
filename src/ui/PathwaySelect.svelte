@@ -10,11 +10,11 @@
 
   function intro(element: HTMLElement) {
     const timeline = gsap.timeline()
-      .from(element.querySelector('.title'), { opacity: 0, y: -30, letterSpacing: '0.6em', duration: 1.2, ease: 'power3.out' })
-      .from(element.querySelector('.subtitle'), { opacity: 0, duration: 0.8 }, '-=0.6')
+      .from(element.querySelector('.title'), { opacity: 0, y: -30, letterSpacing: '0.6em', duration: 0.6, ease: 'power3.out' })
+      .from(element.querySelector('.subtitle'), { opacity: 0, duration: 0.3 }, '-=0.35')
       .from(element.querySelectorAll('.pathway'), {
-        opacity: 0, y: 60, rotationX: -25, duration: 0.7, ease: 'power3.out', stagger: 0.12, clearProps: 'transform',
-      }, '-=0.4');
+        opacity: 0, y: 60, rotationX: -25, duration: 0.4, ease: 'power3.out', stagger: 0.06, clearProps: 'transform',
+      }, '-=0.25');
     return () => timeline.kill();
   }
 
@@ -24,9 +24,9 @@
     const chosen = event.currentTarget as HTMLElement;
     const others = [...root.querySelectorAll('.pathway')].filter((element) => element !== chosen);
     gsap.timeline({ onComplete: () => onChoose(id) })
-      .to(others, { opacity: 0, y: 40, duration: 0.35, ease: 'power2.in' })
-      .to(chosen, { scale: 1.08, duration: 0.35, ease: 'power2.out' }, 0)
-      .to(root, { opacity: 0, duration: 0.45 }, 0.35);
+      .to(others, { opacity: 0, y: 40, duration: 0.18, ease: 'power2.in' })
+      .to(chosen, { scale: 1.08, duration: 0.18, ease: 'power2.out' }, 0)
+      .to(root, { opacity: 0, duration: 0.2 }, 0.18);
   }
 </script>
 
@@ -108,7 +108,7 @@
       linear-gradient(#1f1922, #0f0c11);
     box-shadow: inset 0 0 0 4px #0b090c, inset 0 0 0 5px color-mix(in srgb, var(--accent) 35%, transparent),
       0 14px 34px rgb(0 0 0 / 0.6);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .pathway:hover {
@@ -141,7 +141,7 @@
     stroke: var(--accent);
     stroke-width: 0.8;
     opacity: 0.6;
-    transition: transform 1.2s ease;
+    transition: transform 0.8s ease;
   }
 
   .pathway:hover .sigil svg {

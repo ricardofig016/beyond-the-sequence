@@ -9,7 +9,7 @@ if (reduceMotion) gsap.globalTimeline.timeScale(20);
 export function enter(vars: gsap.TweenVars = {}) {
   return (element: HTMLElement) => {
     const tween = gsap.from(element, {
-      opacity: 0, y: 24, duration: 0.6, ease: 'power3.out', clearProps: 'opacity,transform', ...vars,
+      opacity: 0, y: 24, duration: 0.3, ease: 'power3.out', clearProps: 'opacity,transform', ...vars,
     });
     return () => tween.kill();
   };

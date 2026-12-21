@@ -7,10 +7,10 @@
 
   function intro(element: HTMLElement) {
     const timeline = gsap.timeline()
-      .from(element.querySelector('.old'), { opacity: 0, duration: 0.6 })
-      .to(element.querySelector('.old'), { opacity: 0, scale: 0.6, filter: 'blur(6px)', duration: 0.6, ease: 'power2.in' }, '+=0.5')
-      .from(element.querySelector('.new'), { opacity: 0, scale: 1.8, filter: 'blur(10px)', duration: 0.9, ease: 'power3.out' }, '-=0.15')
-      .from(element.querySelectorAll('.reveal'), { opacity: 0, y: 20, duration: 0.6, stagger: 0.15 }, '-=0.3');
+      .from(element.querySelector('.old'), { opacity: 0, duration: 0.3 })
+      .to(element.querySelector('.old'), { opacity: 0, scale: 0.6, filter: 'blur(6px)', duration: 0.3, ease: 'power2.in' }, '+=0.25')
+      .from(element.querySelector('.new'), { opacity: 0, scale: 1.8, filter: 'blur(10px)', duration: 0.5, ease: 'power3.out' }, '-=0.1')
+      .from(element.querySelectorAll('.reveal'), { opacity: 0, y: 20, duration: 0.3, stagger: 0.07 }, '-=0.2');
     return () => timeline.kill();
   }
 </script>

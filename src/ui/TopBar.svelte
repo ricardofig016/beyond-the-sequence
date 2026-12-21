@@ -14,10 +14,10 @@
     const target = { health: run.health, stability: run.stability, money: run.money };
     if (target.health !== shown.health) {
       const color = target.health > shown.health ? '#7fd68a' : '#ff5a5a';
-      gsap.fromTo(healthEl, { color, scale: 1.35 }, { color: 'inherit', scale: 1, duration: 0.8, ease: 'power2.out' });
+      gsap.fromTo(healthEl, { color, scale: 1.35 }, { color: 'inherit', scale: 1, duration: 0.5, ease: 'power2.out' });
     }
     const tween = gsap.to(shown, {
-      ...target, duration: 0.8, ease: 'power2.out', snap: { health: 1, stability: 1, money: 1 },
+      ...target, duration: 0.5, ease: 'power2.out', snap: { health: 1, stability: 1, money: 1 },
     });
     return () => tween.kill();
   });

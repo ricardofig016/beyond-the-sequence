@@ -35,24 +35,23 @@
     travelling = true;
     const { x, y } = point(target);
     gsap.timeline({ onComplete: () => onEnter(target.node.id) })
-      .to(root.querySelectorAll('.node.available'), { scale: 1, duration: 0.15 })
-      .to(marker, { left: x, top: y, duration: 0.7, ease: 'power2.inOut' }, 0)
+      .to(marker, { left: x, top: y, duration: 0.35, ease: 'power2.inOut' }, 0)
       .to(root.querySelector(`[data-id="${target.node.id}"]`), {
-        scale: 1.35, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out',
-      }, 0.55)
-      .to(root, { opacity: 0, duration: 0.3 }, 0.85);
+        scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out',
+      }, 0.28)
+      .to(root, { opacity: 0, duration: 0.15 }, 0.42);
   }
 
   function intro(element: HTMLElement) {
     const timeline = gsap.timeline()
-      .from(element.querySelectorAll('.edge'), { opacity: 0, duration: 0.4, stagger: 0.05 })
+      .from(element.querySelectorAll('.edge'), { opacity: 0, duration: 0.2, stagger: 0.02 })
       .from(element.querySelectorAll('.node'), {
-        scale: 0, opacity: 0, duration: 0.45, ease: 'back.out(2)', stagger: 0.06,
-      }, 0.1)
-      .from(marker, { scale: 0, duration: 0.4, ease: 'back.out(2)' }, '-=0.1');
+        scale: 0, opacity: 0, duration: 0.25, ease: 'back.out(2)', stagger: 0.03,
+      }, 0.05)
+      .from(marker, { scale: 0, duration: 0.2, ease: 'back.out(2)' }, '-=0.1');
 
     const pulse = reduceMotion ? null : gsap.to(element.querySelectorAll('.node.available .ring'), {
-      scale: 1.25, opacity: 0, duration: 1.4, ease: 'sine.out', repeat: -1, delay: 0.8,
+      scale: 1.25, opacity: 0, duration: 1.2, ease: 'sine.out', repeat: -1, delay: 0.3,
     });
     const flow = reduceMotion ? null : gsap.to(element.querySelectorAll('.edge.open'), {
       strokeDashoffset: -24, duration: 1.2, ease: 'none', repeat: -1,

@@ -11,11 +11,11 @@
   function open(element: HTMLDialogElement) {
     element.showModal();
     const timeline = gsap.timeline()
-      .from(element, { opacity: 0, duration: 0.25 })
+      .from(element, { opacity: 0, duration: 0.15 })
       .from(element.querySelectorAll('.slot'), {
         opacity: 0, y: 60, rotation: () => gsap.utils.random(-8, 8), scale: 0.85,
-        duration: 0.45, ease: 'back.out(1.4)', stagger: 0.04, clearProps: 'all',
-      }, 0.05);
+        duration: 0.3, ease: 'back.out(1.4)', stagger: 0.02, clearProps: 'all',
+      }, 0.03);
     return () => timeline.kill();
   }
 
@@ -23,8 +23,8 @@
     if (closing) return;
     closing = true;
     gsap.timeline({ onComplete: onClose })
-      .to(dialog.querySelectorAll('.slot'), { opacity: 0, y: 30, duration: 0.18, stagger: 0.015 })
-      .to(dialog, { opacity: 0, duration: 0.18 }, '-=0.1');
+      .to(dialog.querySelectorAll('.slot'), { opacity: 0, y: 30, duration: 0.12, stagger: 0.01 })
+      .to(dialog, { opacity: 0, duration: 0.12 }, '-=0.08');
   }
 
   function cancel(event: Event) {

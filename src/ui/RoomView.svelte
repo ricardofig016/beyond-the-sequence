@@ -13,9 +13,9 @@
 
   function intro(element: HTMLElement) {
     const timeline = gsap.timeline()
-      .from(element, { opacity: 0, duration: 0.4 })
-      .from(element.querySelector('.emblem'), { scale: 0.4, opacity: 0, rotation: -30, duration: 0.7, ease: 'back.out(1.6)' }, 0.1)
-      .from(element.querySelectorAll('.reveal'), { opacity: 0, y: 20, duration: 0.5, stagger: 0.1, ease: 'power2.out' }, 0.35);
+      .from(element, { opacity: 0, duration: 0.2 })
+      .from(element.querySelector('.emblem'), { scale: 0.4, opacity: 0, rotation: -30, duration: 0.35, ease: 'back.out(1.6)' }, 0.05)
+      .from(element.querySelectorAll('.reveal'), { opacity: 0, y: 20, duration: 0.25, stagger: 0.05, ease: 'power2.out' }, 0.15);
     return () => timeline.kill();
   }
 
@@ -25,10 +25,10 @@
     const nodeId = active.id;
     gsap.timeline({ onComplete: () => onResolve(nodeId, action) })
       .to(root.querySelector('.emblem'), {
-        scale: 1.25, duration: 0.3, ease: 'power2.out',
+        scale: 1.25, duration: 0.15, ease: 'power2.out',
         filter: action === 'rest' ? 'drop-shadow(0 0 30px #7fd68a)' : 'drop-shadow(0 0 30px #f0cf86)',
       })
-      .to(root, { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 0.25);
+      .to(root, { opacity: 0, y: -20, duration: 0.2, ease: 'power2.in' }, 0.12);
   }
 </script>
 
