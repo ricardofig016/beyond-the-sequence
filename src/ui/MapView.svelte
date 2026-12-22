@@ -204,7 +204,6 @@
   }
 
   .node.available button {
-    cursor: pointer;
     color: var(--gold-bright);
     border-color: var(--gold);
   }

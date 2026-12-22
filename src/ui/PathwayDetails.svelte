@@ -207,7 +207,6 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--muted);
-    cursor: pointer;
   }
 
   .back:hover {
@@ -314,7 +313,6 @@
     border: 0;
     border-bottom: 2px solid transparent;
     background: none;
-    cursor: pointer;
   }
 
   .ladder img {
@@ -400,7 +398,6 @@
     border: 0;
     background: none;
     text-align: left;
-    cursor: pointer;
   }
 
   .begin img {
@@ -428,10 +425,6 @@
   .begin:enabled:is(:hover, :focus-visible) img {
     rotate: 6deg;
     filter: drop-shadow(0 0 20px color-mix(in srgb, var(--accent) 90%, transparent));
-  }
-
-  .begin:disabled {
-    cursor: not-allowed;
   }
 
   .begin:disabled img {
@@ -473,7 +466,6 @@
     font-size: 1.9rem;
     line-height: 1.2;
     color: var(--gold);
-    cursor: pointer;
   }
 
   .level button:hover:enabled {
@@ -482,7 +474,6 @@
 
   .level button:disabled {
     opacity: 0.25;
-    cursor: default;
   }
 
   .ends {

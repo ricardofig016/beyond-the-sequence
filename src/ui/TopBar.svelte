@@ -157,7 +157,6 @@
     padding: 0;
     background: none;
     border: none;
-    cursor: pointer;
     transition: transform 0.2s;
   }
 

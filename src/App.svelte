@@ -3,6 +3,7 @@
   import type { Pathway } from './engine/pathways.ts';
   import type { RouteRun } from './engine/route.ts';
   import AdvancedView from './ui/AdvancedView.svelte';
+  import AmbientDust from './ui/AmbientDust.svelte';
   import DeckOverlay from './ui/DeckOverlay.svelte';
   import MapView from './ui/MapView.svelte';
   import PathwaySelect from './ui/PathwaySelect.svelte';
@@ -29,6 +30,8 @@
   <div class="painting distant" {@attach parallax(5, 2.5)}></div>
   <div class="painting middle" {@attach parallax(8, 4)}></div>
   <div class="painting front" {@attach parallax(14, 7)}></div>
+  <div class="vignette"></div>
+  <AmbientDust />
 </div>
 
 {#if run}
