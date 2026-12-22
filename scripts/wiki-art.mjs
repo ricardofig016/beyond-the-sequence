@@ -1,0 +1,90 @@
+// Downloads any missing pathway symbols, potions and characters. Characters need ImageMagick.
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { pathwayCharacters, pathwayColors } from '../src/ui/theme.ts';
+
+const api = 'https://lordofthemysteries.fandom.com/api.php?action=query&format=json&';
+const art = new URL('../src/art/', import.meta.url);
+
+async function get(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
+  if (!response.ok) throw new Error(`${response.status} fetching ${url}`);
+  return response;
+}
+
+async function list(parameters, read) {
+  const files = new Map();
+  let next = api + parameters;
+  do {
+    const page = await (await get(next)).json();
+    for (const [name, url] of read(page.query)) files.set(name.replaceAll('_', ' ').toLowerCase(), url);
+    next = page.continue && `${api}${parameters}&${new URLSearchParams(page.continue)}`;
+  } while (next);
+  return files;
+}
+
+const readCategory = ({ pages }) => Object.values(pages).map((file) => [file.title.replace('File:', ''), file.imageinfo[0].url]);
+const category = (name) => list(`generator=categorymembers&gcmtitle=Category:${name}&gcmtype=file&gcmlimit=200&prop=imageinfo&iiprop=url`, readCategory);
+
+function magick(...parameters) {
+  return execFileSync('magick', parameters, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+}
+
+// The crops come from differently lit illustrations, some with a pale halo left by their old background.
+function gradeCharacter(source, target) {
+  const upperHalf = [source, '-trim', '+repage', '-gravity', 'north', '-crop', '100%x55%+0+0', '+repage'];
+  const light = Number(magick(...upperHalf, '-background', 'black', '-alpha', 'remove', '-colorspace', 'Gray', '-format', '%[fx:mean]', 'info:'));
+  const coverage = Number(magick(...upperHalf, '-alpha', 'extract', '-format', '%[fx:mean]', 'info:'));
+  const gamma = Math.min(1.35, Math.max(0.6, Math.log(light / coverage) / Math.log(0.33)));
+  magick(
+    source, '-trim', '+repage', '-resize', 'x1400>',
+    '(', '+clone', '-alpha', 'extract', '-write', 'mpr:shape', '+delete', ')',
+    '(', 'mpr:shape', '-morphology', 'Erode', 'Disk:1.5', '-blur', '0x0.7', '-write', 'mpr:edge', '+delete', ')',
+    '(', 'mpr:shape', '-blur', '0x5', '-level', '50%,95%', '+level', '45%,100%', '-write', 'mpr:shade', '+delete', ')',
+    '-alpha', 'off', '-gamma', String(gamma),
+    'mpr:shade', '-compose', 'Multiply', '-composite',
+    'mpr:edge', '-alpha', 'off', '-compose', 'CopyOpacity', '-composite',
+    '-define', 'webp:method=6', '-quality', '82', target,
+  );
+}
+
+async function save(source, scale, path, process) {
+  const target = new URL(path, art);
+  if (existsSync(target)) return;
+  if (!source) throw new Error(`No wiki image for ${path}`);
+  const url = new URL(source);
+  // This host serves WebP; the one in the API response refuses scripted downloads.
+  url.hostname = 'images.wikia.com';
+  url.pathname += `/${scale}`;
+  const image = Buffer.from(await (await get(url)).arrayBuffer());
+  if (image.toString('ascii', 8, 12) !== 'WEBP') throw new Error(`Expected WebP at ${url}`);
+  await mkdir(new URL('.', target), { recursive: true });
+  if (process) {
+    const original = new URL(`${target.href}.tmp.webp`);
+    await writeFile(original, image);
+    process(fileURLToPath(original), fileURLToPath(target));
+    await rm(original);
+  } else {
+    await writeFile(target, image);
+  }
+  console.log(path);
+}
+
+const symbols = await category('Official_Pathway_Symbols');
+const crops = await category('Cropped_Images');
+const potions = await list('list=allimages&aiprefix=Potion_-_&ailimit=500&aiprop=url', ({ allimages }) => allimages.map(({ name, url }) => [name, url]));
+
+for (const id of Object.keys(pathwayColors)) {
+  const name = id.replaceAll('-', ' ');
+  await save(symbols.get(`${name} symbol2.png`), 'scale-to-width-down/320', `symbols/${id}/color.webp`);
+  await save(symbols.get(`${name} symbol3.png`), 'scale-to-width-down/320', `symbols/${id}/line.webp`);
+  for (let sequence = 0; sequence <= 9; sequence++) {
+    const potion = [...potions].find(([file]) => file.startsWith(`potion - ${name} sequence ${sequence} -`));
+    await save(potion?.[1], 'scale-to-width-down/428', `potions/${id}/${sequence}.webp`);
+  }
+}
+for (const [id, { name }] of Object.entries(pathwayCharacters)) {
+  await save(crops.get(`${name} official crop.png`.toLowerCase()), 'scale-to-height-down/1600', `characters/${id}.webp`, gradeCharacter);
+}
