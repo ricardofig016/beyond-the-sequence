@@ -23,7 +23,11 @@
   }
 </script>
 
-<div class="skyline" aria-hidden="true"><div class="lamps" {@attach parallax}></div></div>
+<div class="skyline" aria-hidden="true">
+  <div class="painting back" {@attach parallax(4, 2)}></div>
+  <div class="painting middle" {@attach parallax(8, 4)}></div>
+  <div class="painting front" {@attach parallax(14, 7)}></div>
+</div>
 
 {#if run}
   <div class="run" style:--accent={pathwayColors[run.pathway.id]}>

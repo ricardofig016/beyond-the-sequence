@@ -44,14 +44,17 @@ body {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: url('./art/dusk.webp') center / cover;
 }
 
-.lamps {
+.painting {
   position: absolute;
-  inset: -12px;
-  background: url('./art/lamps.webp') center / cover;
+  inset: -16px;
+  background: center / cover;
 }
+
+.painting.back { background-image: url('./art/backdrop/back.webp'); }
+.painting.middle { background-image: url('./art/backdrop/middle.webp'); }
+.painting.front { background-image: url('./art/backdrop/front.webp'); }
 
 .skyline::after {
   content: '';
