@@ -1,6 +1,7 @@
 <script lang="ts">
   import { conceptMap, enterRoom, resolveRoom, startRoute } from './engine/route.ts';
-  import type { Pathway, RouteRun } from './engine/route.ts';
+  import type { Pathway } from './engine/pathways.ts';
+  import type { RouteRun } from './engine/route.ts';
   import AdvancedView from './ui/AdvancedView.svelte';
   import DeckOverlay from './ui/DeckOverlay.svelte';
   import MapView from './ui/MapView.svelte';
@@ -13,8 +14,8 @@
   let run = $state.raw<RouteRun | null>(null);
   let deckOpen = $state(false);
 
-  function start(id: Pathway['id']) {
-    run = startRoute(id);
+  function start(id: Pathway['id'], convergence: number) {
+    run = startRoute(id, convergence);
   }
 
   function restart() {

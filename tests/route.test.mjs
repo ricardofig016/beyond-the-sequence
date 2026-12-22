@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { conceptMap, enterRoom, nodeStatus, pathways, resolveRoom, startRoute } from '../src/engine/route.ts';
+import { pathways, plannedPathways } from '../src/engine/pathways.ts';
+import { conceptMap, enterRoom, nodeStatus, resolveRoom, startRoute } from '../src/engine/route.ts';
 
 test('only the Step 1 pathways can start a route', () => {
   assert.deepEqual(pathways.map(({ id }) => id), ['twilight-giant', 'visionary', 'hermit']);
@@ -10,14 +11,15 @@ test('only the Step 1 pathways can start a route', () => {
     assert.equal(run.current, conceptMap);
     assert.deepEqual(run.cleared, ['start']);
     assert.equal(run.sequence, 9);
+    assert.equal(run.convergence, 0);
     assert.deepEqual([run.health, run.stability, run.money], [100, 100, 100]);
     assert.deepEqual(run.deck.map(({ id }) => id), [
       'punch-1', 'punch-2', 'revolver-1', 'caution-1', 'caution-2', 'insight-1', 'insight-2',
     ]);
   }
   assert.throws(() => startRoute('unknown'), RangeError);
-  assert.throws(() => startRoute('fool'), RangeError);
-  assert.throws(() => startRoute('moon'), RangeError);
+  assert.throws(() => startRoute('hermit', 11), RangeError);
+  for (const { id } of plannedPathways) assert.throws(() => startRoute(id), RangeError);
 });
 
 test('only connected rooms open, and clearing unlocks the next room', () => {
@@ -47,7 +49,7 @@ test('only connected rooms open, and clearing unlocks the next room', () => {
 });
 
 test('Rest heals once and clearing the final room carries resources into Sequence 8', () => {
-  const start = startRoute('visionary');
+  const start = startRoute('visionary', 7);
   const afterCost = resolveRoom(enterRoom(start, 'left'), 'left', 'clear');
   const haven = enterRoom(afterCost, 'haven');
   assert.equal(resolveRoom(haven, 'haven', 'clear'), haven);
@@ -61,7 +63,7 @@ test('Rest heals once and clearing the final room carries resources into Sequenc
   assert.equal(final.sequence, 9);
   const advanced = resolveRoom(final, 'final', 'clear');
   assert.deepEqual(advanced, {
-    phase: 'advanced', sequence: 8, pathway: start.pathway, health: 90, stability: 100, money: 100, deck: start.deck,
+    phase: 'advanced', sequence: 8, pathway: start.pathway, convergence: 7, health: 90, stability: 100, money: 100, deck: start.deck,
   });
   assert.equal(enterRoom(advanced, 'final'), advanced);
   assert.equal(resolveRoom(advanced, 'final', 'clear'), advanced);

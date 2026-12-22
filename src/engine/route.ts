@@ -1,13 +1,8 @@
+import { finalSequence } from './convergence.ts';
 import { createDeck, STARTING_DECK } from './deck.ts';
 import type { Deck } from './deck.ts';
-
-export const pathways = [
-  { id: 'twilight-giant', name: 'Twilight Giant', archetype: 'Combat', sequences: { 9: 'Warrior', 8: 'Pugilist' } },
-  { id: 'visionary', name: 'Visionary', archetype: 'Control', sequences: { 9: 'Spectator', 8: 'Telepathist' } },
-  { id: 'hermit', name: 'Hermit', archetype: 'Mysticism', sequences: { 9: 'Mystery Pryer', 8: 'Melee Scholar' } },
-] as const;
-
-export type Pathway = (typeof pathways)[number];
+import { pathways } from './pathways.ts';
+import type { Pathway } from './pathways.ts';
 
 type Room = { readonly kind: 'safe-haven' } | { readonly kind: 'placeholder'; readonly healthCost?: number };
 
@@ -51,6 +46,7 @@ export const conceptMap: MapNode = {
 
 interface RunResources {
   readonly pathway: Pathway;
+  readonly convergence: number;
   readonly health: number;
   readonly stability: number;
   readonly money: number;
@@ -69,14 +65,17 @@ export type RouteRun = RunResources & (
 );
 
 export const MAX_HEALTH = 100;
+export const MAX_SPIRITUALITY = 3;
 export const REST_HEALING = 10;
+export const startingResources = { health: MAX_HEALTH, stability: 100, money: 100 } as const;
 
-export function startRoute(pathwayId: Pathway['id']): RouteRun {
+export function startRoute(pathwayId: Pathway['id'], convergence = 0): RouteRun {
   const pathway = pathways.find(({ id }) => id === pathwayId);
   if (!pathway) throw new RangeError(`Unknown pathway: ${pathwayId}`);
+  finalSequence(convergence);
 
   return {
-    pathway, health: MAX_HEALTH, stability: 100, money: 100,
+    pathway, convergence, ...startingResources,
     deck: createDeck(STARTING_DECK),
     phase: 'map', sequence: 9, current: conceptMap, cleared: [conceptMap.id],
   };
@@ -92,14 +91,14 @@ export function enterRoom(run: RouteRun, nodeId: string): RouteRun {
 
 export function resolveRoom(run: RouteRun, nodeId: string, action: 'rest' | 'clear'): RouteRun {
   if (run.phase !== 'room' || run.active.id !== nodeId) return run;
-  const { active, pathway, stability, money, deck, cleared } = run;
+  const { active, pathway, convergence, stability, money, deck, cleared } = run;
   const { room } = active;
   if (action !== (room.kind === 'safe-haven' ? 'rest' : 'clear')) return run;
 
   const health = room.kind === 'safe-haven'
     ? Math.min(MAX_HEALTH, run.health + REST_HEALING)
     : run.health - (room.healthCost ?? 0);
-  const resources = { pathway, health, stability, money, deck };
+  const resources = { pathway, convergence, health, stability, money, deck };
 
   if (active.children.length === 0) return { ...resources, phase: 'advanced', sequence: 8 };
   return { ...resources, phase: 'map', sequence: 9, current: active, cleared: [...cleared, active.id] };

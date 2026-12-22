@@ -27,7 +27,7 @@
 <header class="bar">
   <div class="identity">
     <span class="pathway">{run.pathway.name} Pathway</span>
-    <span class="sequence">Sequence {run.sequence} · {run.pathway.sequences[run.sequence]}</span>
+    <span class="sequence">Sequence {run.sequence} · {run.pathway.sequences[run.sequence]} · Convergence {run.convergence}</span>
   </div>
 
   <dl class="resources" aria-live="polite">
