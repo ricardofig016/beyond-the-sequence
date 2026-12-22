@@ -14,11 +14,6 @@
 
 - Avoid stray `<p>` elements that add nothing to the page.
 
-## Images
-
-- Never create or search online for SVGs, generated graphics or other images unless the user explicitly asks you to.
-- When an image is needed, explain to the user what it should show and how the game will use it. Then ask the user to get it.
-
 ## UI Direction
 
 The game should have an immersive, illustration-heavy Victorian occult aesthetic inspired by Lord of the Mysteries. Slay the Spire informs composition, tactile card interactions, motion, and effects.
@@ -27,6 +22,18 @@ The game should have an immersive, illustration-heavy Victorian occult aesthetic
 - Prefer optimized artwork and baked textures for intricate static details. Use nine-slice scaling for resizable frames with ornate corners.
 - Use GSAP timelines to coordinate effects, stagger deals and reveals, and use FLIP when cards rearrange in hand. Prefer transforms and opacity.
 - Give motion weight through easing, anticipation, subtle overshoot and follow-through. Reserve particle bursts, trails, impact flashes and subtle screen shake for significant events. Keep gameplay readable.
+
+### Images
+
+- Never create or search online for SVGs, generated graphics or other images unless the user explicitly asks you to.
+- When an image is needed, explain to the user what it should show and how the game will use it. Then ask the user to get it.
+- Prefer WebP for raster assets and SVG for vector graphics.
+- Use magick to automatically resize and compress supplied assets before integrating them. Size images according to their maximum rendered dimensions, including animated scaling, targeting a device pixel ratio of 2.
+- Preserve aspect ratios and intentional focal points.
+- Use seamless tiling for repeating textures.
+- Preload critical assets, pre-decode images required for imminent animations and lazy-load non-critical content.
+- Organize assets by purpose, reuse existing assets, and keep original source files separate from optimized production assets.
+- Verify visual fidelity, transparency, compression, loading behavior and rendering performance without requiring user intervention.
 
 ### Interaction details
 
