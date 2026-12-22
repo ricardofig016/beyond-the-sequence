@@ -52,7 +52,8 @@ body {
   background: center / cover;
 }
 
-.painting.back { background-image: url('./art/backdrop/back.webp'); }
+.painting.sky { background-image: url('./art/backdrop/sky.webp'); }
+.painting.distant { background-image: url('./art/backdrop/distant.webp'); }
 .painting.middle { background-image: url('./art/backdrop/middle.webp'); }
 .painting.front { background-image: url('./art/backdrop/front.webp'); }
 

@@ -24,7 +24,8 @@
 </script>
 
 <div class="skyline" aria-hidden="true">
-  <div class="painting back" {@attach parallax(4, 2)}></div>
+  <div class="painting sky" {@attach parallax(2, 1)}></div>
+  <div class="painting distant" {@attach parallax(5, 2.5)}></div>
   <div class="painting middle" {@attach parallax(8, 4)}></div>
   <div class="painting front" {@attach parallax(14, 7)}></div>
 </div>
