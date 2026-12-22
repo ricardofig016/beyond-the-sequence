@@ -78,13 +78,13 @@ const potions = await list('list=allimages&aiprefix=Potion_-_&ailimit=500&aiprop
 
 for (const id of Object.keys(pathwayColors)) {
   const name = id.replaceAll('-', ' ');
-  await save(symbols.get(`${name} symbol2.png`), 'scale-to-width-down/320', `symbols/${id}/color.webp`);
-  await save(symbols.get(`${name} symbol3.png`), 'scale-to-width-down/320', `symbols/${id}/line.webp`);
+  await save(symbols.get(`${name} symbol2.png`), 'scale-to-width-down/320', `pathways/${id}/symbols/color.webp`);
+  await save(symbols.get(`${name} symbol3.png`), 'scale-to-width-down/320', `pathways/${id}/symbols/line.webp`);
   for (let sequence = 0; sequence <= 9; sequence++) {
     const potion = [...potions].find(([file]) => file.startsWith(`potion - ${name} sequence ${sequence} -`));
-    await save(potion?.[1], 'scale-to-width-down/428', `potions/${id}/${sequence}.webp`);
+    await save(potion?.[1], 'scale-to-width-down/428', `pathways/${id}/potions/${sequence}.webp`);
   }
 }
 for (const [id, { name }] of Object.entries(pathwayCharacters)) {
-  await save(crops.get(`${name} official crop.png`.toLowerCase()), 'scale-to-height-down/1600', `characters/${id}.webp`, gradeCharacter);
+  await save(crops.get(`${name} official crop.png`.toLowerCase()), 'scale-to-height-down/1600', `pathways/${id}/character.webp`, gradeCharacter);
 }
