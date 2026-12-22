@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CardArt from './CardArt.svelte';
   import { getCardDefinition } from '../content/cards.ts';
   import type { CardId, ChallengeType } from '../content/cards.ts';
 
@@ -21,14 +22,8 @@
 <article class="card {definition.category}">
   <div class="cost" aria-label="Cost {definition.cost}">{definition.cost}</div>
   <h4 class="name">{definition.name}</h4>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 100 60">
-      <circle cx="50" cy="30" r="20" />
-      <circle cx="50" cy="30" r="12" />
-      <path d="M50 4 V56 M24 30 H76" />
-    </svg>
-  </div>
-  <p class="category">{definition.category === 'pathway' ? 'Pathway' : 'Generic'}</p>
+  <div class="art {cardId}" aria-hidden="true"><CardArt id={cardId} /></div>
+  <span class="category">{definition.category === 'pathway' ? 'Pathway' : 'Generic'}</span>
   <dl class="effects">
     {#each effects as effect (effect.type)}
       <div class="effect {effect.type}">
@@ -100,14 +95,10 @@
     place-items: center;
   }
 
-  .art svg {
-    width: 70%;
-    height: 100%;
-    fill: none;
-    stroke: color-mix(in srgb, var(--frame) 80%, white);
-    stroke-width: 1.2;
-    opacity: 0.55;
-  }
+  .punch { --frame: #e64931; }
+  .revolver { --frame: #edac53; }
+  .caution { --frame: #4aa391; }
+  .insight { --frame: #9272dd; }
 
   .category {
     margin: 0.3rem 0 0.25rem;
@@ -125,7 +116,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    font-size: 0.78rem;
+    font-size: 0.88rem;
     line-height: 1.25;
   }
 
@@ -149,7 +140,7 @@
 
   dt {
     font-family: var(--font-display);
-    font-size: 0.55rem;
+    font-size: 0.64rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--tint);

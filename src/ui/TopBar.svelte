@@ -12,9 +12,10 @@
 
   $effect(() => {
     const target = { health: run.health, stability: run.stability, money: run.money };
-    if (target.health !== shown.health) {
-      const color = target.health > shown.health ? '#7fd68a' : '#ff5a5a';
-      gsap.fromTo(healthEl, { color, scale: 1.35 }, { color: 'inherit', scale: 1, duration: 0.5, ease: 'power2.out' });
+    const previous = untrack(() => shown.health);
+    if (target.health !== previous) {
+      const color = target.health > previous ? '#7fd68a' : '#ff5a5a';
+      gsap.fromTo(healthEl, { color, scale: 1.35 }, { color: 'inherit', overwrite: 'auto', scale: 1, duration: 0.5, ease: 'power2.out' });
     }
     const tween = gsap.to(shown, {
       ...target, duration: 0.5, ease: 'power2.out', snap: { health: 1, stability: 1, money: 1 },
@@ -81,7 +82,7 @@
   .pathway {
     font-family: var(--font-display);
     font-size: 1.05rem;
-    color: var(--accent);
+    color: color-mix(in srgb, var(--accent) 78%, white);
     letter-spacing: 0.06em;
   }
 

@@ -8,7 +8,7 @@
   import RoomView from './ui/RoomView.svelte';
   import TopBar from './ui/TopBar.svelte';
   import { pathwayColors } from './ui/theme.ts';
-  import './ui/motion.ts';
+  import { parallax } from './ui/motion.ts';
 
   let run = $state.raw<RouteRun | null>(null);
   let deckOpen = $state(false);
@@ -22,6 +22,8 @@
     run = null;
   }
 </script>
+
+<div class="skyline" aria-hidden="true"><div class="lamps" {@attach parallax}></div></div>
 
 {#if run}
   <div class="run" style:--accent={pathwayColors[run.pathway.id]}>

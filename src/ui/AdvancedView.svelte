@@ -8,8 +8,8 @@
   function intro(element: HTMLElement) {
     const timeline = gsap.timeline()
       .from(element.querySelector('.old'), { opacity: 0, duration: 0.3 })
-      .to(element.querySelector('.old'), { opacity: 0, scale: 0.6, filter: 'blur(6px)', duration: 0.3, ease: 'power2.in' }, '+=0.25')
-      .from(element.querySelector('.new'), { opacity: 0, scale: 1.8, filter: 'blur(10px)', duration: 0.5, ease: 'power3.out' }, '-=0.1')
+      .to(element.querySelector('.old'), { opacity: 0, scale: 0.6, duration: 0.3, ease: 'power2.in' }, '+=0.25')
+      .from(element.querySelector('.new'), { opacity: 0, scale: 1.8, duration: 0.5, ease: 'power3.out' }, '-=0.1')
       .from(element.querySelectorAll('.reveal'), { opacity: 0, y: 20, duration: 0.3, stagger: 0.07 }, '-=0.2');
     return () => timeline.kill();
   }
@@ -21,7 +21,6 @@
     <span class="new">VIII</span>
   </div>
   <h2 class="reveal">Sequence 8: {run.pathway.sequences[8]}</h2>
-  <p class="reveal flavour">The potion settles. You have advanced.</p>
   <p class="reveal note">The prototype ends here.</p>
   <button class="reveal btn" onclick={onRestart}>Begin a new run</button>
 </section>
@@ -55,12 +54,6 @@
     font-size: 2rem;
     letter-spacing: 0.1em;
     color: var(--gold-bright);
-  }
-
-  .flavour {
-    font-style: italic;
-    font-size: 1.2rem;
-    color: var(--ink);
   }
 
   .note {

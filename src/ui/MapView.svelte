@@ -4,6 +4,7 @@
   import type { MapNode, RouteRun } from '../engine/route.ts';
   import { layoutMap } from './mapLayout.ts';
   import type { PlacedNode } from './mapLayout.ts';
+  import { symbol } from './theme.ts';
   import { reduceMotion } from './motion.ts';
   import RoomIcon from './RoomIcon.svelte';
 
@@ -35,7 +36,7 @@
     travelling = true;
     const { x, y } = point(target);
     gsap.timeline({ onComplete: () => onEnter(target.node.id) })
-      .to(marker, { left: x, top: y, duration: 0.35, ease: 'power2.inOut' }, 0)
+      .to(marker, { x: x - point(current).x, y: y - point(current).y, duration: 0.35, ease: 'power2.inOut' }, 0)
       .to(root.querySelector(`[data-id="${target.node.id}"]`), {
         scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out',
       }, 0.28)
@@ -70,7 +71,8 @@
 
 <section class="map-screen">
   <p class="legend">Choose your next room</p>
-  <div class="parchment">
+  <div class="parchment engraved">
+    <img class="seal" src={symbol(run.pathway.id, 'line')} alt="" />
     <div class="map" bind:this={root} {@attach intro} style:width="{WIDTH}px" style:height="{height}px">
       <svg class="edges" viewBox="0 0 {WIDTH} {height}" aria-hidden="true">
         {#each layout.edges as { from, to } (`${from.node.id}>${to.node.id}`)}
@@ -121,6 +123,17 @@
     text-transform: uppercase;
     font-size: 0.85rem;
     color: var(--muted);
+  }
+
+  .seal {
+    position: absolute;
+    width: 84%;
+    left: 8%;
+    top: 50%;
+    translate: 0 -50%;
+    filter: invert(1) sepia(1);
+    opacity: 0.085;
+    pointer-events: none;
   }
 
   .parchment {
@@ -185,7 +198,7 @@
     border-radius: 50%;
     border: 2px solid #4a3f33;
     background: radial-gradient(circle at 40% 35%, #2e2529, #120e10);
-    color: #6c5e4e;
+    color: #aa9274;
     box-shadow: 0 4px 12px rgb(0 0 0 / 0.6);
     transition: transform 0.2s, box-shadow 0.2s, color 0.2s;
   }
@@ -212,7 +225,7 @@
   }
 
   .node.unavailable {
-    opacity: 0.55;
+    opacity: 0.82;
   }
 
   .ring {

@@ -7,23 +7,29 @@
 
   let dialog: HTMLDialogElement;
   let closing = false;
+  let entrance: gsap.core.Timeline;
+  let exit: gsap.core.Timeline | undefined;
 
   function open(element: HTMLDialogElement) {
     element.showModal();
-    const timeline = gsap.timeline()
+    entrance = gsap.timeline()
       .from(element, { opacity: 0, duration: 0.15 })
-      .from(element.querySelectorAll('.slot'), {
+      .from(element.querySelectorAll('.deal'), {
         opacity: 0, y: 60, rotation: () => gsap.utils.random(-8, 8), scale: 0.85,
-        duration: 0.3, ease: 'back.out(1.4)', stagger: 0.02, clearProps: 'all',
+        duration: 0.3, ease: 'back.out(1.4)', stagger: { amount: 0.12 }, clearProps: 'all',
       }, 0.03);
-    return () => timeline.kill();
+    return () => {
+      entrance.kill();
+      exit?.kill();
+    };
   }
 
   function close() {
     if (closing) return;
     closing = true;
-    gsap.timeline({ onComplete: onClose })
-      .to(dialog.querySelectorAll('.slot'), { opacity: 0, y: 30, duration: 0.12, stagger: 0.01 })
+    entrance.kill();
+    exit = gsap.timeline({ onComplete: () => { dialog.close(); onClose(); } })
+      .to(dialog.querySelectorAll('.deal'), { opacity: 0, y: 30, duration: 0.12, stagger: { amount: 0.06 } })
       .to(dialog, { opacity: 0, duration: 0.12 }, '-=0.08');
   }
 
@@ -45,7 +51,7 @@
     </header>
     <ul class="grid">
       {#each deck as card (card.id)}
-        <li class="slot"><Card cardId={card.cardId} /></li>
+        <li class="slot"><div class="lift"><div class="deal"><Card cardId={card.cardId} /></div></div></li>
       {/each}
     </ul>
     <button class="btn return" onclick={close}>Return</button>
@@ -112,14 +118,7 @@
     gap: 2.2rem 1.6rem;
   }
 
-  .slot {
-    transition: transform 0.2s ease;
-  }
-
-  .slot:hover {
-    transform: translateY(-8px) scale(1.06);
-    z-index: 1;
-  }
+  .slot:hover { z-index: 1; }
 
   .return {
     position: fixed;

@@ -23,3 +23,7 @@ export const pathwayColors = {
   'black-emperor': '#6B89E8',
   justiciar: '#A97338',
 } as const;
+
+export function symbol(id: keyof typeof pathwayColors, style: 'color' | 'line') {
+  return new URL(`../art/symbols/${id}/${style}.webp`, import.meta.url).href;
+}

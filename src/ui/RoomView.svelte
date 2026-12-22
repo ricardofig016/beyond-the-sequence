@@ -26,7 +26,7 @@
     gsap.timeline({ onComplete: () => onResolve(nodeId, action) })
       .to(root.querySelector('.emblem'), {
         scale: 1.25, duration: 0.15, ease: 'power2.out',
-        filter: action === 'rest' ? 'drop-shadow(0 0 30px #7fd68a)' : 'drop-shadow(0 0 30px #f0cf86)',
+        color: action === 'rest' ? '#7fd68a' : '#f0cf86',
       })
       .to(root, { opacity: 0, y: -20, duration: 0.2, ease: 'power2.in' }, 0.12);
   }
