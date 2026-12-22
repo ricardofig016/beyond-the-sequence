@@ -8,7 +8,7 @@
 ## Card files
 
 - Each card has one YAML file with a unique filename under `src/content/cards/`. The filename without `.yaml` is the card ID.
-- Use `category: generic` for cards in `generic/` and `category: pathway` for cards in a pathway's Sequence folder, such as `pathway/adaptation/fool/9-seer/`. Archetype folders mirror the [pathway design docs](../pathways/overview.md). Pathway and Sequence names follow the [English wiki](https://lordofthemysteries.fandom.com/wiki/Pathways#Chart_of_Standard_Sequences).
+- Use `category: generic` for cards in `generic/` and `category: pathway` for cards in a pathway's Sequence folder, such as `pathways/visionary/9-spectator/`. Pathway and Sequence names follow the [English wiki](https://lordofthemysteries.fandom.com/wiki/Pathways#Chart_of_Standard_Sequences).
 - Keep a shared pathway card in one of its origin folders. List all its origins using the corresponding `pathway` folder names.
 
 ## Card effects

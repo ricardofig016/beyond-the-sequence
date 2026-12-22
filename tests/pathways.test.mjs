@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { isPlayable, pathways, plannedPathways } from '../src/engine/pathways.ts';
-import { pathwayCharacters, pathwayColors } from '../src/ui/theme.ts';
+import { character, pathwayCharacters, pathwayColors, potion, symbol } from '../src/ui/theme.ts';
 
 const roster = [...pathways, ...plannedPathways];
 
@@ -17,12 +17,20 @@ test('the roster has all 22 pathways once, filed under their documented archetyp
 test('every pathway can be previewed, but only the implemented ones are playable', () => {
   for (const { id, sequences } of roster) {
     assert.deepEqual(Object.keys(sequences), ['1', '2', '3', '4', '5', '6', '7', '8', '9'], id);
-    for (const sequence of Object.keys(sequences)) {
-      assert.ok(existsSync(new URL(`../src/art/potions/${id}/${sequence}.webp`, import.meta.url)), `${id}/${sequence}`);
+  }
+  assert.deepEqual(roster.filter(isPlayable), [...pathways]);
+});
+
+test('pathway art lookups resolve all symbols, potions, and defined portraits', () => {
+  for (const { id } of roster) {
+    for (const style of ['color', 'line']) {
+      assert.ok(existsSync(new URL(symbol(id, style))), `${id} ${style} symbol`);
+    }
+    for (let sequence = 0; sequence <= 9; sequence++) {
+      assert.ok(existsSync(new URL(potion(id, sequence))), `${id} sequence ${sequence} potion`);
     }
   }
   for (const id of Object.keys(pathwayCharacters)) {
-    assert.ok(existsSync(new URL(`../src/art/characters/${id}.webp`, import.meta.url)), id);
+    assert.ok(existsSync(new URL(character(id))), `${id} portrait`);
   }
-  assert.deepEqual(roster.filter(isPlayable), [...pathways]);
 });
