@@ -1,5 +1,5 @@
 <script lang="ts">
-  import current from '../art/identity/seal.svg';
+  import current from '../art/identity/moon.svg';
   import ascent from './favicons/ascent.svg';
   import cardEclipse from './favicons/card-eclipse.svg';
   import cardEight from './favicons/card-eight.svg';
@@ -41,7 +41,6 @@
   import moonCrescent from './favicons/moon-crescent.svg';
   import moonEvernight from './favicons/moon-evernight.svg';
   import moonFog from './favicons/moon-fog.svg';
-  import moonFull from './favicons/moon-full.svg';
   import moonStars from './favicons/moon-stars.svg';
   import moonWindow from './favicons/moon-window.svg';
   import mothLock from './favicons/moth-lock.svg';
@@ -74,6 +73,7 @@
   import ringNeedle from './favicons/ring-needle.svg';
   import ringTall from './favicons/ring-tall.svg';
   import ringWide from './favicons/ring-wide.svg';
+  import seal from './favicons/seal.svg';
   import sealBoldDiamond from './favicons/seal-bold-diamond.svg';
   import sealEyeRing from './favicons/seal-eye-ring.svg';
   import sealFramelessEye from './favicons/seal-frameless-eye.svg';
@@ -112,7 +112,7 @@
     ] },
     { title: 'Crimson moon', options: [
       { name: 'Evernight emblem', note: 'Half-lit moon in curved blades, with four stars', image: moonEvernight },
-      { name: 'Full moon', note: 'Glowing moon with dark seas and bright craters', image: moonFull },
+      { name: 'Full moon', note: 'Current favicon', image: current },
       { name: 'Cathedral', note: 'Gothic spires cut out of the moon', image: moonCathedral },
       { name: 'Lit cathedral', note: 'The same spires, with one glowing window', image: moonWindow },
       { name: 'Cloaked figure', note: 'Figure in a windblown coat, with the moon behind', image: moonCloak },
@@ -129,7 +129,7 @@
       { name: 'Black on gold', note: 'Black chalice on a solid gold coin', image: chaliceCoin },
     ] },
     { title: 'Ring and diamond', options: [
-      { name: 'Original seal', note: 'Current favicon', image: current },
+      { name: 'Original seal', note: 'The first favicon', image: seal },
       { name: 'Classic', note: 'Medium ring and a slim bright diamond', image: ringClassic },
       { name: 'Tall', note: 'Diamond stretches from edge to edge of the ring', image: ringTall },
       { name: 'Needle', note: 'The narrowest diamond, in a fine ring', image: ringNeedle },
@@ -195,7 +195,7 @@
       { name: 'Tilted bottle', note: 'Leaning bottle with a level liquid line', image: potionTilted },
     ] },
     { title: 'Other ideas', options: [
-      { name: 'Open eye', note: 'The eye from the current seal, without the ring and diamond', image: eye },
+      { name: 'Open eye', note: 'The eye from the original seal, without the ring and diamond', image: eye },
       { name: 'First crimson moon', note: 'Red crescent holding a brass star', image: crimsonMoon },
       { name: 'Top hat', note: 'Victorian hat with a crimson band', image: topHat },
       { name: 'Monocle', note: 'Brass rim, blue glass and a short chain', image: monocle },
