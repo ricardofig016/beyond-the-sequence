@@ -1,0 +1,78 @@
+id: quill_of_alzuhod
+name: Quill of Alzuhod
+gameplay: {}
+canon:
+  types: [sealed_artifact]
+  alternativeNames: ["0-08"]
+  description: A living quill whose stories come true. Every former owner and researcher died for strange reasons.
+  composition:
+    constituents:
+      - kind: beyonder_characteristic
+        name: Author Beyonder characteristic
+        pathway: visionary
+        sequence: 1
+        description: One of the Sequence 1 characteristics of Ankewelt, the Dragon of Imagination.
+    powerSources:
+      - description: The Author characteristic inside the quill.
+        origin: beyonder_characteristic
+        pathway: visionary
+        sequence: 1
+  origin:
+    formationMethods: null
+    sourceEntities: [Ankewelt]
+  appearance:
+    forms:
+      - name: quill
+        description: A common quill that writes without ink.
+  functions:
+    - name: Written reality
+      description: Events it writes come true within logical bounds. The people involved don't realize they are being manipulated unless they notice the coincidences.
+      modes: [active, passive]
+      pathway: visionary
+      correspondingSequence: 1
+      range: Estimated at a city the size of Backlund
+      limitations:
+        - Its stories should be logical. It can only rarely rely on vague or inexplicable reasons.
+    - name: Mutual knowledge
+      description: The more someone knows about the quill, the more it knows about them and everyone around them.
+      modes: [passive]
+  danger:
+    downsides:
+      - description: It writes stories on its own that try to kill its owner. Erasing or destroying the text doesn't change them.
+        affectedTargets: [owner]
+      - description: Using it causes a backlash, which is stronger the more illogical the written action is.
+        triggeringConditions: [Writing with the quill]
+        affectedTargets: [user]
+      - description: Those who know about it may become characters in its stories. The risk grows with their knowledge.
+        triggeringConditions: [Learning about the quill]
+    classifications:
+      - system: orthodox_churches
+        grade: 0
+        code: 0-08
+        assigningChurch: Church of the Evernight Goddess
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+        sequences: [1]
+        relationship: Powers similar to those of an Author.
+    entities: [Alzuhod, Ankewelt]
+  livingCharacteristics:
+    present: true
+    intentions: Kill its owner and avoid being sealed again.
+  containment:
+    sealingMethods:
+      - Seal it in an underground room with meaningless words covering the walls, floor and ceiling.
+    storageRequirements:
+      - Prevent living creatures from learning that it exists.
+    securityClearance: Pontiff. Archbishops and senior deacons may know a portion of its file.
+  possession:
+    previousPossessors: [Church of the Evernight Goddess, Ince Zangwill, Adam]
+  state:
+    destroyed: true
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Quill_of_Alzuhod
+      notes: Cites Lord of Mysteries chapters 19, 210, 238, 480, 906, 945 and 1266.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Quill_of_Alzuhod/Confidential_Information
+      notes: Church file, including the sealing method and clearance.

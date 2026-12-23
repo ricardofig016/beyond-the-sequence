@@ -1,0 +1,40 @@
+id: aziks_copper_whistle
+name: Azik's Copper Whistle
+gameplay: {}
+canon:
+  types: [mystical_item]
+  description: A whistle Azik Eggers gave Klein so they could contact each other in secret.
+  composition:
+    constituents:
+      - kind: material
+        name: copper
+  origin:
+    formationMethods: null
+  appearance:
+    forms:
+      - name: whistle
+        description: An old copper whistle carved with many mysterious patterns. It is mildly cold to the touch.
+        materials: [copper]
+  functions:
+    - name: Summon messenger
+      description: Summons one of Azik's messengers when blown. The whistle itself makes no sound.
+      modes: [active]
+  danger:
+    downsides:
+      - description: It can awaken corpses as zombies.
+        affectedTargets: [corpses]
+      - description: It attracts undead without intelligence.
+        affectedTargets: [unintelligent undead]
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+    entities: [Azik Eggers]
+  usage:
+    activationMethods: [Blow the whistle.]
+  possession:
+    currentPossessors: [Klein Moretti]
+    previousPossessors: [Azik Eggers]
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Azik%27s_Copper_Whistle
+      notes: Cites Lord of Mysteries chapters 170, 173, 813, 900 and 901.

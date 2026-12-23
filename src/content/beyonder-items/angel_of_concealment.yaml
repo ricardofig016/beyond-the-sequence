@@ -1,0 +1,64 @@
+id: angel_of_concealment
+name: Angel of Concealment
+gameplay: {}
+canon:
+  types: [sealed_artifact]
+  alternativeNames: ["0-17", Mother of the Sky]
+  description: A living angel kept as a Sealed Artifact. She was once the Mother of the Sky, ruler of the Nation of the Evernight, and serves as the Evernight Goddess's descent vessel.
+  composition:
+    powerSources:
+      - description: The abilities of a Servant of Concealment and the lower sequences of the pathway.
+        pathway: darkness
+        sequence: 2
+  origin:
+    formationMethods: null
+    sourceEntities: [Mother of the Sky]
+  appearance:
+    forms:
+      - name: woman
+        description: A beautiful, expressionless young woman with black hair and deep black eyes, wearing a traditional robe and a black hood. She has no wings.
+  functions:
+    - name: Erasure
+      description: Makes anyone and anything that comes close disappear and sends them to Foggy Town. They remain alive but can't be located.
+      pathway: darkness
+      correspondingSequence: 2
+      target: Anyone and anything nearby
+      range: Expands and contracts without any pattern
+    - name: Descent vessel
+      description: Lets the Evernight Goddess descend into her body, leaving the seal without a ritual.
+      target: Evernight Goddess
+  danger:
+    downsides:
+      - description: She can't be controlled, and her range fluctuates randomly. More than 70 researchers have vanished.
+        affectedTargets: [anyone nearby]
+    classifications:
+      - system: orthodox_churches
+        grade: 0
+        code: 0-17
+        assigningChurch: Church of the Evernight Goddess
+  mysticalAssociations:
+    pathways:
+      - pathway: darkness
+        sequences: [2]
+        relationship: Has the abilities of a Servant of Concealment.
+    domains: [concealment]
+    entities: [Evernight Goddess, Mother of the Sky, Antigonus]
+  livingCharacteristics:
+    present: true
+    consciousness: Unable to think and without sentience while sealed. She was freed after the Apocalypse as an amnesic Mother of the Sky.
+  containment:
+    sealed: false
+    sealingMethods: [Combine Sealed Artifacts 1-29 and 1-80.]
+    securityClearance: Pope, Team A researchers and the Archbishop of the Backlund diocese
+    permittedUse: None, except as the Evernight Goddess's descent vessel.
+  possession:
+    previousPossessors: [Church of the Evernight Goddess]
+  state:
+    sealed: false
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Angel_of_Concealment
+      notes: Cites Lord of Mysteries chapters 474, 478, 479, 831 and 916, and Circle of Inevitability chapters 1128, 1130, 1134 and 1178.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Angel_of_Concealment/Confidential_Information
+      notes: Church file from Lord of Mysteries chapters 474 and 917.

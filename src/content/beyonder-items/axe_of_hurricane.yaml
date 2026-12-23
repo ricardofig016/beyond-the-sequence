@@ -1,0 +1,45 @@
+id: axe_of_hurricane
+name: Axe of Hurricane
+gameplay: {}
+canon:
+  types: [weapon, beyonder_weapon]
+  description: An axe Klein bought for Derrick Berg for 560 pounds at Eye of Wisdom's Beyonder gathering. Derrick later replaced it with the Thunder God's Roar.
+  composition:
+    constituents:
+      - kind: material
+        name: spiritual materials
+        containsSpirituality: true
+        description: Spirit Vision shows that its creator used a large number of them.
+  origin:
+    formationMethods: [craftsmanship]
+  appearance:
+    forms:
+      - name: axe
+        description: A thick, sturdy, iron-black axe with a sharp edge.
+        symbols: [lightning patterns, hurricane patterns]
+        magicalLabels: [embedded magic runes]
+  functions:
+    - name: Agility
+      description: Raises the user's agility and running speed.
+      target: User
+    - name: Numbing strike
+      description: Has a 15% chance to numb the enemy.
+      target: Enemy
+    - name: Lightning strike
+      description: Has a 5% chance to produce a bolt of lightning, raised to 50% in a thunderstorm.
+      pathway: tyrant
+      target: Enemy
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: tyrant
+  usage:
+    lifespan: About a year when Klein bought it. Heavy use shortens it.
+    powerDissipates: true
+  possession:
+    currentPossessors: [Derrick Berg]
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Axe_of_Hurricane
+      notes: Cites Lord of Mysteries chapters 274, 290 and 768.

@@ -1,0 +1,72 @@
+id: sefirah_castle
+name: Sefirah Castle
+gameplay: {}
+canon:
+  types: [sefirah]
+  alternativeNames: [The Door of Light, The Mysterious Space Above the Gray Fog]
+  description: One of the nine Sefirot on Earth, left behind by the Original Creator. Klein holds the Tarot Club's meetings there as Mr. Fool.
+  composition:
+    constituents:
+      - kind: sefirah
+        name: Sefirah Castle
+        sefirah: sefirah_castle
+    powerSources:
+      - description: The authority of the Sefirah itself.
+        origin: sefirah
+  origin:
+    formationMethods: null
+    sourceEntities: [Original Creator]
+  appearance:
+    forms:
+      - name: door of light
+        description: The true Sefirah Castle. A door with a bluish-black luster made of countless spheres of light, each holding squirming translucent maggots. Transparent cocoons with sleeping souls hang from its top.
+      - name: palace above the gray fog
+        description: A majestic palace with a vast dome on towering stone pillars, holding a long bronze table and high-backed chairs marked with crimson constellations.
+        manifestationCondition: Created by Klein's wish within the Sefirah's Divine Kingdom
+      - name: mark
+        description: A strange door of light on Klein's glabella.
+        manifestationCondition: Once its core is stable
+  functions:
+    - name: Shielded divination
+      description: Removes interference from divination and strengthens the owner's own.
+      target: Owner
+    - name: Protection
+      description: Shields the owner from high-level Beyonders and gods. Even a True God can't break its barrier.
+      target: Owner inside the castle
+    - name: Gathering
+      description: Draws people connected to its crimson stars above the gray fog.
+      modes: [active]
+      target: People connected to the crimson stars
+    - name: Prayers and sacrifices
+      description: Receives and stores prayers to the owner, and lets offerings and gifts pass through rituals.
+    - name: Resurrection
+      description: Appears to be the reason Klein could resurrect.
+      target: Klein Moretti
+    - name: Borrowed authority
+      description: Lets the owner borrow the powers of the Fool, Error and Door Pathways. Its reach grows as the owner advances.
+      target: Owner
+    - name: Aura
+      description: Slowly taints items kept inside, and can turn ordinary objects into Sealed Artifacts.
+      modes: [passive]
+      target: Items stored inside
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+      - pathway: error
+      - pathway: door
+    sefirot: [sefirah_castle]
+    entities: [Original Creator, Celestial Worthy of Heaven and Earth for Blessings, Klein Moretti]
+  usage:
+    activationMethods:
+      - Perform the Luck Enhancement Ritual.
+      - Enter by thought alone after reaching Sequence 2.
+  possession:
+    currentPossessors: [Klein Moretti]
+    previousPossessors: [Celestial Worthy of Heaven and Earth for Blessings]
+    location: Above the Spirit World
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Sefirah_Castle
+      notes: Cites Lord of Mysteries chapters 6, 61, 1127, 1136, 1268, 1269, 1352, 1356, 1379 and 1385, among others.

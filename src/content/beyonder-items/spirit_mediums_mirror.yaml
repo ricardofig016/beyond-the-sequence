@@ -1,0 +1,50 @@
+id: spirit_mediums_mirror
+name: Spirit Medium's Mirror
+gameplay: {}
+canon:
+  types: [sealed_artifact]
+  alternativeNames: ["3-0217"]
+  description: A mirror that brings danger to anyone who looks into it. It was ordinary until its owner, a Spirit Medium, committed suicide while looking into it.
+  composition: {}
+  origin:
+    formationMethods: null
+  appearance:
+    forms:
+      - name: mirror
+        description: The back is plated in mercury and the front has three minor cracks.
+        materials: [mercury]
+  functions:
+    - name: Dangerous reflection
+      description: Reflects something dangerous that the viewer then encounters. The image and its danger usually change, even for the same viewer.
+      target: Whoever looks into the mirror first
+      limitations: [It affects the user as well.]
+  danger:
+    downsides:
+      - description: The danger deals with the first person who looked into the mirror before anyone else, including the user. Seeing oneself is the most dangerous outcome.
+        triggeringConditions: [Looking into the mirror]
+        affectedTargets: [anyone who looks into it]
+      - description: An image surfaces by itself every three hours.
+        triggeringConditions: [There is light, Nobody looks at the mirror]
+        mitigationMethods: [Store it in absolute darkness.]
+    classifications:
+      - system: orthodox_churches
+        grade: 3
+        code: 3-0217
+        assigningChurch: Church of the Evernight Goddess
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+  livingCharacteristics:
+    present: false
+  containment:
+    storageRequirements: [Store in absolute darkness.]
+    securityClearance: Official Nighthawk member or above
+  possession:
+    currentPossessors: [Church of the Evernight Goddess]
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Spirit_Medium%27s_Mirror
+      notes: Cites Lord of Mysteries chapters 196, 198 and 210.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Spirit_Medium%27s_Mirror/Confidential_Information
+      notes: Church file from Lord of Mysteries chapter 196.

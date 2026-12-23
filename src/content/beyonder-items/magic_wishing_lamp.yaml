@@ -1,0 +1,90 @@
+id: magic_wishing_lamp
+name: Magic Wishing Lamp
+gameplay: {}
+canon:
+  types: [sealed_artifact]
+  alternativeNames: ["0-05"]
+  description: A golden lamp whose Genie grants its owner's wishes in distorted ways. None of its former owners is said to have met a good ending.
+  composition:
+    constituents:
+      - kind: beyonder_characteristic
+        name: Miracle Invoker Beyonder characteristic
+        pathway: fool
+        sequence: 2
+      - kind: beyonder_characteristic
+        name: characteristic of mysterious origin
+    powerSources:
+      - description: The Miracle Invoker characteristic grants the wishes.
+        origin: beyonder_characteristic
+        pathway: fool
+        sequence: 2
+      - description: The Genie, a sealed part of the Son of Chaos, alters and magnifies them.
+        entity: Genie
+  origin:
+    formationMethods: [characteristic_fusion]
+    creators: [Celestial Worthy of Heaven and Earth for Blessings]
+    sourceEntities: [Son of Chaos]
+    creationEpoch: 1
+    creationProcess: The Celestial Worthy sealed part of the Son of Chaos inside the lamp.
+  appearance:
+    forms:
+      - name: lamp
+        description: An entirely gold lamp like a miniature kettle, covered in mysterious and complicated symbols. Part of a wick extends from its mouth.
+        symbols: [mysterious and complicated symbols]
+      - name: Genie
+        description: A blurred, distorted, pale golden figure formed from light like viscous water.
+        manifestationCondition: When the wick ignites
+  functions:
+    - name: Wishes
+      description: Grants the owner's wishes. The Genie claims to grant ten to every owner.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 2
+      conditions: [The wish must be simple and concise.]
+      limitations:
+        - The Genie claims it can hardly affect matters at the level of Sequence 0.
+        - A rejected wish still counts as a wish made.
+    - name: Under-the-table Transactions
+      description: Can use this ability from the Chaos Mist Pathway's domain.
+      pathway: chaos_mist
+  danger:
+    downsides:
+      - description: Wishes come true in a distorted, horrible way.
+        triggeringConditions: [Making a wish]
+        affectedTargets: [wisher]
+        mitigationMethods: [Careful wording and preparation can avert the harm of the first two wishes.]
+      - description: The third wish always has terrible consequences.
+        triggeringConditions: [Making a third wish]
+        affectedTargets: [wisher]
+        mitigationMethods: [Never make a third wish.]
+      - description: The Genie lures the owner into making wishes through dreams and hallucinations.
+        affectedTargets: [owner]
+    classifications:
+      - system: orthodox_churches
+        grade: 0
+        code: 0-05
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [2]
+        relationship: Contains a Miracle Invoker characteristic.
+      - pathway: black_emperor
+        relationship: The Genie's distortion resembles this pathway's.
+      - pathway: justiciar
+      - pathway: chaos_mist
+    entities: [Genie, Son of Chaos, Celestial Worthy of Heaven and Earth for Blessings]
+  usage:
+    activationMethods: [Make a wish.]
+    compatibleUsers: [Its owner or holder. Ownership passes to the holder only when the last owner dies.]
+  livingCharacteristics:
+    present: true
+    sentient: true
+    personality: The Genie is very smart and mischievous.
+    intentions: The Genie wants to be released from the seal.
+  possession:
+    currentPossessors: [Bernadette Gustav]
+    previousPossessors: [Trunsoest, Roselle Gustav]
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Magic_Wishing_Lamp
+      notes: Cites Lord of Mysteries chapters 1145, 1178, 1239, 1241, 1349 and 1372, and Circle of Inevitability chapters 355, 492, 883 and 1088. Also says the Chaos Sea damaged the lamp.

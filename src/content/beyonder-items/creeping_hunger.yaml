@@ -1,0 +1,86 @@
+id: creeping_hunger
+name: Creeping Hunger
+gameplay: {}
+canon:
+  types: [sealed_artifact]
+  description: A glove that captures souls and lets its wearer use their Beyonder abilities. This record describes it after it fused with Mr. A's characteristic and Azik sealed it for the second time.
+  composition:
+    constituents:
+      - kind: material
+        name: human skin
+      - kind: beyonder_characteristic
+        name: Mr. A's Beyonder characteristic
+        pathway: hanged_man
+    powerSources:
+      - description: The power of a Shepherd.
+        pathway: hanged_man
+        sequence: 5
+      - description: The souls it has grazed, each granting two or three abilities.
+  origin:
+    formationMethods: [characteristic_fusion]
+    sourceEntities: [Mr. A]
+    creationProcess: Its first creation is undocumented, but it existed by 1338. It later fused with Mr. A's soul and Beyonder characteristic in Foggy Town.
+  appearance:
+    forms:
+      - name: glove
+        description: A thin glove of human skin. Its color changes with the wearer's will or the ability in use.
+        materials: [human skin]
+      - name: camouflaged
+        description: Invisible, showing only the wearer's bare hand.
+        manifestationCondition: While not in use
+  functions:
+    - name: Grazing
+      description: Captures a soul and its Beyonder characteristic. A released soul leaves its characteristic behind.
+      modes: [active]
+      pathway: hanged_man
+      correspondingSequence: 5
+      limitations: [It holds at most seven souls., Only one of them can be Sequence 4.]
+    - name: Borrowed abilities
+      description: Lets the wearer use the abilities of the stored souls.
+      modes: [active]
+      target: Wearer
+    - name: Shadow Lurking
+      description: Lets the wearer hide in shadows.
+      modes: [active]
+      pathway: hanged_man
+      target: Wearer
+    - name: Flesh Bomb
+      description: Turns bodies into flesh bombs.
+      modes: [active]
+      pathway: hanged_man
+      target: Bodies
+    - name: Camouflage
+      description: Hides the glove from most Beyonder means of detection.
+      modes: [passive]
+  danger:
+    downsides:
+      - description: It must devour a human's soul and flesh for each twenty-four-hour period in which it is used.
+        triggeringConditions: [Using the glove]
+      - description: It praises the True Creator from within the user's spirit, causing confusion and pain and risking "His" attention.
+        affectedTargets: [wearer]
+        mitigationMethods: [Klein convinced it to do so only three times a day and to warn him first.]
+      - description: It may amplify the desire of a wearer who is willing to kill.
+        affectedTargets: [wearer]
+    classifications:
+      - system: orthodox_churches
+        grade: 2
+  mysticalAssociations:
+    pathways:
+      - pathway: hanged_man
+        sequences: [5, 6, 7]
+        relationship: Has a Shepherd's power and some Rose Bishop and Shadow Ascetic abilities.
+    entities: [True Creator]
+  livingCharacteristics:
+    present: true
+    personality: Always hungry for flesh and souls, and intensely afraid of mushrooms.
+  containment:
+    sealingMethods:
+      - Azik sealed it twice with Death Pathway abilities, which reduced how often it must feed.
+      - Keep mushrooms within 5 meters. None of its abilities work near them.
+  possession:
+    currentPossessors: [Adam]
+    previousPossessors: [Qilangos, Azik Eggers, Klein Moretti, Amon]
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Creeping_Hunger
+      notes: Cites Lord of Mysteries chapters 146, 187, 191, 480, 489, 499, 629, 781, 843, 844, 863, 913, 1171 and 1387, among others.

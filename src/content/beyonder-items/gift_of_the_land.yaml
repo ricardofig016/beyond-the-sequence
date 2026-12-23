@@ -1,0 +1,103 @@
+id: gift_of_the_land
+name: Gift of the Land
+gameplay: {}
+canon:
+  types: [sealed_artifact]
+  description: The corpse of Giant Queen Omebella. It fed the City of Silver in the Forsaken Land of the Gods for thousands of years, at the price of turning its dead into Evil Spirits.
+  composition:
+    constituents:
+      - kind: material
+        name: corpse of Giant Queen Omebella
+        pathway: mother
+        description: It contains no Beyonder characteristic.
+    powerSources:
+      - description: Omebella's boon from the Brood Hive.
+        origin: bestowed_power
+        entity: Brood Hive
+        pathway: mother
+  origin:
+    formationMethods: null
+    sourceEntities: [Omebella]
+    creationProcess: The City of Silver killed Omebella, and her corpse became the artifact.
+  appearance:
+    forms:
+      - name: withered tree trunk
+        description: A grayish-brown trunk seven or eight meters high that has lost most of its bark. Its hollow core outlines a distorted, legless human figure with branches for hands and two huge crimson flowers for eyes.
+      - name: sky-supporting oak
+        description: A blue-green oak of indescribable size holding up a crimson full moon. A huge, gentle, feminine face with crimson flowers for eyes bulges from its bark.
+        manifestationCondition: After corruption by the Mother Goddess of Depravity
+  functions:
+    - name: Edible harvest
+      description: Creates an edible plant in any environment and promotes its growth and harvest. This produced the City of Silver's Black Faced Grass.
+      modes: [passive]
+      range: 50 kilometers
+    - name: Fertility
+      description: Makes soil fertile and water abundant, and lets life reproduce even in the worst environments.
+      range: 300 kilometers
+    - name: Life drain
+      description: Rapidly drains all life within range until death. Lifeless dead who enter quickly return to the earth.
+      modes: [active]
+      range: 30 kilometers
+    - name: Toxic domain
+      description: Fills the area with toxins and Beyonder plants, tames animals without higher intelligence and makes Beyonders more likely to lose control.
+      range: 50 kilometers
+    - name: Living dolls
+      description: Creates dolls from soil, plants, lava, ores or metals and gives them some life and power.
+      conditions: [Contact with the material]
+      limitations: [No doll exceeds Sequence 3., At most nine dolls can be demigod-level.]
+    - name: Transform environment
+      description: Transforms the environment, making even the Abyss suitable for humans.
+    - name: One with the land
+      description: The wielder merges with the land, forests, water, mountains and ores in range and can travel through them.
+      target: Wielder
+    - name: Trial by strike
+      description: Each hit tests the victim against losing control and against death. Failing either takes effect on the spot.
+      modes: [active]
+      target: Anyone struck
+    - name: Mythical creature form
+      description: Temporarily turns the wielder into a mythical creature.
+      target: Wielder
+      conditions: [The wielder can withstand the form's mystical knowledge and mad thoughts.]
+  danger:
+    downsides:
+      - description: Contact either cures all injuries and diseases or kills instantly. Divination can't predict which.
+        triggeringConditions: [Touching the artifact]
+        mitigationMethods: [According to prophecy, females of Omebella's bloodline who were betrayed by direct relatives are spared instant death.]
+      - description: Unqualified users lose control or die after more than one minute of use.
+        triggeringConditions: [Using it without meeting the prophecy's conditions]
+        affectedTargets: [user]
+      - description: Those who understand the related information are likely to become pregnant with an unknown creature.
+        affectedTargets: [people without godhood]
+      - description: Humans who die within 50 kilometers become Evil Spirits. The range is 300 kilometers for those strongly connected to it through eating its food.
+        affectedTargets: [dead humans]
+        mitigationMethods: [Be killed by a direct relative., Leave its range before dying.]
+      - description: Land within 300 kilometers randomly becomes desolate, killing crops and plants until the effect ends.
+        mitigationMethods: [Suppress it with Angel-level abilities similar to purification.]
+      - description: The wielder gains all female characteristics.
+        affectedTargets: [wielder]
+    classifications:
+      - system: orthodox_churches
+        grade: 0
+      - system: city_of_silver
+        grade: god_level
+  mysticalAssociations:
+    pathways:
+      - pathway: mother
+        relationship: Has various High-Sequence abilities of this pathway.
+    sefirot: [brood_hive]
+    entities: [Omebella, Mother Goddess of Depravity, Lilith]
+  livingCharacteristics:
+    sentient: true
+    activationState: Revived in 1359 of the Fifth Epoch when Earl Alexis sacrificed himself with the activated Mother Card of Blasphemy.
+  corruption:
+    externalCorruption:
+      - description: Corruption that turned the withered trunk into an immense oak.
+        sourceEntity: Mother Goddess of Depravity
+  possession:
+    previousPossessors: [City of Silver, Church of the Fool, Lumian Lee]
+  state:
+    destroyed: true
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Gift_of_the_Land
+      notes: Cites Lord of Mysteries chapters 355 and 1266, and Circle of Inevitability chapters 747, 776, 890 to 892, 1101, 1102, 1121, 1150 and 1151.

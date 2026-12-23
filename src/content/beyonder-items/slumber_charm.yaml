@@ -1,0 +1,45 @@
+id: slumber_charm
+name: Slumber Charm
+gameplay: {}
+canon:
+  types: [charm]
+  description: A silver charm that forces everyone in its area to sleep.
+  composition:
+    constituents:
+      - kind: material
+        name: silver
+  origin:
+    formationMethods: null
+  appearance:
+    description: The holder can feel a deep, serene power flowing within it.
+    forms:
+      - name: charm
+        description: A rectangular piece of silver, carved on both sides.
+        materials: [silver]
+        symbols: [corresponding symbols, Path Numbers]
+        inscriptions: [Hermes incantations]
+        inscriptionLanguage: Hermes
+  functions:
+    - name: Forced sleep
+      description: Forcefully puts people in its area to sleep.
+      modes: [active]
+      pathway: darkness
+      correspondingSequence: 8
+      target: People in its area
+      limitations: [It doesn't distinguish between the enemy and the caster.]
+  danger:
+    downsides:
+      - description: The remnant shockwaves reach the caster too, though usually not strongly enough to put them to sleep.
+        triggeringConditions: [Throwing the charm at an enemy]
+        affectedTargets: [caster]
+  mysticalAssociations:
+    pathways:
+      - pathway: darkness
+        sequences: [8]
+        relationship: Effect similar to a Midnight Poet's.
+  usage:
+    activationMethods: [Throw it at the enemy.]
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Slumber_Charm
+      notes: Cites Lord of Mysteries chapters 127, 129, 133 and 198.

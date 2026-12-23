@@ -1,0 +1,67 @@
+id: die_of_probability
+name: Die of Probability
+gameplay: {}
+canon:
+  types: [uniqueness, sealed_artifact]
+  description: The Uniqueness of the Wheel of Fortune Pathway in the form of a die. Its upward face decides the luck of its holder.
+  composition:
+    constituents:
+      - kind: uniqueness
+        name: Wheel of Fortune Uniqueness
+        pathway: wheel_of_fortune
+    powerSources:
+      - description: The authority of the Wheel of Fortune Uniqueness.
+        origin: uniqueness
+        pathway: wheel_of_fortune
+  origin:
+    formationMethods: null
+  appearance:
+    forms:
+      - name: die
+        description: An ordinary die with red pips on each of its faces.
+  functions:
+    - name: Favorable probability
+      description: Amplifies favorable probabilities.
+      pathway: wheel_of_fortune
+      conditions: [The die shows 4, 5 or 6.]
+      limitations: [The user can't control the result.]
+    - name: Path to Sequence 0
+      description: It is one of the components needed to advance to Sequence 0 Wheel of Fortune.
+      pathway: wheel_of_fortune
+      correspondingSequence: 0
+  danger:
+    downsides:
+      - description: Amplifies unfavorable probabilities, greatly on a 2 and to the limit on a 1, when everything the target does fails.
+        triggeringConditions: [The die shows 1, 2 or 3.]
+        affectedTargets: [user]
+      - description: Its face can change by itself at any time, even in a sealed container.
+      - description: It manipulates the behavior of people and things around the user. Given enough time, it is suspected to affect the whole world except the gods.
+        affectedTargets: [people and things around the user]
+        cumulative: true
+    classifications:
+      - system: orthodox_churches
+        grade: 0
+  mysticalAssociations:
+    pathways:
+      - pathway: wheel_of_fortune
+        sequences: [0]
+        relationship: It is this pathway's Uniqueness.
+    domains: [fate, luck, probability]
+  livingCharacteristics:
+    present: true
+    personality: Always swings between unlucky and lucky.
+  containment:
+    sealingMethods:
+      - Use a Sealed Artifact to isolate it from the Spirit World, the Astral World and the real world.
+      - Repeatedly seal small amounts of fate to keep it asleep or quiet.
+    handlingRequirements:
+      - Intimidate it to keep it quiet for about 12 hours. This weakens with repetition and makes it hostile after more than a week.
+  possession:
+    previousPossessors: [Life School of Thought, Ricciardo, Darkwill]
+    currentAccommodator: Will Auceptin
+  state:
+    accommodated: true
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Die_of_Probability
+      notes: Cites Lord of Mysteries chapters 601, 602, 606, 607 and 609 to 611.

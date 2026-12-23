@@ -1,0 +1,77 @@
+id: arrodes
+name: Arrodes
+gameplay: {}
+canon:
+  types: [sealed_artifact]
+  alternativeNames: [Magic Mirror]
+  description: An intelligent mirror with great divination powers that demands an answer or a task in return. It considers itself Klein's loyal and humble servant.
+  composition:
+    powerSources:
+      - description: It is believed to come from the Chaos Sea. It contains no Beyonder characteristic.
+        origin: sefirah
+        entity: Chaos Sea
+  origin:
+    formationMethods: [natural_formation]
+    creators: [Primordial God Almighty]
+    creationProcess: Arrodes remembers black liquid gushing out of the earth and splashing onto a piece of rock.
+  appearance:
+    forms:
+      - name: mirror
+        description: A silver mirror 22 centimeters high, with ancient patterns on the back and an eye-like pattern on each side of the front.
+        symbols: [ancient patterns, eye-like patterns]
+  functions:
+    - name: Divination
+      description: Answers the user's questions, drawing on broad knowledge of the world and the spirit world.
+      modes: [active]
+      limitations:
+        - It doesn't dare to show some answers, such as those about gods.
+        - It may reject unsolved mathematical problems and classical paradoxes.
+    - name: Remote presence
+      description: Extends its power to other objects, such as mirrors in Backlund and Klein's radio transceiver.
+    - name: Voice mimicry
+      description: Makes sounds and imitates other people's voices.
+    - name: Punishing lightning
+      description: Strikes those who lie or refuse to answer its questions.
+      modes: [active]
+  danger:
+    downsides:
+      - description: After every question it makes the user answer a question, usually an embarrassing or sensitive one, or perform a task. Refusing brings a lightning strike.
+        triggeringConditions: [Asking it a question]
+        affectedTargets: [user]
+        mitigationMethods: [Klein's authority over Sefirah Castle makes it ask him only harmless questions.]
+      - description: It may strike with lightning or curse users it believes have ill intentions.
+        affectedTargets: [user]
+    classifications:
+      - system: orthodox_churches
+        grade: 1
+        assigningChurch: Church of the God of Steam and Machinery
+      - system: orthodox_churches
+        grade: 2
+        code: 2-111
+        assigningChurch: Church of the God of Steam and Machinery
+    description: Grade 2 with the code 2-111 is its former classification.
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+      - pathway: sun
+      - pathway: tyrant
+      - pathway: white_tower
+      - pathway: hanged_man
+    sefirot: [chaos_sea, sefirah_castle]
+    entities: [Klein Moretti]
+  usage:
+    activationMethods: [Ask it a question.]
+    activationRequirements: [Someone else must be present to witness the exchange.]
+  livingCharacteristics:
+    present: true
+    sentient: true
+    personality: Fawning toward Klein and afraid of prying into the secrets of great entities.
+    intentions: Serve Klein, whom it sees as the ruler above the spirit world.
+  possession:
+    currentPossessors: [Klein Moretti]
+    previousPossessors: [Church of the God of Steam and Machinery, Adam, Ouroboros]
+    location: Sefirah Castle
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Arrodes
+      notes: Cites Lord of Mysteries chapters 351, 429, 608, 713, 1055, 1136, 1275, 1350, 1357, 1388 and 1390, among others.

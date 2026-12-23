@@ -1,0 +1,69 @@
+id: all_black_eye
+name: All-Black Eye
+gameplay: {}
+canon:
+  types: [beyonder_characteristic, sealed_artifact]
+  description: Rosago's Marionettist characteristic, contaminated by the True Creator. Klein purified it and used it in his Sequence 5 potion.
+  composition:
+    constituents:
+      - kind: beyonder_characteristic
+        name: Marionettist Beyonder characteristic
+        pathway: fool
+        sequence: 5
+    powerSources:
+      - description: The Marionettist characteristic itself.
+        origin: beyonder_characteristic
+        pathway: fool
+        sequence: 5
+  origin:
+    formationMethods: [beyonder_characteristic_precipitation]
+    sourceEntities: [Rosago, True Creator]
+    creationProcess: The Language of Foulness killed Rosago and contaminated the characteristic he released.
+  appearance:
+    forms:
+      - name: eye
+        description: A black, pupil-less eye.
+  functions:
+    - name: Spirit Body Thread vision
+      description: Lets the user see Spirit Body Threads, which can reveal hidden targets.
+      pathway: fool
+      correspondingSequence: 5
+  danger:
+    downsides:
+      - description: The user hears illusory ravings.
+        triggeringConditions: [Using the eye]
+        affectedTargets: [user]
+      - description: It can mutate nearby creatures already contaminated by the True Creator.
+        affectedTargets: [creatures contaminated by the True Creator]
+    classifications:
+      - system: orthodox_churches
+        grade: 2
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [5]
+        relationship: A Marionettist characteristic.
+    entities: [True Creator]
+  ingredient:
+    potionUses:
+      - pathway: fool
+        sequence: 5
+        role: main_ingredient
+  corruption:
+    externalCorruption:
+      - description: Contamination left by the Language of Foulness.
+        sourceEntity: True Creator
+        consequences: [Illusory ravings, Mutation of nearby contaminated creatures]
+    purificationMethods:
+      - Steal the corruption with Tinder.
+  containment:
+    sealingMethods:
+      - Klein sealed it in his iron cigar case and kept it in Sefirah Castle.
+  possession:
+    previousPossessors: [Klein Moretti]
+  state:
+    consumed: true
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/All-Black_Eye
+      notes: Cites Lord of Mysteries chapters 251, 252, 263, 393, 397, 610 and 664.

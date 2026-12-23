@@ -1,0 +1,63 @@
+id: marionettist_potion
+name: Marionettist Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Faceless to Marionettist, Sequence 5 of the Fool Pathway.
+  composition:
+    powerSources:
+      - description: The main ingredients, or a Marionettist Beyonder characteristic used in their place.
+        pathway: fool
+        sequence: 5
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A completely black liquid with countless tiny worms squirming in it, unseen by the naked eye. It tastes somewhat bitter and musty.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 5 Marionettist.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 5
+      target: Sequence 6 Faceless
+  danger:
+    downsides:
+      - description: The potion corrodes the drinker's own Spirit Body Threads. Most Faceless would lose control without the ritual.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Listen to mermaids singing, or to a voice or Beyonder power with a similar effect.]
+      - description: The body stiffens and thoughts slow down while tiny worms seem to bore into every cell and the Soul Body.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [5]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 5
+    mainIngredients:
+      - item: Dust of Ancient Wraiths
+      - item: Six-Winged Gargoyle's Core Crystal
+    supplementaryIngredients:
+      - item: Spring water from Sonia Island's Golden Spring
+        quantity: 80
+        unit: milliliters
+      - item: Drago Bark
+        quantity: 10
+        unit: grams
+      - item: Remnant Spirituality of Ancient Wraiths
+      - item: Six-Winged Gargoyle Eyes
+        quantity: 1
+        unit: pair
+    formula: A Marionettist Beyonder characteristic can replace both main ingredients.
+    advancementRitual: Consume the potion amidst the singing of mermaids.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_5:_Marionettist
+      notes: Cites Lord of Mysteries chapters 251, 664 and 665.
