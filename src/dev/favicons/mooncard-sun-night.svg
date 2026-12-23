@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="6" fill="#4a1f3d"/>
+  <rect x="4" y="4" width="56" height="56" rx="3" fill="#f0cf86"/>
+  <path d="M16 8h32a8 8 0 0 0 8 8v32a8 8 0 0 0-8 8h-32a8 8 0 0 0-8-8v-32a8 8 0 0 0 8-8Z" fill="#4a1f3d"/>
+  <g transform="translate(12 12) scale(0.625)">
+      <defs><radialGradient id="glow" cx=".42" cy=".3" r=".75"><stop stop-color="#ff8a5c"/><stop offset=".4" stop-color="#f23a30"/><stop offset=".85" stop-color="#c4182a"/><stop offset="1" stop-color="#e8402f"/></radialGradient><clipPath id="disc"><circle cx="32" cy="32" r="32"/></clipPath></defs>
+      <circle cx="32" cy="32" r="32" fill="url(#glow)"/>
+      <g clip-path="url(#disc)" fill="#8a0a20"><path d="M10 9c8-5 16-6 20-2 3 4-2 6-3 10 5 1 6 6 2 9-5 3-8 0-12 3-3 3-2 8-6 9-5 1-9-4-9-11S5 13 10 9Z" opacity=".6"/><path d="M41 12c6-2 14 3 17 10 2 6-2 9-6 7-3-2-3-6-7-7-6-1-9-8-4-10Z" opacity=".5"/><path d="M36 41c5-4 12-2 15 2 2 4-2 6-5 8-4 3-5 7-10 6s-6-6-4-9c1-3 2-5 4-7Z" opacity=".35"/></g><g fill="#ffb27e"><circle cx="38" cy="33" r="2.5"/><circle cx="22" cy="47" r="2"/></g>
+  </g>
+</svg>

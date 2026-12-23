@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs><radialGradient id="glow" cx=".42" cy=".3" r=".75"><stop stop-color="#ff8a5c"/><stop offset=".4" stop-color="#f23a30"/><stop offset=".85" stop-color="#c4182a"/><stop offset="1" stop-color="#e8402f"/></radialGradient><clipPath id="disc"><circle cx="32" cy="32" r="32"/></clipPath></defs>
+  <circle cx="32" cy="38" r="26" fill="url(#glow)"/>
+  <path d="M11 3l2.9 8.1 8.1 2.9-8.1 2.9-2.9 8.1-2.9-8.1-8.1-2.9 8.1-2.9ZM32 0l3.1 8.9 8.9 3.1-8.9 3.1-3.1 8.9-3.1-8.9-8.9-3.1 8.9-3.1ZM53 3l2.9 8.1 8.1 2.9-8.1 2.9-2.9 8.1-2.9-8.1-8.1-2.9 8.1-2.9Z" fill="#ffe9dc" stroke="#12080d" stroke-width="2"/>
+</svg>

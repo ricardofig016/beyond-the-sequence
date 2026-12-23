@@ -10,11 +10,17 @@ const target = document.getElementById('app')!;
 
 const path = location.pathname.replace(/\/$/, '');
 const devRoot = `${import.meta.env.BASE_URL}dev`;
+const devPages = new Map([
+  [devRoot, 'hub'],
+  [`${devRoot}/cursors`, 'cursors'],
+  [`${devRoot}/favicons`, 'favicons'],
+] as const);
+const devPage = devPages.get(path);
 
-if (import.meta.env.DEV && (path === devRoot || path === `${devRoot}/cursors`)) {
+if (import.meta.env.DEV && devPage) {
   void import('./dev/DevApp.svelte').then(({ default: DevApp }) => mount(DevApp, {
     target,
-    props: { page: path === devRoot ? 'hub' : 'cursors' },
+    props: { page: devPage },
   }));
 } else {
   mount(App, { target });

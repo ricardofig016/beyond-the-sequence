@@ -1,15 +1,18 @@
 <script lang="ts">
   import CursorLab from './CursorLab.svelte';
+  import FaviconLab from './FaviconLab.svelte';
   import seal from '../art/identity/seal.svg';
 
-  let { page }: { page: 'hub' | 'cursors' } = $props();
+  let { page }: { page: 'hub' | 'cursors' | 'favicons' } = $props();
+  const titles = { hub: 'Dev workshop', cursors: 'Cursor lab', favicons: 'Favicon lab' };
   const gameUrl = import.meta.env.BASE_URL;
   const hubUrl = `${gameUrl}dev/`;
   const cursorUrl = `${hubUrl}cursors`;
+  const faviconUrl = `${hubUrl}favicons`;
 </script>
 
 <svelte:head>
-  <title>{page === 'hub' ? 'Dev workshop' : 'Cursor lab'} | Beyond the Sequence</title>
+  <title>{titles[page]} | Beyond the Sequence</title>
 </svelte:head>
 
 <div class="workshop">
@@ -18,6 +21,7 @@
       <img src={seal} width="26" height="26" alt="" /> Dev workshop
     </a>
     <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursor lab</a>
+    <a href={faviconUrl} aria-current={page === 'favicons' ? 'page' : undefined}>Favicon lab</a>
     <a class="game" href={gameUrl}>Back to game ↗</a>
   </nav>
 
@@ -31,8 +35,17 @@
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-    {:else}
+      <a class="entry" href={faviconUrl}>
+        <div>
+          <h2>Favicon lab</h2>
+          <span>Compare favicon ideas at tab size.</span>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    {:else if page === 'cursors'}
       <CursorLab />
+    {:else}
+      <FaviconLab />
     {/if}
   </main>
 </div>
@@ -47,6 +60,7 @@
   main { padding: clamp(1.75rem, 5vw, 4rem) 0 3rem; }
   h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1rem; }
   .entry { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border-block: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+  .entry + .entry { border-top: 0; }
   .entry:hover { background: var(--panel); }
   .entry h2, .arrow { color: var(--ink); }
   .entry h2 { margin: .35rem 0; }
