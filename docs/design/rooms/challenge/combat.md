@@ -13,7 +13,7 @@ Overcome hostile entities.
 - Enemy categories: ordinary humans, Beyonders, out-of-control Beyonders, monsters, wraiths and other supernatural entities.
 - Enemy type sets rewards:
   - Beyonders may grant foreign cards.
-  - Some supernatural enemies may grant items.
+  - Some supernatural enemies may grant Beyonder items.
   - Money or loot where appropriate.
 
 ## Foreign abilities

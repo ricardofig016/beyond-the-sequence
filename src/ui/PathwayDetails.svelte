@@ -86,7 +86,7 @@
         </button>
       {/each}
     </div>
-    <div class="item" aria-live="polite">
+    <div class="characteristic" aria-live="polite">
       <strong>Sequence {viewed}: {pathway.sequences[viewed]}</strong>
       <span>Passive ability: tbd</span>
     </div>
@@ -289,13 +289,13 @@
     text-transform: none;
   }
 
-  .item {
+  .characteristic {
     display: flex;
     flex-direction: column;
     line-height: 1.3;
   }
 
-  .item span {
+  .characteristic span {
     font-style: italic;
     color: var(--muted);
   }

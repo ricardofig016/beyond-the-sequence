@@ -1,6 +1,6 @@
-# Item
+# Beyonder Item
 
-- [Item](#item)
+- [Beyonder Item](#beyonder-item)
   - [Gameplay](#gameplay)
   - [Canon](#canon)
     - [Material composition](#material-composition)
@@ -63,6 +63,10 @@
 | `name`     | string                | Yes      |
 | `gameplay` | [Gameplay](#gameplay) | Yes      |
 | `canon`    | [Canon](#canon)       | No       |
+
+- Records live in `src/content/beyonder-items/`, one YAML file per item, named after its `id`.
+- Art lives in `src/art/beyonder-items/` as `<id>.webp`. Items without art on the wiki have no file.
+- Potions use the pathway's existing potion art instead.
 
 ## Gameplay
 

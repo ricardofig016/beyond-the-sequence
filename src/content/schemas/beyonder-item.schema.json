@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Item",
+  "title": "Beyonder Item",
   "$comment": "Draft 2020-12. This is a fan-researched data model, not an official ontology. See LOTM Ch. 257 and CoI Ch. 30 for the distinction between dangerous characteristic-bearing objects and empowered objects. CoI Ch. 30: https://www.webnovel.com/book/lord-of-mysteries-2-circle-of-inevitability_25759730405792805/lent-begins_69550453670599982; Lore references: https://lordofmysteries.wiki.gg/wiki/Mystical_Item; https://lordofmysteries.wiki.gg/wiki/Sealed_Artifact; https://lordofmysteries.wiki.gg/wiki/Beyonder_Characteristics; https://lordofmysteries.wiki.gg/wiki/Uniquenesses; https://lordofmysteries.wiki.gg/wiki/Sefirot; https://lordofmysteries.wiki.gg/wiki/Potion_System; https://lordofmysteries.wiki.gg/wiki/Pathways; https://lordofmysteries.wiki.gg/wiki/Activation.",
   "type": "object",
   "properties": {

@@ -27,10 +27,10 @@ This file tracks outstanding design decisions for all design documents.
 - Decide whether challenge completion represents potion digestion.
 - Between-run persistence and unlocks.
 
-## Items and additional systems
+## Beyonder Items and additional systems
 
 - Characteristic passive abilities and whether they accumulate or evolve.
-- Item acquisition, rarity, stacking, removal/replacement and drawback rules (removal explicitly deferred).
+- Beyonder item acquisition, rarity, stacking, removal/replacement and drawback rules (removal explicitly deferred).
 - Trades/sacrifices: available costs, rewards and where offered.
 - Materials, crafting economy, consumables and dedicated curses: deferred until core mechanics justify them.
 - Specific pathway-dependent Safe Haven activities and whether they require resources.

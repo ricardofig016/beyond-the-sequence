@@ -26,7 +26,7 @@
 - Keep unplayed cards in hand at the end of the turn.
 - Clear the hand at the end of the challenge.
 - Reshuffle discard pile when the draw pile is exhausted.
-- No unlimited free cycling. Cards and items may provide additional draws or limited cycling.
+- No unlimited free cycling. Cards and Beyonder items may provide additional draws or limited cycling.
 
 ## Card pools and upgrades
 

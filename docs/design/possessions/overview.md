@@ -3,4 +3,4 @@
 Possessions are not spent by default.
 
 - [Cards](cards.md)
-- [Items](items.md)
+- [Beyonder Items](beyonder-items.md)
