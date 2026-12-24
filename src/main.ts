@@ -14,6 +14,7 @@ const devPages = new Map([
   [devRoot, 'hub'],
   [`${devRoot}/cursors`, 'cursors'],
   [`${devRoot}/favicons`, 'favicons'],
+  [`${devRoot}/items`, 'items'],
 ] as const);
 const devPage = devPages.get(path);
 

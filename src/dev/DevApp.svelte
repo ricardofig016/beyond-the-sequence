@@ -1,14 +1,16 @@
 <script lang="ts">
   import CursorLab from './CursorLab.svelte';
   import FaviconLab from './FaviconLab.svelte';
+  import ItemLab from './ItemLab.svelte';
   import moon from '../art/identity/moon.svg';
 
-  let { page }: { page: 'hub' | 'cursors' | 'favicons' } = $props();
-  const titles = { hub: 'Dev workshop', cursors: 'Cursor lab', favicons: 'Favicon lab' };
+  let { page }: { page: 'hub' | 'cursors' | 'favicons' | 'items' } = $props();
+  const titles = { hub: 'Dev workshop', cursors: 'Cursor lab', favicons: 'Favicon lab', items: 'Beyonder item lab' };
   const gameUrl = import.meta.env.BASE_URL;
   const hubUrl = `${gameUrl}dev/`;
   const cursorUrl = `${hubUrl}cursors`;
   const faviconUrl = `${hubUrl}favicons`;
+  const itemUrl = `${hubUrl}items`;
 </script>
 
 <svelte:head>
@@ -22,6 +24,7 @@
     </a>
     <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursor lab</a>
     <a href={faviconUrl} aria-current={page === 'favicons' ? 'page' : undefined}>Favicon lab</a>
+    <a href={itemUrl} aria-current={page === 'items' ? 'page' : undefined}>Beyonder item lab</a>
     <a class="game" href={gameUrl}>Back to game ↗</a>
   </nav>
 
@@ -42,8 +45,17 @@
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
+      <a class="entry" href={itemUrl}>
+        <div>
+          <h2>Beyonder item lab</h2>
+          <span>Browse every item with its art and record.</span>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
     {:else if page === 'cursors'}
       <CursorLab />
+    {:else if page === 'items'}
+      <ItemLab />
     {:else}
       <FaviconLab />
     {/if}
