@@ -1,5 +1,6 @@
 <script lang="ts">
   import { itemCatalog } from '../ui/itemCatalog';
+  import { pathwayColors, symbol } from '../ui/theme';
 
   const items = [...itemCatalog.items].sort((a, b) => a.name.localeCompare(b.name));
 
@@ -50,7 +51,13 @@
     {#each folders as name (name)}
       <li>
         <button class="folder-slot" onclick={() => openFolder(`${prefix}${name}`)}>
-          <span class="thumb"><span class="folder-icon" aria-hidden="true"></span></span>
+          <span class="thumb">
+            {#if folder === 'potions' && Object.hasOwn(pathwayColors, name)}
+              <img src={symbol(name as keyof typeof pathwayColors, 'color')} alt="" />
+            {:else}
+              <span class="folder-icon" aria-hidden="true"></span>
+            {/if}
+          </span>
           <span class="folder-name">{name.replaceAll('-', ' ')}</span>
         </button>
       </li>
@@ -138,7 +145,7 @@
   .stage img { max-width: 100%; max-height: 16rem; object-fit: contain; }
   .parchment .missing { color: #281d22; }
 
-  article { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
+  article { padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
   h3 { margin: 1rem 0 .35rem; font-size: 1rem; }
   article ul { margin: 0; padding-inline-start: 1.1rem; }
   .tags { text-transform: capitalize; }
@@ -147,6 +154,6 @@
 
   @media (max-width: 48rem) {
     .layout.detail { grid-template-columns: minmax(0, 1fr); }
-    article { position: static; max-height: none; order: -1; }
+    article { order: -1; }
   }
 </style>
