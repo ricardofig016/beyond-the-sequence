@@ -9,6 +9,7 @@
 
 - Use only the official English wiki: https://lordofthemysteries.fandom.com.
 - Do not use other sources unless the user asks for them.
+- Use the [Fandom API skill](skills/fandom-api/SKILL.md) by default for wiki research.
 
 ## Layout
 
