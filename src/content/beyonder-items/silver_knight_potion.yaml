@@ -1,0 +1,66 @@
+id: silver_knight_potion
+name: Silver Knight Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Demon Hunter to Silver Knight, Sequence 3 of the Twilight Giant Pathway.
+  composition:
+    powerSources:
+      - pathway: twilight_giant
+        sequence: 3
+        description: The main ingredients, or a Silver Knight Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A pale, whitish liquid with pieces resembling mercury suspended throughout it.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 3 Silver Knight.
+      modes: [active]
+      pathway: twilight_giant
+      correspondingSequence: 3
+      target: Sequence 4 Demon Hunter
+  danger:
+    downsides:
+      - description: The body swells into a towering gray-blue giant covered in blue-black veins. The body resembles a Mythical Creature while the head initially retains its human form if the drinker is human. A dark crack forms on the forehead and the skull caves inward around it, becoming a swirling mass. The drinker suffers excruciating pain and risks losing their identity amid the transformation.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - The six remains rise and orbit the drinker, establishing a connection that awakens memories of their own hunts. These experiences function as anchors that preserve self-awareness until the drinker can regain control of their body. The memories become manifestations resembling paintings, which fuse with wings of illusory light as the body settles into weightless silver armor.
+      - description: The drinker's cries of pain can split the minds of ordinary creatures, and the transformed body radiates disturbing mental influence.
+        triggeringConditions: [Consumption backlash]
+        affectedTargets: [Nearby ordinary creatures]
+  mysticalAssociations:
+    pathways:
+      - pathway: twilight_giant
+        sequences: [3]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: twilight_giant
+    targetSequence: 3
+    mainIngredients:
+      - item: Essence of Aurmir's Blood
+      - item: Heart of a King's Court Chaser
+      - item: Heart of a King's Court Watchman
+    supplementaryIngredients:
+      - item: Water tainted by the power of Death
+        quantity: 300
+        unit: milliliters
+      - item: Item worn or carried by a Twilight Giant Pathway Beyonder of Sequence 3 or higher
+        quantity: 1
+      - item: Amber enclosing an ancient insect
+        quantity: 1
+        unit: piece
+      - item: Paper recording at least one hundred of the drinker's kills
+        quantity: 1
+        unit: piece
+    formula: Choose one of Aurmir's blood essence, a King's Court Chaser's heart, a King's Court Watchman's heart, or a Silver Knight Beyonder characteristic. Both named court creatures are giants. The item used as a supplementary ingredient can be a single plate from a qualifying suit of armor.
+    advancementRitual: Build an elaborate altar with the remains of six powerful creatures that the drinker personally hunted, positioned in the prescribed order, and obtain a blessing from an angel-rank or higher being. Six demigod-level Beyonders can serve in place of monsters. Blessings from different deities result in subtle variations between Silver Knights.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Twilight_Giant_Pathway/Advancement#Sequence_3:_Silver_Knight
+      notes: Cites Cuttlefish's WeChat post "Giant Pathway Potion Formulas", its Q&A question 47, and Lord of Mysteries chapters 1122 and 1176.

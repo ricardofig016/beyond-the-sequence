@@ -1,0 +1,71 @@
+id: clown_potion
+name: Clown Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Seer to Clown, Sequence 8 of the Fool Pathway.
+  composition:
+    powerSources:
+      - pathway: fool
+        sequence: 8
+        description: The main ingredients, or a Clown Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A vigorously fizzing liquid with sharply defined regions of gold, yellow and red. Its extremely unpleasant, bitter taste made Klein nearly vomit.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 8 Clown.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 8
+      target: Sequence 9 Seer
+  danger:
+    downsides:
+      - description: The drinker's face and body redden. They experience their consciousness being drawn into a needle and the potion penetrating and altering each cell, as though every tiny part of the body were being replaced. A later inner projection of their body reveals newly precise command over their movements and facial expressions.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+      - description: The drinker's ears buzz with voices and cries, including possible ravings from the pathway's high-level beings. Klein heard Antigonus. The drinker's eyes may briefly flash red.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [8]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 8
+    mainIngredients:
+      - item: Crystal of a mature Hornacis Gray Mountain Goat Horn
+      - item: Complete Stalk of a Human-Faced Rose
+    supplementaryIngredients:
+      - item: Purified Water
+        quantity: 80
+        unit: milliliters
+      - item: Tornapple (Jimsonweed) Juice
+        quantity: 5
+        unit: drops
+      - item: Black-Rimmed Sunflower Powder
+        quantity: 7
+        unit: grams
+      - item: Golden Cloak Grass Powder
+        quantity: 10
+        unit: grams
+      - item: Poison Hemlock
+        quantity: 3
+        unit: drops
+    formula: A Clown Beyonder characteristic can replace both main ingredients.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 8 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_8:_Clown
+      notes: Cites Lord of Mysteries chapters 105 and 168 for the formula, properties and backlash, and the Lord of Mysteries donghua episode 9 for the red flash in the eyes.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction and ritual requirements for lower-sequence advancement.

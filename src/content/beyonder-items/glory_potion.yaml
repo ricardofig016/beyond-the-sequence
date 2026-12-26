@@ -1,0 +1,62 @@
+id: glory_potion
+name: Glory Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Silver Knight to Glory, Sequence 2 of the Twilight Giant Pathway.
+  composition:
+    powerSources:
+      - pathway: twilight_giant
+        sequence: 2
+        description: Crystallized power from a Glorious Giant, the Crown of Aurmir, or a Glory Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A fluid made of intense, sacred light.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 2 Glory.
+      modes: [active]
+      pathway: twilight_giant
+      correspondingSequence: 2
+      target: Sequence 3 Silver Knight
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: twilight_giant
+        sequences: [2]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: twilight_giant
+    targetSequence: 2
+    mainIngredients:
+      - item: Crystallization of a Glorious Giant
+      - item: Crown of Aurmir
+    supplementaryIngredients:
+      - item: Blood of a Glorious Giant
+        quantity: 300
+        unit: milliliters
+      - item: Item eroded by the power of Darkness
+        quantity: 1
+      - item: Corpse buried for over a thousand years
+        quantity: 1
+      - item: Poem extolling the drinker, recited and passed down for at least ten years
+        quantity: 1
+    formula: Choose the Glorious Giant crystallization, such as the One Eye of Bladel, the Crown of Aurmir, or a Glory Beyonder characteristic as the main ingredient. Use all four supplementary ingredients.
+    advancementRitual: Choose either the Glorious ritual or the Glorifier ritual. The Glorious fights an Angel or an equally powerful creature without other combatants on their side, though Beyonder items are permitted. The Glorifier slays enough foes or blasphemers in the service of the god whose blessing they received.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Twilight_Giant_Pathway/Advancement#Sequence_2:_Glory
+      notes: Cites Cuttlefish's WeChat post "Giant Pathway Potion Formulas". No sequence-specific consumption backlash is documented. Cites the same author's WeChat post "Mystery Pryer Pathway Abilities", Q&A question 2, for the two ritual paths.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

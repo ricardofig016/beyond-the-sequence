@@ -1,0 +1,73 @@
+id: dream_weaver_potion
+name: Dream Weaver Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Manipulator to Dream Weaver, Sequence 3 of the Visionary Pathway.
+  composition:
+    powerSources:
+      - pathway: visionary
+        sequence: 3
+        description: A Treant King's crystalline heart, a Dream Dragon's complete brain, or a Dream Weaver Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A dark liquid with a misty quality that continually changes its form.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 3 Dream Weaver.
+      modes: [active]
+      pathway: visionary
+      correspondingSequence: 3
+      target: Sequence 4 Manipulator
+  danger:
+    downsides:
+      - description: The drinker risks losing control when accommodating the potent Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Complete the advancement ritual and digest the preceding potion.
+      - description: A Beyonder advancing from a neighboring pathway at a high sequence can lose control even after completing the ritual if they lack the Visionary Pathway's ability to calm their own mind upon regaining consciousness.
+        triggeringConditions: [Advancing from a neighboring pathway]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+        sequences: [3]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: visionary
+    targetSequence: 3
+    mainIngredients:
+      - item: Treant King's Crystalline Heart
+        quantity: 1
+      - item: Complete brain of a Dream Dragon
+        quantity: 1
+    supplementaryIngredients:
+      - item: Treant King Sap
+        quantity: 100
+        unit: milliliters
+      - item: Dream Dragon's Blood
+        quantity: 100
+        unit: milliliters
+      - item: Hair from intelligent beings killed or driven insane by nightmares
+        quantity: 117
+        unit: strands
+      - item: Sapling
+        quantity: 1
+      - item: Nightmare Grass Juice
+        quantity: 10
+        unit: drops
+    formula: Use either the Treant King's crystalline heart, a Dream Dragon's complete brain, or a Dream Weaver Beyonder characteristic. Choose either the Treant King sap or Dream Dragon blood. Collect nine strands of hair from each of thirteen intelligent beings who died or became insane because of nightmares (117 strands altogether), along with the remaining supplementary ingredients.
+    advancementRitual: Induce at least 100,000 people to experience an identical dream within a single night.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement#Sequence_3:_Dream_Weaver
+      notes: Cites Lord of Mysteries chapter 1053 and Cuttlefish's WeChat post "Complete Formulas of the Spectator Pathway". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Switching_Pathways
+      notes: General advancement risks and the hidden requirement for self-placation when switching to the Visionary Pathway from a neighboring pathway.

@@ -1,0 +1,70 @@
+id: life_giver_potion
+name: Life-Giver Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a High Summoner to Life-Giver, Sequence 2 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 2
+        description: The Beyonder characteristic of a Sanguine Duke, the corresponding Artificial Vampire legacy, or a Life-Giver Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A transparent, clear liquid containing floating blood-red bubbles.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 2 Life-Giver.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 2
+      target: Sequence 3 High Summoner
+  danger:
+    downsides:
+      - description: The ritual carries a risk of immediate death and of being unable to take the potion while in a sealed state.
+        triggeringConditions: [Performing the advancement ritual]
+        affectedTargets: [drinker]
+      - description: The ritual is intended to restrain growth, reproductive urges and the spread of madness. A superficial division that fails to bring about near-death does not provide this restraint.
+        triggeringConditions: [Performing an inadequate advancement ritual]
+        affectedTargets: [drinker]
+        mitigationMethods: ['Enter the required sealed, near-death state to reduce life force.']
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [2]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 2
+    mainIngredients:
+      - item: Sanguine Duke Beyonder Characteristic
+      - item: Legacy of a Sequence 2 Artificial Vampire
+    supplementaryIngredients:
+      - item: Amulet crafted by the drinker's mother
+        quantity: 1
+      - item: Hair of a blood offspring created by the drinker
+        quantity: 10
+        unit: hairs
+      - item: Blood of a Sanguine Duke or Sequence 2 Artificial Vampire
+        quantity: 100
+        unit: milliliters
+      - item: Oak Seed
+        quantity: 1
+    formula: Use a Sanguine Duke characteristic, the corresponding Artificial Vampire legacy or a Life-Giver Beyonder characteristic. If the person's mother has died, the amulet can be an Envisioned creation or a Historical Projection. A conceptual mother or one in the broader sense also qualifies. The offspring need not be a child born to the person, since creating a blood offspring does not necessarily mean giving birth.
+    advancementRitual: Divide the body into five parts, destroy and seal them in different places, and have the part containing the heart consume the potion before total death. The ritual requires a sealed, near-death state that reduces life force to suppress growth, reproductive impulses and the spread of madness. Merely removing fingers technically counts as division but defeats that purpose. The principal difficulties are surviving the division and taking the potion while sealed.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_2:_Life-Giver
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway", Q&A question 31, and "Mother Pathway Potion Formulas", Q&A question 7. The ritual specifies its purpose and dangers; no separate sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

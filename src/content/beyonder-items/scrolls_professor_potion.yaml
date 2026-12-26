@@ -1,0 +1,70 @@
+id: scrolls_professor_potion
+name: Scrolls Professor Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Warlock to Scrolls Professor, Sequence 6 of the Hermit Pathway.
+  composition:
+    powerSources:
+      - pathway: hermit
+        sequence: 6
+        description: The main ingredients, or a Scrolls Professor Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A pale violet liquid with the feel of rotting wood.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 6 Scrolls Professor.
+      modes: [active]
+      pathway: hermit
+      correspondingSequence: 6
+      target: Sequence 7 Warlock
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Digest the preceding potion and concoct the new potion according to its formula.]
+      - description: During Hermit Pathway advancement, the Hidden Sage may attempt to force knowledge into the drinker while they are vulnerable.
+        triggeringConditions: [Advancing in the Hermit Pathway]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: hermit
+        sequences: [6]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: hermit
+    targetSequence: 6
+    mainIngredients:
+      - item: Treant Priest Tree Heart
+      - item: Paper Demon Illusory Eye
+    supplementaryIngredients:
+      - item: Treant Priest Juice
+        quantity: 100
+        unit: milliliters
+      - item: Paper Demon Ashes
+        quantity: 15
+        unit: grams
+      - item: Scroll made by a Beyonder one Sequence above Scrolls Professor
+        quantity: 1
+      - item: Paper Root Grass Hydrolat
+        quantity: 10
+        unit: drops
+    formula: A Scrolls Professor Beyonder characteristic can replace both main ingredients.
+    advancementRitual: No advancement ritual is required at Sequence 6 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Hermit_Pathway/Advancement#Sequence_6:_Scrolls_Professor
+      notes: Cites Cuttlefish's WeChat post "Mystery Pryer Pathway Potion Formulas". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Advancement_Backlash
+      notes: Documents advancement risks and the Hidden Sage's interference with Hermit Pathway advancement.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction and ritual requirements.

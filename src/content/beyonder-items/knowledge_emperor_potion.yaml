@@ -1,0 +1,65 @@
+id: knowledge_emperor_potion
+name: Knowledge Emperor Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Sage to Knowledge Emperor, Sequence 1 of the Hermit Pathway.
+  composition:
+    powerSources:
+      - pathway: hermit
+        sequence: 1
+        description: A Knowledge Emperor Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: bubbles
+        description: A disorderly cluster of intermingling bubbles displaying a myriad of colors.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 1 Knowledge Emperor.
+      modes: [active]
+      pathway: hermit
+      correspondingSequence: 1
+      target: Sequence 2 Sage
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+      - description: During Hermit Pathway advancement, the Hidden Sage may attempt to force knowledge into the drinker while they are vulnerable.
+        triggeringConditions: [Advancing in the Hermit Pathway]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: hermit
+        sequences: [1]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: hermit
+    targetSequence: 1
+    mainIngredients:
+      - item: Knowledge Emperor Beyonder characteristic
+        quantity: 1
+    supplementaryIngredients:
+      - item: Artifact engraved with knowledge concerning the concoctor
+        quantity: 1
+      - item: Crown in its truest sense
+        quantity: 1
+      - item: Knowledge closely related to Sequence 0
+        quantity: 9
+        unit: types
+      - item: Tome compiling knowledge discovered by the concoctor
+        quantity: 1
+    formula: Use a Knowledge Emperor Beyonder characteristic as the main ingredient, together with all specified supplementary ingredients.
+    advancementRitual: Analyze the self and master all knowledge pertaining to one's own self, concentrating on one's true nature. Identify the innermost and most essential part and use it to integrate the rest of the self and the knowledge acquired into an initial whole, called a Primordial Spirit or Nascent Soul. In the Western Continent the process of discovering this core is called Illuminating the Mind and Perceiving the True Nature.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Hermit_Pathway/Advancement#Sequence_1:_Knowledge_Emperor
+      notes: Cites Cuttlefish's WeChat post "Mystery Pryer Pathway Potion Formulas" and its Q&A Question 13. No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Advancement_Backlash
+      notes: Documents advancement risks and the Hidden Sage's interference with Hermit Pathway advancement.

@@ -1,0 +1,77 @@
+id: sage_potion
+name: Sage Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Clairvoyant to Sage, Sequence 2 of the Hermit Pathway.
+  composition:
+    powerSources:
+      - pathway: hermit
+        sequence: 2
+        description: The main ingredients, or a Sage Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: An effervescent preparation with a clear eye inside each of its bubbles.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 2 Sage.
+      modes: [active]
+      pathway: hermit
+      correspondingSequence: 2
+      target: Sequence 3 Clairvoyant
+  danger:
+    downsides:
+      - description: The drinker's body becomes illusory and disintegrates into a torrent of complex information, and their surroundings lose their apparent reality. Within seconds, incoming information can infiltrate and assimilate them, causing loss of consciousness and making it impossible to reconstruct their body. They may become a monster known as a Knowledge Demon or Information Creature. Weak willpower, insufficient preparation and poor luck increase the risk.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Maintain consciousness and use the imprinted information created by the advancement ritual to gather the scattered information.
+          - Prior experience of becoming an information torrent can help. Bernadette gained such experience through brief transformations using the Sage Frontlet.
+      - description: As their body reforms, an ancient will awakens within them and threatens their sense of self.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Use their anchors to steady their condition and balance the awakening will while reconstructing their body.]
+      - description: During Hermit Pathway advancement, the Hidden Sage may attempt to force knowledge into the drinker while they are vulnerable. During Bernadette's advancement, the Hidden Sage attempted to fuse with her by sending information while she reassembled her body.
+        triggeringConditions: [Advancing in the Hermit Pathway]
+        affectedTargets: [drinker]
+        mitigationMethods: [Klein protected Bernadette by distorting the surrounding space-time to isolate her from external information.]
+  mysticalAssociations:
+    pathways:
+      - pathway: hermit
+        sequences: [2]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: hermit
+    targetSequence: 2
+    mainIngredients:
+      - item: Ancient Fantasy Demon Crystal
+      - item: Mind Wanderer Tentacle
+    supplementaryIngredients:
+      - item: Fantasy Ancient Devil Blood
+        quantity: 130
+        unit: milliliters
+      - item: Sage Blood
+        quantity: 130
+        unit: milliliters
+      - item: Mind Wanderer Light Spots
+        quantity: 9
+      - item: Remaining Light Spots of a Sage's Information Torrent
+        quantity: 9
+      - item: Widely circulated ballad praising the concoctor's own deeds
+        quantity: 1
+      - item: Item that has gathered tens of thousands of sincere blessings
+        quantity: 1
+    formula: A Sage Beyonder characteristic can replace both main ingredients. The blood of a Sage can replace the Fantasy Ancient Devil blood, and residual points of light from a Sage's information torrent can replace the Mind Wanderer light spots. Choose one ingredient from each of these supplementary alternatives.
+    advancementRitual: Avert a disaster involving power of a higher level. Form a connection with the spiritually imprinted information produced by averting it. This information resists dispersal for a short period of time, allowing the drinker to steady their consciousness and reassemble their own scattered information.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Hermit_Pathway/Advancement#Sequence_2:_Sage
+      notes: Cites Cuttlefish's WeChat post "Mystery Pryer Pathway Potion Formulas" and Lord of Mysteries chapters 1092 and 1309.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Advancement_Backlash
+      notes: Documents advancement risks and the Hidden Sage's interference with Hermit Pathway advancement.

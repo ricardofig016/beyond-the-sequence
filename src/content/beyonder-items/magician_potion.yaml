@@ -1,0 +1,72 @@
+id: magician_potion
+name: Magician Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Clown to Magician, Sequence 7 of the Fool Pathway.
+  composition:
+    powerSources:
+      - pathway: fool
+        sequence: 7
+        description: The main ingredients, or a Magician Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: An ice-cold liquid resembling fireworks, with red, orange, yellow, green and other colors continually appearing and scattering. It feels as though many bubbles pop while the drinker swallows.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 7 Magician.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 7
+      target: Sequence 8 Clown
+  danger:
+    downsides:
+      - description: The feeling of bursting bubbles spreads through the whole body. An overwhelming flood of information enters the mind in bursts resembling fireworks, the forehead veins swell and the head feels as though it is alternately expanding and contracting toward bursting. Illusory whispers return, including Antigonus's ravings in Klein's case.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Recover one's thoughts and enter Cogitation until vision returns.
+      - description: Potion residue makes the body intensely itchy, especially the arms. One arm becomes severely wrinkled and the other becomes translucent enough to expose blood vessels and muscle.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        duration: The arms return to normal after about five to six minutes.
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [7]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 7
+    mainIngredients:
+      - item: True Root of a Mist Treant
+        quantity: 1
+      - item: Spinal Fluid of a Dark Patterned Black Panther
+    supplementaryIngredients:
+      - item: Purified Water
+        quantity: 60
+        unit: milliliters
+      - item: Mist Treant Juice
+        quantity: 30
+        unit: milliliters
+      - item: Droplet Gem Powder
+        quantity: 3
+        unit: grams
+      - item: Fantasy Grass Essential Oil
+        quantity: 4
+        unit: drops
+    formula: Use the True Root and all of the panther's spinal fluid together, or a Magician Beyonder characteristic in their place.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 7 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_7:_Magician
+      notes: Cites Lord of Mysteries chapters 251 and 295 for the formula, appearance and consumption backlash.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction and ritual requirements for lower-sequence advancement.

@@ -1,0 +1,66 @@
+id: apothecary_potion
+name: Apothecary Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances the drinker to Apothecary, Sequence 9 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 9
+        description: The main ingredients, or an Apothecary Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: Breaks down into an attractive rainbow-colored liquid in the light and has an intensely bitter taste.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 9 Apothecary.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 9
+  danger:
+    downsides:
+      - description: As with other advancement potions, the drinker risks losing control during the accommodation of the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Concoct the potion according to its formula.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [9]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 9
+    mainIngredients:
+      - item: Horn of an adult Flying Unicorn
+      - item: Royal Jellyfish's Venom Crystal
+        quantity: 3
+        unit: grams
+    supplementaryIngredients:
+      - item: Blood of an adult Flying Unicorn
+        quantity: 100
+        unit: milliliters
+      - item: Royal Jellyfish Tentacles
+        quantity: 7
+      - item: Arsenic Powder
+        quantity: 10
+        unit: grams
+      - item: Black Henbane Rhizome
+        quantity: 10
+        unit: grams
+    formula: An Apothecary Beyonder characteristic can replace both main ingredients.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 9 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_9:_Apothecary
+      notes: Cites Lord of Mysteries chapter 309 and Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

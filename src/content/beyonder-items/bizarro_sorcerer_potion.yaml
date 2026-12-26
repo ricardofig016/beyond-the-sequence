@@ -1,0 +1,74 @@
+id: bizarro_sorcerer_potion
+name: Bizarro Sorcerer Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Marionettist to Bizarro Sorcerer, Sequence 4 of the Fool Pathway.
+  composition:
+    powerSources:
+      - pathway: fool
+        sequence: 4
+        description: The main ingredients, or a Bizarro Sorcerer Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: mist
+        description: Interwoven black wisps resembling human faces and assorted animals fade and reform repeatedly. The potion is extremely cold, and drinking it numbs the soul itself.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 4 Bizarro Sorcerer.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 4
+      target: Sequence 5 Marionettist
+  danger:
+    downsides:
+      - description: The drinker's perspective seems to rise high above the events. Their emotions surge and the participants below appear linked to them by unseen threads, as though they are directing actors and can sense the actors' emotions and movements.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Detach emotionally and review the performance as a director so its events do not overwhelm the drinker.
+      - description: The potion's power spreads through the body as a sharp mesh. The physical and Soul Bodies divide into numerous pieces, and thoughts, emotions and former identities become independently sentient within fragments of flesh. Klein's alternate identities and contrasted aspects of his personality each emerged as such fragments. Pale tendrils grow into translucent, writhing maggots with layered mystical symbols, representing concepts such as madness, bizarreness, change, strength and wisdom. Black illusory threads join them into tentacles while the Astral Projection, Body of Heart and Mind and Ether Body also fragment. Sensory impressions become chaotic and the environment seems to merge with the Spirit World amid visions, voices and ravings. Without an effective anchor the drinker risks losing their humanity.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Use the resonant memories and feedback of the performance to reestablish self-awareness, then bind the dispersed spirit fragments together with the black threads.
+      - description: As the body reforms, godhood brings a detached perspective and a tremendous surge of demigod knowledge that feels as though the brain may burst.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - The new perspective and prior experience let the drinker observe the information dispassionately and endure the rush until the maggots withdraw and human form is restored.
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [4]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 4
+    mainIngredients:
+      - item: Bizarro Bane's Main Eye
+      - item: Spirit World Plunderer's True Soul Body
+    supplementaryIngredients:
+      - item: Bizarro Bane's Blood
+        quantity: 200
+        unit: milliliters
+      - item: Spirit World Plunderer's Dust
+        quantity: 30
+        unit: grams
+      - item: Red-hair Birch Bark
+        quantity: 10
+        unit: grams
+      - item: Golden Grapevine
+        quantity: 1
+        unit: segment
+      - item: Self-made Rubber Mask the size of a fingernail
+    formula: A Bizarro Sorcerer Beyonder characteristic can replace both main ingredients.
+    advancementRitual: Using one's own strength and planning, stage an impressive performance before numerous witnesses in which a demigod-level Beyonder creature is killed. Drink the potion as the performance concludes. The impression left on spectators serves as an early anchor for the impending fragmentation of the Soul Body. Religious faith is unnecessary and can instead overwhelm the drinker's remaining humanity through the believers' varied emotions. A Visionary Beyonder counts for multiple ordinary witnesses, and Adam as a King of Angels could count for more than a thousand.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_4:_Bizarro_Sorcerer
+      notes: Cites Lord of Mysteries chapters 845 and 946 for formula, ritual and backlash, and Cuttlefish's WeChat post "Complete Potion Formulas of the Demoness Pathway" for the mist-like properties.

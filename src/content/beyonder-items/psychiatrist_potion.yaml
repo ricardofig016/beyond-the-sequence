@@ -1,0 +1,78 @@
+id: psychiatrist_potion
+name: Psychiatrist Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Telepathist to Psychiatrist, Sequence 7 of the Visionary Pathway.
+  composition:
+    powerSources:
+      - pathway: visionary
+        sequence: 7
+        description: Fruit of the Tree of Elders and a pair of Mirror Dragon eyes, or a Psychiatrist Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A pale golden liquid whose rippling surface resembles a distorted, enormous pupil staring into people's hearts. It tastes cool and refreshing, reminiscent of ice cream.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 7 Psychiatrist.
+      modes: [active]
+      pathway: visionary
+      correspondingSequence: 7
+      target: Sequence 8 Telepathist
+  danger:
+    downsides:
+      - description: The drinker's hearing becomes unusually acute, allowing them to hear conversations down the corridor outside their room. They feel as if they have become an immaterial gas spreading through the room and overlapping nearby minds, while surfaces appear mirrorlike and reflect their own appearance.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+      - description: Scales grow on exposed skin and the eyes become faintly golden with vertical pupils. The drinker begins to lose mental clarity and feels something forcing its way painfully out of their body. The visible mutations can vary between individuals; Audrey develops golden scales.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Regain mental clarity and calm one's emotions by entering a detached Spectator state, observing oneself from an outside perspective until the scales and eye changes recede.
+      - description: The drinker faces the general advancement risk of losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Digest the preceding potion and concoct the new potion according to its formula.
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+        sequences: [7]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: visionary
+    targetSequence: 7
+    mainIngredients:
+      - item: Fruit of the Tree of Elders
+        quantity: 1
+      - item: Mirror Dragon Eyes
+        quantity: 1
+        unit: pair
+    supplementaryIngredients:
+      - item: Mirror Dragon's Blood
+        quantity: 50
+        unit: milliliters
+      - item: Tree of Elders Bark Powder
+        quantity: 15
+        unit: grams
+      - item: Foxglove Essential Oil
+        quantity: 10
+        unit: drops
+      - item: Infant Hair
+        quantity: 9
+        unit: strands
+    formula: A Psychiatrist Beyonder characteristic can replace both main ingredients.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 7 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement#Sequence_7:_Psychiatrist_.28Psyche_Analyst.29
+      notes: The advancement page also calls this sequence Psyche Analyst. Cites Lord of Mysteries chapters 441, 518 and 519 and Cuttlefish's WeChat post "Complete Formulas of the Spectator Pathway". Audrey notes that this advancement is substantially more dangerous than her advancement to Telepathist.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General risk of loss of control during advancement and potion preparation and ritual requirements.

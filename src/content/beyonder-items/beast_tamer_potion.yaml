@@ -1,0 +1,66 @@
+id: beast_tamer_potion
+name: Beast Tamer Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Apothecary to Beast Tamer, Sequence 8 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 8
+        description: The main ingredients, or a Beast Tamer Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A rose-red liquid resembling wine, with a mildly sour taste. It attracts nearby mosquitoes.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 8 Beast Tamer.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 8
+      target: Sequence 9 Apothecary
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Digest the preceding potion and concoct the potion according to its formula.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [8]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 8
+    mainIngredients:
+      - item: Spring of the Elves Marrow Crystal
+      - item: King Sword Flower Fruit
+    supplementaryIngredients:
+      - item: Water from the Spring of the Elves
+        quantity: 100
+        unit: milliliters
+      - item: King Sword Flower
+        quantity: 1
+        unit: flower
+      - item: Wild Eggplant Extract
+        quantity: 10
+        unit: drops
+      - item: Animal Corpse Oil
+        quantity: 10
+        unit: grams
+    formula: Use both the marrow crystal and the King Sword Flower fruit, or substitute a Beast Tamer Beyonder characteristic for them.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 8 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_8:_Beast_Tamer
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway" and Lord of Mysteries chapters 240 and 295. No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

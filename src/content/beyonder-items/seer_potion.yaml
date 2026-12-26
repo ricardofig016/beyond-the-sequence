@@ -1,0 +1,76 @@
+id: seer_potion
+name: Seer Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances the drinker to Seer, Sequence 9 of the Fool Pathway.
+  composition:
+    powerSources:
+      - pathway: fool
+        sequence: 9
+        description: The main ingredients, or a Seer Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: gelatinous liquid
+        description: A thick, deep-blue liquid with a subtle, almost unearthly scent. It feels smooth and cool in the mouth.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 9 Seer.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 9
+      target: Ordinary person
+  danger:
+    downsides:
+      - description: The liquid seems to sprout long, fine tentacles that stimulate and chill every cell. The drinker convulses as colors become intensely saturated and their surroundings blur, then gradually become distinct amid a gray fog. They perceive apparently intangible beings and living or knowledge-bearing lights before their consciousness merges with these perceptions and normal vision starts to return.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+      - description: The drinker experiences a swollen, painfully strained head, multiple overlapping afterimages and stabbing pain from illusory murmuring associated with high-sequence beings of the pathway. Klein heard Antigonus's ravings. Residual potion power causes continued supernatural audiovisual perceptions and unusually dark eyes that appear able to draw in souls.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Use meditation or Cogitation to calm the murmurs, clear the overlapping images and learn to concentrate the potion's power, restoring normal eye coloration.
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [9]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 9
+    mainIngredients:
+      - item: Lavos Squid's Blood
+        quantity: 10
+        unit: milliliters
+      - item: Star Crystal
+        quantity: 50
+        unit: grams
+    supplementaryIngredients:
+      - item: Purified Water
+        quantity: 100
+        unit: milliliters
+      - item: Night Vanilla Liquid
+        quantity: 13
+        unit: drops
+      - item: Gold Mint Leaves
+        quantity: 7
+      - item: Poison Hemlock
+        quantity: 3
+        unit: drops
+      - item: Dragon Blood Grass Powder
+        quantity: 9
+        unit: grams
+    formula: A Seer Beyonder characteristic can replace both main ingredients.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 9 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_9:_Seer
+      notes: Cites Lord of Mysteries chapter 31 for properties and the formula, and describes Klein's advancement and the ravings from chapter 32.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction and ritual requirements for lower-sequence advancement.

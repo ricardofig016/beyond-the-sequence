@@ -1,0 +1,75 @@
+id: shaman_king_potion
+name: Shaman King Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Scarlet Scholar to Shaman King, Sequence 4 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 4
+        description: The legacy of a Sanguine Earl or Artificial Vampire, the Spring of the Elves consciousness core and Dark Spirit of Witchcraft dust aggregate together, or a Shaman King Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A red and golden liquid surrounded by thick darkness. Its consumption feels as though both body and mind are being torn apart.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 4 Shaman King.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 4
+      target: Sequence 5 Scarlet Scholar
+  danger:
+    downsides:
+      - description: Drinking the potion causes severe pain that feels like the drinker's body and mind are being pulled apart.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [4]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 4
+    mainIngredients:
+      - item: Legacy of a Sanguine Earl or Sequence 4 Artificial Vampire
+      - item: Consciousness Core of a Spring of the Elves
+      - item: Dust Aggregate of a Dark Spirit of Witchcraft
+    supplementaryIngredients:
+      - item: Golden Spring Water from the Spring of the Elves
+        quantity: 100
+        unit: milliliters
+      - item: Blood of a Sanguine Earl or Sequence 4 Artificial Vampire
+        quantity: 100
+        unit: milliliters
+      - item: Dark Spirit of Witchcraft Pollutant
+        quantity: 10
+        unit: grams
+      - item: Hair of a Sanguine Earl or Sequence 4 Artificial Vampire
+        quantity: 10
+        unit: hairs
+      - item: Nails of a Sanguine Earl or Sequence 4 Artificial Vampire
+        quantity: 3
+      - item: Moonflower Essential Oil
+        quantity: 10
+        unit: drops
+      - item: Dark Creature Embryo
+    formula: Use a Sanguine Earl's or corresponding Artificial Vampire's legacy, or both the consciousness core and dust aggregate, or a Shaman King Beyonder characteristic. Choose either the Golden Spring water or matching Sanguine or Artificial Vampire blood. Separately, choose the Dark Spirit pollutant, matching hair or matching nails. Add the moonflower oil and embryo.
+    advancementRitual: Obtain genuine recognition from the "Moon". Some Moons are dangerous at all times, others only at certain times, and others may exist within the person's own heart.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_4:_Shaman_King
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway". The intense pain is documented in the potion properties; no additional sequence-specific backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

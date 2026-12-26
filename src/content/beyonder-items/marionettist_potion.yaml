@@ -28,9 +28,10 @@ canon:
         triggeringConditions: [Drinking the potion]
         affectedTargets: [drinker]
         mitigationMethods: [Listen to mermaids singing, or to a voice or Beyonder power with a similar effect.]
-      - description: The body stiffens and thoughts slow down while tiny worms seem to bore into every cell and the Soul Body.
+      - description: The body becomes rigid and difficult to move, thoughts slow down, and tiny worms seem to bore into every cell and the Soul Body. During the recovery process, skin takes on a yellowish-brown appearance and tendrils squirm underneath it before the body returns to normal.
         triggeringConditions: [Drinking the potion]
         affectedTargets: [drinker]
+        mitigationMethods: [The ritual's mermaid song stimulates desires and helps the drinker retain emotions and regain control of the body.]
   mysticalAssociations:
     pathways:
       - pathway: fool
@@ -56,7 +57,7 @@ canon:
         quantity: 1
         unit: pair
     formula: A Marionettist Beyonder characteristic can replace both main ingredients.
-    advancementRitual: Consume the potion amidst the singing of mermaids.
+    advancementRitual: Consume the potion while mermaids are singing. A voice or Beyonder ability with a similar balancing effect, such as that of an Ocean Songster, can theoretically substitute for their song.
   references:
     - source: Lord of the Mysteries Wiki
       url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_5:_Marionettist

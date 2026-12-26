@@ -1,0 +1,60 @@
+id: beauty_goddess_potion
+name: Beauty Goddess Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Life-Giver to Beauty Goddess, Sequence 1 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 1
+        description: Auernia's Beyonder characteristic or a Beauty Goddess Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A blood-marked fluid that elongates into an indistinct, illusory human-like silhouette of exceptional beauty.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 1 Beauty Goddess.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 1
+      target: Sequence 2 Life-Giver
+  danger:
+    downsides:
+      - description: The advancement ritual is needed to counter the influence of Beauty and narcissism.
+        triggeringConditions: [Accommodating the Beauty Goddess characteristic]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual using a Moon Paper Substitute.]
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [1]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 1
+    mainIngredients:
+      - item: Auernia's Beyonder Characteristic
+    supplementaryIngredients:
+      - item: Amniotic Fluid from the drinker's conception
+      - item: Work of art widely acknowledged as incomparable
+      - item: Blood of a God's Child
+      - item: Newly sprouted Mistletoe
+    formula: Use Auernia's characteristic or another Beauty Goddess Beyonder characteristic for the main ingredient. If the person's amniotic fluid is unavailable, an imagined or simulated equivalent or a Historical Projection may substitute for it.
+    advancementRitual: Make a Moon Paper Substitute that acts in the person's place for a long time without discovery, becoming remembered by as many creatures as possible. The original body must remain in a coffin deep underground for at least three hundred years before consuming the potion. This is intended to counter Beauty and narcissism.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_1:_Beauty_Goddess
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway". The ritual documents resistance to Beauty and narcissism; no separate sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

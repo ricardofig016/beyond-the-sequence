@@ -1,0 +1,63 @@
+id: hand_of_god_potion
+name: Hand of God Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Glory to Hand of God, Sequence 1 of the Twilight Giant Pathway.
+  composition:
+    powerSources:
+      - pathway: twilight_giant
+        sequence: 1
+        description: One of Aurmir's or Badheil's hands, or a Hand of God Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A blue-black fluid tinted by twilight colors and filled with many translucent faces.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 1 Hand of God.
+      modes: [active]
+      pathway: twilight_giant
+      correspondingSequence: 1
+      target: Sequence 2 Glory
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: twilight_giant
+        sequences: [1]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: twilight_giant
+    targetSequence: 1
+    mainIngredients:
+      - item: One of Aurmir's Hands
+        quantity: 1
+      - item: One of Badheil's Hands
+        quantity: 1
+    supplementaryIngredients:
+      - item: True God's Blood without Beyonder Characteristics
+        quantity: 100
+        unit: milliliters
+      - item: Water from the River Styx or equivalent
+        quantity: 9
+        unit: drops
+      - item: Religious text describing the drinker's legend and loyal deeds
+      - item: Flower grown in a True God's Divine Kingdom
+    formula: Use one hand of Aurmir according to the First Blasphemy Slate, one hand of Badheil according to the Second Blasphemy Slate, or a Hand of God Beyonder characteristic. Combine the chosen main ingredient with all of the supplementary ingredients.
+    advancementRitual: Pledge allegiance to a god, or become a Servant of the River Styx or of another tributary of the River of Eternal Darkness.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Twilight_Giant_Pathway/Advancement#Sequence_1:_Hand_of_God
+      notes: Cites Cuttlefish's WeChat post "Giant Pathway Potion Formulas". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

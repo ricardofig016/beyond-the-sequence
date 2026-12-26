@@ -1,0 +1,80 @@
+id: dreamwalker_potion
+name: Dreamwalker Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Hypnotist to Dreamwalker, Sequence 5 of the Visionary Pathway.
+  composition:
+    powerSources:
+      - pathway: visionary
+        sequence: 5
+        description: An adult Mind Dragon's complete brain, the combined Dream Catcher's heart and Mind Illusion Crystal, or a Dreamwalker Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A liquid speckled with faint gray-white points of light. Its taste combines sourness, sweetness, bitterness and a stimulating, surreal sensation suggestive of a vivid dream.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 5 Dreamwalker.
+      modes: [active]
+      pathway: visionary
+      correspondingSequence: 5
+      target: Sequence 6 Hypnotist
+  danger:
+    downsides:
+      - description: The drinker experiences an alluring dream in which their desires and aspirations have come true and the world seemingly obeys their wishes. They may become unwilling to leave, falling into perpetual sleep or losing control and transforming into a monster.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Complete the harpy ritual or employ an equivalent external force capable of restoring lucidity and pulling the dreamer out. When lucid, the drinker's Astral Projection rises beyond the dream, which appears as a vast bubble surrounding their island of consciousness in the Sea of Collective Subconscious, allowing them to break free.
+      - description: The drinker risks losing control when accommodating the potent Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Complete the advancement ritual and digest the preceding potion.
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+        sequences: [5]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: visionary
+    targetSequence: 5
+    mainIngredients:
+      - item: Complete brain of an adult Mind Dragon
+        quantity: 1
+      - item: Dream Catcher's Heart
+        quantity: 1
+      - item: Mind Illusion Crystal
+        quantity: 1
+    supplementaryIngredients:
+      - item: Blood of an adult Mind Dragon
+        quantity: 100
+        unit: milliliters
+      - item: Dream Catcher's Blood
+        quantity: 90
+        unit: milliliters
+      - item: Scales of an adult Mind Dragon
+        quantity: 3
+        unit: scales
+      - item: Mind Illusion Remnant Dust
+        quantity: 3
+        unit: grams
+      - item: Off-White Dragon's Breath Grass
+        quantity: 1
+      - item: Treeman Leaves
+        quantity: 3
+        unit: leaves
+    formula: Use either the adult Mind Dragon's complete brain, both the Dream Catcher's heart and Mind Illusion Crystal, or a Dreamwalker Beyonder characteristic. For the supplementary ingredients, select one of the blood sources in its listed quantity and either the Mind Dragon scales or the Mind Illusion Remnant Dust, together with the Off-White Dragon's Breath Grass and Treeman leaves.
+    advancementRitual: Find a harpy in the Spirit World and enter a contract with it. While holding one of its tail feathers and experiencing extreme joy or anger, consume the potion. The ritual needs a means of being pulled from an enticing dream. A harpy's nightmare-inducing ability provides this, and an equivalent means of maintaining lucidity can substitute for it, as Audrey demonstrates with the Fool's Angel's Embrace.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement#Sequence_5:_Dreamwalker
+      notes: Cites Lord of Mysteries chapters 1015 and 1061 and Cuttlefish's WeChat post "Complete Formulas of the Spectator Pathway".
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General risk of loss of control during advancement and potion preparation and ritual requirements.

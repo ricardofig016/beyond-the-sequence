@@ -1,0 +1,66 @@
+id: high_summoner_potion
+name: High Summoner Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Shaman King to High Summoner, Sequence 3 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 3
+        description: The Beyonder characteristic of a Sanguine Marquis, the corresponding Artificial Vampire legacy, or a High Summoner Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A light red liquid suffused with many vivid colors, as though mirroring the illusory Spirit World.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 3 High Summoner.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 3
+      target: Sequence 4 Shaman King
+  danger:
+    downsides:
+      - description: Choosing incorrect information for the True Name results in enslavement to the Moon.
+        triggeringConditions: [Selecting or designating an incorrect True Name during the advancement ritual]
+        affectedTargets: [drinker]
+        mitigationMethods: ['Find information that is genuinely bound to the person''s past, present and future and to the Moon.']
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [3]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 3
+    mainIngredients:
+      - item: Sanguine Marquis Beyonder Characteristic
+      - item: Legacy of a Sequence 3 Artificial Vampire
+    supplementaryIngredients:
+      - item: Blood of a Sanguine Marquis or Sequence 3 Artificial Vampire
+        quantity: 100
+        unit: milliliters
+      - item: Nails of a Sanguine Marquis or Sequence 3 Artificial Vampire
+        quantity: 3
+      - item: Item corrupted by the Gray Fog of Sefirah Castle
+        quantity: 1
+      - item: Moon Paper Substitute of the drinker
+        quantity: 1
+    formula: The corresponding Sanguine Marquis characteristic, Artificial Vampire legacy, or a High Summoner Beyonder characteristic provides the main material. The Gray Fog-corrupted item may be replaced by a blessing or an item bestowed by the Sequence 0 Fool.
+    advancementRitual: Search the depths of the Spirit World for a piece of information intimately linked to the individual's past, present and future, and closely bound to the Moon. Hold a ceremony designating that information as the individual's True Name for mystical purposes. An incorrect selection would enslave the individual to the Moon.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_3:_High_Summoner
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway" and Q&A question 47. The ritual documents a risk of enslavement if the True Name is wrong; no separate sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

@@ -1,0 +1,52 @@
+id: attendant_of_mysteries_potion
+name: Attendant of Mysteries Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Miracle Invoker to Attendant of Mysteries, Sequence 1 of the Fool Pathway.
+  composition:
+    powerSources:
+      - pathway: fool
+        sequence: 1
+        description: An Attendant of Mysteries Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A potion with the darkness of a sea at night and the lightness of air.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 1 Attendant of Mysteries.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 1
+      target: Sequence 2 Miracle Invoker
+  danger:
+    downsides:
+      - description: The drinker feels a sudden internal expansion, then loses awareness of their body and Worms of Spirit. They disperse into the Spirit World as if dissolving into unrelated abstract information. Adrift among unfamiliar figures, symbols, labels, thoughts and knowledge, their ability to distinguish themselves from the Spirit World almost vanishes. Continued fusion would destroy awareness of their own identity.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Locate the Spirit World projection of the town made during the ritual. Its distinct marionette identities and fates guide the drinker's distributed consciousness into recognizable forms, allowing them to identify themselves through their Spirit Body Threads and a central symbol. The dispersed worms, characteristics and awareness reconverge around that symbol, restoring corporeal form. The reassembly finishes about two seconds after the figure takes shape, with the physical and Spirit Bodies able to unite, separate or exchange forms.
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [1]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 1
+    mainIngredients:
+      - item: Attendant of Mysteries Beyonder Characteristic
+    supplementaryIngredients:
+      - item: Spirit World Specialties
+        quantity: 9
+    formula: Combine an Attendant of Mysteries Beyonder characteristic with nine Spirit World specialties.
+    advancementRitual: Establish a town populated solely by marionettes. Give each marionette an individual course of fate and have their lives interact convincingly, forming a corresponding region in the Spirit World. A more populous and extensive town, richer everyday details and more varied, believable interwoven fates strengthen the ritual.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_1:_Attendant_of_Mysteries
+      notes: Cites Lord of Mysteries chapters 1291, 1351 and 1352 for the formula, appearance, ritual, backlash and reassembly.

@@ -1,0 +1,71 @@
+id: melee_scholar_potion
+name: Melee Scholar Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Mystery Pryer to Melee Scholar, Sequence 8 of the Hermit Pathway.
+  composition:
+    powerSources:
+      - pathway: hermit
+        sequence: 8
+        description: The main ingredients, or a Melee Scholar Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A gray liquid resembling a turbulent storm.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 8 Melee Scholar.
+      modes: [active]
+      pathway: hermit
+      correspondingSequence: 8
+      target: Sequence 9 Mystery Pryer
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Digest the preceding potion and concoct the new potion according to its formula.]
+      - description: During Hermit Pathway advancement, the Hidden Sage may attempt to force knowledge into the drinker while they are vulnerable.
+        triggeringConditions: [Advancing in the Hermit Pathway]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: hermit
+        sequences: [8]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: hermit
+    targetSequence: 8
+    mainIngredients:
+      - item: Iron-Armed Therianthrope Spine
+      - item: Four-Eyed Green Turtle Heart
+    supplementaryIngredients:
+      - item: Iron-Armed Therianthrope Blood
+        quantity: 100
+        unit: milliliters
+      - item: Four-Eyed Green Turtle Shell Powder
+        quantity: 20
+        unit: grams
+      - item: Sharp Nails
+        quantity: 9
+      - item: Venus Flytrap Juice
+        quantity: 10
+        unit: drops
+    formula: A Melee Scholar Beyonder characteristic can replace both main ingredients. Iron-Armed Therianthropes may originate from different wild animal species but share thick forearms resembling iron.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 8 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Hermit_Pathway/Advancement#Sequence_8:_Melee_Scholar
+      notes: Cites Cuttlefish's WeChat post "Mystery Pryer Pathway Potion Formulas". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Advancement_Backlash
+      notes: Documents advancement risks and the Hidden Sage's interference with Hermit Pathway advancement.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction and ritual requirements.

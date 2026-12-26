@@ -1,0 +1,69 @@
+id: dawn_paladin_potion
+name: Dawn Paladin Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Weapon Master to Dawn Paladin, Sequence 6 of the Twilight Giant Pathway.
+  composition:
+    powerSources:
+      - pathway: twilight_giant
+        sequence: 6
+        description: The main ingredients, or a Dawn Paladin Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A clear fluid that seems to be lit by the rising sun.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 6 Dawn Paladin.
+      modes: [active]
+      pathway: twilight_giant
+      correspondingSequence: 6
+      target: Sequence 7 Weapon Master
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Digest the preceding potion and concoct the new potion according to its formula.]
+  mysticalAssociations:
+    pathways:
+      - pathway: twilight_giant
+        sequences: [6]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: twilight_giant
+    targetSequence: 6
+    mainIngredients:
+      - item: Blood Crystal of a Dawn Giant
+      - item: Breastbone of a Dawn Bird
+      - item: Right Paw of a Silver Bear
+    supplementaryIngredients:
+      - item: Dawn Giant's Brain Fluid
+        quantity: 100
+        unit: milliliters
+      - item: Silver Bear's Bile
+        quantity: 100
+        unit: milliliters
+      - item: Dawn Giant's Nail
+        quantity: 3
+        unit: pieces
+      - item: Dawn Bird's Claw
+        quantity: 1
+      - item: Opal
+        quantity: 1
+      - item: Purified Item
+        quantity: 1
+    formula: Use either the Dawn Giant's blood crystal alone, the Dawn Bird's breastbone and the Silver Bear's right paw together, or a Dawn Paladin Beyonder characteristic. Choose one of the two supplementary fluids and one of the two creature parts at their listed quantities, together with the opal and purified item.
+    advancementRitual: No advancement ritual is required at Sequence 6 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Twilight_Giant_Pathway/Advancement#Sequence_6:_Dawn_Paladin
+      notes: Cites Cuttlefish's WeChat post "Giant Pathway Potion Formulas". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

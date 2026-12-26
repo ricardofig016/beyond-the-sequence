@@ -1,0 +1,83 @@
+id: hypnotist_potion
+name: Hypnotist Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Psychiatrist to Hypnotist, Sequence 6 of the Visionary Pathway.
+  composition:
+    powerSources:
+      - pathway: visionary
+        sequence: 6
+        description: An adolescent Mind Dragon's complete pituitary gland, the combined giant lizard spinal fluid and Illusory Chime Tree fruit, or a Hypnotist Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A thick, translucent and colorless liquid that mirrors its surroundings when motionless. If disturbed, small eddies turn silently underneath the surface. Drinking it can cause a fleeting sensation of cold.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 6 Hypnotist.
+      modes: [active]
+      pathway: visionary
+      correspondingSequence: 6
+      target: Sequence 7 Psychiatrist
+  danger:
+    downsides:
+      - description: After a momentary chill, the drinker's mind feels ready to burst and their body seems to become partly incorporeal. Their Body of Heart and Mind begins absorbing and assimilating their Soul Body, Astral Projection and Ether Body; they feel reduced to swirling thoughts and sense both the Sea of Collective Subconscious and the contrasting sky of spirituality.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Remain lucid and resist the urge to fuse with the Sea of Collective Subconscious. Let consciousness expand, then draw it back inward until one's sense of self returns.
+      - description: Scales cover exposed skin and the hair undergoes a physical mutation, varying between individuals. Audrey develops solid golden scales and dense hair that looks metallic gold. The changes recede after recovery, but a deep whirlpool-like quality can linger in the eyes as a sign of spirituality dispersing, making it hard for onlookers to look away.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+      - description: The drinker faces the general advancement risk of losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Digest the preceding potion and concoct the new potion according to its formula.
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+        sequences: [6]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: visionary
+    targetSequence: 6
+    mainIngredients:
+      - item: Complete pituitary gland of an adolescent Mind Dragon
+        quantity: 1
+      - item: Black-hunting Giant Lizard's Spinal Fluid
+        quantity: 60
+        unit: milliliters
+      - item: Fruit of an Illusory Chime Tree
+        quantity: 1
+    supplementaryIngredients:
+      - item: Blood of an adolescent Mind Dragon
+        quantity: 80
+        unit: milliliters
+      - item: Black-hunting Giant Lizard's Blood
+        quantity: 80
+        unit: milliliters
+      - item: Scales from an adolescent Mind Dragon
+        quantity: 3
+        unit: scales
+      - item: Illusory Chime Tree Bark
+        quantity: 3
+        unit: pieces
+      - item: Belladonna Fruit
+        quantity: 1
+      - item: Mirror kept in the drinker's own room for over three months
+        quantity: 1
+    formula: Use either the adolescent Mind Dragon's complete pituitary gland, both the Black-hunting Giant Lizard's spinal fluid and the Illusory Chime Tree fruit, or a Hypnotist Beyonder characteristic. For the supplementary ingredients, select one of the two blood sources and either the scales or pieces of bark, together with the belladonna fruit and the mirror kept in the drinker's own room for over three months.
+    advancementRitual: No advancement ritual is required at Sequence 6 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement#Sequence_6:_Hypnotist
+      notes: Cites Lord of Mysteries chapters 680 and 859 and Cuttlefish's WeChat post "Complete Formulas of the Spectator Pathway".
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General risk of loss of control during advancement and potion preparation and ritual requirements.

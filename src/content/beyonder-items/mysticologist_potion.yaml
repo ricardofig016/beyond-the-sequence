@@ -1,0 +1,68 @@
+id: mysticologist_potion
+name: Mysticologist Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Constellations Master to Mysticologist, Sequence 4 of the Hermit Pathway.
+  composition:
+    powerSources:
+      - pathway: hermit
+        sequence: 4
+        description: The main ingredients, or a Mysticologist Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A shadowy, spectral liquid out of whose depths violet sparks continuously kindle.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 4 Mysticologist.
+      modes: [active]
+      pathway: hermit
+      correspondingSequence: 4
+      target: Sequence 5 Constellations Master
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+      - description: During Hermit Pathway advancement, the Hidden Sage may attempt to force knowledge into the drinker while they are vulnerable.
+        triggeringConditions: [Advancing in the Hermit Pathway]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: hermit
+        sequences: [4]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: hermit
+    targetSequence: 4
+    mainIngredients:
+      - item: Arcane Spirit Scalp
+        quantity: 1
+      - item: Eye of Evil God's Pupil
+        quantity: 1
+    supplementaryIngredients:
+      - item: Arcane Spirit Tears
+        quantity: 13
+        unit: drops
+      - item: Eye of Evil God's Ash Liquid
+        quantity: 80
+        unit: milliliters
+      - item: Relic associated with a mystical event
+        quantity: 1
+      - item: Warlock potion made by the concoctor
+        quantity: 1
+    formula: A Mysticologist Beyonder characteristic can replace both main ingredients. The Warlock potion can have any effect.
+    advancementRitual: Fully analyze one drop of Mythical Creature blood to acquire vast and intricate knowledge. The blood chosen can alter the drinker's eventual specialization as a Mysticologist. Any Pathway's Mythical Creature blood is suitable, but blood of the Wheel of Fortune Pathway is preferred. Blood of an Angel-level creature used as a Sequence 2 advancement main ingredient can work with diminished effectiveness compared with that of a complete Mythical Creature. Blood from an Angel who received a Boon is also suitable if their physical state has changed.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Hermit_Pathway/Advancement#Sequence_4:_Mysticologist
+      notes: Cites Cuttlefish's WeChat post "Mystery Pryer Pathway Potion Formulas", Lord of Mysteries chapters 827 and 1011, and Cuttlefish's WeChat post "Secrets Suppliant Pathway Abilities", Q&A Question 6. No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Advancement_Backlash
+      notes: Documents advancement risks and the Hidden Sage's interference with Hermit Pathway advancement.

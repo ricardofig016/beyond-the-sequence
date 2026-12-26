@@ -1,0 +1,66 @@
+id: vampire_potion
+name: Vampire Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Beast Tamer to Vampire, Sequence 7 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 7
+        description: The blood essence of a Sanguine of this sequence, the Bloodthirsty Beast heart and Red-headed Bat head together, or a Vampire Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A vivid red, blood-like liquid brimming with life force and having a pronounced fishy taste.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 7 Vampire.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 7
+      target: Sequence 8 Beast Tamer
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Digest the preceding potion and concoct the potion according to its formula.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [7]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 7
+    mainIngredients:
+      - item: Blood Essence of a Sequence 7 Sanguine
+      - item: Bloodthirsty Beast Heart
+      - item: Red-headed Bat Head
+    supplementaryIngredients:
+      - item: Bloodthirsty Beast Blood
+        quantity: 100
+        unit: milliliters
+      - item: Red-headed Bat Teeth
+        quantity: 3
+      - item: Long-eared Rabbit Hair
+        quantity: 10
+        unit: hairs
+      - item: Osmanthus Flower Pure Water
+        quantity: 10
+        unit: drops
+    formula: Use the blood essence of a corresponding Sanguine, or both the heart of a Bloodthirsty Beast and head of a Red-headed Bat, or a Vampire Beyonder characteristic. Sanguine and Artificial Vampire groups have nearly exhausted supplies of the latter creature materials. Beginning at this sequence, a matching Sanguine or Artificial Vampire legacy can replace the main materials. The Bloodthirsty Beast blood and Red-headed Bat teeth can be substituted by the corresponding parts of Sanguine or Artificial Vampires.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 7 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_7:_Vampire
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway" and Lord of Mysteries chapter 421. No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

@@ -21,7 +21,7 @@ test('every Beyonder item is filed under its ID and has no gameplay fields yet',
 test('every Beyonder item has art unless the wiki has none', () => {
   for (const { item } of items) {
     const { potion: recipe } = item.canon;
-    const image = recipe ? new URL(potion(recipe.pathway, recipe.targetSequence)) : new URL(`${item.id}.webp`, art);
+    const image = recipe ? new URL(potion(recipe.pathway.replaceAll('_', '-'), recipe.targetSequence)) : new URL(`${item.id}.webp`, art);
     assert.equal(existsSync(image), !withoutWikiArt.includes(item.id), item.id);
   }
 });

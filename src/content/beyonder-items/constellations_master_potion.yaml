@@ -1,0 +1,68 @@
+id: constellations_master_potion
+name: Constellations Master Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Scrolls Professor to Constellations Master, Sequence 5 of the Hermit Pathway.
+  composition:
+    powerSources:
+      - pathway: hermit
+        sequence: 5
+        description: The main ingredients, or a Constellations Master Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A clear liquid in which gathered starlight takes the form of insubstantial eyes.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 5 Constellations Master.
+      modes: [active]
+      pathway: hermit
+      correspondingSequence: 5
+      target: Sequence 6 Scrolls Professor
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+      - description: During Hermit Pathway advancement, the Hidden Sage may attempt to force knowledge into the drinker while they are vulnerable.
+        triggeringConditions: [Advancing in the Hermit Pathway]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: hermit
+        sequences: [5]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: hermit
+    targetSequence: 5
+    mainIngredients:
+      - item: Star Patterned Monster Cerebrum
+      - item: Destiny Crystal
+        quantity: 1
+    supplementaryIngredients:
+      - item: Star Patterned Monster Pus
+        quantity: 90
+        unit: milliliters
+      - item: Destiny Crystal Contaminants
+        quantity: 18
+        unit: grams
+      - item: Relatively complete star map
+        quantity: 1
+      - item: Starflower Essential Oil
+        quantity: 9
+        unit: drops
+    formula: A Constellations Master Beyonder characteristic can replace both main ingredients.
+    advancementRitual: Choose a constellation, observe it and draw it in full to reproduce its actual appearance. Master the mystical knowledge associated with that constellation.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Hermit_Pathway/Advancement#Sequence_5:_Constellations_Master
+      notes: Cites Cuttlefish's WeChat post "Mystery Pryer Pathway Potion Formulas". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Advancement_Backlash
+      notes: Documents advancement risks and the Hidden Sage's interference with Hermit Pathway advancement.

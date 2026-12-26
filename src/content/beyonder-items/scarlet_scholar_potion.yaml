@@ -1,0 +1,67 @@
+id: scarlet_scholar_potion
+name: Scarlet Scholar Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Potions Professor to Scarlet Scholar, Sequence 5 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 5
+        description: The legacy of a Sanguine Viscount or Artificial Vampire, the Moon-worshipping Monster blood crystals and Elderly Bat wings together, or a Scarlet Scholar Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: An almost solid, motionless crimson liquid with no taste. Drinking it induces simultaneous sedation and hallucinations.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 5 Scarlet Scholar.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 5
+      target: Sequence 6 Potions Professor
+  danger:
+    downsides:
+      - description: The drinker experiences both sedation and hallucinations at the same time.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [5]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 5
+    mainIngredients:
+      - item: Legacy of a Sanguine Viscount or Sequence 5 Artificial Vampire
+      - item: Moon-worshipping Monster Blood Crystals
+      - item: Elderly Bat Wings
+    supplementaryIngredients:
+      - item: Moon-worshipping Monster Heart
+      - item: Heart of a Sanguine Viscount or Sequence 5 Artificial Vampire
+      - item: Elder Bat Eye
+      - item: Eye of a Sanguine Viscount or Sequence 5 Artificial Vampire
+      - item: Water exposed to a Blood Moon on seven occasions, for at least 15 minutes each
+        quantity: 100
+        unit: milliliters
+      - item: Pure Water made from Crimson Ode flowers
+        quantity: 10
+        unit: drops
+    formula: Use a Sanguine Viscount's or corresponding Artificial Vampire's legacy, or both the monster's blood crystals and elderly bat's wings, or a Scarlet Scholar Beyonder characteristic. Choose one of the hearts and one of the eyes. Add the blood-moon-exposed water and Crimson Ode pure water.
+    advancementRitual: Gather gems, metals and Beyonder creature blood that represent distinct lunar phases. Consume the potion in the light of a full moon.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_5:_Scarlet_Scholar
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway" and Lord of Mysteries chapter 1009. Sedation and hallucination are documented in the potion properties; no additional sequence-specific backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

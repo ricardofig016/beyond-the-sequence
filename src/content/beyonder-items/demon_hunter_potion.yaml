@@ -1,0 +1,70 @@
+id: demon_hunter_potion
+name: Demon Hunter Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Guardian to Demon Hunter, Sequence 4 of the Twilight Giant Pathway.
+  composition:
+    powerSources:
+      - pathway: twilight_giant
+        sequence: 4
+        description: The main ingredients, or a Demon Hunter Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A deep green fluid.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 4 Demon Hunter.
+      modes: [active]
+      pathway: twilight_giant
+      correspondingSequence: 4
+      target: Sequence 5 Guardian
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: twilight_giant
+        sequences: [4]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: twilight_giant
+    targetSequence: 4
+    mainIngredients:
+      - item: Eye of a Divine Giant
+      - item: Heart of a Dragon-Eater
+      - item: Vertical Eye of an Evil Spirit Hunter
+    supplementaryIngredients:
+      - item: Divine Giant's Blood
+        quantity: 200
+        unit: milliliters
+      - item: Dragon-Eater's Blood
+        quantity: 200
+        unit: milliliters
+      - item: Divine Giant's Skull
+        quantity: 1
+      - item: Evil Spirit Hunter's Skull
+        quantity: 1
+      - item: Distinct Monster Parts or Herbs
+        quantity: 49
+        unit: types
+      - item: Purifying Holy Ointment
+        quantity: 10
+        unit: grams
+    formula: Use either the Divine Giant's eye alone, the Dragon-Eater's heart together with the Evil Spirit Hunter's vertical eye, or a Demon Hunter Beyonder characteristic. Pick one of the two blood sources and one skull; add forty-nine distinct types of monster parts or herbs and the purifying ointment.
+    advancementRitual: Bring a crisis or disaster brought about by a demon or other evil creature to an end. The creature responsible must possess godhood.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Twilight_Giant_Pathway/Advancement#Sequence_4:_Demon_Hunter
+      notes: Cites Cuttlefish's WeChat post "Giant Pathway Potion Formulas". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

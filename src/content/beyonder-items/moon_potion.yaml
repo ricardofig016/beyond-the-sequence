@@ -1,0 +1,56 @@
+id: moon_potion
+name: Moon Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Beauty Goddess to Moon, Sequence 0 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 0
+        description: The Moon Uniqueness and three Beauty Goddess Beyonder characteristics.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: An illusory liquid surface displaying a reflection of the Crimson Moon at its most beautiful.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 0 Moon.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 0
+      target: Sequence 1 Beauty Goddess
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [0]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 0
+    mainIngredients:
+      - item: Moon Uniqueness
+      - item: Beauty Goddess Beyonder Characteristics
+        quantity: 3
+    supplementaryIngredients:
+      - item: Blood of an offspring of a Great Old One
+      - item: Blood of an offspring of a Sefirah
+    formula: Combine the Moon Uniqueness with all three Sequence 1 Beauty Goddess Beyonder characteristics. Include blood from either the offspring of a Great Old One or the offspring of a Sefirah.
+    advancementRitual: Enter the Astral World and occupy the concept representing the Moon, or engrave the person's true name into that concept. That concept extends beyond the barrier. As the Mother Goddess of Depravity and the Brood Hive jointly occupied the Moon concept in the Astral World, the ritual could not be completed historically and no true Sequence 0 Moon had appeared.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_0:_Moon
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway" and Q&A question 13. No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

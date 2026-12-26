@@ -1,0 +1,61 @@
+id: scholar_of_yore_potion
+name: Scholar of Yore Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Bizarro Sorcerer to Scholar of Yore, Sequence 3 of the Fool Pathway.
+  composition:
+    powerSources:
+      - pathway: fool
+        sequence: 3
+        description: The main ingredients, or a Scholar of Yore Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid and gas
+        description: A dark-red substance existing in liquid and gaseous states at once, roughly the size of an infant's head. It stretches into the drinker's mouth as a reddish radiance, and the drinker's translucent spirit maggots return to the body while breaking apart and consuming the potion.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 3 Scholar of Yore.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 3
+      target: Sequence 4 Bizarro Sorcerer
+  danger:
+    downsides:
+      - description: The Worms of Spirit experience a silent pain like burning cold. The drinker is pulled into the Historical Void, where limitless gray-white mist reveals numerous former experiences and their relations to people and objects. These memories intermingle and obscure the drinker's sense of who they are. The cold pain drives them further into the Void, and they risk fading consciousness and losing the ability to return to reality.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Locate the luminous fragment of history corresponding to one's isolation ritual and use it to identify oneself. Klein found a scene of his original self suspended in a cocoon by a door of light. Following that marker can permit return, while establishing invisible links with other familiar historical fragments progressively clarifies identity, lessens the spirit worms' pain and restores enough lucidity to leave.
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [3]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 3
+    mainIngredients:
+      - item: Hound of Fulgrim (Sefirah Castle Keeper) Eyes
+        quantity: 1
+        unit: pair
+      - item: Demonic Wolf of Fog's Transformed Heart
+        quantity: 1
+    supplementaryIngredients:
+      - item: Hound of Fulgrim Blood
+        quantity: 100
+        unit: milliliters
+      - item: Demonic Wolf of Fog's White Frost Crystal
+        quantity: 30
+        unit: grams
+      - item: Genuine Ancient Historical Records
+    formula: Use the pair of eyes and the transformed heart together, or a Scholar of Yore Beyonder characteristic in their place. A large amount of genuine ancient historical records is required among the supplementary ingredients.
+    advancementRitual: Remain apart from reality for at least three centuries, then drink the potion once one's identity belongs to history rather than the present age. This period of isolation establishes a distinct historical marker of one's self, which serves as an anchor against becoming lost in the Historical Void.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_3:_Scholar_of_Yore
+      notes: Cites Lord of Mysteries chapters 1054, 1137 and 1139 for the formula, properties, ritual and its anchoring effect.

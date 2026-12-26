@@ -1,0 +1,58 @@
+id: visionary_potion
+name: Visionary Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances an Author to Visionary, Sequence 0 of the Visionary Pathway.
+  composition:
+    powerSources:
+      - pathway: visionary
+        sequence: 0
+        description: The Visionary Uniqueness and three Author Beyonder characteristics.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A golden liquid that appears to enclose a world of imagination.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 0 Visionary.
+      modes: [active]
+      pathway: visionary
+      correspondingSequence: 0
+      target: Sequence 1 Author
+  danger:
+    downsides:
+      - description: The drinker faces the general risk of losing control while accommodating the Visionary Uniqueness and the three Author Beyonder characteristics, particularly if the apotheosis ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Complete the advancement ritual and digest the preceding potion.
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+        sequences: [0]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: visionary
+    targetSequence: 0
+    mainIngredients:
+      - item: Visionary Uniqueness
+        quantity: 1
+      - item: Author Beyonder Characteristics
+        quantity: 3
+    supplementaryIngredients:
+      - item: Realm created by the drinker from fantasy or dreams
+        quantity: 1
+    formula: Combine the Visionary Uniqueness with all three Author Beyonder characteristics and the self-created realm of fantasy or dreams. That realm develops into the Visionary's divine kingdom after apotheosis.
+    advancementRitual: Guide the course of the era so historical developments accord with one's expectations. Drink the potion at a particular moment in the resulting historical trend.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement#Sequence_0:_Visionary
+      notes: Cites Lord of Mysteries chapter 1036 and Cuttlefish's WeChat post "Complete Formulas of the Spectator Pathway". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General risk of loss of control during advancement and potion preparation and ritual requirements.

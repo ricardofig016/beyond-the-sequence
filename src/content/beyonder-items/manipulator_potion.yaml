@@ -1,0 +1,76 @@
+id: manipulator_potion
+name: Manipulator Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Dreamwalker to Manipulator, Sequence 4 of the Visionary Pathway.
+  composition:
+    powerSources:
+      - pathway: visionary
+        sequence: 4
+        description: An elderly Mind Dragon's complete brain, a Tree Mentor's crystalline heart, or a Manipulator Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A liquid carrying innumerable suspended points of light that evoke the Sea of Collective Subconscious. During consumption, the backlash can arrive before the drinker senses its taste or even registers swallowing.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 4 Manipulator.
+      modes: [active]
+      pathway: visionary
+      correspondingSequence: 4
+      target: Sequence 5 Dreamwalker
+  danger:
+    downsides:
+      - description: The drinker immediately loses their sense of a physical body, feeling condensed into a thought merging with the Sea of Collective Subconscious. Contact with ancestral mental imprints exposes them to terror, madness and mental corruption; their identity begins to fade and their being feels about to dissolve.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Resonate with the assembled crowd's emotions to recover a sense of self, then skillfully placate oneself and use repeated mental cues to dispel corruption until consciousness returns.
+      - description: During the ritual's recovery phase the drinker experiences the crowd's emotions intensely and involuntarily as those emotions spread through their thoughts and Soul Body. Consciousness can eventually recover, allowing the drinker to divide into numerous illusory bodies, travel to individual mind islands, perceive the sources of those feelings and fully sympathize with the participants.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+      - description: The drinker risks losing control when accommodating the potent Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - Complete the advancement ritual and digest the preceding potion.
+      - description: A Beyonder advancing from a neighboring pathway at a high sequence can lose control even after completing the ritual if they lack the Visionary Pathway's ability to calm their own mind upon regaining consciousness.
+        triggeringConditions: [Advancing from a neighboring pathway]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+        sequences: [4]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: visionary
+    targetSequence: 4
+    mainIngredients:
+      - item: Complete brain of an elderly Mind Dragon
+        quantity: 1
+      - item: Tree Mentor's Crystalline Heart
+        quantity: 1
+    supplementaryIngredients:
+      - item: Blood of an elderly Mind Dragon
+        quantity: 80
+        unit: milliliters
+      - item: Tree Mentor's Golden Leaves
+        quantity: 3
+        unit: pieces
+      - item: Tears shed from intense emotion by different humans or non-human creatures
+        quantity: 7
+        unit: drops
+    formula: Use either the elderly Mind Dragon's complete brain, the Tree Mentor's crystalline heart, or a Manipulator Beyonder characteristic. The seven drops of tears must come from seven different people or creatures and be produced by intense emotion. Include the remaining supplementary ingredients.
+    advancementRitual: Join a major gathering of at least 10,000 participants, establish emotional resonance with the crowd, and drink the potion during the event.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement#Sequence_4:_Manipulator
+      notes: Cites Lord of Mysteries chapters 1053 and 1190.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Switching_Pathways
+      notes: General advancement risks and the hidden requirement for self-placation when switching to the Visionary Pathway from a neighboring pathway.

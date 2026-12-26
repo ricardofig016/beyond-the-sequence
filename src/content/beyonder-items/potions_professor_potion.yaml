@@ -1,0 +1,73 @@
+id: potions_professor_potion
+name: Potions Professor Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Vampire to Potions Professor, Sequence 6 of the Moon Pathway.
+  composition:
+    powerSources:
+      - pathway: moon
+        sequence: 6
+        description: The legacy of a Sanguine Baron or Artificial Vampire, the Giant Monster Sage brain and Dark Bat wings together, or a Potions Professor Beyonder characteristic.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: Resembles a crimson moon submerged in water, darkest at its center and progressively paler toward its edges. Drinking it is intensely irritating.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 6 Potions Professor.
+      modes: [active]
+      pathway: moon
+      correspondingSequence: 6
+      target: Sequence 7 Vampire
+  danger:
+    downsides:
+      - description: The potion produces intense irritation when swallowed.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+      - description: The drinker risks losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Digest the preceding potion and concoct the potion according to its formula.]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+        sequences: [6]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: moon
+    targetSequence: 6
+    mainIngredients:
+      - item: Legacy of a Sanguine Baron or Sequence 6 Artificial Vampire
+      - item: Giant Monster Sage Brain
+      - item: Dark Bat Wings
+    supplementaryIngredients:
+      - item: Giant Monster Sage Blood
+        quantity: 100
+        unit: milliliters
+      - item: Blood of a Sanguine Baron or Sequence 6 Artificial Vampire
+        quantity: 100
+        unit: milliliters
+      - item: Dark Bat Hair
+        quantity: 7
+        unit: hairs
+      - item: Hair of a Sanguine Baron or Sequence 6 Artificial Vampire
+        quantity: 7
+        unit: hairs
+      - item: June Snow Essential Oil
+        quantity: 10
+        unit: drops
+      - item: Potion invented by the drinker
+    formula: Use a Sanguine Baron's or corresponding Artificial Vampire's legacy, or both the brain of a Giant Monster Sage and wings of a Dark Bat, or a Potions Professor Beyonder characteristic. Choose one of the blood sources and one of the hair sources, then add the essential oil and a potion of the individual's own invention.
+    advancementRitual: No advancement ritual is required at Sequence 6 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_6:_Potions_Professor
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway". Intense irritation is described in the potion properties; no additional sequence-specific backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

@@ -1,0 +1,53 @@
+id: fool_potion
+name: Fool Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances an Attendant of Mysteries to Fool, Sequence 0 of the Fool Pathway.
+  composition:
+    powerSources:
+      - pathway: fool
+        sequence: 0
+        description: The Fool Uniqueness and three Attendant of Mysteries Beyonder characteristics.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: shapeless liquid
+        description: A formless black fluid that stretches into something like a translucent hooded figure with an empty interior.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 0 Fool.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 0
+      target: Sequence 1 Attendant of Mysteries
+  danger:
+    downsides:
+      - description: The drinker's thoughts disperse completely. Their awareness spreads across the planet, through the Spirit World and into part of the Astral World as if gaseous. It seems to inhabit all believers and living beings, while also scattered throughout past history, fleeting time and the intertwined streams of fate. At the level of godhood, individual thought and even detached coldness begin to evaporate. The potion's mental imprints threaten to take over and turn the drinker into a monster.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - The completed ritual provides a discrepancy that the drinker can use to reestablish self-awareness. When Klein fooled history, conflicting luminous historical fragments distorted and branched into separate records. This irregularity freed his thoughts from their diffuse state so he could gather his scattered mind and direct the fusion of body and potion.
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [0]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 0
+    mainIngredients:
+      - item: Fool Uniqueness
+      - item: Attendant of Mysteries Beyonder Characteristic
+        quantity: 3
+    supplementaryIngredients:
+      - item: Control of the Fog of History
+    formula: Use the Fool Uniqueness and three Attendant of Mysteries Beyonder characteristics. Control over at least one-quarter of the Fog of History is required as the supplementary condition.
+    advancementRitual: Successfully fool one of time, history or fate once. The Fool's authority to deceive the chosen domain will be stronger than its authority to deceive either of the other two domains.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_0:_Fool
+      notes: Cites Lord of Mysteries chapters 1291, 1379, 1380 and 1385 for the formula, properties, apotheosis ritual, backlash and the effect of the selected ritual domain.

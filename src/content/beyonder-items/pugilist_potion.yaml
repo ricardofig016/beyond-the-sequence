@@ -1,0 +1,67 @@
+id: pugilist_potion
+name: Pugilist Potion
+gameplay: {}
+canon:
+  types: [potion]
+  alternativeNames: [Gladiator Potion]
+  description: The potion that advances a Warrior to Pugilist, Sequence 8 of the Twilight Giant Pathway.
+  composition:
+    powerSources:
+      - pathway: twilight_giant
+        sequence: 8
+        description: The main ingredients, or a Pugilist Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: White pus streaked with blood.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 8 Pugilist.
+      modes: [active]
+      pathway: twilight_giant
+      correspondingSequence: 8
+      target: Sequence 9 Warrior
+  danger:
+    downsides:
+      - description: The drinker risks losing control while accommodating the Beyonder characteristic.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Digest the preceding potion and concoct the new potion according to its formula.]
+  mysticalAssociations:
+    pathways:
+      - pathway: twilight_giant
+        sequences: [8]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: twilight_giant
+    targetSequence: 8
+    mainIngredients:
+      - item: Metacarpal Bone of a Giant Squire
+      - item: Heart of a Giant Black Bear
+      - item: Middle Finger of a Forest Wanderer
+    supplementaryIngredients:
+      - item: Giant Squire's Blood
+        quantity: 100
+        unit: milliliters
+      - item: Forest Wanderer's Blood
+        quantity: 100
+        unit: milliliters
+      - item: Giant Squire's Gallbladder
+      - item: Giant Black Bear's Gallbladder
+      - item: Amethyst
+        quantity: 1
+      - item: An Enemy's Eyeball
+    formula: Use either the Giant Squire's metacarpal bone by itself, the giant black bear's heart together with the forest wanderer's middle finger, or a Pugilist Beyonder characteristic. Select either blood source and either gallbladder in addition to the amethyst and enemy's eyeball. A Forest Wanderer is a golden-brown ape known for its hunting instincts.
+    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
+    advancementRitual: No advancement ritual is required at Sequence 8 in the standard human Potion System.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Twilight_Giant_Pathway/Advancement#Sequence_8:_Pugilist_.28Gladiator.29
+      notes: Cites Cuttlefish's WeChat post "Giant Pathway Potion Formulas". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      notes: General concoction, ritual requirements and risk of loss of control during advancement.

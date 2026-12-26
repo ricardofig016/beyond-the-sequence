@@ -1,0 +1,61 @@
+id: miracle_invoker_potion
+name: Miracle Invoker Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Scholar of Yore to Miracle Invoker, Sequence 2 of the Fool Pathway.
+  composition:
+    powerSources:
+      - pathway: fool
+        sequence: 2
+        description: The main ingredients, or a Miracle Invoker Beyonder characteristic used in their place.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A dim, nearly black liquid with red undertones. Its clear surface contrasts with swirling vortices below, where many eyes seem to open together.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 2 Miracle Invoker.
+      modes: [active]
+      pathway: fool
+      correspondingSequence: 2
+      target: Sequence 3 Scholar of Yore
+  danger:
+    downsides:
+      - description: The potion immediately transforms into numerous worms that spread through the body, tearing the mind into separate fragments joined to different Worms of Spirit. The body disintegrates within a few seconds in the Historical Void. Translucent, distorted worms disperse into historical scenes and overlap their own projections. Each thinks it is the original self, resists returning and may be hostile toward the others.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - The restored historical event produces a ripple attracting individual worms. Klein restored the forgotten history of the City of Silver. Once enough worms gather, convergence reunites their identity in a transparent vortex. When more than two-thirds have returned, tentacles seize the remaining worms from the historical fog. The vortex reforms into a body of worms in less than twenty seconds, and the drinker struggles to recover full awareness and a complete Soul Body.
+      - description: Even after the body reforms, the fused characteristic's mighty, nearly irresistible will may awaken and impart arcane knowledge in visions of stars and celestial phenomena suffused with cruelty, coldness and madness, threatening to assimilate the spirit and erase the drinker's humanity.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods:
+          - The prayers of believers create another image of the drinker as an anchor. Balancing that image against the characteristic's will, potentially with additional anchoring through a Sealed Artifact, helps the drinker recover memories and humanity.
+  mysticalAssociations:
+    pathways:
+      - pathway: fool
+        sequences: [2]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: fool
+    targetSequence: 2
+    mainIngredients:
+      - item: Dark Demonic Wolf's Heart
+        quantity: 1
+    supplementaryIngredients:
+      - item: Dark Demonic Wolf's Blood
+        quantity: 300
+        unit: milliliters
+      - item: Worm of Time
+      - item: Worm of Star
+    formula: A Miracle Invoker Beyonder characteristic can replace both main ingredients.
+    advancementRitual: Restore to the current era a neglected portion of history. Its reappearance creates a disturbance in the Historical Void that draws together the dispersed Worms of Spirit during advancement.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_2:_Miracle_Invoker
+      notes: Cites Lord of Mysteries chapters 1170, 1267 and 1268 for the formula, appearance, consumption backlash and ritual effects.

@@ -1,0 +1,68 @@
+id: author_potion
+name: Author Potion
+gameplay: {}
+canon:
+  types: [potion]
+  description: The potion that advances a Discerner to Author, Sequence 1 of the Visionary Pathway.
+  composition:
+    powerSources:
+      - pathway: visionary
+        sequence: 1
+        description: An Author Beyonder characteristic or the Quill of Alzuhod, which contains one.
+  origin:
+    formationMethods: [potion_concoction]
+  appearance:
+    forms:
+      - name: liquid
+        description: A transparent liquid containing images of fate and manifestations of concepts, visible as minute points of starlight.
+  functions:
+    - name: Advancement
+      description: Advances the drinker to Sequence 1 Author.
+      modes: [active]
+      pathway: visionary
+      correspondingSequence: 1
+      target: Sequence 2 Discerner
+  danger:
+    downsides:
+      - description: The drinker risks losing control when accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+        triggeringConditions: [Drinking the potion]
+        affectedTargets: [drinker]
+        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
+      - description: A Beyonder switching to the Visionary Pathway at a high sequence can lose control even after completing the ritual if they lack the pathway's ability to calm their own mind upon regaining consciousness.
+        triggeringConditions: [Advancing from a neighboring pathway]
+        affectedTargets: [drinker]
+  mysticalAssociations:
+    pathways:
+      - pathway: visionary
+        sequences: [1]
+  usage:
+    activationMethods: [Drink it.]
+    consumable: true
+  potion:
+    pathway: visionary
+    targetSequence: 1
+    mainIngredients:
+      - item: quill_of_alzuhod
+      - item: Author Beyonder characteristic
+    supplementaryIngredients:
+      - item: Muddy Water from the underground Nightmare Swamp
+        quantity: 100
+        unit: milliliters
+      - item: Fragment of a meteor fallen from the Astral World
+        quantity: 1
+      - item: Novel or fairy tale book among the most popular of the current era
+        quantity: 9
+      - item: The drinker's own depraved nature
+    formula: >-
+      Use either the Quill of Alzuhod or an Author Beyonder characteristic as the main ingredient, together with all supplementary ingredients.
+      The Nightmare Swamp forms underground under the influence of the Chaos Sea. Its proximity to the Chaos Sea makes collecting its water personally too dangerous for high-sequence Beyonders.
+    advancementRitual: >-
+      Write a medium-length or longer novel featuring actual people as its characters.
+      Ensure their real lives unfold according to the plot through its ending, producing corresponding imprints in the Spirit World and the River of Fate.
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Visionary_Pathway/Advancement#Sequence_1:_Author
+      notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Spectator Pathway". No sequence-specific consumption backlash is documented.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofthemysteries.fandom.com/wiki/Potion_System#Switching_Pathways
+      notes: General advancement risks and the Visionary Pathway's hidden requirement for self-placation when switching from a neighboring pathway.
