@@ -70,7 +70,7 @@
 
 <main class="select" class:open={selected} bind:this={root} {@attach intro}>
   <div class="board">
-    <h1 class="title">Beyond the Sequence</h1>
+    <h1 class="title">Choose your Pathway</h1>
     {#each rows as row (row[0])}
       <div class="row">
         {#each row as archetype (archetype)}
