@@ -2,7 +2,7 @@
   import CursorLab from './CursorLab.svelte';
   import FaviconLab from './FaviconLab.svelte';
   import ItemLab from './ItemLab.svelte';
-  import moon from '../art/identity/moon.svg';
+  import favicon from '../art/identity/liquid-garnet-glass-glint.svg';
 
   let { page }: { page: 'hub' | 'cursors' | 'favicons' | 'items' } = $props();
   const titles = { hub: 'Dev workshop', cursors: 'Cursor lab', favicons: 'Favicon lab', items: 'Beyonder item lab' };
@@ -20,7 +20,7 @@
 <div class="workshop">
   <nav aria-label="Workshop">
     <a class="brand" href={hubUrl} aria-current={page === 'hub' ? 'page' : undefined}>
-      <img src={moon} width="26" height="26" alt="" /> Dev workshop
+      <img src={favicon} width="26" height="26" alt="" /> Dev workshop
     </a>
     <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursor lab</a>
     <a href={faviconUrl} aria-current={page === 'favicons' ? 'page' : undefined}>Favicon lab</a>

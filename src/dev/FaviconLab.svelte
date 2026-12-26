@@ -1,6 +1,20 @@
 <script lang="ts">
-  import current from '../art/identity/moon.svg';
+  import current from '../art/identity/liquid-garnet-glass-glint.svg';
+  import fullMoon from './favicons/moon.svg';
+  import garnetBubbles from './favicons/garnet-bubbles.svg';
+  import liquidGarnet from './favicons/liquid-garnet.svg';
+  import garnetFizz from './favicons/garnet-fizz.svg';
+  import garnetStar from './favicons/garnet-star.svg';
+  import garnetRim from './favicons/garnet-rim.svg';
+  import garnetSparkling from './favicons/garnet-sparkling.svg';
+  import garnetMoon from './favicons/garnet-moon.svg';
+  import garnetSwirl from './favicons/garnet-swirl.svg';
   import ascent from './favicons/ascent.svg';
+  import ascentClock from './favicons/ascent-clock.svg';
+  import ascentEye from './favicons/ascent-eye.svg';
+  import ascentMoon from './favicons/ascent-moon.svg';
+  import ascentStairs from './favicons/ascent-stairs.svg';
+  import ascentWings from './favicons/ascent-wings.svg';
   import cardEclipse from './favicons/card-eclipse.svg';
   import cardEight from './favicons/card-eight.svg';
   import cardFaceted from './favicons/card-faceted.svg';
@@ -60,6 +74,10 @@
   import potionFaceted from './favicons/potion-faceted.svg';
   import potionRound from './favicons/potion-round.svg';
   import potionTilted from './favicons/potion-tilted.svg';
+  import tiltedClear from './favicons/potion-tilted-clear.svg';
+  import tiltedRed from './favicons/potion-tilted-red.svg';
+  import tiltedRuby from './favicons/potion-tilted-ruby.svg';
+  import tiltedSilver from './favicons/potion-tilted-silver.svg';
   import ringAntique from './favicons/ring-antique.svg';
   import ringBeyond from './favicons/ring-beyond.svg';
   import ringBright from './favicons/ring-bright.svg';
@@ -88,6 +106,32 @@
   import topHat from './favicons/top-hat.svg';
 
   const groups = [
+    { title: 'Liquid garnet', options: [
+      { name: 'Liquid garnet', note: 'Original amber glass and crimson wave', image: liquidGarnet },
+      { name: 'Amber bubbles', note: 'Two golden bubbles just above the wave', image: garnetBubbles },
+      { name: 'Liquid garnet Glass glint', note: 'Current favicon', image: current },
+      { name: 'Scarlet fizz', note: 'Tiny bubbles catching light beneath the surface', image: garnetFizz },
+      { name: 'Evening star', note: 'A four-point glint on the amber glass', image: garnetStar },
+      { name: 'Polished brass', note: 'A glint on the collar and a bright edge on the base', image: garnetRim },
+      { name: 'Sparkling garnet', note: 'Shoulder glint with two rising bubbles', image: garnetSparkling },
+      { name: 'Moonlit garnet', note: 'A small gold crescent above the crimson wave', image: garnetMoon },
+      { name: 'Silken wave', note: 'A pale streak of light along the crest', image: garnetSwirl },
+    ] },
+    { title: 'Ascent', options: [
+      { name: 'Ascent', note: 'A violet point breaking out through the top of a ring', image: ascent },
+      { name: 'Crimson cradle', note: 'A gold shard rising from a crimson crescent', image: ascentMoon },
+      { name: 'Second sight', note: 'A watchful eye across the violet point', image: ascentEye },
+      { name: 'Gilded wings', note: 'Three pairs of brass feathers lifting a violet gem', image: ascentWings },
+      { name: 'Midnight', note: 'A violet hand breaking through the clock face', image: ascentClock },
+      { name: 'Stairway', note: 'Gold steps leading to a violet star', image: ascentStairs },
+    ] },
+    { title: 'Tilted bottle', options: [
+      { name: 'Tilted bottle', note: 'Leaning bottle with a level liquid line', image: potionTilted },
+      { name: 'Crimson', note: 'Red potion in the original dark glass', image: tiltedRed },
+      { name: 'Clear violet', note: 'The original potion in translucent violet glass', image: tiltedClear },
+      { name: 'Ruby glass', note: 'Red potion with a glint on the pink glass', image: tiltedRuby },
+      { name: 'Silver mist', note: 'Bubbles rising through pale blue glass', image: tiltedSilver },
+    ] },
     { title: 'Moon cards', options: [
       { name: 'Moon, burgundy card', note: 'Brass frame with a burgundy card', image: mooncardBurgundy },
       { name: 'Moon, black card', note: 'Brass frame with a black card', image: mooncardBlack },
@@ -112,7 +156,7 @@
     ] },
     { title: 'Crimson moon', options: [
       { name: 'Evernight emblem', note: 'Half-lit moon in curved blades, with four stars', image: moonEvernight },
-      { name: 'Full moon', note: 'Current favicon', image: current },
+      { name: 'Full moon', note: 'Previous favicon', image: fullMoon },
       { name: 'Cathedral', note: 'Gothic spires cut out of the moon', image: moonCathedral },
       { name: 'Lit cathedral', note: 'The same spires, with one glowing window', image: moonWindow },
       { name: 'Cloaked figure', note: 'Figure in a windblown coat, with the moon behind', image: moonCloak },
@@ -192,14 +236,12 @@
       { name: 'Faceted bottle', note: 'Gem-cut bottle with a brass stopper', image: potionFaceted },
       { name: 'Watching potion', note: 'Round bottle with an eye in the liquid', image: potionEye },
       { name: 'Crimson potion', note: 'Broad-shouldered bottle with a brass collar', image: potionCrimson },
-      { name: 'Tilted bottle', note: 'Leaning bottle with a level liquid line', image: potionTilted },
     ] },
     { title: 'Other ideas', options: [
       { name: 'Open eye', note: 'The eye from the original seal, without the ring and diamond', image: eye },
       { name: 'First crimson moon', note: 'Red crescent holding a brass star', image: crimsonMoon },
       { name: 'Top hat', note: 'Victorian hat with a crimson band', image: topHat },
       { name: 'Monocle', note: 'Brass rim, blue glass and a short chain', image: monocle },
-      { name: 'Ascent', note: 'A violet point breaking out through the top of a ring', image: ascent },
     ] },
   ];
 

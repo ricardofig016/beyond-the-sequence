@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <path id="wing" d="M0 5Q8 16 24 20L19 34Q4 27 0 5ZM4 29l15 10 4 9Q10 45 4 29Zm10 19 12 5 4 9Q19 59 14 48Z" fill="#d6a858"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#wing" transform="translate(64) scale(-1 1)"/>
+  <path d="M32 0 42 36 32 54 22 36Z" fill="#a56be8"/>
+  <path d="M32 0 22 36 32 31Z" fill="#e1c0ff"/>
+  <path d="M32 31 42 36 32 54Z" fill="#723dc0"/>
+</svg>

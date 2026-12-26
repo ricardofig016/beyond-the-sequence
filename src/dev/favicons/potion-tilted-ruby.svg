@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <clipPath id="b"><rect x="-16" y="-16" width="32" height="32" rx="9" transform="translate(28.3 35.7) rotate(45)"/></clipPath>
+  <g transform="translate(28.3 35.7) rotate(45)">
+    <path d="M-8-42.5H8v10H-8Z" fill="#a8703f"/>
+    <path fill-rule="evenodd" d="M-10-33h20v9q14 1 14 16V8Q24 24 8 24H-8Q-24 24-24 8V-8q0-15 14-16ZM-6-33H6v13h2Q20-20 20-8V8Q20 20 8 20H-8Q-20 20-20 8V-8q0-12 12-12h2Z" fill="#db394c"/>
+    <path d="M-6-33H6v13h2Q20-20 20-8V8Q20 20 8 20H-8Q-20 20-20 8V-8q0-12 12-12h2Z" fill="#ff8394" fill-opacity=".2"/>
+  </g>
+  <path d="m17 26 6-6" stroke="#ffe1ce" stroke-width="4" stroke-linecap="round"/>
+  <g clip-path="url(#b)">
+    <path d="M0 30h64v34H0Z" fill="#e93751"/>
+    <path d="M10 64 48 30h16v34Z" fill="#a01838"/>
+    <path d="M0 30h64v5H0Z" fill="#ffac98"/>
+  </g>
+  <path transform="translate(28.3 35.7) rotate(45)" d="M-11-32h22" stroke="#f0cf86" stroke-width="8" stroke-linecap="round"/>
+</svg>
