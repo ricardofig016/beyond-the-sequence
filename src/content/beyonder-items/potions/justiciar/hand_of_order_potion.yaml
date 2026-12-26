@@ -1,0 +1,19 @@
+id: hand_of_order_potion
+name: Hand of Order Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: justiciar
+        sequences: [1]
+  potion:
+    pathway: justiciar
+    targetSequence: 1

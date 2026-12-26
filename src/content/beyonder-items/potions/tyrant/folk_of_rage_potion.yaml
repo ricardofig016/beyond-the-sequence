@@ -1,0 +1,19 @@
+id: folk_of_rage_potion
+name: Folk of Rage Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: tyrant
+        sequences: [8]
+  potion:
+    pathway: tyrant
+    targetSequence: 8

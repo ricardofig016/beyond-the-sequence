@@ -1,0 +1,19 @@
+id: sea_king_potion
+name: Sea King Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: tyrant
+        sequences: [3]
+  potion:
+    pathway: tyrant
+    targetSequence: 3

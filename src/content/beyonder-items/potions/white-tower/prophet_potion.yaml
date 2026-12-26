@@ -1,0 +1,19 @@
+id: prophet_potion
+name: Prophet Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: white_tower
+        sequences: [4]
+  potion:
+    pathway: white_tower
+    targetSequence: 4

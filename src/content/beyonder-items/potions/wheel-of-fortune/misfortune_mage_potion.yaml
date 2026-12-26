@@ -1,0 +1,19 @@
+id: misfortune_mage_potion
+name: Misfortune Mage Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: wheel_of_fortune
+        sequences: [4]
+  potion:
+    pathway: wheel_of_fortune
+    targetSequence: 4

@@ -1,0 +1,19 @@
+id: disciplinary_paladin_potion
+name: Disciplinary Paladin Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: justiciar
+        sequences: [5]
+  potion:
+    pathway: justiciar
+    targetSequence: 5

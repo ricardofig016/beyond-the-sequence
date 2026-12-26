@@ -1,0 +1,19 @@
+id: chaos_hunter_potion
+name: Chaos Hunter Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: justiciar
+        sequences: [3]
+  potion:
+    pathway: justiciar
+    targetSequence: 3

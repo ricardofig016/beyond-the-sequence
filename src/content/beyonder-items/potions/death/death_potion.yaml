@@ -1,0 +1,19 @@
+id: death_potion
+name: Death Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+        sequences: [0]
+  potion:
+    pathway: death
+    targetSequence: 0

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { isPlayable, pathways, plannedPathways } from '../src/engine/pathways.ts';
-import { character, pathwayCharacters, pathwayColors, potion, symbol } from '../src/ui/theme.ts';
+import { character, pathwayCharacters, pathwayColors, symbol } from '../src/ui/theme.ts';
 
 const roster = [...pathways, ...plannedPathways];
 
@@ -21,13 +21,10 @@ test('every pathway can be previewed, but only the implemented ones are playable
   assert.deepEqual(roster.filter(isPlayable), [...pathways]);
 });
 
-test('pathway art lookups resolve all symbols, potions, and defined portraits', () => {
+test('pathway art lookups resolve all symbols and defined portraits', () => {
   for (const { id } of roster) {
     for (const style of ['color', 'line']) {
       assert.ok(existsSync(new URL(symbol(id, style))), `${id} ${style} symbol`);
-    }
-    for (let sequence = 0; sequence <= 9; sequence++) {
-      assert.ok(existsSync(new URL(potion(id, sequence))), `${id} sequence ${sequence} potion`);
     }
   }
   for (const id of Object.keys(pathwayCharacters)) {

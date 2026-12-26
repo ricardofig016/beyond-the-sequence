@@ -1,0 +1,19 @@
+id: wind_blessed_potion
+name: Wind-blessed Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: tyrant
+        sequences: [6]
+  potion:
+    pathway: tyrant
+    targetSequence: 6

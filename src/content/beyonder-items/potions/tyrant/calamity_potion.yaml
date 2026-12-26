@@ -1,0 +1,19 @@
+id: calamity_potion
+name: Calamity Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: tyrant
+        sequences: [2]
+  potion:
+    pathway: tyrant
+    targetSequence: 2

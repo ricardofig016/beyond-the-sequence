@@ -1,0 +1,19 @@
+id: spirit_warlock_potion
+name: Spirit Warlock Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: darkness
+        sequences: [5]
+  potion:
+    pathway: darkness
+    targetSequence: 5

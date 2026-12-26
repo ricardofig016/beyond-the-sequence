@@ -1,0 +1,19 @@
+id: snake_of_mercury_potion
+name: Snake of Mercury Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: wheel_of_fortune
+        sequences: [1]
+  potion:
+    pathway: wheel_of_fortune
+    targetSequence: 1

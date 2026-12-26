@@ -1,0 +1,19 @@
+id: barbarian_potion
+name: Barbarian Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: black_emperor
+        sequences: [8]
+  potion:
+    pathway: black_emperor
+    targetSequence: 8

@@ -1,0 +1,19 @@
+id: disciple_of_silence_potion
+name: Disciple of Silence Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: chained
+        sequences: [3]
+  potion:
+    pathway: chained
+    targetSequence: 3

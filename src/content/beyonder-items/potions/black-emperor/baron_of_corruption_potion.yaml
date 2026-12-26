@@ -1,0 +1,19 @@
+id: baron_of_corruption_potion
+name: Baron of Corruption Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: black_emperor
+        sequences: [6]
+  potion:
+    pathway: black_emperor
+    targetSequence: 6

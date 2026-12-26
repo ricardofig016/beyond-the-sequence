@@ -1,0 +1,19 @@
+id: imperative_mage_potion
+name: Imperative Mage Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: justiciar
+        sequences: [4]
+  potion:
+    pathway: justiciar
+    targetSequence: 4

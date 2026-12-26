@@ -1,0 +1,19 @@
+id: naturewalker_potion
+name: Naturewalker Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: mother
+        sequences: [1]
+  potion:
+    pathway: mother
+    targetSequence: 1

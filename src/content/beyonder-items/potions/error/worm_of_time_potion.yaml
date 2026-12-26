@@ -1,0 +1,19 @@
+id: worm_of_time_potion
+name: Worm of Time Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: error
+        sequences: [1]
+  potion:
+    pathway: error
+    targetSequence: 1

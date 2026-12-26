@@ -1,0 +1,19 @@
+id: solar_high_priest_potion
+name: Solar High Priest Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: sun
+        sequences: [7]
+  potion:
+    pathway: sun
+    targetSequence: 7

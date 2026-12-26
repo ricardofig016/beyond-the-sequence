@@ -1,0 +1,19 @@
+id: servant_of_concealment_potion
+name: Servant of Concealment Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: darkness
+        sequences: [2]
+  potion:
+    pathway: darkness
+    targetSequence: 2

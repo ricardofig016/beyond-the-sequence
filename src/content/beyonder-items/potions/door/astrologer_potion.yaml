@@ -1,0 +1,19 @@
+id: astrologer_potion
+name: Astrologer Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: door
+        sequences: [7]
+  potion:
+    pathway: door
+    targetSequence: 7

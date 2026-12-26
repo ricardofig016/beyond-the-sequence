@@ -1,0 +1,19 @@
+id: spirit_guide_potion
+name: Spirit Guide Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+        sequences: [6]
+  potion:
+    pathway: death
+    targetSequence: 6

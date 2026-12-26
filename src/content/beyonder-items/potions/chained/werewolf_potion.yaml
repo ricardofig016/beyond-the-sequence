@@ -1,0 +1,19 @@
+id: werewolf_potion
+name: Werewolf Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: chained
+        sequences: [7]
+  potion:
+    pathway: chained
+    targetSequence: 7

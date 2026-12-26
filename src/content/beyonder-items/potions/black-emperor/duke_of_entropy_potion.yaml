@@ -1,0 +1,19 @@
+id: duke_of_entropy_potion
+name: Duke of Entropy Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: black_emperor
+        sequences: [2]
+  potion:
+    pathway: black_emperor
+    targetSequence: 2

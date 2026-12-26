@@ -1,0 +1,19 @@
+id: trinity_templar_potion
+name: Trinity Templar Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: hanged_man
+        sequences: [3]
+  potion:
+    pathway: hanged_man
+    targetSequence: 3

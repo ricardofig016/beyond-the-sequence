@@ -64,9 +64,9 @@
 | `gameplay` | [Gameplay](#gameplay) | Yes      |
 | `canon`    | [Canon](#canon)       | No       |
 
-- Records live in `src/content/beyonder-items/`, one YAML file per item, named after its `id`.
-- Art lives in `src/art/beyonder-items/` as `<id>.webp`. Items without art on the wiki have no file.
-- Potions use the pathway's existing potion art instead.
+- Records live under `src/content/beyonder-items/`, one YAML file per item, named after its globally unique `id`.
+- Artwork lives under `src/art/beyonder-items/`, using the same relative path as its record with the `.webp` extension. Items without art on the wiki have no file.
+- Organize potion records and artwork in `potions/<pathway>/` using the pathway folder name. The catalog discovers files recursively and looks up potions by their documented pathway and sequence.
 
 ## Gameplay
 

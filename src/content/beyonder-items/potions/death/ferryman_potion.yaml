@@ -1,0 +1,19 @@
+id: ferryman_potion
+name: Ferryman Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+        sequences: [3]
+  potion:
+    pathway: death
+    targetSequence: 3

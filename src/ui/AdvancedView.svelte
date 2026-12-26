@@ -1,7 +1,7 @@
 <script lang="ts">
   import gsap from 'gsap';
   import type { RouteRun } from '../engine/route.ts';
-  import { potion } from './theme.ts';
+  import { itemCatalog } from './itemCatalog.ts';
 
   type AdvancedRun = Extract<RouteRun, { phase: 'advanced' }>;
   let { run, onRestart }: { run: AdvancedRun; onRestart: () => void } = $props();
@@ -22,7 +22,7 @@
     <span class="old">IX</span>
     <span class="new">VIII</span>
   </div>
-  <img class="potion" src={potion(run.pathway.id, run.sequence)} alt="" draggable="false" />
+  <img class="potion" src={itemCatalog.potion(run.pathway.id, run.sequence)?.image} alt="" draggable="false" />
   <h2 class="reveal">Sequence 8: {run.pathway.sequences[8]}</h2>
   <p class="reveal note">The prototype ends here.</p>
   <button class="reveal btn" onclick={onRestart}>Begin a new run</button>

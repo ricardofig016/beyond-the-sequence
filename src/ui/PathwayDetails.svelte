@@ -8,7 +8,8 @@
   import { MAX_SPIRITUALITY, startingResources } from '../engine/route.ts';
   import Card from './Card.svelte';
   import { parallax } from './motion.ts';
-  import { character, pathwayCharacters, potion, symbol } from './theme.ts';
+  import { character, pathwayCharacters, symbol } from './theme.ts';
+  import { itemCatalog } from './itemCatalog.ts';
 
   let { pathway, convergence = $bindable(), onBegin, onBack }: {
     pathway: Pathway | PlannedPathway; convergence: number; onBegin: () => void; onBack: () => void;
@@ -81,7 +82,7 @@
           aria-label="Sequence {sequence}: {pathway.sequences[sequence]}"
           onclick={() => (picked = sequence)}
         >
-          <img src={potion(pathway.id, sequence)} alt="" draggable="false" />
+          <img src={itemCatalog.potion(pathway.id, sequence)?.image} alt="" draggable="false" />
           <span>{sequence}</span>
         </button>
       {/each}
@@ -106,7 +107,7 @@
 
   <footer class="reveal">
     <button class="begin" disabled={!playable} onclick={onBegin}>
-      <img src={potion(pathway.id, 9)} alt="" draggable="false" />
+      <img src={itemCatalog.potion(pathway.id, 9)?.image} alt="" draggable="false" />
       <span>{playable ? `Become ${article}` : 'Not implemented yet'}<strong>{pathway.sequences[9]}</strong></span>
     </button>
     <div class="convergence" role="group" aria-labelledby="convergence-label">

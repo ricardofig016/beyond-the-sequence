@@ -1,0 +1,19 @@
+id: door_potion
+name: Door Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: door
+        sequences: [0]
+  potion:
+    pathway: door
+    targetSequence: 0

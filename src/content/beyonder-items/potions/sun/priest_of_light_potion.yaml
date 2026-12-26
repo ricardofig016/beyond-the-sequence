@@ -1,0 +1,19 @@
+id: priest_of_light_potion
+name: Priest of Light Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: sun
+        sequences: [5]
+  potion:
+    pathway: sun
+    targetSequence: 5

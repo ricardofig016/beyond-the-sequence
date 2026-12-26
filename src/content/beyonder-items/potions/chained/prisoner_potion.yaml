@@ -1,0 +1,19 @@
+id: prisoner_potion
+name: Prisoner Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: chained
+        sequences: [9]
+  potion:
+    pathway: chained
+    targetSequence: 9

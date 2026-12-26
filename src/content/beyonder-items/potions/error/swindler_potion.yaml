@@ -1,0 +1,19 @@
+id: swindler_potion
+name: Swindler Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: error
+        sequences: [8]
+  potion:
+    pathway: error
+    targetSequence: 8

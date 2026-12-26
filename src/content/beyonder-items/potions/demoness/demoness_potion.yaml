@@ -1,0 +1,19 @@
+id: demoness_potion
+name: Demoness Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: demoness
+        sequences: [0]
+  potion:
+    pathway: demoness
+    targetSequence: 0

@@ -1,0 +1,19 @@
+id: midnight_poet_potion
+name: Midnight Poet Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: darkness
+        sequences: [8]
+  potion:
+    pathway: darkness
+    targetSequence: 8

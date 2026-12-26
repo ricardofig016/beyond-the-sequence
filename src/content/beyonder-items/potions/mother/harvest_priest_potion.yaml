@@ -1,0 +1,19 @@
+id: harvest_priest_potion
+name: Harvest Priest Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: mother
+        sequences: [7]
+  potion:
+    pathway: mother
+    targetSequence: 7

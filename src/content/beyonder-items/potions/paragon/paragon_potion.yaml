@@ -1,0 +1,19 @@
+id: paragon_potion
+name: Paragon Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: paragon
+        sequences: [0]
+  potion:
+    pathway: paragon
+    targetSequence: 0

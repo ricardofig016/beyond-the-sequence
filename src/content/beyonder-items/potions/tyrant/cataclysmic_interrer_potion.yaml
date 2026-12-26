@@ -1,0 +1,19 @@
+id: cataclysmic_interrer_potion
+name: Cataclysmic Interrer Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: tyrant
+        sequences: [4]
+  potion:
+    pathway: tyrant
+    targetSequence: 4

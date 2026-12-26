@@ -1,0 +1,19 @@
+id: corpse_collector_potion
+name: Corpse Collector Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+        sequences: [9]
+  potion:
+    pathway: death
+    targetSequence: 9

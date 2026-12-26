@@ -1,0 +1,19 @@
+id: black_knight_potion
+name: Black Knight Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: hanged_man
+        sequences: [4]
+  potion:
+    pathway: hanged_man
+    targetSequence: 4

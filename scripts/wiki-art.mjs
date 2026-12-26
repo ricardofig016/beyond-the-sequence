@@ -1,12 +1,14 @@
 // Downloads any missing pathway symbols, potions and characters. Characters need ImageMagick.
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
 import { pathwayCharacters, pathwayColors } from '../src/ui/theme.ts';
 
 const api = 'https://lordofthemysteries.fandom.com/api.php?action=query&format=json&';
 const art = new URL('../src/art/', import.meta.url);
+const records = new URL('../src/content/beyonder-items/', import.meta.url);
 
 async function get(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
@@ -80,10 +82,14 @@ for (const id of Object.keys(pathwayColors)) {
   const name = id.replaceAll('-', ' ');
   await save(symbols.get(`${name} symbol2.png`), 'scale-to-width-down/320', `pathways/${id}/symbols/color.webp`);
   await save(symbols.get(`${name} symbol3.png`), 'scale-to-width-down/320', `pathways/${id}/symbols/line.webp`);
-  for (let sequence = 0; sequence <= 9; sequence++) {
-    const potion = [...potions].find(([file]) => file.startsWith(`potion - ${name} sequence ${sequence} -`));
-    await save(potion?.[1], 'scale-to-width-down/428', `pathways/${id}/potions/${sequence}.webp`);
-  }
+}
+for (const file of readdirSync(records, { recursive: true }).filter((file) => file.endsWith('.yaml'))) {
+  const path = file.replaceAll('\\', '/');
+  const recipe = parse(readFileSync(new URL(path, records), 'utf8')).canon?.potion;
+  if (!recipe) continue;
+  const name = recipe.pathway.replaceAll('_', ' ');
+  const potion = [...potions].find(([file]) => file.startsWith(`potion - ${name} sequence ${recipe.targetSequence} -`));
+  await save(potion?.[1], 'scale-to-width-down/428', `beyonder-items/${path.replace(/\.yaml$/, '.webp')}`);
 }
 for (const [id, { name }] of Object.entries(pathwayCharacters)) {
   await save(crops.get(`${name} official crop.png`.toLowerCase()), 'scale-to-height-down/1600', `pathways/${id}/character.webp`, gradeCharacter);

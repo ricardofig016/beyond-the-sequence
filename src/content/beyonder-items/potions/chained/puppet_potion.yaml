@@ -1,0 +1,19 @@
+id: puppet_potion
+name: Puppet Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: chained
+        sequences: [4]
+  potion:
+    pathway: chained
+    targetSequence: 4

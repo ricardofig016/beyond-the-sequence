@@ -1,0 +1,19 @@
+id: war_bishop_potion
+name: War Bishop Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: red_priest
+        sequences: [3]
+  potion:
+    pathway: red_priest
+    targetSequence: 3

@@ -1,49 +1,30 @@
 <script lang="ts">
-  import { parse } from 'yaml';
-  import { potion } from '../ui/theme';
-  import type { pathwayColors } from '../ui/theme';
+  import { itemCatalog } from '../ui/itemCatalog';
 
-  // Only the fields this page shows. The full shape is in the Beyonder item schema.
-  interface Item {
-    id: string;
-    name: string;
-    canon: {
-      types: string[] | null;
-      description?: string;
-      appearance: { forms?: { name: string; description?: string }[] };
-      functions: { name?: string; description: string }[] | null;
-      danger: {
-        downsides: { description: string }[] | null;
-        classifications?: { system: string; grade: number | string | null; code?: string }[];
-      };
-      mysticalAssociations?: { pathways?: { pathway: string }[] };
-      potion?: { pathway: string; targetSequence: number };
-      references?: { url?: string }[];
-    };
-  }
+  const items = [...itemCatalog.items].sort((a, b) => a.name.localeCompare(b.name));
 
-  const records = import.meta.glob<string>('../content/beyonder-items/*.yaml', { eager: true, query: '?raw', import: 'default' });
-  const art = import.meta.glob<string>('../art/beyonder-items/*.webp', { eager: true, import: 'default' });
-
-  const items = Object.values(records)
-    .map((source) => {
-      const item = parse(source) as Item;
-      const recipe = item.canon.potion;
-      const image = recipe ? potion(recipe.pathway.replaceAll('_', '-') as keyof typeof pathwayColors, recipe.targetSequence) : art[`../art/beyonder-items/${item.id}.webp`];
-      return { ...item, image };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name));
-
-  let selectedId = $state(items[0].id);
+  let folder = $state('');
+  let selectedId = $state(items.find((item) => !item.path.includes('/'))?.id);
   let parchment = $state(false);
-  const selected = $derived(items.find((item) => item.id === selectedId)!);
-  const grade = $derived(selected.canon.danger.classifications?.find(({ system }) => system === 'orthodox_churches'));
+  const prefix = $derived(folder ? `${folder}/` : '');
+  const visibleItems = $derived(items.filter((item) => item.path.startsWith(prefix) && !item.path.slice(prefix.length).includes('/')));
+  const folders = $derived([...new Set(items
+    .filter((item) => item.path.startsWith(prefix) && item.path.slice(prefix.length).includes('/'))
+    .map((item) => item.path.slice(prefix.length).split('/')[0]))].sort());
+  const selected = $derived(items.find((item) => item.id === selectedId));
+  const grade = $derived(selected?.canon.danger.classifications?.find(({ system }) => system === 'orthodox_churches'));
+
+  function openFolder(path: string) {
+    folder = path;
+    const nextPrefix = path ? `${path}/` : '';
+    selectedId = items.find((item) => item.path.startsWith(nextPrefix) && !item.path.slice(nextPrefix.length).includes('/'))?.id;
+  }
 
   const label = (token: string) => token.replaceAll('_', ' ');
   const tags = $derived([
-    ...(selected.canon.types ?? []).map(label),
+    ...(selected?.canon.types ?? []).map(label),
     ...(grade?.grade != null ? [`grade ${grade.grade}${grade.code ? ` (${grade.code})` : ''}`] : []),
-    ...(selected.canon.mysticalAssociations?.pathways ?? []).map(({ pathway }) => label(pathway)),
+    ...(selected?.canon.mysticalAssociations?.pathways ?? []).map(({ pathway }) => label(pathway)),
   ]);
 </script>
 
@@ -56,9 +37,25 @@
   </div>
 </header>
 
-<div class="layout" class:parchment>
+<div class="layout" class:parchment class:detail={!!selected}>
   <ul class="shelf">
-    {#each items as item (item.id)}
+    {#if folder}
+      <li>
+        <button class="folder-slot" onclick={() => openFolder(folder.split('/').slice(0, -1).join('/'))}>
+          <span class="thumb"><span class="back-icon" aria-hidden="true">←</span></span>
+          Back
+        </button>
+      </li>
+    {/if}
+    {#each folders as name (name)}
+      <li>
+        <button class="folder-slot" onclick={() => openFolder(`${prefix}${name}`)}>
+          <span class="thumb"><span class="folder-icon" aria-hidden="true"></span></span>
+          <span class="folder-name">{name.replaceAll('-', ' ')}</span>
+        </button>
+      </li>
+    {/each}
+    {#each visibleItems as item (item.id)}
       <li>
         <button aria-pressed={item.id === selectedId} onclick={() => (selectedId = item.id)}>
           <span class="thumb">
@@ -70,6 +67,7 @@
     {/each}
   </ul>
 
+  {#if selected}
   <article aria-live="polite">
     <div class="stage">
       {#if selected.image}<img src={selected.image} alt={selected.name} />{:else}<span class="missing">No art on the wiki</span>{/if}
@@ -109,6 +107,7 @@
       <a href={selected.canon.references[0].url} target="_blank" rel="noreferrer">Wiki page ↗</a>
     {/if}
   </article>
+  {/if}
 </div>
 
 <style>
@@ -120,7 +119,8 @@
   .backdrops button { padding: .45rem .75rem; }
   .backdrops [aria-pressed='true'] { border-color: var(--gold-bright); color: var(--gold-bright); }
 
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: start; gap: 1.5rem; --art: transparent; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.5rem; --art: transparent; }
+  .layout.detail { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
   .layout.parchment { --art: #e8dcc0; }
   .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .75rem; padding: 0; margin: 0; list-style: none; }
   .shelf button { display: grid; grid-template-rows: auto 1fr; align-items: center; gap: .5rem; width: 100%; height: 100%; padding: .5rem; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; line-height: 1.2; cursor: pointer; }
@@ -129,6 +129,11 @@
   .thumb, .stage { display: grid; place-items: center; min-width: 0; background: var(--art); }
   .thumb { height: 8rem; }
   .thumb img { max-width: 100%; max-height: 8rem; object-fit: contain; }
+  .folder-slot .thumb { background: none; }
+  .folder-name { text-transform: capitalize; }
+  .folder-icon { position: relative; width: 3.5rem; height: 2.4rem; border: 1px solid var(--gold-bright); border-radius: .2rem; background: var(--panel); }
+  .folder-icon::before { content: ''; position: absolute; left: -.05rem; top: -.5rem; width: 1.4rem; height: .5rem; border: 1px solid var(--gold-bright); border-bottom: 0; border-radius: .2rem .2rem 0 0; background: var(--panel); }
+  .back-icon { font-size: 2rem; color: var(--gold-bright); }
   .stage { height: 16rem; margin-bottom: 1rem; }
   .stage img { max-width: 100%; max-height: 16rem; object-fit: contain; }
   .parchment .missing { color: #281d22; }
@@ -141,7 +146,7 @@
   a { display: inline-block; margin-top: 1rem; color: var(--gold-bright); }
 
   @media (max-width: 48rem) {
-    .layout { grid-template-columns: minmax(0, 1fr); }
+    .layout.detail { grid-template-columns: minmax(0, 1fr); }
     article { position: static; max-height: none; order: -1; }
   }
 </style>

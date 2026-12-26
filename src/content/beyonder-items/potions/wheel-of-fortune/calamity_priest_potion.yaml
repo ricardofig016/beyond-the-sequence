@@ -1,0 +1,19 @@
+id: calamity_priest_potion
+name: Calamity Priest Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: wheel_of_fortune
+        sequences: [6]
+  potion:
+    pathway: wheel_of_fortune
+    targetSequence: 6

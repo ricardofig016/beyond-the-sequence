@@ -1,0 +1,19 @@
+id: rose_bishop_potion
+name: Rose Bishop Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: hanged_man
+        sequences: [6]
+  potion:
+    pathway: hanged_man
+    targetSequence: 6

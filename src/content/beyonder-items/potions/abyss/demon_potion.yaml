@@ -1,0 +1,19 @@
+id: demon_potion
+name: Demon Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: abyss
+        sequences: [4]
+  potion:
+    pathway: abyss
+    targetSequence: 4

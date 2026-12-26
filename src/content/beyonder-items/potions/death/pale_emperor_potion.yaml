@@ -1,0 +1,19 @@
+id: pale_emperor_potion
+name: Pale Emperor Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+        sequences: [1]
+  potion:
+    pathway: death
+    targetSequence: 1

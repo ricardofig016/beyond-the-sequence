@@ -1,0 +1,19 @@
+id: spirit_medium_potion
+name: Spirit Medium Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+        sequences: [7]
+  potion:
+    pathway: death
+    targetSequence: 7

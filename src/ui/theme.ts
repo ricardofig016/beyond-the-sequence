@@ -28,10 +28,6 @@ export function symbol(id: keyof typeof pathwayColors, style: 'color' | 'line') 
   return new URL(`../art/pathways/${id}/symbols/${style}.webp`, import.meta.url).href;
 }
 
-export function potion(id: keyof typeof pathwayColors, sequence: number) {
-  return new URL(`../art/pathways/${id}/potions/${sequence}.webp`, import.meta.url).href;
-}
-
 // Names match the wiki's cropped images. Face is how far across the image the face sits, in percent.
 export const pathwayCharacters: Partial<Record<keyof typeof pathwayColors, { name: string; face: number }>> = {
   fool: { name: 'Klein Moretti(Black Suit)', face: 50 },

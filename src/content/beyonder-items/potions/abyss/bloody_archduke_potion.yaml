@@ -1,0 +1,19 @@
+id: bloody_archduke_potion
+name: Bloody Archduke Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: abyss
+        sequences: [2]
+  potion:
+    pathway: abyss
+    targetSequence: 2

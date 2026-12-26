@@ -1,0 +1,19 @@
+id: serial_killer_potion
+name: Serial Killer Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: abyss
+        sequences: [7]
+  potion:
+    pathway: abyss
+    targetSequence: 7

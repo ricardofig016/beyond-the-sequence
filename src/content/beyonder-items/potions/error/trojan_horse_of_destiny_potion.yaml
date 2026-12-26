@@ -1,0 +1,19 @@
+id: trojan_horse_of_destiny_potion
+name: Trojan Horse of Destiny Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: error
+        sequences: [2]
+  potion:
+    pathway: error
+    targetSequence: 2

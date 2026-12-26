@@ -2,7 +2,7 @@
 
 Needs Pillow and numpy. Run from anywhere: python scripts/beyonder-item-art.py
 All coordinates are pixels in the original wiki image.
-The Marionettist Potion reuses src/art/pathways/fool/potions/5.webp.
+Potion artwork is maintained by wiki-art.mjs.
 """
 from io import BytesIO
 from pathlib import Path

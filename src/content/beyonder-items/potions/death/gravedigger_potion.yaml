@@ -1,0 +1,19 @@
+id: gravedigger_potion
+name: Gravedigger Potion
+gameplay: {}
+canon:
+  types: [potion]
+  composition: {}
+  origin:
+    formationMethods: [potion_concoction]
+  appearance: {}
+  functions: null
+  danger:
+    downsides: null
+  mysticalAssociations:
+    pathways:
+      - pathway: death
+        sequences: [8]
+  potion:
+    pathway: death
+    targetSequence: 8
