@@ -105,6 +105,12 @@
   import tarotTiltedEye from './favicons/tarot-tilted-eye.svg';
   import topHat from './favicons/top-hat.svg';
 
+  // Edit this list to change the Favorites section. Use the exact option names; order is kept.
+  const favorites = [
+    'Liquid garnet Glass glint',
+    'Full moon',
+  ];
+
   const groups = [
     { title: 'Liquid garnet', options: [
       { name: 'Liquid garnet', note: 'Original amber glass and crimson wave', image: liquidGarnet },
@@ -244,6 +250,9 @@
       { name: 'Monocle', note: 'Brass rim, blue glass and a short chain', image: monocle },
     ] },
   ];
+
+  const allOptions = groups.flatMap((group) => group.options);
+  groups.unshift({ title: 'Favorites', options: favorites.flatMap((name) => allOptions.filter((option) => option.name === name)) });
 
   let active = $state(current);
 
