@@ -5,23 +5,17 @@
   "properties": {
     "name": { "type": "string" },
     "cost": { "type": "number" },
-    "category": { "enum": ["generic", "pathway"] },
     "origin": {
+      "description": "Pathway cards only. Generic cards omit it.",
       "type": "array",
       "items": { "$ref": "#/$defs/CardOrigin" }
     },
     "combat": { "$ref": "#/$defs/Challenge" },
     "social": { "$ref": "#/$defs/Challenge" },
-    "investigation": { "$ref": "#/$defs/Challenge" }
+    "investigation": { "$ref": "#/$defs/Investigation" }
   },
-  "required": ["name", "cost", "category"],
+  "required": ["name", "cost"],
   "additionalProperties": false,
-  "if": {
-    "required": ["category"],
-    "properties": { "category": { "const": "pathway" } }
-  },
-  "then": { "required": ["origin"] },
-  "else": { "not": { "required": ["origin"] } },
   "$defs": {
     "CardOrigin": {
       "type": "object",
@@ -38,6 +32,20 @@
         "text": { "type": "string" }
       },
       "required": ["text"],
+      "additionalProperties": false
+    },
+    "Investigation": {
+      "type": "object",
+      "properties": {
+        "methods": {
+          "type": "array",
+          "items": { "enum": ["deduction", "divination", "infiltration", "interrogation", "surveillance"] },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "text": { "type": "string" }
+      },
+      "anyOf": [{ "required": ["methods"] }, { "required": ["text"] }],
       "additionalProperties": false
     }
   }

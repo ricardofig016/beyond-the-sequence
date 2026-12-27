@@ -1,6 +1,5 @@
 name: Punch
 cost: 1
-category: generic
 combat:
   text: Deal 6 damage.
 social:

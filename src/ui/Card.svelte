@@ -5,6 +5,7 @@
 
   let { cardId }: { cardId: CardId } = $props();
   const definition = $derived(getCardDefinition(cardId));
+  const category = $derived(definition.origin ? 'pathway' : 'generic');
 
   const challengeLabels: Record<ChallengeType, string> = {
     combat: 'Combat',
@@ -14,20 +15,23 @@
   const effects = $derived(
     (Object.keys(challengeLabels) as ChallengeType[]).flatMap((type) => {
       const effect = definition[type];
-      return effect ? [{ type, label: challengeLabels[type], text: effect.text }] : [];
+      if (!effect) return [];
+      const methods = 'methods' in effect ? effect.methods : undefined;
+      return [{ type, label: challengeLabels[type], methods, text: effect.text }];
     }),
   );
 </script>
 
-<article class="card {definition.category}">
+<article class="card {category}">
   <div class="cost" aria-label="Cost {definition.cost}">{definition.cost}</div>
   <h4 class="name">{definition.name}</h4>
   <div class="art {cardId}" aria-hidden="true"><CardArt id={cardId} /></div>
-  <span class="category">{definition.category === 'pathway' ? 'Pathway' : 'Generic'}</span>
+  <span class="category">{category}</span>
   <dl class="effects">
     {#each effects as effect (effect.type)}
       <div class="effect {effect.type}">
         <dt>{effect.label}</dt>
+        {#if effect.methods}<dd class="methods">{effect.methods.join(', ')}</dd>{/if}
         <dd>{effect.text}</dd>
       </div>
     {/each}
@@ -148,5 +152,10 @@
 
   dd {
     margin: 0;
+  }
+
+  .methods {
+    text-transform: capitalize;
+    color: var(--muted);
   }
 </style>

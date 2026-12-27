@@ -2,19 +2,22 @@ import { parse } from 'yaml';
 
 export type ChallengeType = 'combat' | 'social' | 'investigation';
 
+export type InvestigationMethod = 'deduction' | 'divination' | 'infiltration' | 'interrogation' | 'surveillance';
+
 interface CardOrigin {
   pathway: string;
   sequence: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 }
 
-type CardCategory =
-  | { category: 'generic'; origin?: never }
-  | { category: 'pathway'; origin: readonly CardOrigin[] };
-
-export type CardDefinition = CardCategory & {
+export interface CardDefinition {
   name: string;
   cost: number;
-} & Partial<Record<ChallengeType, { text: string }>>;
+  /** Pathway cards only. Generic cards omit it. */
+  origin?: readonly CardOrigin[];
+  combat?: { text: string };
+  social?: { text: string };
+  investigation?: { methods?: readonly InvestigationMethod[]; text?: string };
+}
 
 export type CardId = string;
 

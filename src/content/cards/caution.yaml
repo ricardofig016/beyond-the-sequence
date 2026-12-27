@@ -1,6 +1,5 @@
 name: Caution
 cost: 1
-category: generic
 combat:
   text: Gain 8 block. Discard 1 card.
 social:

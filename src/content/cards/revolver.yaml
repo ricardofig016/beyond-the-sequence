@@ -1,6 +1,5 @@
 name: Revolver
 cost: 2
-category: generic
 combat:
   text: Deal 11 damage.
 social:

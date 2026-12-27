@@ -7,9 +7,9 @@
 
 ## Card files
 
-- Each card has one YAML file with a unique filename under `src/content/cards/`. The filename without `.yaml` is the card ID.
-- Use `category: generic` for cards in `generic/` and `category: pathway` for cards in a pathway's Sequence folder, such as `pathways/visionary/9-spectator/`. Pathway and Sequence names follow the [English wiki](https://lordofmysteries.wiki.gg/wiki/Pathways/List_of_Sequence_Names).
-- Keep a shared pathway card in one of its origin folders. List all its origins using the corresponding `pathway` folder names.
+- Each card has one YAML file with a unique filename under `src/content/cards/`, in any folder. The filename without `.yaml` is the card ID.
+- Fields are defined in [card.schema.json](../../../src/content/schemas/card.schema.json).
+- Only pathway cards have an `origin`, which lists every pathway and Sequence the card comes from. Use the pathway IDs from the filenames in `src/content/pathways/`. Sequence names follow the [English wiki](https://lordofmysteries.wiki.gg/wiki/Pathways/List_of_Sequence_Names).
 
 ## Card effects
 

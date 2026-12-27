@@ -1,6 +1,5 @@
 name: Enhanced Vision
 cost: 1
-category: pathway
 origin:
   - pathway: visionary
     sequence: 9
