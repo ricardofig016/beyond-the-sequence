@@ -1,13 +1,15 @@
 <script lang="ts">
+  import CardLab from './CardLab.svelte';
   import CursorLab from './CursorLab.svelte';
   import FaviconLab from './FaviconLab.svelte';
   import ItemLab from './ItemLab.svelte';
   import favicon from '../art/identity/liquid-garnet-glass-glint.svg';
 
-  let { page }: { page: 'hub' | 'cursors' | 'favicons' | 'items' } = $props();
-  const titles = { hub: 'Dev workshop', cursors: 'Cursor lab', favicons: 'Favicon lab', items: 'Beyonder item lab' };
+  let { page }: { page: 'hub' | 'cards' | 'cursors' | 'favicons' | 'items' } = $props();
+  const titles = { hub: 'Dev workshop', cards: 'Card lab', cursors: 'Cursor lab', favicons: 'Favicon lab', items: 'Beyonder item lab' };
   const gameUrl = import.meta.env.BASE_URL;
   const hubUrl = `${gameUrl}dev/`;
+  const cardUrl = `${hubUrl}cards`;
   const cursorUrl = `${hubUrl}cursors`;
   const faviconUrl = `${hubUrl}favicons`;
   const itemUrl = `${hubUrl}items`;
@@ -22,6 +24,7 @@
     <a class="brand" href={hubUrl} aria-current={page === 'hub' ? 'page' : undefined}>
       <img src={favicon} width="26" height="26" alt="" /> Dev workshop
     </a>
+    <a href={cardUrl} aria-current={page === 'cards' ? 'page' : undefined}>Card lab</a>
     <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursor lab</a>
     <a href={faviconUrl} aria-current={page === 'favicons' ? 'page' : undefined}>Favicon lab</a>
     <a href={itemUrl} aria-current={page === 'items' ? 'page' : undefined}>Beyonder item lab</a>
@@ -31,6 +34,13 @@
   <main>
     {#if page === 'hub'}
       <h1>Dev workshop</h1>
+      <a class="entry" href={cardUrl}>
+        <div>
+          <h2>Card lab</h2>
+          <span>Find cards, check their stats and compare pathways.</span>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
       <a class="entry" href={cursorUrl}>
         <div>
           <h2>Cursor lab</h2>
@@ -52,6 +62,8 @@
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
+    {:else if page === 'cards'}
+      <CardLab />
     {:else if page === 'cursors'}
       <CursorLab />
     {:else if page === 'items'}
@@ -63,7 +75,8 @@
 </div>
 
 <style>
-  .workshop { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+  :global(html) { scrollbar-gutter: stable; }
+  .workshop { width: min(100% - 2rem, 90rem); margin-inline: auto; }
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
   nav a { color: var(--muted); text-decoration: none; }
   nav a:is(:hover, [aria-current]) { color: var(--gold-bright); }

@@ -28,6 +28,7 @@ const cardSources = import.meta.glob<string>('./cards/**/*.yaml', {
 });
 
 const cardDefinitions = new Map<CardId, CardDefinition>();
+const cardPaths = new Map<CardId, string>();
 
 for (const [path, source] of Object.entries(cardSources)) {
   const id = path.slice(path.lastIndexOf('/') + 1, -'.yaml'.length);
@@ -35,6 +36,14 @@ for (const [path, source] of Object.entries(cardSources)) {
     throw new Error(`Duplicate card ID "${id}" in ${path}`);
   }
   cardDefinitions.set(id, parse(source) as CardDefinition);
+  cardPaths.set(id, `src/content/${path.slice('./'.length)}`);
+}
+
+export const cardIds: readonly CardId[] = [...cardDefinitions.keys()];
+
+/** The card's file, relative to the repository root. */
+export function getCardPath(id: CardId): string {
+  return cardPaths.get(id) ?? '';
 }
 
 export function getCardDefinition(id: CardId): CardDefinition {
