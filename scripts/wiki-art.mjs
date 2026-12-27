@@ -4,11 +4,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { pathwayCharacters, pathwayColors } from '../src/ui/theme.ts';
+import { loadPathways } from '../src/content/pathways.ts';
 
 const api = 'https://lordofthemysteries.fandom.com/api.php?action=query&format=json&';
 const art = new URL('../src/art/', import.meta.url);
 const records = new URL('../src/content/beyonder-items/', import.meta.url);
+const pathwayRecords = new URL('../src/content/pathways/', import.meta.url);
+const pathways = loadPathways(Object.fromEntries(readdirSync(pathwayRecords)
+  .map((file) => [file, readFileSync(new URL(file, pathwayRecords), 'utf8')])));
 
 async function get(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
@@ -81,7 +84,7 @@ const symbols = await category('Official_Pathway_Symbols');
 const crops = await category('Cropped_Images');
 const potions = await list('list=allimages&aiprefix=Potion_-_&ailimit=500&aiprop=url', ({ allimages }) => allimages.map(({ name, url }) => [name, url]));
 
-for (const id of Object.keys(pathwayColors)) {
+for (const { id } of pathways) {
   const name = id.replaceAll('-', ' ');
   await save(symbols.get(`${name} symbol2.png`), 'scale-to-width-down/320', `pathways/${id}/symbols/color.webp`);
   await save(symbols.get(`${name} symbol3.png`), 'scale-to-width-down/320', `pathways/${id}/symbols/line.webp`);
@@ -94,7 +97,9 @@ for (const file of readdirSync(records, { recursive: true }).filter((file) => fi
   const potion = [...potions].find(([file]) => file.startsWith(`potion - ${name} sequence ${recipe.targetSequence} -`));
   await save(potion?.[1], 'scale-to-width-down/428', `beyonder-items/${path.replace(/\.yaml$/, '.webp')}`);
 }
-for (const [id, { name, frame }] of Object.entries(pathwayCharacters)) {
+for (const { id, character } of pathways) {
+  if (!character) continue;
+  const { name, frame } = character;
   const path = `pathways/${id}/character.webp`;
   const target = new URL(path, art);
   if (existsSync(target)) continue;

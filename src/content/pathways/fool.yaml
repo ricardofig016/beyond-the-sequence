@@ -1,0 +1,18 @@
+name: Fool
+archetype: Adaptation
+order: 12
+earlyPowers: Divination, intuition and agility
+color: "#9677C3"
+character:
+  name: Klein Moretti(Black Suit)
+  face: 50
+sequences:
+  9: Seer
+  8: Clown
+  7: Magician
+  6: Faceless
+  5: Marionettist
+  4: Bizarro Sorcerer
+  3: Scholar of Yore
+  2: Miracle Invoker
+  1: Attendant of Mysteries

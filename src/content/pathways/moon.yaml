@@ -1,0 +1,18 @@
+name: Moon
+archetype: Empowerment
+order: 19
+earlyPowers: Medicine and animal taming
+color: "#F4848E"
+character:
+  name: Emlyn White
+  face: 53
+sequences:
+  9: Apothecary
+  8: Beast Tamer
+  7: Vampire
+  6: Potions Professor
+  5: Scarlet Scholar
+  4: Shaman King
+  3: High Summoner
+  2: Life-Giver
+  1: Beauty Goddess

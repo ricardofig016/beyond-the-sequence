@@ -1,0 +1,18 @@
+name: Tyrant
+archetype: Combat
+order: 4
+earlyPowers: Physical enhancement and rage
+color: "#6E99E3"
+character:
+  name: Alger Wilson
+  face: 60
+sequences:
+  9: Sailor
+  8: Folk of Rage
+  7: Seafarer
+  6: Wind-blessed
+  5: Ocean Songster
+  4: Cataclysmic Interrer
+  3: Sea King
+  2: Calamity
+  1: Thunder God

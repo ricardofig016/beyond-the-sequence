@@ -1,0 +1,18 @@
+name: Death
+archetype: Mysticism
+order: 18
+earlyPowers: Spiritual perception and resistance to death
+color: "#E1DCAF"
+character:
+  name: Azik Eggers
+  face: 45
+sequences:
+  9: Corpse Collector
+  8: Gravedigger
+  7: Spirit Medium
+  6: Spirit Guide
+  5: Gatekeeper
+  4: Undying
+  3: Ferryman
+  2: Death Consul
+  1: Pale Emperor

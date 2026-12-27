@@ -1,0 +1,18 @@
+name: Hanged Man
+archetype: Mysticism
+order: 17
+earlyPowers: Spiritual perception and forbidden knowledge
+color: "#E95652"
+character:
+  name: Lovia Tiffany
+  face: 48
+sequences:
+  9: Secrets Suppliant
+  8: Listener
+  7: Shadow Ascetic
+  6: Rose Bishop
+  5: Shepherd
+  4: Black Knight
+  3: Trinity Templar
+  2: Profane Presbyter
+  1: Dark Angel

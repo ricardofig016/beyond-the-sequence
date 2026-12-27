@@ -1,6 +1,6 @@
 <script lang="ts">
   import { conceptMap, enterRoom, resolveRoom, startRoute } from './engine/route.ts';
-  import type { Pathway } from './engine/pathways.ts';
+  import type { Pathway } from './content/pathways.ts';
   import type { RouteRun } from './engine/route.ts';
   import AdvancedView from './ui/AdvancedView.svelte';
   import AmbientDust from './ui/AmbientDust.svelte';
@@ -9,14 +9,13 @@
   import PathwaySelect from './ui/PathwaySelect.svelte';
   import RoomView from './ui/RoomView.svelte';
   import TopBar from './ui/TopBar.svelte';
-  import { pathwayColors } from './ui/theme.ts';
   import { parallax } from './ui/motion.ts';
 
   let run = $state.raw<RouteRun | null>(null);
   let deckOpen = $state(false);
 
-  function start(id: Pathway['id'], convergence: number) {
-    run = startRoute(id, convergence);
+  function start(pathway: Pathway, convergence: number) {
+    run = startRoute(pathway, convergence);
   }
 
   function restart() {
@@ -35,7 +34,7 @@
 </div>
 
 {#if run}
-  <div class="run" style:--accent={pathwayColors[run.pathway.id]}>
+  <div class="run" style:--accent={run.pathway.color}>
     <TopBar {run} onDeck={() => (deckOpen = true)} onAbandon={restart} />
     <main>
       {#if run.phase === 'map'}

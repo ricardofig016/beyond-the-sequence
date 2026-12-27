@@ -3,12 +3,12 @@
   import { finalSequence, MAX_CONVERGENCE } from '../engine/convergence.ts';
   import type { SequenceNumber } from '../engine/convergence.ts';
   import { STARTING_DECK } from '../engine/deck.ts';
-  import { archetypes } from '../engine/pathways.ts';
-  import type { Pathway } from '../engine/pathways.ts';
+  import { archetypes } from '../content/pathways.ts';
+  import type { Pathway } from '../content/pathways.ts';
   import { MAX_SPIRITUALITY, startingResources } from '../engine/route.ts';
   import Card from './Card.svelte';
   import { parallax } from './motion.ts';
-  import { character, pathwayCharacters, symbol } from './theme.ts';
+  import { character, symbol } from './theme.ts';
   import { itemCatalog } from './itemCatalog.ts';
 
   let { pathway, convergence = $bindable(), onBegin, onBack }: {
@@ -19,7 +19,7 @@
   let picked = $state<SequenceNumber>(9);
   const last = $derived(finalSequence(convergence));
   const viewed = $derived(picked < last ? last : picked);
-  const portrait = $derived(pathwayCharacters[pathway.id]);
+  const portrait = $derived(pathway.character);
   const portraitName = $derived(portrait?.name.replace(/\s*\([^)]*\)$/, ''));
   const article = $derived(/^[AEIOU]/.test(pathway.sequences[9]) ? 'an' : 'a');
 

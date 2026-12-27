@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { pathways } from '../src/engine/pathways.ts';
 import { conceptMap, enterRoom, nodeStatus, resolveRoom, startRoute } from '../src/engine/route.ts';
+import { pathway, pathways } from './pathwayRecords.mjs';
 
 test('every pathway starts a route with the same resources and deck', () => {
-  for (const pathway of pathways) {
-    const run = startRoute(pathway.id);
-    assert.equal(run.pathway, pathway);
+  for (const chosen of pathways) {
+    const run = startRoute(chosen);
+    assert.equal(run.pathway, chosen);
     assert.equal(run.current, conceptMap);
     assert.deepEqual(run.cleared, ['start']);
     assert.equal(run.sequence, 9);
@@ -16,14 +16,13 @@ test('every pathway starts a route with the same resources and deck', () => {
       'punch-1', 'punch-2', 'revolver-1', 'caution-1', 'caution-2', 'insight-1', 'insight-2',
     ]);
   }
-  assert.throws(() => startRoute('unknown'), RangeError);
-  assert.throws(() => startRoute('hermit', 11), RangeError);
+  assert.throws(() => startRoute(pathway('hermit'), 11), RangeError);
 });
 
 test('only connected rooms open, and clearing unlocks the next room', () => {
   const [left, right] = conceptMap.children;
   const [haven] = left.children;
-  const start = startRoute('hermit');
+  const start = startRoute(pathway('hermit'));
   assert.equal(nodeStatus(start, left), 'available');
   assert.equal(nodeStatus(start, haven), 'unavailable');
   assert.equal(enterRoom(start, haven.id), start);
@@ -47,7 +46,7 @@ test('only connected rooms open, and clearing unlocks the next room', () => {
 });
 
 test('Rest heals once and clearing the final room carries resources into Sequence 8', () => {
-  const start = startRoute('visionary', 7);
+  const start = startRoute(pathway('visionary'), 7);
   const afterCost = resolveRoom(enterRoom(start, 'left'), 'left', 'clear');
   const haven = enterRoom(afterCost, 'haven');
   assert.equal(resolveRoom(haven, 'haven', 'clear'), haven);
@@ -68,7 +67,7 @@ test('Rest heals once and clearing the final room carries resources into Sequenc
 });
 
 test('the shortcut reaches the same final room without losing Health', () => {
-  const start = startRoute('twilight-giant');
+  const start = startRoute(pathway('twilight-giant'));
   const shortcut = resolveRoom(enterRoom(start, 'right'), 'right', 'clear');
   const advanced = resolveRoom(enterRoom(shortcut, 'final'), 'final', 'clear');
   assert.equal(advanced.sequence, 8);

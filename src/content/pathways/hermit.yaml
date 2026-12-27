@@ -1,0 +1,18 @@
+name: Hermit
+archetype: Mysticism
+order: 3
+earlyPowers: Mystical knowledge and rituals
+color: "#7D4ABB"
+character:
+  name: Cattleya
+  face: 45
+sequences:
+  9: Mystery Pryer
+  8: Melee Scholar
+  7: Warlock
+  6: Scrolls Professor
+  5: Constellations Master
+  4: Mysticologist
+  3: Clairvoyant
+  2: Sage
+  1: Knowledge Emperor

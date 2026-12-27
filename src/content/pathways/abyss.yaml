@@ -1,0 +1,18 @@
+name: Abyss
+archetype: Combat
+order: 7
+earlyPowers: Physical enhancement and criminal expertise
+color: "#F4684E"
+character:
+  name: Jason Beria
+  face: 40
+sequences:
+  9: Criminal
+  8: Unwinged Angel
+  7: Serial Killer
+  6: Devil
+  5: Desire Apostle
+  4: Demon
+  3: Blatherer
+  2: Bloody Archduke
+  1: Filthy Monarch

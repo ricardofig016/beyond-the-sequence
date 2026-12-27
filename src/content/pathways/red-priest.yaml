@@ -1,0 +1,18 @@
+name: Red Priest
+archetype: Combat
+order: 5
+earlyPowers: Tracking, traps and provocation
+color: "#BC352D"
+character:
+  name: Sauron-Einhorn-Medici
+  face: 46
+sequences:
+  9: Hunter
+  8: Provoker
+  7: Pyromaniac
+  6: Conspirer
+  5: Reaper
+  4: Iron-blooded Knight
+  3: War Bishop
+  2: Weather Warlock
+  1: Conqueror

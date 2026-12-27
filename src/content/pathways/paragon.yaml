@@ -1,0 +1,18 @@
+name: Paragon
+archetype: Empowerment
+order: 22
+earlyPowers: Scientific knowledge and engineering
+color: "#EDBD81"
+character:
+  name: Melissa Moretti
+  face: 41
+sequences:
+  9: Savant
+  8: Archaeologist
+  7: Appraiser
+  6: Artisan
+  5: Astronomer
+  4: Alchemist
+  3: Arcane Scholar
+  2: Knowledge Magister
+  1: Illuminator

@@ -1,0 +1,18 @@
+name: Error
+archetype: Adaptation
+order: 15
+earlyPowers: Theft and deception
+color: "#1E2F5D"
+character:
+  name: Amon
+  face: 26
+sequences:
+  9: Marauder
+  8: Swindler
+  7: Cryptologist
+  6: Prometheus
+  5: Dream Stealer
+  4: Parasite
+  3: Mentor of Deceit
+  2: Trojan Horse of Destiny
+  1: Worm of Time

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { itemCatalog } from '../ui/itemCatalog';
-  import { pathwayColors, symbol } from '../ui/theme';
+  import { pathways } from '../ui/pathwayCatalog';
+  import { symbol } from '../ui/theme';
 
   const items = [...itemCatalog.items].sort((a, b) => a.name.localeCompare(b.name));
 
@@ -52,8 +53,8 @@
       <li>
         <button class="folder-slot" onclick={() => openFolder(`${prefix}${name}`)}>
           <span class="thumb">
-            {#if folder === 'potions' && Object.hasOwn(pathwayColors, name)}
-              <img src={symbol(name as keyof typeof pathwayColors, 'color')} alt="" />
+            {#if folder === 'potions' && pathways.some(({ id }) => id === name)}
+              <img src={symbol(name, 'color')} alt="" />
             {:else}
               <span class="folder-icon" aria-hidden="true"></span>
             {/if}

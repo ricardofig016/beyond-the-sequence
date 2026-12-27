@@ -1,0 +1,18 @@
+name: Door
+archetype: Adaptation
+order: 14
+earlyPowers: Opening passages and magical tricks
+color: "#52B1CA"
+character:
+  name: Fors Wall
+  face: 43
+sequences:
+  9: Apprentice
+  8: Trickmaster
+  7: Astrologer
+  6: Scribe
+  5: Traveler
+  4: Secrets Sorcerer
+  3: Wanderer
+  2: Planeswalker
+  1: Key of Stars

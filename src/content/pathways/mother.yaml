@@ -1,0 +1,18 @@
+name: Mother
+archetype: Empowerment
+order: 20
+earlyPowers: Agriculture and medicine
+color: "#8CD5B5"
+character:
+  name: Frank Lee
+  face: 53
+sequences:
+  9: Planter
+  8: Doctor
+  7: Harvest Priest
+  6: Biologist
+  5: Druid
+  4: Ancient Alchemist
+  3: Pallbearer
+  2: Desolate Matriarch
+  1: Naturewalker

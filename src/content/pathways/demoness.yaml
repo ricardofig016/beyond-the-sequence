@@ -1,0 +1,18 @@
+name: Demoness
+archetype: Combat
+order: 6
+earlyPowers: Stealth and assassination
+color: "#EE9DC8"
+character:
+  name: Trissy
+  face: 56
+sequences:
+  9: Assassin
+  8: Instigator
+  7: Witch
+  6: Pleasure
+  5: Affliction
+  4: Despair
+  3: Unaging
+  2: Catastrophe
+  1: Apocalypse

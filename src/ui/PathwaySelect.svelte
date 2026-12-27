@@ -3,15 +3,15 @@
   import { Flip } from 'gsap/Flip';
   import { tick } from 'svelte';
   import { fly } from 'svelte/transition';
-  import { pathways } from '../engine/pathways.ts';
-  import type { Archetype, Pathway } from '../engine/pathways.ts';
+  import type { Archetype, Pathway } from '../content/pathways.ts';
   import { reduceMotion } from './motion.ts';
+  import { pathways } from './pathwayCatalog.ts';
   import PathwayDetails from './PathwayDetails.svelte';
-  import { pathwayColors, symbol } from './theme.ts';
+  import { symbol } from './theme.ts';
 
   gsap.registerPlugin(Flip);
 
-  let { onChoose }: { onChoose: (id: Pathway['id'], convergence: number) => void } = $props();
+  let { onChoose }: { onChoose: (pathway: Pathway, convergence: number) => void } = $props();
 
   // Pairing archetypes this way gives rows of 6, 8 and 8.
   const rows: Archetype[][] = [['Combat'], ['Adaptation', 'Mysticism'], ['Control', 'Empowerment']];
@@ -54,8 +54,8 @@
   function begin() {
     if (leaving || !selected) return;
     leaving = true;
-    const { id } = selected;
-    gsap.timeline({ onComplete: () => onChoose(id, convergence) })
+    const pathway = selected;
+    gsap.timeline({ onComplete: () => onChoose(pathway, convergence) })
       .to(root.querySelector('.begin img'), { y: -14, rotation: 24, scale: 1.12, duration: 0.25, ease: 'back.out(1.6)' })
       .to(root, { opacity: 0, duration: 0.25, ease: 'power2.in' }, 0.2);
   }
@@ -81,7 +81,7 @@
                   <button
                     class="pathway"
                     data-pathway={pathway.id}
-                    style:--accent={pathwayColors[pathway.id]}
+                    style:--accent={pathway.color}
                     aria-pressed={selected === pathway}
                     onclick={() => select(pathway)}
                   >
@@ -103,7 +103,7 @@
   {#if selected}
     <aside
       class="details"
-      style:--accent={pathwayColors[selected.id]}
+      style:--accent={selected.color}
       aria-labelledby="pathway-name"
       transition:fly={{ x: 90, duration: reduceMotion ? 0 : 220 }}
     >

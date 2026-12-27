@@ -1,8 +1,7 @@
 import { finalSequence } from './convergence.ts';
 import { createDeck, STARTING_DECK } from './deck.ts';
 import type { Deck } from './deck.ts';
-import { pathways } from './pathways.ts';
-import type { Pathway } from './pathways.ts';
+import type { Pathway } from '../content/pathways.ts';
 
 type Room = { readonly kind: 'safe-haven' } | { readonly kind: 'placeholder'; readonly healthCost?: number };
 
@@ -69,9 +68,7 @@ export const MAX_SPIRITUALITY = 3;
 export const REST_HEALING = 10;
 export const startingResources = { health: MAX_HEALTH, stability: 100, money: 100 } as const;
 
-export function startRoute(pathwayId: Pathway['id'], convergence = 0): RouteRun {
-  const pathway = pathways.find(({ id }) => id === pathwayId);
-  if (!pathway) throw new RangeError(`Unknown pathway: ${pathwayId}`);
+export function startRoute(pathway: Pathway, convergence = 0): RouteRun {
   finalSequence(convergence);
 
   return {

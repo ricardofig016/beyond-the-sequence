@@ -1,0 +1,18 @@
+name: Visionary
+archetype: Control
+order: 2
+earlyPowers: Observation and mind reading
+color: "#B0E4FB"
+character:
+  name: Audrey Hall
+  face: 63
+sequences:
+  9: Spectator
+  8: Telepathist
+  7: Psychiatrist
+  6: Hypnotist
+  5: Dreamwalker
+  4: Manipulator
+  3: Dream Weaver
+  2: Discerner
+  1: Author
