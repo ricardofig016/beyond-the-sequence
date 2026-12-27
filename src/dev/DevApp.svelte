@@ -1,15 +1,17 @@
 <script lang="ts">
+  import CardDesignLab from './card-design/CardDesignLab.svelte';
   import CardLab from './CardLab.svelte';
   import CursorLab from './CursorLab.svelte';
   import FaviconLab from './FaviconLab.svelte';
   import ItemLab from './ItemLab.svelte';
   import favicon from '../art/identity/liquid-garnet-glass-glint.svg';
 
-  let { page }: { page: 'hub' | 'cards' | 'cursors' | 'favicons' | 'items' } = $props();
-  const titles = { hub: 'Dev workshop', cards: 'Card lab', cursors: 'Cursor lab', favicons: 'Favicon lab', items: 'Beyonder item lab' };
+  let { page }: { page: 'hub' | 'cards' | 'card-design' | 'cursors' | 'favicons' | 'items' } = $props();
+  const titles = { hub: 'Dev workshop', cards: 'Card lab', 'card-design': 'Card design lab', cursors: 'Cursor lab', favicons: 'Favicon lab', items: 'Beyonder item lab' };
   const gameUrl = import.meta.env.BASE_URL;
   const hubUrl = `${gameUrl}dev/`;
   const cardUrl = `${hubUrl}cards`;
+  const designUrl = `${hubUrl}card-design`;
   const cursorUrl = `${hubUrl}cursors`;
   const faviconUrl = `${hubUrl}favicons`;
   const itemUrl = `${hubUrl}items`;
@@ -25,6 +27,7 @@
       <img src={favicon} width="26" height="26" alt="" /> Dev workshop
     </a>
     <a href={cardUrl} aria-current={page === 'cards' ? 'page' : undefined}>Card lab</a>
+    <a href={designUrl} aria-current={page === 'card-design' ? 'page' : undefined}>Card design lab</a>
     <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursor lab</a>
     <a href={faviconUrl} aria-current={page === 'favicons' ? 'page' : undefined}>Favicon lab</a>
     <a href={itemUrl} aria-current={page === 'items' ? 'page' : undefined}>Beyonder item lab</a>
@@ -38,6 +41,13 @@
         <div>
           <h2>Card lab</h2>
           <span>Find cards, check their stats and compare pathways.</span>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="entry" href={designUrl}>
+        <div>
+          <h2>Card design lab</h2>
+          <span>Try card fronts, backs and elements against any content.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
@@ -64,6 +74,8 @@
       </a>
     {:else if page === 'cards'}
       <CardLab />
+    {:else if page === 'card-design'}
+      <CardDesignLab />
     {:else if page === 'cursors'}
       <CursorLab />
     {:else if page === 'items'}

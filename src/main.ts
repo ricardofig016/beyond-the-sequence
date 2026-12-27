@@ -18,6 +18,7 @@ const devRoot = `${import.meta.env.BASE_URL}dev`;
 const devPages = new Map([
   [devRoot, 'hub'],
   [`${devRoot}/cards`, 'cards'],
+  [`${devRoot}/card-design`, 'card-design'],
   [`${devRoot}/cursors`, 'cursors'],
   [`${devRoot}/favicons`, 'favicons'],
   [`${devRoot}/items`, 'items'],
