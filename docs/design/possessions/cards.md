@@ -9,6 +9,7 @@
 
 - Each card has one YAML file with a unique filename under `src/content/cards/`, in any folder. The filename without `.yaml` is the card ID.
 - Fields are defined in [card.schema.json](../../../src/content/schemas/card.schema.json).
+- Write `todo` as the text of an effect that isn't designed yet.
 - Only pathway cards have an `origin`, which lists every pathway and Sequence the card comes from. Use the pathway IDs from the filenames in `src/content/pathways/`. Sequence names follow the [English wiki](https://lordofmysteries.wiki.gg/wiki/Pathways/List_of_Sequence_Names).
 
 ## Card effects
