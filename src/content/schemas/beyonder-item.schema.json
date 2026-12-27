@@ -291,7 +291,14 @@
         }
       },
       "additionalProperties": false,
-      "required": ["types", "composition", "origin", "appearance", "functions", "danger"],
+      "required": [
+        "types",
+        "composition",
+        "origin",
+        "appearance",
+        "functions",
+        "danger"
+      ],
       "allOf": [
         {
           "if": {
@@ -350,6 +357,59 @@
   },
   "additionalProperties": false,
   "required": ["id", "name", "gameplay"],
+  "allOf": [
+    {
+      "$comment": "containment.sealed and state.sealed must match when both are supplied.",
+      "if": {
+        "properties": {
+          "canon": {
+            "properties": {
+              "containment": {
+                "properties": { "sealed": { "const": true } },
+                "required": ["sealed"]
+              }
+            },
+            "required": ["containment"]
+          }
+        },
+        "required": ["canon"]
+      },
+      "then": {
+        "properties": {
+          "canon": {
+            "properties": {
+              "state": { "properties": { "sealed": { "const": true } } }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "canon": {
+            "properties": {
+              "containment": {
+                "properties": { "sealed": { "const": false } },
+                "required": ["sealed"]
+              }
+            },
+            "required": ["containment"]
+          }
+        },
+        "required": ["canon"]
+      },
+      "then": {
+        "properties": {
+          "canon": {
+            "properties": {
+              "state": { "properties": { "sealed": { "const": false } } }
+            }
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "ItemType": {
       "type": "string",
