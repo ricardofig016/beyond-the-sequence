@@ -49,7 +49,7 @@ This file tracks outstanding design decisions for all design documents.
 
 ## Missing art
 
-- Abyss, Mother and Paragon have no character in the wiki's [cropped images](https://lordofthemysteries.fandom.com/wiki/Category:Cropped_Images).
+- Abyss, Mother and Paragon have no character in the legacy Fandom wiki's [cropped images](https://lordofthemysteries.fandom.com/wiki/Category:Cropped_Images) used for artwork.
 
 ## Implementation priority
 

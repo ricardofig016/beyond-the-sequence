@@ -2,7 +2,7 @@
 
 Summoning is a mechanic shared by several archetypes, not a sixth archetype.
 
-Pathways are named by their Sequence 0 name, following the [Standard Pathways category](https://lordofthemysteries.fandom.com/wiki/Category:Standard_Pathways) on the official English wiki.
+Pathways are named by their Sequence 0 name, following the [Standard Pathways category](https://lordofmysteries.wiki.gg/wiki/Category:Standard_Pathways) on the maintained English wiki.
 
 Archetypes are gameplay classifications of canonical abilities, not official Lord of the Mysteries categories.
 

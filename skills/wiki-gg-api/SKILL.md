@@ -1,0 +1,26 @@
+---
+name: wiki-gg-api
+description: Research Lord of the Mysteries lore, recipes, references and artwork on the maintained English wiki.
+---
+
+# wiki.gg API
+
+Run the bundled script from the repository root. It handles API access without a browser or login.
+
+```powershell
+uv run skills/wiki-gg-api/wiki.py search "potion formula"
+uv run skills/wiki-gg-api/wiki.py sections "Moon Pathway/Advancement"
+uv run skills/wiki-gg-api/wiki.py read "Moon Pathway/Advancement" --section "Sequence 9: Apothecary"
+uv run skills/wiki-gg-api/wiki.py files "Cropped Images"
+uv run skills/wiki-gg-api/wiki.py image "Adam Official Crop.png"
+```
+
+- `read` returns rendered HTML. Omit `--section` for the whole article, or use a section index from `sections`. Add `--wikitext` for raw markup.
+- Other commands return JSON. `image` accepts multiple filenames.
+- If sandbox networking fails, retry the script through permitted network escalation.
+
+## Research
+
+- Inspect all relevant rendered tabs, including formulas, rituals and backlash. Resolve footnotes from the full article when necessary.
+- Cite the relevant wiki article or section and record the cited underlying source when available.
+- Distinguish genuinely undocumented details from research that is still pending.
