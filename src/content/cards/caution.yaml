@@ -4,3 +4,6 @@ combat:
   text: Gain 8 block. Discard 1 card.
 social:
   text: Repeat intention twice.
+investigation:
+  methods: [surveillance]
+  text: Prevent pressure from being incremented next turn.

@@ -4,3 +4,5 @@ combat:
   text: Gain 5 block.
 social:
   text: Double the next disposition change this turn.
+investigation:
+  methods: [deduction, interrogation]
