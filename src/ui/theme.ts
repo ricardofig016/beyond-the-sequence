@@ -28,8 +28,12 @@ export function symbol(id: keyof typeof pathwayColors, style: 'color' | 'line') 
   return new URL(`../art/pathways/${id}/symbols/${style}.webp`, import.meta.url).href;
 }
 
-// Names match the wiki's cropped images. Face is how far across the image the face sits, in percent.
-export const pathwayCharacters: Partial<Record<keyof typeof pathwayColors, { name: string; face: number }>> = {
+// Name identifies the character. Face is how far across the image the face sits, in percent.
+export const pathwayCharacters: Partial<Record<keyof typeof pathwayColors, {
+  name: string;
+  face: number;
+  frame?: { width: number; height: number; top: number };
+}>> = {
   fool: { name: 'Klein Moretti(Black Suit)', face: 50 },
   error: { name: 'Amon', face: 26 },
   door: { name: 'Fors Wall', face: 43 },
@@ -37,15 +41,18 @@ export const pathwayCharacters: Partial<Record<keyof typeof pathwayColors, { nam
   sun: { name: 'Derrick Berg', face: 69 },
   tyrant: { name: 'Alger Wilson', face: 60 },
   'white-tower': { name: 'Edwina Edwards', face: 47 },
-  'hanged-man': { name: 'Sasrir', face: 51 },
+  'hanged-man': { name: 'Lovia Tiffany', face: 48 },
   darkness: { name: 'Leonard Mitchell', face: 51 },
   death: { name: 'Azik Eggers', face: 45 },
   'twilight-giant': { name: 'Colin Iliad', face: 24 },
   demoness: { name: 'Trissy', face: 56 },
   'red-priest': { name: 'Sauron-Einhorn-Medici', face: 46 },
   hermit: { name: 'Cattleya', face: 45 },
-  'wheel-of-fortune': { name: 'Ouroboros', face: 40 },
+  paragon: { name: 'Melissa Moretti', face: 41 },
+  'wheel-of-fortune': { name: 'Will Auceptin', face: 76, frame: { width: 760, height: 1400, top: 30 } },
+  mother: { name: 'Frank Lee', face: 53 },
   moon: { name: 'Emlyn White', face: 53 },
+  abyss: { name: 'Jason Beria', face: 40 },
   chained: { name: 'Sharron', face: 55 },
   'black-emperor': { name: 'Roselle Gustav', face: 38 },
   justiciar: { name: 'Xio Derecha', face: 38 },

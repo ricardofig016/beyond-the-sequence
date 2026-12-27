@@ -47,10 +47,6 @@ This file tracks outstanding design decisions for all design documents.
 - Define the balance between randomness and determinism for [Wheel of Fortune](pathways/adaptation/wheel-of-fortune.md).
 - Playtest the [pathway archetypes](pathways/overview.md) to determine whether any should merge or whether another needs representation.
 
-## Missing art
-
-- Abyss, Mother and Paragon have no character in the legacy Fandom wiki's [cropped images](https://lordofthemysteries.fandom.com/wiki/Category:Cropped_Images) used for artwork.
-
 ## Implementation priority
 
 - Prove one shared unfiltered deck works across distinct challenge types before expanding pathway/sequence content.

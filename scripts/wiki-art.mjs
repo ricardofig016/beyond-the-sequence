@@ -35,19 +35,22 @@ function magick(...parameters) {
 }
 
 // The crops come from differently lit illustrations, some with a pale halo left by their old background.
-function gradeCharacter(source, target) {
+function gradeCharacter(source, target, frame) {
   const upperHalf = [source, '-trim', '+repage', '-gravity', 'north', '-crop', '100%x55%+0+0', '+repage'];
   const light = Number(magick(...upperHalf, '-background', 'black', '-alpha', 'remove', '-colorspace', 'Gray', '-format', '%[fx:mean]', 'info:'));
   const coverage = Number(magick(...upperHalf, '-alpha', 'extract', '-format', '%[fx:mean]', 'info:'));
   const gamma = Math.min(1.35, Math.max(0.6, Math.log(light / coverage) / Math.log(0.33)));
+  const size = frame ? `${frame.width}x${frame.height - frame.top}>` : 'x1400';
+  const canvas = frame ? ['-compose', 'Over', '-background', 'none', '-gravity', 'northwest', '-splice', `0x${frame.top}`, '-extent', `${frame.width}x${frame.height}`] : [];
   magick(
-    source, '-trim', '+repage', '-resize', 'x1400>',
+    source, '-trim', '+repage', '-resize', size,
     '(', '+clone', '-alpha', 'extract', '-write', 'mpr:shape', '+delete', ')',
     '(', 'mpr:shape', '-morphology', 'Erode', 'Disk:1.5', '-blur', '0x0.7', '-write', 'mpr:edge', '+delete', ')',
     '(', 'mpr:shape', '-blur', '0x5', '-level', '50%,95%', '+level', '45%,100%', '-write', 'mpr:shade', '+delete', ')',
     '-alpha', 'off', '-gamma', String(gamma),
     'mpr:shade', '-compose', 'Multiply', '-composite',
     'mpr:edge', '-alpha', 'off', '-compose', 'CopyOpacity', '-composite',
+    ...canvas,
     '-define', 'webp:method=6', '-quality', '82', target,
   );
 }
@@ -91,6 +94,16 @@ for (const file of readdirSync(records, { recursive: true }).filter((file) => fi
   const potion = [...potions].find(([file]) => file.startsWith(`potion - ${name} sequence ${recipe.targetSequence} -`));
   await save(potion?.[1], 'scale-to-width-down/428', `beyonder-items/${path.replace(/\.yaml$/, '.webp')}`);
 }
-for (const [id, { name }] of Object.entries(pathwayCharacters)) {
-  await save(crops.get(`${name} official crop.png`.toLowerCase()), 'scale-to-height-down/1600', `pathways/${id}/character.webp`, gradeCharacter);
+for (const [id, { name, frame }] of Object.entries(pathwayCharacters)) {
+  const path = `pathways/${id}/character.webp`;
+  const target = new URL(path, art);
+  if (existsSync(target)) continue;
+  const cutout = new URL(`pathways/${id}/character-cutout.png`, art);
+  const original = new URL(`pathways/${id}/character.png`, art);
+  const source = existsSync(cutout) ? cutout : original;
+  if (existsSync(source)) {
+    gradeCharacter(fileURLToPath(source), fileURLToPath(target), frame);
+  } else {
+    await save(crops.get(`${name} official crop.png`.toLowerCase()), 'scale-to-height-down/1600', path, gradeCharacter);
+  }
 }
