@@ -55,7 +55,7 @@ export const pathwayCharacters: Partial<Record<keyof typeof pathwayColors, {
   abyss: { name: 'Jason Beria', face: 40 },
   chained: { name: 'Sharron', face: 55 },
   'black-emperor': { name: 'Roselle Gustav', face: 38 },
-  justiciar: { name: 'Xio Derecha', face: 38 },
+  justiciar: { name: 'Xio Derecha', face: 46 },
 };
 
 export function character(id: keyof typeof pathwayColors) {

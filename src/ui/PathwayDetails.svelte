@@ -20,6 +20,7 @@
   const last = $derived(finalSequence(convergence));
   const viewed = $derived(picked < last ? last : picked);
   const portrait = $derived(pathwayCharacters[pathway.id]);
+  const portraitName = $derived(portrait?.name.replace(/\s*\([^)]*\)$/, ''));
   const article = $derived(/^[AEIOU]/.test(pathway.sequences[9]) ? 'an' : 'a');
 
   const stats = [
@@ -46,11 +47,14 @@
     {#if portrait}
       <div class="figure" {@attach parallax(3, 1.5)}>
         <div class="character" style:--face="{portrait.face}%" style:--art="url({character(pathway.id)})">
-          <img src={character(pathway.id)} alt="" draggable="false" />
+          <img src={character(pathway.id)} alt={portraitName} draggable="false" />
         </div>
       </div>
     {/if}
   </div>
+  {#if portraitName}
+    <span class="portrait-name" aria-hidden="true">{portraitName}</span>
+  {/if}
   <button class="back" onclick={onBack}>Return</button>
 
   <header>
@@ -132,7 +136,7 @@
     padding: 1.5rem 2rem 1.5rem 3rem;
   }
 
-  .content > :not(.portrait, .back) {
+  .content > :not(.portrait, .portrait-name, .back) {
     position: relative;
   }
 
@@ -167,6 +171,7 @@
     height: 100%;
     max-width: none;
     filter: saturate(0.8);
+    pointer-events: auto;
   }
 
   .character::before,
@@ -176,6 +181,31 @@
     z-index: 1;
     inset: 0;
     mask: var(--art) 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  .portrait-name {
+    position: absolute;
+    z-index: 2;
+    top: 1rem;
+    right: 7rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+    background: #100e0de8;
+    color: var(--gold-bright);
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+    opacity: 0;
+    translate: 0 -3px;
+    pointer-events: none;
+    transition: opacity 120ms ease, translate 120ms ease;
+  }
+
+  .content:has(.character img:hover) .portrait-name {
+    opacity: 1;
+    translate: none;
+    transition-delay: 250ms;
   }
 
   /* The moon is to the left of the panel, so shade falls to the right. */
@@ -217,6 +247,7 @@
   header {
     display: flex;
     align-items: center;
+    align-self: flex-start;
     gap: 1.25rem;
   }
 
