@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parse } from 'yaml';
 import { loadBeyonderItems } from '../src/content/beyonderItems.ts';
-import { pathways, plannedPathways } from '../src/engine/pathways.ts';
+import { pathways } from '../src/engine/pathways.ts';
 
 const records = new URL('../src/content/beyonder-items/', import.meta.url);
 const art = new URL('../src/art/beyonder-items/', import.meta.url);
@@ -36,7 +36,7 @@ test('every Beyonder item image belongs to a record', () => {
 });
 
 test('every pathway and sequence resolves a potion item with artwork', () => {
-  for (const pathway of [...pathways, ...plannedPathways]) {
+  for (const pathway of pathways) {
     for (let sequence = 0; sequence <= 9; sequence++) {
       const item = catalog.potion(pathway.id, sequence);
       assert.ok(item?.image, `${pathway.id} sequence ${sequence}`);

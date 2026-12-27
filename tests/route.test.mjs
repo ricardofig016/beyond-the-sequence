@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { pathways, plannedPathways } from '../src/engine/pathways.ts';
+import { pathways } from '../src/engine/pathways.ts';
 import { conceptMap, enterRoom, nodeStatus, resolveRoom, startRoute } from '../src/engine/route.ts';
 
-test('only the Step 1 pathways can start a route', () => {
-  assert.deepEqual(pathways.map(({ id }) => id), ['twilight-giant', 'visionary', 'hermit']);
+test('every pathway starts a route with the same resources and deck', () => {
   for (const pathway of pathways) {
     const run = startRoute(pathway.id);
     assert.equal(run.pathway, pathway);
@@ -19,7 +18,6 @@ test('only the Step 1 pathways can start a route', () => {
   }
   assert.throws(() => startRoute('unknown'), RangeError);
   assert.throws(() => startRoute('hermit', 11), RangeError);
-  for (const { id } of plannedPathways) assert.throws(() => startRoute(id), RangeError);
 });
 
 test('only connected rooms open, and clearing unlocks the next room', () => {

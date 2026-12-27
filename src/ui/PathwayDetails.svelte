@@ -3,8 +3,8 @@
   import { finalSequence, MAX_CONVERGENCE } from '../engine/convergence.ts';
   import type { SequenceNumber } from '../engine/convergence.ts';
   import { STARTING_DECK } from '../engine/deck.ts';
-  import { archetypes, isPlayable } from '../engine/pathways.ts';
-  import type { Pathway, PlannedPathway } from '../engine/pathways.ts';
+  import { archetypes } from '../engine/pathways.ts';
+  import type { Pathway } from '../engine/pathways.ts';
   import { MAX_SPIRITUALITY, startingResources } from '../engine/route.ts';
   import Card from './Card.svelte';
   import { parallax } from './motion.ts';
@@ -12,14 +12,13 @@
   import { itemCatalog } from './itemCatalog.ts';
 
   let { pathway, convergence = $bindable(), onBegin, onBack }: {
-    pathway: Pathway | PlannedPathway; convergence: number; onBegin: () => void; onBack: () => void;
+    pathway: Pathway; convergence: number; onBegin: () => void; onBack: () => void;
   } = $props();
 
   const sequences: SequenceNumber[] = [9, 8, 7, 6, 5, 4, 3, 2, 1];
   let picked = $state<SequenceNumber>(9);
   const last = $derived(finalSequence(convergence));
   const viewed = $derived(picked < last ? last : picked);
-  const playable = $derived(isPlayable(pathway));
   const portrait = $derived(pathwayCharacters[pathway.id]);
   const article = $derived(/^[AEIOU]/.test(pathway.sequences[9]) ? 'an' : 'a');
 
@@ -106,9 +105,9 @@
   </section>
 
   <footer class="reveal">
-    <button class="begin" disabled={!playable} onclick={onBegin}>
+    <button class="begin" onclick={onBegin}>
       <img src={itemCatalog.potion(pathway.id, 9)?.image} alt="" draggable="false" />
-      <span>{playable ? `Become ${article}` : 'Not implemented yet'}<strong>{pathway.sequences[9]}</strong></span>
+      <span>Become {article}<strong>{pathway.sequences[9]}</strong></span>
     </button>
     <div class="convergence" role="group" aria-labelledby="convergence-label">
       <h3 id="convergence-label">Convergence</h3>
@@ -423,18 +422,9 @@
     color: var(--gold-bright);
   }
 
-  .begin:enabled:is(:hover, :focus-visible) img {
+  .begin:is(:hover, :focus-visible) img {
     rotate: 6deg;
     filter: drop-shadow(0 0 20px color-mix(in srgb, var(--accent) 90%, transparent));
-  }
-
-  .begin:disabled img {
-    filter: grayscale(0.6);
-    opacity: 0.6;
-  }
-
-  .begin:disabled :is(span, strong) {
-    color: var(--muted);
   }
 
   .convergence {

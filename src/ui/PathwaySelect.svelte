@@ -3,8 +3,8 @@
   import { Flip } from 'gsap/Flip';
   import { tick } from 'svelte';
   import { fly } from 'svelte/transition';
-  import { isPlayable, pathways, plannedPathways } from '../engine/pathways.ts';
-  import type { Archetype, Pathway, PlannedPathway } from '../engine/pathways.ts';
+  import { pathways } from '../engine/pathways.ts';
+  import type { Archetype, Pathway } from '../engine/pathways.ts';
   import { reduceMotion } from './motion.ts';
   import PathwayDetails from './PathwayDetails.svelte';
   import { pathwayColors, symbol } from './theme.ts';
@@ -15,9 +15,8 @@
 
   // Pairing archetypes this way gives rows of 6, 8 and 8.
   const rows: Archetype[][] = [['Combat'], ['Adaptation', 'Mysticism'], ['Control', 'Empowerment']];
-  const roster = [...pathways, ...plannedPathways];
 
-  let selected = $state.raw<Pathway | PlannedPathway | null>(null);
+  let selected = $state.raw<Pathway | null>(null);
   let convergence = $state(0);
   let root: HTMLElement;
   let entrance: gsap.core.Timeline;
@@ -33,7 +32,7 @@
     return () => entrance.kill();
   }
 
-  async function select(next: Pathway | PlannedPathway | null) {
+  async function select(next: Pathway | null) {
     if (leaving || next === selected) return;
     if (next && selected) {
       selected = next;
@@ -53,7 +52,7 @@
   }
 
   function begin() {
-    if (leaving || !selected || !isPlayable(selected)) return;
+    if (leaving || !selected) return;
     leaving = true;
     const { id } = selected;
     gsap.timeline({ onComplete: () => onChoose(id, convergence) })
@@ -77,7 +76,7 @@
           <section class="group" aria-labelledby="group-{archetype}">
             <h2 class="group-name" id="group-{archetype}">{archetype}</h2>
             <ul>
-              {#each roster.filter((pathway) => pathway.archetype === archetype) as pathway (pathway.id)}
+              {#each pathways.filter((pathway) => pathway.archetype === archetype) as pathway (pathway.id)}
                 <li class="slot">
                   <button
                     class="pathway"
@@ -90,7 +89,6 @@
                       <img src={symbol(pathway.id, 'color')} alt="" draggable="false" />
                       <span class="name">{pathway.name}</span>
                       <span class="potion">{pathway.sequences[9]}</span>
-                      {#if !isPlayable(pathway)}<span class="planned">Not implemented</span>{/if}
                     </span>
                   </button>
                 </li>
@@ -278,22 +276,6 @@
 
   .open .name {
     font-size: 13cqw;
-  }
-
-  .planned {
-    position: absolute;
-    z-index: 1;
-    bottom: 0;
-    left: 50%;
-    padding: 0.5cqw 5cqw;
-    translate: -50% 50%;
-    border: 1px solid color-mix(in srgb, var(--gold) 60%, #000);
-    border-radius: 1.5cqw;
-    background: #12110f;
-    font-size: max(9.5cqw, 0.6rem);
-    line-height: 1.25;
-    white-space: nowrap;
-    color: var(--ink);
   }
 
   .pathway:is(:hover, :focus-visible) .face,

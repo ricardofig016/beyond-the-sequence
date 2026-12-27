@@ -12,12 +12,6 @@ export const pathways = [
   { id: 'twilight-giant', name: 'Twilight Giant', archetype: 'Combat', earlyPowers: 'Physical strength and weapon mastery', sequences: { 9: 'Warrior', 8: 'Pugilist', 7: 'Weapon Master', 6: 'Dawn Paladin', 5: 'Guardian', 4: 'Demon Hunter', 3: 'Silver Knight', 2: 'Glory', 1: 'Hand of God' } },
   { id: 'visionary', name: 'Visionary', archetype: 'Control', earlyPowers: 'Observation and mind reading', sequences: { 9: 'Spectator', 8: 'Telepathist', 7: 'Psychiatrist', 6: 'Hypnotist', 5: 'Dreamwalker', 4: 'Manipulator', 3: 'Dream Weaver', 2: 'Discerner', 1: 'Author' } },
   { id: 'hermit', name: 'Hermit', archetype: 'Mysticism', earlyPowers: 'Mystical knowledge and rituals', sequences: { 9: 'Mystery Pryer', 8: 'Melee Scholar', 7: 'Warlock', 6: 'Scrolls Professor', 5: 'Constellations Master', 4: 'Mysticologist', 3: 'Clairvoyant', 2: 'Sage', 1: 'Knowledge Emperor' } },
-] as const;
-
-export type Pathway = (typeof pathways)[number];
-
-// Shown on the selection screen, but a run can't start with them.
-export const plannedPathways = [
   { id: 'tyrant', name: 'Tyrant', archetype: 'Combat', earlyPowers: 'Physical enhancement and rage', sequences: { 9: 'Sailor', 8: 'Folk of Rage', 7: 'Seafarer', 6: 'Wind-blessed', 5: 'Ocean Songster', 4: 'Cataclysmic Interrer', 3: 'Sea King', 2: 'Calamity', 1: 'Thunder God' } },
   { id: 'red-priest', name: 'Red Priest', archetype: 'Combat', earlyPowers: 'Tracking, traps and provocation', sequences: { 9: 'Hunter', 8: 'Provoker', 7: 'Pyromaniac', 6: 'Conspirer', 5: 'Reaper', 4: 'Iron-blooded Knight', 3: 'War Bishop', 2: 'Weather Warlock', 1: 'Conqueror' } },
   { id: 'demoness', name: 'Demoness', archetype: 'Combat', earlyPowers: 'Stealth and assassination', sequences: { 9: 'Assassin', 8: 'Instigator', 7: 'Witch', 6: 'Pleasure', 5: 'Affliction', 4: 'Despair', 3: 'Unaging', 2: 'Catastrophe', 1: 'Apocalypse' } },
@@ -39,8 +33,4 @@ export const plannedPathways = [
   { id: 'paragon', name: 'Paragon', archetype: 'Empowerment', earlyPowers: 'Scientific knowledge and engineering', sequences: { 9: 'Savant', 8: 'Archaeologist', 7: 'Appraiser', 6: 'Artisan', 5: 'Astronomer', 4: 'Alchemist', 3: 'Arcane Scholar', 2: 'Knowledge Magister', 1: 'Illuminator' } },
 ] as const;
 
-export type PlannedPathway = (typeof plannedPathways)[number];
-
-export function isPlayable(pathway: Pathway | PlannedPathway): pathway is Pathway {
-  return pathways.some(({ id }) => id === pathway.id);
-}
+export type Pathway = (typeof pathways)[number];
