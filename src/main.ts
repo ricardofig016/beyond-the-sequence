@@ -8,6 +8,11 @@ import App from './App.svelte';
 
 const target = document.getElementById('app')!;
 
+// Card text must never be laid out with a fallback font, so wait for the card faces before the first mount.
+const fonts = Promise.allSettled(
+  ['500 16px Cinzel', '700 16px Cinzel', "400 16px 'EB Garamond'", "italic 400 16px 'EB Garamond'"].map((font) => document.fonts.load(font)),
+);
+
 const path = location.pathname.replace(/\/$/, '');
 const devRoot = `${import.meta.env.BASE_URL}dev`;
 const devPages = new Map([
@@ -20,10 +25,10 @@ const devPages = new Map([
 const devPage = devPages.get(path);
 
 if (import.meta.env.DEV && devPage) {
-  void import('./dev/DevApp.svelte').then(({ default: DevApp }) => mount(DevApp, {
+  void Promise.all([import('./dev/DevApp.svelte'), fonts]).then(([{ default: DevApp }]) => mount(DevApp, {
     target,
     props: { page: devPage },
   }));
 } else {
-  mount(App, { target });
+  void fonts.then(() => mount(App, { target }));
 }

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Card from '../ui/Card.svelte';
+  import { fitCheck } from '../ui/fit.ts';
   import { hasCardArt } from '../ui/CardArt.svelte';
   import { cardIds, getCardDefinition, getCardPath } from '../content/cards.ts';
   import { archetypes } from '../content/pathways.ts';
@@ -14,6 +15,7 @@
   import type { CardRecord, Filters } from './cardStats.ts';
 
   const cards = cardIds.map((id) => toRecord(id, getCardDefinition(id), getCardPath(id), hasCardArt(id)));
+  const overflowing = $state<Record<string, boolean>>({});
   const byId = new Map(pathways.map((pathway) => [pathway.id, pathway]));
   const capitalize = (word: string) => word[0].toUpperCase() + word.slice(1);
   const startingCopies = (id: string) => STARTING_DECK.filter((cardId) => cardId === id).length;
@@ -207,7 +209,8 @@
         <ul>
           {#each selected as card (card.id)}
             <li>
-              <Card cardId={card.id} />
+              <div class="face" {@attach fitCheck((over) => (overflowing[card.id] = over))}><Card cardId={card.id} /></div>
+              {#if overflowing[card.id]}<p class="flag">Text does not fit</p>{/if}
               <div class="caption">
                 <p>{poolNames(card)}</p>
                 <p class="meta"><code>{card.id}</code></p>
@@ -263,10 +266,10 @@
   th code { display: block; color: var(--muted); font-size: .72rem; overflow-wrap: anywhere; }
   .num { text-align: center; }
 
-  ul { display: grid; grid-template-columns: repeat(auto-fill, 11.5rem); justify-content: space-between; column-gap: .75rem; row-gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, 180px); justify-content: space-between; column-gap: .75rem; row-gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
   /* Subgrid gives every card in a line the same height, so the captions line up. */
   li { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: .5rem; margin-bottom: 1rem; }
-  li :global(.card) { align-self: stretch; }
+  .face { margin-bottom: .5rem; }
   .caption { text-align: center; }
   p { margin: 0; line-height: 1.35; }
   .meta { color: var(--muted); font-size: .85rem; }

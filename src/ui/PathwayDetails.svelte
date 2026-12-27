@@ -379,7 +379,7 @@
 
   .deck li {
     position: relative;
-    zoom: 0.6;
+    --card-scale: 0.3;
   }
 
   .magnify {
@@ -511,7 +511,7 @@
   }
 
   @media (max-width: 1350px) {
-    .deck li { zoom: 0.55; }
+    .deck li { --card-scale: 0.275; }
   }
 
   @media (max-height: 850px) {
@@ -527,6 +527,6 @@
   @media (max-height: 760px) {
     .content { gap: 0.55rem; padding-block: 0.6rem; }
     .emblem { width: 5rem; height: 5rem; }
-    .deck li { zoom: 0.5; }
+    .deck li { --card-scale: 0.25; }
   }
 </style>
