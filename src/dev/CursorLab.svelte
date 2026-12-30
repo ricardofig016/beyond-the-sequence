@@ -28,7 +28,7 @@
 </script>
 
 <header>
-  <h1>Cursor lab</h1>
+  <h1>Cursors</h1>
   <p>Hover over the dark and light targets to try each pointer at its actual size.</p>
   <div class="baseline"><img src={needle} alt="" width="32" height="32" /> Normal needle · unchanged</div>
 </header>

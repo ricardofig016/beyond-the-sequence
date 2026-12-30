@@ -31,7 +31,7 @@
 </script>
 
 <header>
-  <h1>Beyonder item lab</h1>
+  <h1>Beyonder items</h1>
   <p>{items.length} items. Pick one to check its art and record.</p>
   <div class="backdrops" role="group" aria-label="Art background">
     <button class="btn" aria-pressed={!parchment} onclick={() => (parchment = false)}>Dark</button>
@@ -131,7 +131,7 @@
   .layout.detail { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
   .layout.parchment { --art: #e8dcc0; }
   .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .75rem; padding: 0; margin: 0; list-style: none; }
-  .shelf button { display: grid; grid-template-rows: auto 1fr; align-items: center; gap: .5rem; width: 100%; height: 100%; padding: .5rem; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; line-height: 1.2; cursor: pointer; }
+  .shelf button { display: grid; grid-template-rows: auto 1fr; align-items: center; gap: .5rem; width: 100%; height: 100%; padding: .5rem; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; line-height: 1.2; }
   .shelf button:hover { background: var(--panel); }
   .shelf button[aria-pressed='true'] { border-color: var(--gold-bright); background: var(--panel); }
   .thumb, .stage { display: grid; place-items: center; min-width: 0; background: var(--art); }

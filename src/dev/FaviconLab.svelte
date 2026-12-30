@@ -263,7 +263,7 @@
 </script>
 
 <header>
-  <h1>Favicon lab</h1>
+  <h1>Favicons</h1>
   <p>Compare each icon at tab size, or try it in this browser tab. Reloading restores the current one.</p>
 </header>
 

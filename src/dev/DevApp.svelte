@@ -7,7 +7,7 @@
   import favicon from '../art/identity/liquid-garnet-glass-glint.svg';
 
   let { page }: { page: 'hub' | 'cards' | 'card-design' | 'cursors' | 'favicons' | 'items' } = $props();
-  const titles = { hub: 'Dev workshop', cards: 'Card lab', 'card-design': 'Card design lab', cursors: 'Cursor lab', favicons: 'Favicon lab', items: 'Beyonder item lab' };
+  const titles = { hub: 'Dev workshop', cards: 'Cards', 'card-design': 'Card designs', cursors: 'Cursors', favicons: 'Favicons', items: 'Beyonder items' };
   const gameUrl = import.meta.env.BASE_URL;
   const hubUrl = `${gameUrl}dev/`;
   const cardUrl = `${hubUrl}cards`;
@@ -26,11 +26,11 @@
     <a class="brand" href={hubUrl} aria-current={page === 'hub' ? 'page' : undefined}>
       <img src={favicon} width="26" height="26" alt="" /> Dev workshop
     </a>
-    <a href={cardUrl} aria-current={page === 'cards' ? 'page' : undefined}>Card lab</a>
-    <a href={designUrl} aria-current={page === 'card-design' ? 'page' : undefined}>Card design lab</a>
-    <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursor lab</a>
-    <a href={faviconUrl} aria-current={page === 'favicons' ? 'page' : undefined}>Favicon lab</a>
-    <a href={itemUrl} aria-current={page === 'items' ? 'page' : undefined}>Beyonder item lab</a>
+    <a href={cardUrl} aria-current={page === 'cards' ? 'page' : undefined}>Cards</a>
+    <a href={designUrl} aria-current={page === 'card-design' ? 'page' : undefined}>Card designs</a>
+    <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursors</a>
+    <a href={faviconUrl} aria-current={page === 'favicons' ? 'page' : undefined}>Favicons</a>
+    <a href={itemUrl} aria-current={page === 'items' ? 'page' : undefined}>Beyonder items</a>
     <a class="game" href={gameUrl}>Back to game ↗</a>
   </nav>
 
@@ -39,35 +39,35 @@
       <h1>Dev workshop</h1>
       <a class="entry" href={cardUrl}>
         <div>
-          <h2>Card lab</h2>
+          <h2>Cards</h2>
           <span>Find cards, check their stats and compare pathways.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="entry" href={designUrl}>
         <div>
-          <h2>Card design lab</h2>
+          <h2>Card designs</h2>
           <span>Try card fronts, backs and elements against any content.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="entry" href={cursorUrl}>
         <div>
-          <h2>Cursor lab</h2>
+          <h2>Cursors</h2>
           <span>Compare every pointer on dark and parchment targets.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="entry" href={faviconUrl}>
         <div>
-          <h2>Favicon lab</h2>
+          <h2>Favicons</h2>
           <span>Compare favicon ideas at tab size.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="entry" href={itemUrl}>
         <div>
-          <h2>Beyonder item lab</h2>
+          <h2>Beyonder items</h2>
           <span>Browse every item with its art and record.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
@@ -88,6 +88,12 @@
 
 <style>
   :global(html) { scrollbar-gutter: stable; }
+  /* app.css only gives the custom cursors to buttons, links and the page; browsers draw their own on other controls. */
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    .workshop :global(:is(select, summary, input:is([type='checkbox'], [type='radio'], [type='range'], [type='file']), label:has(> input:is([type='checkbox'], [type='radio'])), [role='button'])),
+    .workshop :global(input::file-selector-button) { cursor: url('../art/cursors/brass-hand.svg') 11 3, pointer; }
+    .workshop :global(:is(button, select, input):disabled) { cursor: url('../art/cursors/needle.svg') 4 3, auto; }
+  }
   .workshop { width: min(100% - 2rem, 90rem); margin-inline: auto; }
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
   nav a { color: var(--muted); text-decoration: none; }

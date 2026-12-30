@@ -120,7 +120,7 @@
   button { display: grid; width: 100%; height: 1.35rem; align-items: center; column-gap: .4rem; padding: 0; font: inherit; color: inherit; background: none; border: 0; text-align: left; white-space: nowrap; }
   button:active { scale: 1 !important; }
   button:hover:enabled { background: var(--panel-raised); }
-  button:disabled { color: var(--muted); cursor: default; }
+  button:disabled { color: var(--muted); }
   .bar { grid-template-columns: 6.4rem minmax(2.5rem, 1fr) 1.5rem 2.5rem 2.5rem; column-gap: .3rem; }
   .track { position: relative; height: .5rem; background: var(--bg); border: 1px solid var(--line); }
   .fill { display: block; height: 100%; background: var(--gold); }

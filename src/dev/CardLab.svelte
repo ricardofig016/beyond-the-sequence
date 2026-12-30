@@ -96,7 +96,7 @@
 
 <div class="lab">
 <header>
-  <h1>Card lab</h1>
+  <h1>Cards</h1>
   <div class="toggle" role="group" aria-label="View">
     <button aria-pressed={view.view === 'cards'} onclick={() => (view.view = 'cards')}>Cards</button>
     <button aria-pressed={view.view === 'compare'} onclick={() => (view.view = 'compare')}>Compare</button>
@@ -245,7 +245,7 @@
   input, select { width: 100%; min-width: 0; padding: 0 .5rem; }
   .search { grid-column: span 3; }
   .clear { align-self: end; }
-  .clear:disabled { color: var(--muted); opacity: .45; cursor: default; }
+  .clear:disabled { color: var(--muted); opacity: .45; }
 
   .layout { display: grid; --col: calc((100cqw - 3.75rem) / 6); grid-template-columns: minmax(0, 1fr) 20rem; gap: .75rem; align-items: start; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .main { min-width: 0; }
