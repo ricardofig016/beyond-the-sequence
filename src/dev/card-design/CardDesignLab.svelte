@@ -2,53 +2,80 @@
   import type { Component } from 'svelte';
   import CardStage from '../../ui/CardStage.svelte';
   import { challengeInfo, challengeTypes, methodInfo, methodNames } from '../../ui/challenges.ts';
-  import { pathways } from '../../ui/pathwayCatalog';
-  import type { BackProps, CardModel, ChallengeType, DesignMeta, FrontProps, InvestigationMethod, StudyProps } from './model.ts';
+  import type { BackProps, CardModel, ChallengeType, Control, CostProps, DesignMeta, FrontProps, InvestigationMethod, StudyProps, TierProps } from './model.ts';
+  import { present } from './pathway.ts';
+  import PathwaySelect from './PathwaySelect.svelte';
+  import { byPreference, unjudged } from './preferences.ts';
   import { pathwayRef, realCards, stressCards } from './samples.ts';
   import Specimen from './Specimen.svelte';
+  import Tooltips from './Tooltips.svelte';
 
+  type Kind = DesignMeta['kind'];
   interface Design { id: string; meta: DesignMeta; component: Component<any> }
 
-  // Any component under ./designs that exports `meta` shows up here.
+  // Any component under ./designs that exports `meta` shows up here, best liked first.
   const designs: Design[] = Object.entries(
     import.meta.glob<{ default: Component<any>; meta?: DesignMeta }>('./designs/**/*.svelte', { eager: true }),
   ).flatMap(([path, module]) => module.meta
     ? [{ id: path.slice('./designs/'.length, -'.svelte'.length), meta: module.meta, component: module.default }]
-    : []);
-  const tabs = [
+    : [])
+    .sort((a, b) => byPreference(a.id, b.id) || a.meta.title.localeCompare(b.meta.title));
+  const tabs: { kind: Kind; label: string }[] = [
     { kind: 'front', label: 'Fronts' },
     { kind: 'back', label: 'Backs' },
+    { kind: 'cost', label: 'Costs' },
+    { kind: 'tier', label: 'Tiers' },
     { kind: 'study', label: 'Studies' },
-  ] as const;
-  const views = [
-    { id: 'focus', label: 'Focus' },
-    { id: 'stress', label: 'Stress test' },
-    { id: 'hand', label: 'Hand' },
-    { id: 'all', label: 'All designs' },
   ];
+  const views: Record<Kind, { id: string; label: string }[]> = {
+    front: [{ id: 'focus', label: 'Focus' }, { id: 'stress', label: 'Stress test' }, { id: 'hand', label: 'Hand' }, { id: 'all', label: 'All designs' }],
+    back: [{ id: 'focus', label: 'Focus' }, { id: 'all', label: 'All designs' }],
+    cost: [{ id: 'all', label: 'All designs' }, { id: 'focus', label: 'Focus' }],
+    tier: [{ id: 'all', label: 'All designs' }, { id: 'focus', label: 'Focus' }],
+    study: [],
+  };
   const sources = [
     ...realCards.map((card) => ({ label: card.name, card })),
     ...stressCards.map((entry) => ({ label: `Sample: ${entry.label}`, card: entry.card })),
   ];
+  const sequences = [9, 8, 7, 6, 5, 4, 3, 2, 1];
 
   const STORE = 'card-design-lab';
   const saved = JSON.parse(sessionStorage.getItem(STORE) ?? '{}');
-  let tab = $state<DesignMeta['kind']>(saved.tab ?? 'front');
-  let view = $state<string>(saved.view ?? 'focus');
-  let chosen = $state<Record<string, string>>(saved.chosen ?? {});
+  let tab = $state<Kind>(saved.tab ?? 'front');
+  let viewing = $state<Partial<Record<Kind, string>>>(saved.viewing ?? {});
+  let chosen = $state<Partial<Record<Kind, string>>>(saved.chosen ?? {});
   let source = $state<number>(saved.source < sources.length ? saved.source : 0);
   let draft = $state<CardModel>(saved.draft ?? structuredClone(sources[0].card));
+  let runId = $state<string>(saved.runId ?? 'visionary');
   let room = $state<ChallengeType>(saved.room ?? 'combat');
   let size = $state<number>(saved.size ?? 50);
-  let parchment = $state<boolean>(saved.parchment ?? false);
+  let light = $state<boolean>(saved.light ?? false);
 
   $effect(() => {
-    sessionStorage.setItem(STORE, JSON.stringify({ tab, view, chosen, source, draft: { ...draft, art: null }, room, size, parchment }));
+    sessionStorage.setItem(STORE, JSON.stringify({ tab, viewing, chosen, source, draft: { ...draft, art: null }, runId, room, size, light }));
   });
 
   const listed = $derived(designs.filter((design) => design.meta.kind === tab));
   const design = $derived(listed.find((entry) => entry.id === chosen[tab]) ?? listed[0]);
+  const view = $derived(viewing[tab] ?? views[tab][0]?.id);
   const scale = $derived(size / 100);
+  const run = $derived(pathwayRef(runId, 9));
+  const card = $derived(present(draft, run));
+  // The stress cards keep their invented foreign flag only until the run decides it.
+  const stress = $derived(stressCards.map((entry) => ({ label: entry.label, card: present(entry.card, run) })));
+
+  // The sidebar holds only the groups that change what is on screen.
+  const uses = $derived.by((): Set<Control | 'size' | 'light'> => {
+    if (tab === 'front') return new Set(['room', 'run', 'card', 'size', 'light']);
+    if (tab === 'back') return new Set(['run', 'size', 'light']);
+    if (tab === 'cost') return new Set(['card', 'light']);
+    if (tab === 'tier') return new Set(['card', 'light']);
+    return new Set(design?.meta.uses ?? []);
+  });
+  // Cost and tier emblems read the card's numbers and pathway only.
+  const emblem = $derived(tab === 'cost' || tab === 'tier');
+  const tierPathway = $derived(card.pathways[0] ?? run);
 
   function load(index: number) {
     source = index;
@@ -77,8 +104,37 @@
   }
 </script>
 
+{#snippet title(entry: Design)}
+  {entry.meta.title}{#if unjudged(entry.id)}<em>new</em>{/if}
+{/snippet}
+
+{#snippet costs(entry: Design, big: number)}
+  {@const Emblem = entry.component as Component<CostProps>}
+  <div class="emblem"><Emblem {card} size={big} /></div>
+  <div class="row">
+    <Emblem card={{ ...card, cost: 0, baseCost: 1 }} size={64} />
+    <Emblem card={{ ...card, cost: 3, baseCost: 1 }} size={64} />
+    <Emblem card={{ ...card, affordable: false }} size={64} />
+    <Emblem {card} size={40} />
+    <Emblem {card} size={28} />
+  </div>
+{/snippet}
+
+{#snippet tiers(entry: Design, big: number)}
+  {@const Tier = entry.component as Component<TierProps>}
+  {#each [big, 33] as width (width)}
+    <ol class="ladder">
+      {#each sequences as sequence (sequence)}
+        <li><Tier pathway={{ ...tierPathway, sequence }} size={width} />{#if width === big}<small>{sequence}</small>{/if}</li>
+      {/each}
+    </ol>
+  {/each}
+{/snippet}
+
+<Tooltips />
+
 <header>
-  <h1>Card design lab</h1>
+  <h1>Card designs</h1>
   <div class="segments" role="group" aria-label="Kind">
     {#each tabs as entry (entry.kind)}
       <button aria-pressed={tab === entry.kind} onclick={() => (tab = entry.kind)}>
@@ -90,91 +146,117 @@
 
 <div class="layout">
   <aside>
-    <fieldset>
-      <legend>Room</legend>
-      <div class="segments" role="group" aria-label="Room">
-        {#each challengeTypes as type (type)}
-          {@const Icon = challengeInfo[type].icon}
-          <button aria-pressed={room === type} title={challengeInfo[type].label} aria-label={challengeInfo[type].label} onclick={() => (room = type)}><Icon size={18} /></button>
-        {/each}
-      </div>
-      <label>Size <span>{Math.round(360 * scale)} × {Math.round(504 * scale)}</span>
-        <input type="range" min="30" max="110" bind:value={size} />
-      </label>
-      <label class="check"><input type="checkbox" bind:checked={parchment} /> Light backdrop</label>
-    </fieldset>
+    {#if uses.size === 0}
+      <p class="idle">This study has its own controls.</p>
+    {/if}
 
-    <fieldset>
-      <legend>Card</legend>
-      <label>Start from
-        <select value={source} onchange={(event) => load(Number(event.currentTarget.value))}>
-          {#each sources as entry, index (index)}<option value={index}>{entry.label}</option>{/each}
-        </select>
-      </label>
-      <label>Name <input bind:value={draft.name} /></label>
-      <div class="pair">
-        <label>Cost <input type="number" min="0" max="20" bind:value={draft.cost} /></label>
-        <label>Printed cost <input type="number" min="0" max="20" bind:value={draft.baseCost} /></label>
-      </div>
-      <div class="flags">
-        <label class="check"><input type="checkbox" bind:checked={draft.upgraded} /> Upgraded</label>
-        <label class="check"><input type="checkbox" bind:checked={draft.foreign} /> Foreign</label>
-        <label class="check"><input type="checkbox" checked={!draft.affordable} onchange={(e) => (draft.affordable = !e.currentTarget.checked)} /> Unaffordable</label>
-      </div>
-      <label>Try an image <input type="file" accept="image/*" onchange={(e) => setArt(e.currentTarget.files)} /></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Pathways</legend>
-      {#each [0, 1, 2] as slot (slot)}
-        {@const current = draft.pathways[slot]}
-        <div class="origin">
-          <select aria-label="Pathway {slot + 1}" disabled={slot > draft.pathways.length} value={current?.id ?? ''} onchange={(e) => setPathway(slot, e.currentTarget.value)}>
-            <option value="">{slot === 0 ? 'Generic' : 'None'}</option>
-            {#each pathways as pathway (pathway.id)}<option value={pathway.id}>{pathway.name}</option>{/each}
-          </select>
-          <select aria-label="Sequence {slot + 1}" disabled={!current} value={current?.sequence ?? 9} onchange={(e) => (draft.pathways[slot] = pathwayRef(current.id, Number(e.currentTarget.value)))}>
-            {#each [9, 8, 7, 6, 5, 4, 3, 2, 1] as sequence (sequence)}<option value={sequence}>{sequence}</option>{/each}
-          </select>
-        </div>
-      {/each}
-    </fieldset>
-
-    <fieldset>
-      <legend>Effects</legend>
-      {#each challengeTypes as type (type)}
-        {@const effect = draft.challenges[type]}
-        <label class="check"><input type="checkbox" checked={!!effect} onchange={(e) => toggleChallenge(type, e.currentTarget.checked)} /> {challengeInfo[type].label}</label>
-        {#if effect}
-          <textarea rows="2" aria-label="{challengeInfo[type].label} text" bind:value={effect.text}></textarea>
-          {#if type === 'investigation'}
-            <div class="segments methods" role="group" aria-label="Methods">
-              {#each methodNames as method (method)}
-                {@const Icon = methodInfo[method].icon}
-                <button aria-pressed={effect.methods.includes(method)} title={methodInfo[method].label} aria-label={methodInfo[method].label} onclick={() => toggleMethod(method)}><Icon size={18} /></button>
-              {/each}
-            </div>
-          {/if}
+    {#if uses.has('room') || uses.has('size') || uses.has('light')}
+      <fieldset>
+        <legend>View</legend>
+        {#if uses.has('room')}
+          <div class="segments" role="group" aria-label="Room">
+            {#each challengeTypes as type (type)}
+              {@const Icon = challengeInfo[type].icon}
+              <button aria-pressed={room === type} title="{challengeInfo[type].label} room" aria-label={challengeInfo[type].label} onclick={() => (room = type)}><Icon size={18} /></button>
+            {/each}
+          </div>
         {/if}
-      {/each}
-    </fieldset>
+        {#if uses.has('size')}
+          <label>Size <span>{Math.round(360 * scale)} × {Math.round(504 * scale)}</span>
+            <input type="range" min="30" max="110" bind:value={size} />
+          </label>
+        {/if}
+        {#if uses.has('light')}
+          <label class="check"><input type="checkbox" bind:checked={light} /> Light backdrop</label>
+        {/if}
+      </fieldset>
+    {/if}
+
+    {#if uses.has('run')}
+      <fieldset>
+        <legend>Run pathway</legend>
+        <PathwaySelect label="Run pathway" value={runId} onpick={(id) => (runId = id)} />
+      </fieldset>
+    {/if}
+
+    {#if uses.has('card')}
+      <fieldset>
+        <legend>Card</legend>
+        <label>Start from
+          <select value={source} onchange={(event) => load(Number(event.currentTarget.value))}>
+            {#each sources as entry, index (index)}<option value={index}>{entry.label}</option>{/each}
+          </select>
+        </label>
+        {#if !emblem}<label>Name <input bind:value={draft.name} /></label>{/if}
+        {#if tab !== 'tier'}
+          <div class="pair">
+            <label>Cost <input type="number" min="0" max="20" bind:value={draft.cost} /></label>
+            <label>Printed cost <input type="number" min="0" max="20" bind:value={draft.baseCost} /></label>
+          </div>
+          <div class="flags">
+            {#if !emblem}<label class="check"><input type="checkbox" bind:checked={draft.upgraded} /> Upgraded</label>{/if}
+            <label class="check"><input type="checkbox" checked={!draft.affordable} onchange={(e) => (draft.affordable = !e.currentTarget.checked)} /> Unaffordable</label>
+          </div>
+        {/if}
+        {#if !emblem}<label>Try an image <input type="file" accept="image/*" onchange={(e) => setArt(e.currentTarget.files)} /></label>{/if}
+      </fieldset>
+
+      {#if tab !== 'cost'}
+        <fieldset>
+          <legend>Card’s pathways</legend>
+          {#each [0, 1, 2, 3, 4, 5, 6].slice(0, Math.min(7, draft.pathways.length + 1)) as slot (slot)}
+            {@const current = draft.pathways[slot]}
+            <div class="origin">
+              <PathwaySelect label="Pathway {slot + 1}" value={current?.id ?? ''} none={slot === 0 ? 'Generic' : 'Add…'} onpick={(id) => setPathway(slot, id)} />
+              <select aria-label="Sequence {slot + 1}" disabled={!current} value={current?.sequence ?? 9} onchange={(e) => (draft.pathways[slot] = pathwayRef(current.id, Number(e.currentTarget.value)))}>
+                {#each sequences as sequence (sequence)}<option value={sequence}>{sequence}</option>{/each}
+              </select>
+            </div>
+          {/each}
+          {#if card.pathways[0]}
+            <p class="shown">Card shows <b>{card.pathways[0].name}</b>{card.foreign ? ', outside the run' : ''}</p>
+          {/if}
+        </fieldset>
+      {/if}
+
+      {#if !emblem}
+        <fieldset>
+          <legend>Effects</legend>
+          {#each challengeTypes as type (type)}
+            {@const effect = draft.challenges[type]}
+            <label class="check"><input type="checkbox" checked={!!effect} onchange={(e) => toggleChallenge(type, e.currentTarget.checked)} /> {challengeInfo[type].label}</label>
+            {#if effect}
+              <textarea rows="2" aria-label="{challengeInfo[type].label} text" bind:value={effect.text}></textarea>
+              {#if type === 'investigation'}
+                <div class="segments methods" role="group" aria-label="Methods">
+                  {#each methodNames as method (method)}
+                    {@const Icon = methodInfo[method].icon}
+                    <button aria-pressed={effect.methods.includes(method)} title={methodInfo[method].label} aria-label={methodInfo[method].label} onclick={() => toggleMethod(method)}><Icon size={18} /></button>
+                  {/each}
+                </div>
+              {/if}
+            {/if}
+          {/each}
+        </fieldset>
+      {/if}
+    {/if}
   </aside>
 
-  <section class:parchment>
+  <section class:light={light && uses.has('light')}>
     <div class="bar">
       <div class="designs" role="group" aria-label="Design">
         {#each listed as entry (entry.id)}
-          <button aria-pressed={design?.id === entry.id} onclick={() => (chosen[tab] = entry.id)}>{entry.meta.title}</button>
+          <button aria-pressed={design?.id === entry.id && view !== 'all'} onclick={() => { chosen[tab] = entry.id; if (view === 'all') viewing[tab] = 'focus'; }}>{@render title(entry)}</button>
         {/each}
       </div>
-      {#if tab === 'front'}
+      {#if views[tab].length}
         <div class="segments views" role="group" aria-label="View">
-          {#each views as entry (entry.id)}
-            <button aria-pressed={view === entry.id} onclick={() => (view = entry.id)}>{entry.label}</button>
+          {#each views[tab] as entry (entry.id)}
+            <button aria-pressed={view === entry.id} onclick={() => (viewing[tab] = entry.id)}>{entry.label}</button>
           {/each}
         </div>
       {/if}
-      <p>{design ? `${design.meta.note} (designs/${design.id}.svelte)` : 'No designs here yet.'}</p>
+      <p>{!design ? 'No designs here yet.' : view === 'all' ? 'Most liked first. Pick a design to see it alone.' : `${design.meta.note} (designs/${design.id}.svelte)`}</p>
     </div>
 
     {#if design}
@@ -182,44 +264,60 @@
         {@const front = design.component as Component<FrontProps>}
         {#if view === 'focus'}
           <div class="focus">
-            <Specimen {front} card={draft} {room} scale={Math.min(1.1, scale * 2)} label="Zoomed" />
-            <Specimen {front} card={draft} {room} {scale} label="Chosen size" />
+            <Specimen {front} {card} {room} scale={Math.min(1.1, scale * 2)} label="Zoomed" />
+            <Specimen {front} {card} {room} {scale} label="Chosen size" />
           </div>
         {:else if view === 'stress'}
           <div class="grid">
-            {#each stressCards as entry (entry.label)}
+            {#each stress as entry (entry.label)}
               <Specimen {front} card={entry.card} {room} {scale} label={entry.label} />
             {/each}
           </div>
         {:else if view === 'hand'}
           <div class="hand">
-            {#each [draft, ...stressCards.slice(0, 4).map((entry) => entry.card)] as card, index (index)}
+            {#each [card, ...stress.slice(0, 4).map((entry) => entry.card)] as held, index (index)}
               <div class="fan" style:--turn="{(index - 2) * 5}deg" style:--drop="{Math.abs(index - 2) ** 2 * 6}px">
-                <Specimen {front} {card} {room} {scale} />
+                <Specimen {front} card={held} {room} {scale} />
               </div>
             {/each}
           </div>
         {:else}
           <div class="grid">
             {#each listed as entry (entry.id)}
-              <Specimen front={entry.component as Component<FrontProps>} card={draft} {room} {scale} label={entry.meta.title} />
+              <Specimen front={entry.component as Component<FrontProps>} {card} {room} {scale} label={entry.meta.title} />
             {/each}
           </div>
         {/if}
       {:else if tab === 'back'}
-        {@const player = draft.pathways[0] ?? null}
         <div class="grid">
-          {#each listed as entry (entry.id)}
+          {#each view === 'all' ? listed : [design] as entry (entry.id)}
             {@const Back = entry.component as Component<BackProps>}
             <figure>
-              <CardStage {scale}><Back pathway={player} /></CardStage>
+              {#if view !== 'all'}
+                <div class="focus">
+                  <CardStage scale={Math.min(1.1, scale * 2)}><Back pathway={run} /></CardStage>
+                  <CardStage {scale}><Back pathway={run} /></CardStage>
+                </div>
+              {:else}
+                <CardStage {scale}><Back pathway={run} /></CardStage>
+              {/if}
               <figcaption>{entry.meta.title}</figcaption>
             </figure>
           {/each}
         </div>
+      {:else if emblem}
+        <ul class="boards" class:wide={tab === 'tier'}>
+          {#each view === 'all' ? listed : [design] as entry (entry.id)}
+            <li>
+              <h2>{@render title(entry)}</h2>
+              {#if tab === 'cost'}{@render costs(entry, view === 'all' ? 150 : 300)}{:else}{@render tiers(entry, view === 'all' ? 72 : 130)}{/if}
+              {#if view === 'all'}<p>{entry.meta.note}</p>{/if}
+            </li>
+          {/each}
+        </ul>
       {:else}
         {@const Study = design.component as Component<StudyProps>}
-        <div class="study"><Study card={draft} challenge={room} /></div>
+        {#key design.id}<div class="study"><Study {card} challenge={room} {run} /></div>{/key}
       {/if}
     {/if}
   </section>
@@ -228,13 +326,16 @@
 <style>
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.25rem; }
   h1 { margin: 0; font-size: 2rem; line-height: 2.25rem; }
+  h2 { margin: 0; font-size: 1.1rem; }
   button, select, input:not([type]), input[type='number'], textarea { font: inherit; font-size: .9rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; }
   button, select, input:not([type]), input[type='number'] { height: 2.25rem; }
   button:active { scale: 1 !important; }
-  [aria-pressed='true'] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  header [aria-pressed='true'], aside [aria-pressed='true'], .bar [aria-pressed='true'] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  em { margin-left: .4em; font-size: .7rem; font-style: normal; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
 
   .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
   aside { display: grid; gap: .75rem; }
+  .idle { margin: 0; padding: .75rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 4px; }
   fieldset { display: grid; gap: .5rem; min-width: 0; margin: 0; padding: .5rem .75rem .75rem; border: 1px solid var(--line); border-radius: 4px; }
   legend { padding: 0 .3rem; font-family: var(--font-display); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
   label { display: grid; gap: .25rem; min-width: 0; font-size: .85rem; color: var(--muted); }
@@ -244,8 +345,9 @@
   .check { display: flex; align-items: center; gap: .4rem; }
   .check input { width: auto; }
   .flags { display: flex; flex-wrap: wrap; gap: .3rem .75rem; }
-  .pair, .origin { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .origin { grid-template-columns: minmax(0, 1fr) 4rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .origin { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; gap: .5rem; }
+  .shown { margin: 0; font-size: .85rem; color: var(--muted); }
 
   .segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
   .segments button { display: grid; place-items: center; padding: 0 .75rem; border-radius: 0; white-space: nowrap; }
@@ -256,7 +358,10 @@
   header .segments button { display: block; }
 
   section { min-width: 0; min-height: 44rem; padding: 0 1.25rem 3rem; border: 1px solid var(--line); border-radius: 6px; background: #0a080c; }
-  .parchment { background: #cdbd97; }
+  /* On the light backdrop every label switches to dark ink, and card faces get the dark theme back. */
+  .light :global(.card-face) { --ink: #e8dcc0; --muted: #c6b89e; --panel: #19141d; --line: #4a3f33; --gold: #c9a45c; --gold-bright: #f0cf86; }
+  .light { --ink: #241a10; --muted: #4d402c; --panel: #e6dabb; --line: #8a7854; --gold: #7a5a17; --gold-bright: #5e440c; background: #cdbd97; color: var(--ink); }
+  .light .bar { --ink: #e8dcc0; --muted: #c6b89e; --panel: #19141d; --line: #4a3f33; --gold: #c9a45c; color: var(--ink); }
   .bar { display: grid; gap: .6rem; margin: 0 -1.25rem 2rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; background: var(--bg); }
   .designs { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 2.25rem; }
   .designs button { padding: 0 .8rem; }
@@ -270,6 +375,17 @@
   .fan:hover { z-index: 1; translate: 0 -30px; rotate: 0deg; scale: 1.15; }
   figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   figcaption { font-size: .85rem; color: var(--muted); }
+
+  .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .boards.wide { grid-template-columns: minmax(0, 1fr); }
+  .boards > li { display: grid; justify-items: center; align-content: start; gap: 1.25rem; min-width: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); text-align: center; }
+  .boards p { margin: 0; max-width: 44rem; color: var(--muted); }
+  .emblem { display: grid; place-items: center; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .9rem; min-height: 90px; }
+  .ladder { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 1.1rem; margin: 0; padding: .75rem 0 0; list-style: none; }
+  .ladder li { display: grid; justify-items: center; gap: 8px; }
+  small { color: var(--muted); }
+  header small { color: inherit; }
 
   @media (max-width: 52rem) {
     .layout { grid-template-columns: minmax(0, 1fr); }

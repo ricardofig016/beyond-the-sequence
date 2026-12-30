@@ -58,7 +58,7 @@
     </ul>
   {/if}
 
-  <div class="name" class:long={card.name.length > 18}><h4 data-fit>{card.name}</h4></div>
+  <div class="name" class:long={card.name.length > 14}><h4 data-fit>{card.name}</h4></div>
 
   <div class="modes" role="group" aria-label="Challenge">
     {#each challengeTypes as type (type)}

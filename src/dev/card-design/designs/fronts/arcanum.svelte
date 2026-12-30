@@ -49,7 +49,7 @@
 
   <h4 data-fit style:font-size="{Math.min(26, 420 / card.name.length)}px">{card.name}</h4>
 
-  <div class="text" data-fit>
+  <div class="text" class:long={!!effect?.methods.length && effect.text.length > 70} data-fit>
     {#if effect}
       {#if effect.methods.length}
         <ul>
@@ -86,6 +86,9 @@
   h4 { position: absolute; left: 26px; right: 26px; top: 272px; height: 40px; overflow: hidden; white-space: nowrap; text-align: center; font: 700 26px/40px var(--font-display); color: #ffe8b5; text-shadow: 0 2px 6px #000; border-bottom: 2px solid #e6cd8c66; }
   .text { position: absolute; left: 30px; right: 30px; top: 322px; height: 150px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; }
   p { margin: 0; font-size: 25px; line-height: 30px; }
+  .long { gap: 4px; }
+  .long p { font-size: 21px; line-height: 24px; }
+  .long li { width: 40px; height: 40px; }
   .none { font-style: italic; color: var(--muted); }
   ul { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
   li { display: grid; place-items: center; width: 50px; height: 50px; border: 2px solid #e6cd8c; border-radius: 50%; background: radial-gradient(#2c5574, #101c28); color: #e2f3ff; }

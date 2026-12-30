@@ -2,6 +2,7 @@
   export const meta = {
     title: 'Card states',
     kind: 'study' as const,
+    uses: ['room' as const, 'card' as const, 'run' as const],
     note: 'What a card has to tell a player, and how each state looks on the Folio front. Drag the demo card, and use the inspect view with any sidebar card.',
   };
 </script>
@@ -136,15 +137,15 @@
   figcaption strong { display: block; color: var(--ink); font-size: .95rem; }
   .lifted { translate: 0 -10px; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px #9fd4ff); }
   .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3rem; min-height: 19rem; }
-  .drag { position: relative; z-index: 2; cursor: grab; touch-action: none; user-select: none; transition: translate .22s cubic-bezier(.2, .9, .3, 1.2), scale .15s, rotate .15s; }
-  .drag.dragging { cursor: grabbing; scale: .85; rotate: 3deg; transition: scale .15s, rotate .15s; filter: drop-shadow(0 18px 14px rgb(0 0 0 / .7)); }
+  .drag { position: relative; z-index: 2; cursor: url('../../../../art/cursors/brass-hand.svg') 11 3, grab; touch-action: none; user-select: none; transition: translate .22s cubic-bezier(.2, .9, .3, 1.2), scale .15s, rotate .15s; }
+  .drag.dragging { scale: .85; rotate: 3deg; transition: scale .15s, rotate .15s; filter: drop-shadow(0 18px 14px rgb(0 0 0 / .7)); }
   .target { display: grid; align-content: center; gap: .4rem; width: 13rem; height: 13rem; padding: 1.25rem; border: 2px dashed var(--tint); text-align: center; font-size: .85rem; }
   .social { --tint: #d4a74a; border-radius: 6rem 6rem 8px 8px; }
   .node { --tint: #5f9fc9; border-radius: 50%; }
   .hot { border-style: solid; background: color-mix(in srgb, var(--tint) 25%, transparent); }
   .inspect { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5rem; }
   .notes { display: grid; gap: .4rem; width: 18rem; }
-  .notes button { display: flex; align-items: center; gap: .5rem; padding: .45rem .75rem; font: inherit; font-size: .9rem; color: var(--ink); background: var(--panel); border: 0; border-left: 5px solid var(--tint); cursor: pointer; }
+  .notes button { display: flex; align-items: center; gap: .5rem; padding: .45rem .75rem; font: inherit; font-size: .9rem; color: var(--ink); background: var(--panel); border: 0; border-left: 5px solid var(--tint); }
   .notes button[aria-pressed='true'] { background: color-mix(in srgb, var(--tint) 35%, var(--panel)); }
   dl { margin: .5rem 0 0; }
   dt { font-family: var(--font-display); color: var(--gold); font-size: .9rem; }

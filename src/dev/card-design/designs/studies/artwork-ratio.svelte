@@ -2,6 +2,7 @@
   export const meta = {
     title: 'Artwork ratio',
     kind: 'study' as const,
+    uses: ['card' as const],
     note: 'Proposal: paint 5:7, the card\'s own shape, with the subject inside the dashed square. Every window below crops from that one file. Use "Try an image".',
   };
 </script>

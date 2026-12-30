@@ -11,6 +11,7 @@
   import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
+  import CaseSeal from '../../parts/costs/CaseSeal.svelte';
   import { GENERIC } from '../../parts/palette.ts';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
@@ -108,16 +109,7 @@
     {/each}
   </div>
 
-  <div class="seal" title="Spirituality cost {card.cost}">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <path d="M50 3C62 1 66 11 77 13C89 16 86 29 93 37C101 47 93 55 95 65C96 77 84 77 78 85C70 95 60 90 50 97C39 101 33 90 23 88C11 85 14 73 7 65C-1 55 7 47 6 37C5 25 16 24 22 15C30 5 40 7 50 3Z" fill="#8c1f1a" stroke="#3b0907" stroke-width="3" />
-      <circle cx="50" cy="50" r="33" fill="#a52b21" stroke="#4e0d09" stroke-width="3" />
-      <!-- Spirit threads coiling off the seal. -->
-      <path d="M22 55C12 30 38 12 58 20C45 20 30 28 32 42M79 43C90 68 64 89 43 81C57 80 70 72 68 58" fill="none" stroke="#f0b7a0" stroke-width="2.500" stroke-linecap="round" opacity=".65" />
-    </svg>
-    <strong class:cheaper={card.cost < card.baseCost} class:dearer={card.cost > card.baseCost}>{card.cost}</strong>
-    {#if card.cost !== card.baseCost}<s>{card.baseCost}</s>{/if}
-  </div>
+  <div class="cost"><CaseSeal {card} size={94} /></div>
 </article>
 
 <style>
@@ -149,12 +141,5 @@
   button { display: grid; place-items: center; width: 40px; height: 50px; padding: 0; border: 2px solid #3a2611; border-left: 0; border-radius: 0 14px 10px 0; background: color-mix(in srgb, var(--mode) 55%, #6b5232); color: #241509; box-shadow: 2px 3px 4px rgb(0 0 0 / .4); }
   button[aria-pressed='true'] { width: 52px; background: color-mix(in srgb, var(--mode) 65%, #f4e6c2); }
   button.off { color: #24150966; background: #8b7657; }
-  .seal { position: absolute; left: -17px; top: -15px; width: 94px; height: 94px; filter: drop-shadow(0 4px 3px rgb(0 0 0 / .55)); }
-  .seal svg { width: 100%; height: 100%; }
-  strong { position: absolute; inset: 0; display: grid; place-items: center; font: 700 45px/1 var(--font-display); color: #ffefd2; text-shadow: 0 2px 2px #2b0302, 0 0 8px #2b0302; }
-  .cheaper { color: #a9f39b; }
-  .dearer { color: #ffd34d; }
-  s { position: absolute; right: -2px; bottom: 2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ecdfbd; border: 2px solid #3b0907; font: 700 18px/1 var(--font-display); text-decoration-thickness: 3px; }
-  .unaffordable .seal { filter: grayscale(1) brightness(.75) drop-shadow(0 4px 3px rgb(0 0 0 / .55)); }
-  .unaffordable .seal strong { color: #ff6b5e; }
+  .cost { position: absolute; left: -17px; top: -15px; }
 </style>

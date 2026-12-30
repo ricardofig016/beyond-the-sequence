@@ -1,0 +1,52 @@
+// The user's ranking of the lab's designs, best first. The reasons are in docs/design/possessions/card-design.md.
+// Ids are paths under ./designs. A design in neither list is unjudged: it sits between the two and is marked new.
+
+export const liked: readonly string[] = [
+  'fronts/object-case-file',
+  'fronts/challenges-torn-leaf',
+  'fronts/reliquary',
+  'fronts/arcanum',
+  'fronts/challenges-astrolabe',
+  'fronts/object-leaded-window',
+  'fronts/identity-ribbon',
+
+  'backs/backs-blasphemy',
+  'backs/backs-crimson-moon',
+  'backs/pathway-banner',
+  'backs/backs-sealed-file',
+  'backs/backs-bronze-table',
+  'backs/gray-fog',
+
+  'costs/ritual-flame',
+  'costs/cogitation',
+  'costs/spirit-pendulum',
+
+  'studies/challenges-peeking',
+  'studies/identity-board',
+  'studies/states-board',
+  'studies/artfirst-artwork',
+  'studies/artwork-ratio',
+  'studies/backs-piles',
+];
+
+export const disliked: readonly string[] = [
+  'fronts/artfirst-keyhole',
+  'fronts/artfirst-shard',
+  'fronts/states-folio',
+
+  'costs/spirit-vision',
+  'costs/spirit-threads',
+  'costs/spirituality-wall',
+  'costs/ether-aura',
+
+  'tiers/crests',
+];
+
+/** Unjudged designs keep their alphabetical order. */
+export function byPreference(a: string, b: string) {
+  const rank = (id: string) =>
+    liked.includes(id) ? liked.indexOf(id) : disliked.includes(id) ? liked.length + 1 + disliked.indexOf(id) : liked.length;
+  return rank(a) - rank(b);
+}
+
+export const unjudged = (id: string) => !liked.includes(id) && !disliked.includes(id);

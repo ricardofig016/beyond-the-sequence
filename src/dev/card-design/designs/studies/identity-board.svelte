@@ -2,7 +2,7 @@
   export const meta = {
     title: 'Pathway and Sequence identity',
     kind: 'study' as const,
-    note: 'All 22 pathways, which colours collide, the Sequence 9 to 1 progression, several pathways at once, and what the border may mean.',
+    note: 'All 22 pathways, which colours collide, several pathways at once, and what the border may mean.',
   };
 </script>
 
@@ -10,26 +10,16 @@
   import { pathways } from '../../../../ui/pathwayCatalog';
   import type { StudyProps } from '../../model.ts';
   import Crest from '../../parts/identity/identity-Crest.svelte';
+  import { distance } from '../../pathway.ts';
   import { bands, GENERIC } from '../../parts/palette.ts';
   import { pathwayRef } from '../../samples.ts';
 
   let {}: StudyProps = $props();
 
-  // Perceptual distance in OKLab, to find pathways that colour alone cannot tell apart.
-  function oklab(hex: string) {
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    const l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0514 * b);
-    const m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b);
-    const s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b);
-    return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
-  }
-  const distance = (a: string, b: string) => Math.hypot(...oklab(a).map((v, i) => v - oklab(b)[i]));
   const all = pathways.map((pathway) => pathwayRef(pathway.id, 9));
   const close = all.flatMap((a, i) => all.slice(i + 1).map((b) => ({ a, b, d: distance(a.color, b.color) * 100 })))
     .filter((pair) => pair.d < 8).sort((x, y) => x.d - y.d);
 
-  const ladder = [9, 8, 7, 6, 5, 4, 3, 2, 1];
   const mixes = [
     [pathwayRef('fool', 9)],
     [pathwayRef('tyrant', 7), pathwayRef('black-emperor', 4)],
@@ -62,16 +52,6 @@
       </li>
     {/each}
   </ul>
-
-  <h2>Sequence 9 to 1</h2>
-  <p>Outline changes by tier (circle, octagon, sunburst, wings, then a crown). Gems count the step within the tier.</p>
-  {#each [['fool', 100], ['error', 50], ['death', 33]] as [id, size] (id)}
-    <ol class="ladder">
-      {#each ladder as sequence (sequence)}
-        <li><Crest pathway={pathwayRef(String(id), sequence)} size={Number(size)} />{#if size === 100}<small>{sequence}</small>{/if}</li>
-      {/each}
-    </ol>
-  {/each}
 
   <h2>Several pathways</h2>
   <div class="compare">
@@ -112,7 +92,7 @@
   .board { display: grid; gap: 1rem; justify-items: start; }
   h2 { font-size: 1.15rem; margin: 1.25rem 0 0; }
   p { margin: 0; color: var(--muted); }
-  ul, ol { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  ul { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; list-style: none; }
   .all li { display: grid; grid-template-columns: 14px 66px 40px; align-items: center; justify-items: center; gap: 8px; padding: 12px 10px 8px; width: 150px; background: #231d1f; border-radius: 4px; }
   .all small { grid-column: 1 / -1; }
   .ribbon { width: 14px; height: 70px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%); }
@@ -121,8 +101,6 @@
   small { color: var(--muted); text-align: center; }
   .pairs li { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #231d1f; border-radius: 4px; }
   .pairs i { width: 26px; height: 40px; }
-  .ladder { gap: 1.2rem; align-items: end; padding: 14px 16px; background: #231d1f; border-radius: 4px; }
-  .ladder li { display: grid; justify-items: center; gap: 6px; }
   .compare { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
   figure { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 0; padding: 1rem; width: 230px; background: #231d1f; border-radius: 4px; }
   figcaption { color: var(--muted); font-size: .9rem; text-align: center; }

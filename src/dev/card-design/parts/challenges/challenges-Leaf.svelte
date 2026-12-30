@@ -100,7 +100,7 @@
   p { margin: 0; font-size: 23px; line-height: 26px; font-weight: 600; }
   .methods { display: flex; gap: 14px; padding: 4px; }
   .methods.alone { gap: 24px; }
-  .none span { display: grid; place-items: center; width: 100px; height: 80px; opacity: .45; background: linear-gradient(to top right, transparent 48%, #24150d 48% 52%, transparent 52%); }
+  .none span { display: grid; place-items: center; width: 100px; height: 80px; opacity: .45; background: linear-gradient(to bottom right, transparent 48%, #24150d 48% 52%, transparent 52%); }
   .drops { position: absolute; left: 24px; right: 24px; top: 448px; height: 56px; display: flex; }
   .drops button, .hole { flex: 1; min-width: 0; height: 56px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
   .drops span { display: grid; place-items: center; width: 44px; height: 44px; color: #241510; background: var(--drop); border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%; box-shadow: inset 0 0 0 3px #0004, 0 2px 4px #0007; transition: scale .12s, translate .12s; }

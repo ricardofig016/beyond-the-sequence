@@ -2,6 +2,7 @@
   export const meta = {
     title: 'Artwork plan',
     kind: 'study' as const,
+    uses: ['room' as const, 'card' as const],
     note: 'One 4:5 painting per card, its safe area, how both art-first fronts frame it, and an art brief to copy. Use "Try an image" to test a painting.',
   };
 </script>
@@ -107,5 +108,5 @@ THUMBNAIL TEST: the silhouette still reads when the image is 172 px wide.`);
   th { white-space: nowrap; color: var(--muted); font-weight: 400; }
   code { font-size: .8rem; overflow-wrap: anywhere; }
   textarea { box-sizing: border-box; width: 100%; padding: .75rem; font: .85rem/1.45 var(--font-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; resize: vertical; }
-  button { margin-top: .5rem; padding: .4rem 1rem; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+  button { margin-top: .5rem; padding: .4rem 1rem; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; }
 </style>

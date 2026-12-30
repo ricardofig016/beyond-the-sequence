@@ -57,6 +57,10 @@ export const stressCards: { label: string; card: CardModel }[] = [
     pathways: [pathwayRef('hermit', 7), pathwayRef('door', 5), pathwayRef('moon', 2)],
     challenges: { investigation: { text: 'Reduce the target’s concealment by 1.', methods: ['divination', 'surveillance'] } },
   }) },
+  { label: 'Seven pathways', card: sample('insight', 'Dream Divination', 1, {
+    pathways: ['fool', 'door', 'hermit', 'visionary', 'darkness', 'moon', 'wheel-of-fortune'].map((id) => pathwayRef(id, 9)),
+    challenges: { investigation: { text: 'Reveal the next intention of every orange node.', methods: ['divination'] } },
+  }) },
   { label: 'Longest content', card: sample('insight', 'Psychological Invisibility', 10, {
     pathways: [pathwayRef('wheel-of-fortune', 1)],
     challenges: {

@@ -11,6 +11,7 @@
   import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
+  import RoseWindow from '../../parts/costs/RoseWindow.svelte';
   import { colorsOf } from '../../parts/palette.ts';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
@@ -20,7 +21,7 @@
   const colors = $derived(colorsOf(card));
   const lead = $derived(card.upgraded ? '#eac15b' : '#17151a');
   const size = $derived(card.name.length > 22 ? 18 : card.name.length > 15 ? 23 : 28);
-  const long = $derived((effect?.text.length ?? 0) > 60);
+  const long = $derived((effect?.text.length ?? 0) > (effect?.methods.length ? 45 : 60));
 
   const outline = 'M8 176C8 86 92 26 180 1C268 26 352 86 352 176L348 300L354 470L326 501L206 497L180 503L150 497L34 501L6 470L12 300Z';
   const opening = 'M52 244V152C52 102 110 60 180 36C250 60 308 102 308 152V244H52Z';
@@ -41,7 +42,6 @@
     const amount = shade[i];
     return `color-mix(in srgb, ${color} ${100 - Math.abs(amount)}%, ${amount > 0 ? '#fff' : '#05030a'})`;
   };
-  const petals = [0, 60, 120, 180, 240, 300];
 </script>
 
 <article class:upgraded={card.upgraded} class:unaffordable={!card.affordable} style:--lead={lead}>
@@ -128,18 +128,7 @@
     <div class="foreign" role="img" aria-label="Foreign pathway" title="Foreign pathway"><Globe size={30} /></div>
   {/if}
 
-  <div class="rose" title="Spirituality cost {card.cost}">
-    <svg viewBox="-50 -50 100 100" aria-hidden="true">
-      <circle r="47" fill="#17151a" />
-      {#each petals as turn (turn)}
-        <path transform="rotate({turn})" d="M-4 -20C-25 -26 -23 -45 3 -44C-9 -39 17 -36 17 -17C8 -25 3 -20 -4 -20Z" fill="#7bd6e8" stroke="#e5fbff" stroke-width="1" />
-      {/each}
-      <circle r="28" fill="#123349" stroke="var(--lead)" stroke-width="5" />
-      <circle r="47" fill="none" stroke="var(--lead)" stroke-width="5" />
-    </svg>
-    <strong class:cheaper={card.cost < card.baseCost} class:dearer={card.cost > card.baseCost}>{card.cost}</strong>
-    {#if card.cost !== card.baseCost}<s>{card.baseCost}</s>{/if}
-  </div>
+  <div class="cost"><RoseWindow {card} size={96} /></div>
 </article>
 
 <style>
@@ -170,12 +159,5 @@
   .sequences img { width: 27px; height: 27px; object-fit: contain; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
   .sequences b { font: 700 24px/28px var(--font-display); text-shadow: 0 0 4px #000, 0 1px 2px #000; }
   .foreign { position: absolute; right: 0; top: 60px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9d83d8, #34215e); border: 4px solid var(--lead); outline: 1px solid #bbb; }
-  .rose { position: absolute; left: -16px; top: -12px; width: 96px; height: 96px; filter: drop-shadow(0 4px 4px #000a); }
-  .rose svg { width: 100%; height: 100%; }
-  strong { position: absolute; inset: 0; display: grid; place-items: center; font: 700 39px/1 var(--font-display); color: #fff; text-shadow: 0 2px 4px #000; }
-  .cheaper { color: #a9f39b; }
-  .dearer { color: #ffd34d; }
-  s { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e8dfc8; color: #221418; border: 2px solid #17151a; font: 700 18px/1 var(--font-display); text-decoration-thickness: 3px; }
-  .unaffordable .rose { filter: grayscale(1) brightness(.65) drop-shadow(0 4px 4px #000a); }
-  .unaffordable .rose strong { color: #ff7468; }
+  .cost { position: absolute; left: -16px; top: -12px; }
 </style>

@@ -2,6 +2,7 @@
   export const meta = {
     title: 'Peeking without playing',
     kind: 'study' as const,
+    uses: ['room' as const, 'card' as const, 'run' as const],
     note: 'Four ways to read a card’s other effects, each with a play counter to catch accidents, then how they carry into the hand, deck view and reward screen.',
   };
 </script>
@@ -15,8 +16,9 @@
   import { presentOn, step } from '../../parts/challenges/challenges-keys.ts';
   import { methodEffects } from '../../parts/challenges/challenges-methods.ts';
   import { stressCards } from '../../samples.ts';
+  import { present } from '../../pathway.ts';
 
-  let { card, challenge }: StudyProps = $props();
+  let { card, challenge, run }: StudyProps = $props();
 
   const options = [
     { id: 'drops', title: 'A. Point at a wax drop', how: 'Hover previews, leaving restores. A click pins it and never plays. Keys: ← → or Tab to a drop.', good: 'One move to look, none to undo.', bad: 'Targets are small in a tight fan.' },
@@ -60,7 +62,7 @@
     return { destroy: () => node.removeEventListener('wheel', listen) };
   }
 
-  const stress = (label: string) => stressCards.find((entry) => entry.label === label)!.card;
+  const stress = (label: string) => present(stressCards.find((entry) => entry.label === label)!.card, run);
   // Deck view: one lens over every card.
   const deck = $derived([card, ...['Generic', 'Longest content', 'Methods only', 'Three pathways'].map(stress)]);
   let lens = $state<ChallengeType>('combat');
@@ -202,7 +204,7 @@
   .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
   article { display: grid; grid-template-rows: auto 5.5em auto auto 1fr; justify-items: center; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
   article p { font-size: .88rem; }
-  .hold, .fan { position: relative; cursor: pointer; }
+  .hold, .fan { position: relative; cursor: url('../../../../art/cursors/brass-hand.svg') 11 3, pointer; }
   .hold:focus-visible, .fan:focus-visible { outline: 3px solid #fff1b8; outline-offset: 6px; }
   output { display: block; margin-top: .5rem; font-variant-numeric: tabular-nums; color: var(--gold); }
   dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; margin: 0; font-size: .85rem; text-align: left; align-content: start; }

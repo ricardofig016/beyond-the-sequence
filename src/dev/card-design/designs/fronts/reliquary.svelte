@@ -47,7 +47,7 @@
     {/each}
   </div>
 
-  <div class="text" data-fit>
+  <div class="text" class:long={!!effect?.methods.length && effect.text.length > 60} data-fit>
     {#if effect}
       {#if effect.methods.length}
         <ul>
@@ -88,6 +88,8 @@
     border-radius: 4px 4px 30px 30px; border: 2px solid color-mix(in srgb, var(--tint) 65%, #1a1210); background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--tint) 30%, #1d1617), #171112); text-align: center; }
   p { margin: 0; font-size: 23px; line-height: 27px; }
   .none { font-style: italic; color: var(--muted); }
+  .long { gap: 2px; }
+  .long p { font-size: 20px; line-height: 23px; }
   ul { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
   li { display: grid; place-items: center; width: 40px; height: 40px; rotate: 45deg; border: 2px solid #7fbde4; border-radius: 6px; background: #13222e; color: #cdeaff; }
   li :global(svg) { rotate: -45deg; }

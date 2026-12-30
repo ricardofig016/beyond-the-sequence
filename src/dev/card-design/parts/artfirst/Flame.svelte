@@ -2,11 +2,11 @@
   import type { CardModel } from '../../model.ts';
 
   /** Spirituality cost as a spirit flame. It gutters out to smoke when the card cannot be paid for. */
-  let { card }: { card: CardModel } = $props();
+  let { card, size = 90 }: { card: CardModel; size?: number } = $props();
   const id = $props.id();
 </script>
 
-<svg viewBox="0 0 90 108" width="90" height="108" class:out={!card.affordable} role="img" aria-label="{card.cost} Spirituality">
+<svg viewBox="0 0 90 108" width={size} height={size * 1.2} class:out={!card.affordable} role="img" aria-label="{card.cost} Spirituality">
   <defs>
     <radialGradient id="{id}-glow" cx="50%" cy="68%" r="62%">
       <stop offset="0" stop-color="#10262f" />

@@ -2,6 +2,7 @@
   export const meta = {
     title: 'Piles and flip',
     kind: 'study' as const,
+    uses: ['room' as const, 'card' as const, 'run' as const],
     note: 'Draw flips a card from the pile into the hand, discard drops it face up, reshuffle turns the discards back over. Try each back.',
   };
 </script>
@@ -13,22 +14,17 @@
   import type { StudyProps } from '../../model.ts';
   import { realCards } from '../../samples.ts';
   import Front from '../fronts/reliquary.svelte';
-  import Blasphemy, { meta as blasphemy } from '../backs/backs-blasphemy.svelte';
-  import Table, { meta as table } from '../backs/backs-bronze-table.svelte';
-  import Moon, { meta as moon } from '../backs/backs-crimson-moon.svelte';
-  import File, { meta as file } from '../backs/backs-sealed-file.svelte';
+  import { present } from '../../pathway.ts';
+  import { byPreference } from '../../preferences.ts';
 
-  let { card, challenge }: StudyProps = $props();
+  let { card, challenge, run }: StudyProps = $props();
 
-  const backs: { title: string; component: Component<any> }[] = [
-    { title: blasphemy.title, component: Blasphemy },
-    { title: table.title, component: Table },
-    { title: moon.title, component: Moon },
-    { title: file.title, component: File },
-  ];
+  // Every back in the lab, in the same order as the Backs tab.
+  const backs = Object.entries(import.meta.glob<{ default: Component<any>; meta: { title: string } }>('../backs/*.svelte', { eager: true }))
+    .sort(([a], [b]) => byPreference(`backs/${a.slice(a.lastIndexOf('/') + 1, -7)}`, `backs/${b.slice(b.lastIndexOf('/') + 1, -7)}`))
+    .map(([, module]) => ({ title: module.meta.title, component: module.default }));
   let chosen = $state(0);
   const Back = $derived(backs[chosen].component);
-  const pathway = $derived(card.pathways[0] ?? null);
 
   // Board coordinates. A card is 180×252 and shrinks to 0.6 on a pile.
   const DRAW = { x: 30, y: 150, scale: 0.6, rotation: 0 };
@@ -44,7 +40,7 @@
 
   const held = $derived(dealt.filter((entry) => entry.place === 'hand'));
   const discarded = $derived(dealt.filter((entry) => entry.place === 'discard'));
-  const face = (id: number) => (id % 3 === 0 ? card : realCards[id % realCards.length]);
+  const face = (id: number) => (id % 3 === 0 ? card : present(realCards[id % realCards.length], run));
 
   function deal(entry: Dealt) {
     return (element: HTMLElement) => untrack(() => {
@@ -112,7 +108,7 @@
   <div class="board">
     <button class="pile draw" onclick={draw} disabled={!left || held.length === 3} aria-label="Draw from the draw pile, {left} cards">
       {#each Array(Math.max(left - 1, 0)) as _, i (i)}<i style:translate="{(left - 1 - i) * 1.2}px {(left - 1 - i) * 1.6}px"></i>{/each}
-      {#if left}<CardStage scale={0.3}><Back {pathway} /></CardStage>{/if}
+      {#if left}<CardStage scale={0.3}><Back pathway={run} /></CardStage>{/if}
     </button>
     <div class="pile empty" aria-hidden="true"></div>
 
@@ -120,7 +116,7 @@
       <div class="card" {@attach deal(entry)}>
         <div class="flip">
           <div class="side"><CardStage scale={0.5}><Front card={face(entry.id)} {challenge} onchallenge={() => {}} /></CardStage></div>
-          <div class="side rear"><CardStage scale={0.5}><Back {pathway} /></CardStage></div>
+          <div class="side rear"><CardStage scale={0.5}><Back pathway={run} /></CardStage></div>
         </div>
       </div>
     {/each}
@@ -138,7 +134,7 @@
     {#each backs as back (back.title)}
       {@const Small = back.component}
       <figure>
-        <div class="pair"><CardStage scale={0.5}><Small {pathway} /></CardStage><CardStage scale={0.25}><Small {pathway} /></CardStage></div>
+        <div class="pair"><CardStage scale={0.5}><Small pathway={run} /></CardStage><CardStage scale={0.25}><Small pathway={run} /></CardStage></div>
         <figcaption>{back.title}: 180 and 90 wide</figcaption>
       </figure>
     {/each}
@@ -153,7 +149,6 @@
   .actions button:disabled { opacity: .4; }
   .board { position: relative; flex: none; width: 860px; height: 420px; border-radius: 180px / 90px; background: radial-gradient(ellipse, #2b2230, #100d13 72%); perspective: 1400px; }
   .pile { position: absolute; left: 30px; top: 150px; width: 108px; height: 151px; padding: 0; border: 0; border-radius: 6px; background: none; }
-  .draw:not(:disabled) { cursor: pointer; }
   .draw:disabled { opacity: 1; }
   .draw i { position: absolute; inset: 0; border-radius: 6px; background: #241b17; box-shadow: inset 0 0 0 1px #a58750; }
   .draw :global(.card-box) { position: absolute; inset: 0; transition: translate .14s; }

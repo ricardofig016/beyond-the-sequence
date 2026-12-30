@@ -30,7 +30,7 @@
 </script>
 
 <button type="button" class:lit style:--size="{size}px" aria-label="{info.label}. {methodEffects[method]}"
-  onpointerenter={(e) => show(e.currentTarget, 350)} onpointerleave={hide} onfocus={(e) => show(e.currentTarget, 0)} onblur={hide}>
+  onpointerenter={(e) => show(e.currentTarget, 90)} onpointerleave={hide} onfocus={(e) => show(e.currentTarget, 0)} onblur={hide}>
   <info.icon size={Math.round(size * .6)} strokeWidth={2.25} />
 </button>
 <span class="tip" popover="manual" bind:this={tip}><b><info.icon size={18} /> {info.label}</b>{methodEffects[method]}</span>
@@ -38,7 +38,7 @@
 <style>
   /* Drawn like a node on the investigation board, so the same token is met in both places. */
   button {
-    flex: none; display: grid; place-items: center; width: var(--size); height: var(--size); padding: 0; cursor: help;
+    flex: none; display: grid; place-items: center; width: var(--size); height: var(--size); padding: 0;
     border: 3px solid #d9ecf7; border-radius: 50%; color: #eaf7ff; background: radial-gradient(circle at 40% 30%, #3f6f93, #122230 80%);
     box-shadow: 0 0 0 3px #122230, 0 3px 6px rgb(0 0 0 / .5);
   }

@@ -5,10 +5,10 @@
 
   let { card, variant = 'flame', size = 96 }: { card: CardModel; variant?: CostVariant; size?: number } = $props();
   const id = $props.id();
-  const tone = $derived(card.cost < card.baseCost ? '#b9f5a8' : card.cost > card.baseCost || !card.affordable ? '#ff8f86' : '#fff6e4');
+  const tone = $derived(!card.affordable ? '#ff6b60' : card.cost < card.baseCost ? '#b9f5a8' : card.cost > card.baseCost ? '#ffb05c' : '#fff6e4');
 </script>
 
-<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label="Cost {card.cost} Spirituality" opacity={card.affordable ? 1 : .8}>
+<svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label="Cost {card.cost} Spirituality" class:out={!card.affordable}>
   <defs>
     <radialGradient id="{id}-glow" cx=".5" cy=".55" r=".55">
       <stop offset="0" stop-color="#fbf4ff" /><stop offset=".35" stop-color="#b794f0" />
@@ -19,6 +19,7 @@
     </linearGradient>
   </defs>
 
+  <g class="emblem">
   {#if variant === 'flame'}
     <!-- A ritual candle's flame: spirituality is what a ritual burns. -->
     <path d="M50 2C58 18 84 34 84 60C84 81 69 96 50 96S16 81 16 60C16 46 24 37 33 29C32 40 36 45 41 46C36 29 42 15 50 2Z" fill="url(#{id}-glow)" stroke="url(#{id}-brass)" stroke-width="3.5" />
@@ -46,6 +47,7 @@
     <path d="M50 12L82 30V70L50 88L18 70V30Z" fill="url(#{id}-glow)" stroke="url(#{id}-brass)" stroke-width="3" />
     <circle cx="50" cy="50" r="20" fill="#1b0d31" opacity=".72" />
   {/if}
+  </g>
 
   <text x="50" y={variant === 'flame' ? 66 : 51} text-anchor="middle" dominant-baseline="central" fill={tone}
     stroke="#12081f" stroke-width="5" paint-order="stroke" style="font: 700 {card.cost > 9 ? 32 : 40}px var(--font-display)">{card.cost}</text>
@@ -53,4 +55,6 @@
 
 <style>
   svg { display: block; flex: none; overflow: visible; filter: drop-shadow(0 4px 5px rgb(0 0 0 / .65)) drop-shadow(0 0 8px rgb(168 139 224 / .5)); }
+  .out { filter: drop-shadow(0 4px 5px rgb(0 0 0 / .65)); }
+  .out .emblem { filter: grayscale(1) brightness(.55); }
 </style>

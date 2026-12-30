@@ -2,6 +2,7 @@
   import HeartCrack from '@lucide/svelte/icons/heart-crack';
   import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
+  import FolioSeal from '../costs/FolioSeal.svelte';
   import type { FrontProps, InvestigationMethod } from '../../model.ts';
   import { methodEffects, tokens } from './states-terms.ts';
 
@@ -19,7 +20,6 @@
   const id = $props.id();
   const effect = $derived(card.challenges[challenge]);
   const upgrades = $derived(level ?? (card.upgraded ? 1 : 0));
-  const costChange = $derived(card.cost < card.baseCost ? 'down' : card.cost > card.baseCost ? 'up' : '');
 
   // Torn fore edge: fixed offsets, so every copy has the same outline.
   const tear = [0, 5, 2, 7, 3, 6, 1, 4, 0, 6, 2, 5, 1, 7, 3, 4, 0, 5];
@@ -95,15 +95,7 @@
     <div class="level" title="Upgraded {upgrades} times">+{upgrades}</div>
   {/if}
 
-  <div class="cost" class:broke={!card.affordable} role="img" aria-label="Cost {card.cost} Spirituality{card.affordable ? '' : ', not enough'}">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <path class="wax" d="M50 3C62 2 66 11 76 13S95 22 93 35s7 20 2 31-15 10-20 19-16 14-28 11-21 1-30-9-3-16-10-26 0-18 2-29 11-10 18-18S39 4 50 3Z" />
-      <circle cx="50" cy="50" r="32" />
-      {#if !card.affordable}<path class="crack" d="M62 2L52 22 61 31M27 95L40 78 35 68" />{/if}
-    </svg>
-    <strong class={costChange}>{card.cost}</strong>
-    {#if costChange}<span class="was">was {card.baseCost}</span>{/if}
-  </div>
+  <div class="cost"><FolioSeal {card} size={92} /></div>
 </article>
 
 <style>
@@ -122,7 +114,7 @@
   h4 { position: absolute; left: 62px; right: 16px; top: 236px; height: 46px; margin: 0; overflow: hidden; white-space: nowrap; text-align: center; font: 700 27px/42px var(--font-display); background: #efe3c2; border: 2px solid #4a3320; rotate: -1.2deg; box-shadow: 0 4px 6px rgb(0 0 0 / .35); }
   h4.small { font-size: 18px; }
   .ribbons { position: absolute; left: 62px; right: 16px; top: 284px; display: flex; justify-content: center; align-items: flex-start; gap: 10px; }
-  button { display: grid; justify-items: center; align-content: start; width: 74px; height: 46px; padding: 6px 0 0; border: 0; cursor: pointer; background: color-mix(in srgb, var(--mode) 62%, #6b5a48); color: #1b100b; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+  button { display: grid; justify-items: center; align-content: start; width: 74px; height: 46px; padding: 6px 0 0; border: 0; background: color-mix(in srgb, var(--mode) 62%, #6b5a48); color: #1b100b; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
   button[aria-pressed='true'] { height: 58px; background: var(--mode); box-shadow: inset 0 5px 0 #1b100b; }
   button.off { background: transparent; color: #95866b; box-shadow: inset 0 0 0 2px #b4a482; }
   button.off[aria-pressed='true'] { background: #4d473f; color: #d8d0c0; }
@@ -140,16 +132,5 @@
   .down { color: #9d1c14; }
   .none { font-style: italic; color: #4c4238; }
   .level { position: absolute; left: 3px; bottom: 14px; width: 48px; height: 42px; display: grid; place-items: center; font: 800 23px var(--font-display); color: #241608; background: #9fd28c; border: 0; clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%); padding-top: 4px; }
-  .cost { position: absolute; left: -18px; top: -18px; width: 92px; height: 92px; }
-  .cost svg { display: block; overflow: visible; filter: drop-shadow(0 4px 4px rgb(0 0 0 / .6)); }
-  .wax { fill: #53338c; stroke: #c6a8f5; stroke-width: 3; }
-  circle { fill: #2b1750; stroke: #8f6fc8; stroke-width: 2; }
-  strong { position: absolute; inset: 0; display: grid; place-items: center; font: 800 46px var(--font-display); color: #fff8ea; }
-  strong.down { color: #a9f59a; }
-  strong.up { color: #ffaaa0; }
-  .broke .wax { fill: #4a4346; stroke: #e0564a; stroke-width: 5; }
-  .broke circle { fill: #231a1c; stroke: #6d5558; }
-  .broke strong { color: #ff7b6e; }
-  .crack { fill: none; stroke: #120a0b; stroke-width: 5; }
-  .was { position: absolute; left: 70px; top: 26px; padding: 0 8px; white-space: nowrap; background: #efe3c2; border: 2px solid #241810; border-radius: 4px; font: 700 23px/28px var(--font-display); color: #241810; }
+  .cost { position: absolute; left: -18px; top: -18px; }
 </style>

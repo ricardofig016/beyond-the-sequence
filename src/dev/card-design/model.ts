@@ -20,14 +20,16 @@ export interface CardModel {
   cost: number;
   /** The printed cost. `cost` differs when something changed it this turn. */
   baseCost: number;
-  /** Empty for generic cards. A card may come from several pathways. */
+  /** The pathway to draw: empty for generic cards, otherwise exactly one by the time a front gets it. */
   pathways: PathwayRef[];
+  /** Every pathway the card comes from. Fronts draw `pathways`, not this. */
+  origins?: PathwayRef[];
   /** Only the challenges the card works in. `methods` is only ever filled for investigation. */
   challenges: Partial<Record<ChallengeType, { text: string; methods: InvestigationMethod[] }>>;
   /** URL of a supplied illustration, or null to use the placeholder drawing. */
   art: string | null;
   upgraded: boolean;
-  /** A card from a pathway that is not the player's own. */
+  /** A card from outside the run's pathway. The lab derives it. */
   foreign: boolean;
   affordable: boolean;
 }
@@ -41,19 +43,39 @@ export interface FrontProps {
 }
 
 export interface BackProps {
-  /** The player's pathway, for backs that change with it. */
+  /** The pathway of the run, for backs that change with it. */
   pathway: PathwayRef | null;
+}
+
+export interface CostProps {
+  card: CardModel;
+  /** Width in px. */
+  size: number;
+}
+
+export interface TierProps {
+  /** `pathway.sequence`, 9 down to 1, is the level to draw. */
+  pathway: PathwayRef;
+  /** Width in px. */
+  size: number;
 }
 
 export interface StudyProps {
   card: CardModel;
   challenge: ChallengeType;
+  /** The pathway of the run. */
+  run: PathwayRef;
 }
+
+/** Lab sidebar groups a study reacts to. */
+export type Control = 'room' | 'card' | 'run';
 
 export interface DesignMeta {
   title: string;
-  /** `front` and `back` are whole card faces. `study` is a free-form board about one element. */
-  kind: 'front' | 'back' | 'study';
+  /** `front` and `back` are whole card faces, `cost` and `tier` single emblems, `study` a free-form board. */
+  kind: 'front' | 'back' | 'cost' | 'tier' | 'study';
   /** One or two sentences on the idea, shown next to the design. */
   note: string;
+  /** Studies only: the sidebar groups that change what the study shows. */
+  uses?: Control[];
 }
