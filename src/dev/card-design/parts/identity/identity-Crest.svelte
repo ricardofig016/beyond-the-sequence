@@ -1,16 +1,15 @@
 <script lang="ts">
+  import { tierColors, type Metal } from '../metals.ts';
   import type { PathwayRef } from '../../model.ts';
 
   /** The pathway symbol in a frame whose outline grows with the Sequence tier. */
-  let { pathway, size = 72 }: { pathway: PathwayRef; size?: number } = $props();
+  let { pathway, size = 72, metal = 'silver' }: { pathway: PathwayRef; size?: number; metal?: Metal } = $props();
   const uid = $props.id();
 
   // Tiers follow the wiki: 9-8 low, 7-5 mid, 4-3 Saints, 2-1 Angels.
   const tier = $derived(pathway.sequence >= 8 ? 0 : pathway.sequence >= 5 ? 1 : pathway.sequence >= 3 ? 2 : 3);
   const pips = $derived([9, 7, 4, 2][tier] - pathway.sequence + 1);
-  const metal = $derived([
-    ['#a7a29d', '#47423f'], ['#f4f7fa', '#76818d'], ['#ffe7a0', '#9a6a1c'], ['#fff6cf', '#c08a24'],
-  ][tier]);
+  const colors = $derived(tierColors(metal, tier, pathway.color));
 
   const star = (points: number, outer: number, inner: number) =>
     Array.from({ length: points * 2 }, (_, i) => {
@@ -24,7 +23,7 @@
 <svg width={size} height={size} viewBox="0 0 100 100" aria-label="{pathway.name}, Sequence {pathway.sequence}" role="img">
   <defs>
     <linearGradient id="{uid}-m" x1="0" y1="0" x2=".6" y2="1">
-      <stop stop-color={metal[0]} /><stop offset="1" stop-color={metal[1]} />
+      <stop style:stop-color={colors[0]} /><stop offset="1" style:stop-color={colors[1]} />
     </linearGradient>
     <radialGradient id="{uid}-h"><stop offset=".3" stop-color={pathway.color} stop-opacity=".75" /><stop offset="1" stop-color={pathway.color} stop-opacity=".12" /></radialGradient>
     <clipPath id="{uid}-c"><circle cx="50" cy="50" r="34" /></clipPath>
@@ -49,7 +48,7 @@
   <circle cx="50" cy="50" r="35" fill="#140e12" />
   <circle cx="50" cy="50" r="35" fill="url(#{uid}-h)" />
   <image href={pathway.symbol.color} x="13" y="13" width="74" height="74" clip-path="url(#{uid}-c)" />
-  <g fill={tier < 2 ? metal[0] : '#fff'} stroke="#120c08" stroke-width="2.5">
+  <g style:fill={metal === 'gold' && tier >= 2 ? '#fff' : colors[0]} stroke="#120c08" stroke-width="2.5">
     {#each { length: pips } as _, i (i)}
       <path transform="translate({50 + (i - (pips - 1) / 2) * 19} 90)" d="M0-10L9 0L0 10L-9 0Z" />
     {/each}

@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type Effect = 'recoil' | 'brand' | 'fog';
+  export type Effect = 'fog' | 'fogbrand' | 'brand';
 </script>
 
 <script lang="ts">
@@ -11,75 +11,63 @@
     children: Snippet;
     /** The pathway shown on a card from outside the run. */
     outside?: PathwayRef;
-    run: PathwayRef;
     effect: Effect;
     /** Hovered, focused or held. */
     on: boolean;
   }
-  let { children, outside, run, effect, on }: Props = $props();
+  let { children, outside, effect, on }: Props = $props();
 
   // x, y, size, turn. They crowd the foot and climb the sides, leaving the name and text readable.
   const puffs = [
     [-90, 370, 250, 0], [60, 405, 270, 40], [200, 365, 250, -30],
     [-105, 220, 190, 70], [275, 210, 195, -60], [-60, 80, 140, 20], [285, 50, 150, -15],
   ];
+  // Ordered from foot to crown, so the fog climbs outside the art window and gathers where the sigil burns in.
+  const climb = [
+    [-80, 415, 180, 0], [260, 420, 180, -30], [-95, 305, 160, 70], [295, 295, 160, -60],
+    [-85, 185, 140, 20], [305, 175, 140, -15], [-70, 75, 130, 40], [300, 65, 130, -40],
+    [50, -105, 140, 15], [170, -105, 140, -20],
+  ];
 </script>
 
-<div class="warn {outside ? effect : ''}" class:on={on && !!outside}>
-  {#if outside && effect === 'recoil'}
-    <!-- The run's own rim is thrown off the card and cannot settle back onto it. -->
-    <svg class="rim" viewBox="0 0 360 504" aria-hidden="true">
-      <g fill="none" stroke-linejoin="round">
-        <path d="M150 4H24Q4 4 4 24V480Q4 500 24 500H336Q356 500 356 480V24Q356 4 336 4H210" stroke="#efe6cf" stroke-width="20" />
-        <path d="M150 4H24Q4 4 4 24V480Q4 500 24 500H336Q356 500 356 480V24Q356 4 336 4H210" stroke={run.color} stroke-width="13" />
-      </g>
+{#snippet sigil(color: string, symbol: string)}
+  <span class="sigil" style:--c={color}>
+    <i class="scorch"></i>
+    <svg viewBox="-110 -110 220 220">
+      <circle r="86" /><circle r="72" stroke-dasharray="3 9" />
+      <path d="M0-108V-86M94-54L74-43M94 54L74 43M0 108V86M-94 54L-74 43M-94-54L-74-43" />
     </svg>
-  {/if}
+    <img src={symbol} alt="" draggable="false" />
+  </span>
+{/snippet}
 
+<div class="warn {outside ? effect : ''}" class:on={on && !!outside}>
   <div class="body">{@render children()}</div>
 
   {#if outside}
     <div class="over" aria-hidden="true">
-      {#if effect === 'recoil'}
-        <span class="seal" style:--c={run.color}>
-          <img src={run.symbol.color} alt="" draggable="false" />
-          <svg viewBox="0 0 120 120"><path d="M70 2L52 42L70 56L44 82L54 118" /></svg>
-        </span>
-      {:else if effect === 'brand'}
-        <span class="sigil" style:--c={outside.color}>
-          <i class="scorch"></i>
-          <svg viewBox="-110 -110 220 220">
-            <circle r="86" /><circle r="72" stroke-dasharray="3 9" />
-            <path d="M0-108V-86M94-54L74-43M94 54L74 43M0 108V86M-94 54L-74 43M-94-54L-74-43" />
-          </svg>
-          <img src={outside.symbol.color} alt="" draggable="false" />
-        </span>
+      {#if effect === 'brand'}
+        {@render sigil(outside.color, outside.symbol.color)}
       {:else}
-        {#each puffs as [x, y, size, turn], i (i)}
+        {#each effect === 'fog' ? puffs : climb as [x, y, size, turn], i (i)}
           <span class="puff" style:left="{x}px" style:top="{y}px" style:width="{size}px" style:--c={outside.color} style:--turn="{turn}deg" style:--i={i}>
             <svg viewBox="0 0 100 100">
               <path d="M8 66C10 40 34 30 50 42C66 54 86 42 80 28C74 16 58 24 66 34M20 84C40 62 62 82 92 60" />
             </svg>
           </span>
         {/each}
+        {#if effect === 'fogbrand'}
+          {@render sigil(outside.color, outside.symbol.color)}
+        {/if}
       {/if}
     </div>
   {/if}
 </div>
 
 <style>
-  .warn, .body, .over, .rim { position: absolute; inset: 0; }
+  .warn, .body, .over { position: absolute; inset: 0; }
   .over { pointer-events: none; }
-  .body { transition: transform .25s ease-out; }
   svg { overflow: visible; }
-
-  .rim { width: 360px; height: 504px; opacity: 0; transition: transform .35s cubic-bezier(.2, 1.8, .4, 1), opacity .15s; }
-  .recoil.on .rim { opacity: 1; transform: translate(34px, -30px) rotate(9deg) scale(1.03); }
-  .recoil.on .body { transform: rotate(-6deg); }
-  .seal { position: absolute; left: 292px; top: -34px; width: 120px; height: 120px; display: grid; place-items: center; box-sizing: border-box; border: 8px solid var(--c); border-radius: 50%; background: #100b10; box-shadow: 0 0 0 4px #efe6cf; opacity: 0; transform: translate(-130px, 190px) scale(.6); transition: transform .35s cubic-bezier(.2, 1.7, .4, 1), opacity .15s; }
-  .seal img { width: 72px; height: 72px; object-fit: contain; }
-  .seal svg { position: absolute; inset: -8px; width: 120px; height: 120px; fill: none; stroke: #fff6df; stroke-width: 9; filter: none; }
-  .recoil.on .seal { opacity: 1; transform: rotate(18deg); }
 
   .sigil { position: absolute; left: 65px; top: 14px; width: 230px; height: 230px; opacity: 0; transform: scale(1.6) rotate(-24deg); transition: transform .28s cubic-bezier(.5, 0, .75, 0), opacity .2s; }
   .sigil > * { position: absolute; inset: 0; }
@@ -93,13 +81,19 @@
   .puff svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #f4f0e6; stroke-width: 2.2; stroke-linecap: round; opacity: .75; }
   .on .puff { opacity: .95; transform: rotate(var(--turn)); transition: transform .9s cubic-bezier(.2, .8, .3, 1) calc(var(--i) * 40ms), opacity .45s calc(var(--i) * 40ms); }
 
+  /* The same sigil, shrunk to sit on the top edge, between the cost and the banner and clear of the art. */
+  .fogbrand .sigil { top: -163px; transform: scale(1) rotate(-24deg); }
+  .fogbrand.on .sigil { transform: scale(.66) rotate(-8deg); }
+  .fogbrand .sigil svg { stroke-width: 6; }
+
   @media (prefers-reduced-motion: no-preference) {
-    .recoil.on { animation: shiver .5s ease-out; }
     .warn.brand.on { animation: thud .22s .26s ease-out; }
     .fog.on { animation: shiver 1s ease-out; }
+    .warn.fogbrand.on { animation: thud .22s .6s ease-out; }
+    .fogbrand.on .sigil { transition: transform .28s .32s cubic-bezier(.5, 0, .75, 0), opacity .2s .32s; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .body, .rim, .seal, .sigil, .puff, .on .puff { transition: none; }
+    .sigil, .puff, .on .puff { transition: none; }
   }
   @keyframes shiver {
     10% { transform: translateX(-13px) rotate(-2deg); }

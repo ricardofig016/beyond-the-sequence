@@ -4,15 +4,14 @@
 
 <script lang="ts">
   import type { TierProps } from '../../model.ts';
+  import { tierColors } from '../../parts/metals.ts';
 
-  let { pathway, size }: TierProps = $props();
+  let { pathway, size, metal = 'silver' }: TierProps = $props();
   const uid = $props.id();
 
   const tier = $derived(pathway.sequence >= 8 ? 0 : pathway.sequence >= 5 ? 1 : pathway.sequence >= 3 ? 2 : 3);
   const marks = $derived([9, 7, 4, 2][tier] - pathway.sequence + 1);
-  const metal = $derived([
-    ['#bbb4ab', '#59524d'], ['#f4f7fa', '#76818d'], ['#ffe7a0', '#9a6a1c'], ['#fff6cf', '#c08a24'],
-  ][tier]);
+  const colors = $derived(tierColors(metal, tier, pathway.color));
 
   const at = (turn: number, r: number) =>
     `${(50 + Math.sin(turn * 2 * Math.PI) * r).toFixed(1)} ${(50 - Math.cos(turn * 2 * Math.PI) * r).toFixed(1)}`;
@@ -28,7 +27,7 @@
 <svg width={size} height={size} viewBox="0 0 100 100" aria-label="{pathway.name}, Sequence {pathway.sequence}" role="img">
   <defs>
     <linearGradient id="{uid}-m" x1="0" y1="0" x2=".6" y2="1">
-      <stop stop-color={metal[0]} /><stop offset="1" stop-color={metal[1]} />
+      <stop style:stop-color={colors[0]} /><stop offset="1" style:stop-color={colors[1]} />
     </linearGradient>
     <radialGradient id="{uid}-h"><stop offset=".3" stop-color={pathway.color} stop-opacity=".65" /><stop offset="1" stop-color={pathway.color} stop-opacity=".12" /></radialGradient>
     <clipPath id="{uid}-c"><circle cx="50" cy="50" r="34" /></clipPath>
@@ -53,7 +52,7 @@
   <circle cx="50" cy="50" r="34" fill="#140e12" />
   <circle cx="50" cy="50" r="34" fill="url(#{uid}-h)" />
   <image href={pathway.symbol.color} x="13" y="13" width="74" height="74" clip-path="url(#{uid}-c)" />
-  <g fill={metal[0]} stroke="#120c08" stroke-width="2.5" stroke-linejoin="round">
+  <g style:fill={colors[0]} stroke="#120c08" stroke-width="2.5" stroke-linejoin="round">
     {#each { length: marks } as _, i (i)}
       <path transform="translate({50 + (i - (marks - 1) / 2) * 19} 90)" d="M0-12Q9-6 9 0Q9 6 0 12Q-9 6-9 0Q-9-6 0-12Z" />
     {/each}

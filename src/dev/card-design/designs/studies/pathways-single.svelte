@@ -1,6 +1,6 @@
 <script lang="ts" module>
   export const meta = {
-    title: 'One pathway per card',
+    title: 'Foreign pathway',
     kind: 'study' as const,
     uses: ['run' as const],
   };
@@ -17,11 +17,11 @@
   let { run }: StudyProps = $props();
 
   const effects: { id: Effect; label: string }[] = [
-    { id: 'recoil', label: 'Recoil' },
-    { id: 'brand', label: 'Brand' },
     { id: 'fog', label: 'Fog' },
+    { id: 'fogbrand', label: 'Fogbrand' },
+    { id: 'brand', label: 'Brand' },
   ];
-  let effect = $state<Effect>('brand');
+  let effect = $state<Effect>('fog');
 
   const base = { art: null, upgraded: false, foreign: false, affordable: true };
   const card = (id: string, name: string, cost: number, ids: string[], challenges: CardModel['challenges']): CardModel =>
@@ -93,7 +93,7 @@
         <div class="slot" style:left="{x}px" style:z-index={active === i ? 20 : i} class:held={drag?.index === i}
           style:transform={place(i)}>
           <CardStage {scale}>
-            <Warning outside={c.foreign ? c.pathways[0] : undefined} {run} {effect} on={active === i}>
+            <Warning outside={c.foreign ? c.pathways[0] : undefined} {effect} on={active === i}>
               <Front card={{ ...c, foreign: false }} challenge="combat" onchallenge={() => {}} />
             </Warning>
           </CardStage>
@@ -117,7 +117,7 @@
   .switch button { font: inherit; padding: .4rem 1.1rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; transition: transform .08s; }
   .switch button:active { transform: scale(.96); }
   .switch button[aria-pressed='true'] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
-  .table { position: relative; overflow-x: clip; }
+  .table { position: relative; margin-top: 2.5rem; overflow-x: clip; }
   .hand { position: absolute; left: 50%; top: 0; height: 520px; transform-origin: 50% 0; }
   .slot, .hit { position: absolute; top: 130px; width: 201.6px; height: 282.24px; transform-origin: 50% 100%; }
   .slot { pointer-events: none; transition: transform .22s cubic-bezier(.25, 1.25, .5, 1); }

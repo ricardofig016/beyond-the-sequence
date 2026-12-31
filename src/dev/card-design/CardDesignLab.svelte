@@ -4,8 +4,10 @@
   import { challengeInfo, challengeTypes, methodInfo, methodNames } from '../../ui/challenges.ts';
   import type { BackProps, CardModel, ChallengeType, Control, CostProps, DesignMeta, FrontProps, InvestigationMethod, MethodProps, SelectorProps, StudyProps, TierProps } from './model.ts';
   import SimpleCard from './SimpleCard.svelte';
+  import { metals, type Metal } from './parts/metals.ts';
   import { present } from './pathway.ts';
   import PathwaySelect from './PathwaySelect.svelte';
+  import { pathways } from '../../ui/pathwayCatalog';
   import { byPreference, unjudged } from './preferences.ts';
   import { pathwayRef, realCards, stressCards } from './samples.ts';
   import Specimen from './Specimen.svelte';
@@ -56,10 +58,12 @@
   let room = $state<ChallengeType>(saved.room ?? 'combat');
   let size = $state<number>(saved.size ?? 50);
   let sequence = $state<number>(saved.sequence ?? 9);
+  let metal = $state<Metal>(saved.metal ?? 'silver');
+  const pathwayIds = [...pathways].sort((a, b) => a.name.localeCompare(b.name)).map((pathway) => pathway.id);
   let light = $state<boolean>(saved.light ?? false);
 
   $effect(() => {
-    sessionStorage.setItem(STORE, JSON.stringify({ tab, viewing, chosen, source, draft: { ...draft, art: null }, runId, room, size, light, sequence }));
+    sessionStorage.setItem(STORE, JSON.stringify({ tab, viewing, chosen, source, draft: { ...draft, art: null }, runId, room, size, light, sequence, metal }));
   });
 
   const listed = $derived(designs.filter((design) => design.meta.kind === tab));
@@ -72,18 +76,18 @@
   const stress = $derived(stressCards.map((entry) => ({ label: entry.label, card: present(entry.card, run) })));
 
   // The sidebar holds only the groups that change what is on screen.
-  const uses = $derived.by((): Set<Control | 'size' | 'light' | 'sequence' | 'cost'> => {
+  const uses = $derived.by((): Set<Control | 'size' | 'light' | 'sequence' | 'cost' | 'metal'> => {
     if (tab === 'front') return new Set(['room', 'run', 'card', 'size', 'light']);
     if (tab === 'back') return new Set(['run', 'size', 'light']);
     if (tab === 'selector') return new Set(['light']);
     if (tab === 'method') return new Set(['light']);
-    if (tab === 'cost') return new Set(['cost', 'light']);
-    if (tab === 'tier') return new Set(['run', 'sequence', 'light']);
+    if (tab === 'cost') return new Set(['cost', 'run', 'light']);
+    if (tab === 'tier') return new Set(['run', 'sequence', 'metal', 'light']);
     return new Set(design?.meta.uses ?? []);
   });
   // The plain card that shows a single element in use.
   const plain = $derived(stress.find((entry) => entry.label === 'Longest content')!.card);
-  const sample = $derived({ ...card, name: 'Caution', challenges: stress[0].card.challenges });
+  const sample = $derived({ ...card, name: 'Caution', pathways: [run], foreign: false, challenges: stress[0].card.challenges });
   // Each example keeps its own shown challenge.
   let peeks = $state<Record<string, ChallengeType>>({});
 
@@ -145,11 +149,23 @@
       {#snippet cost()}<Emblem card={sample} size={96} />{/snippet}
     </SimpleCard>
   </CardStage>
+  <div class="under">
   <div class="row">
-    <Emblem card={{ ...card, cost: 0, baseCost: 1 }} size={44} />
-    <Emblem card={{ ...card, cost: 3, baseCost: 1 }} size={44} />
-    <Emblem card={{ ...card, affordable: false }} size={44} />
-    <Emblem {card} size={28} />
+    <Emblem card={{ ...sample, cost: 0, baseCost: 1 }} size={44} />
+    <Emblem card={{ ...sample, cost: 3, baseCost: 1 }} size={44} />
+    <Emblem card={{ ...sample, affordable: false }} size={44} />
+    <Emblem card={sample} size={28} />
+  </div>
+  {#if entry.id === 'costs/spirit-flame-pathway'}
+    <!-- Every pathway at once, since pale and dark colours behave differently. -->
+    <div class="all">
+      {#each pathwayIds as id (id)}
+        {@const pathway = pathwayRef(id, 9)}
+        <span title={pathway.name}><Emblem card={{ ...sample, pathways: [pathway] }} size={34} /></span>
+      {/each}
+      <span title="Generic"><Emblem card={{ ...sample, pathways: [] }} size={34} /></span>
+    </div>
+  {/if}
   </div>
 {/snippet}
 
@@ -157,14 +173,18 @@
   {@const Tier = entry.component as Component<TierProps>}
   <CardStage scale={0.5}>
     <SimpleCard card={sample}>
-      {#snippet crest()}<Tier pathway={{ ...run, sequence }} size={96} />{/snippet}
+      {#snippet crest()}<Tier pathway={{ ...run, sequence }} size={96} {metal} />{/snippet}
     </SimpleCard>
   </CardStage>
   <div class="ladders">
     {#each [64, 33] as width (width)}
       <ol class="ladder">
         {#each sequences as step (step)}
-          <li><Tier pathway={{ ...run, sequence: step }} size={width} />{#if width === 64}<small>{step}</small>{/if}</li>
+          <li>
+            <button aria-label="Sequence {step}" aria-pressed={sequence === step} onpointerenter={() => (sequence = step)} onfocus={() => (sequence = step)} onclick={() => (sequence = step)}>
+              <Tier pathway={{ ...run, sequence: step }} size={width} {metal} />{#if width === 64}<small>{step}</small>{/if}
+            </button>
+          </li>
         {/each}
       </ol>
     {/each}
@@ -217,6 +237,15 @@
             <select bind:value={sequence}>{#each sequences as step (step)}<option value={step}>{step}</option>{/each}</select>
           </label>
         {/if}
+      </fieldset>
+    {/if}
+
+    {#if uses.has('metal')}
+      <fieldset>
+        <legend>Colours</legend>
+        {#each Object.entries(metals) as [id, entry] (id)}
+          <label class="check"><input type="radio" name="metal" value={id} bind:group={metal} /> {entry.label}</label>
+        {/each}
       </fieldset>
     {/if}
 
@@ -348,7 +377,7 @@
           {/each}
         </div>
       {:else if tab !== 'study'}
-        <ul class="boards" class:wide={tab === 'tier'}>
+        <ul class="boards" class:wide={tab === 'tier'} style:--rows={tab === 'selector' ? 2 : 3}>
           {#each listed as entry (entry.id)}
             <li>
               <h2>{@render title(entry)}</h2>
@@ -422,13 +451,16 @@
 
   .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
   .boards.wide { grid-template-columns: minmax(0, 1fr); }
-  .boards > li { display: grid; justify-items: center; align-content: start; gap: 1rem; min-width: 0; padding: 1rem .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); text-align: center; }
-  .boards.wide > li { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 2rem; padding-inline: 1.5rem; }
+  .boards > li { display: grid; grid-template-rows: subgrid; grid-row: span var(--rows); justify-items: center; align-items: start; row-gap: 1rem; margin-bottom: 0; min-width: 0; padding: 1rem .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); text-align: center; }
+  .boards.wide > li { grid-template-rows: none; grid-row: auto; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 2rem; padding-inline: 1.5rem; }
   .boards.wide h2 { grid-column: 1 / -1; }
   .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; min-height: 56px; }
   .ladders { display: grid; gap: .75rem; }
-  .ladder { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: .9rem; margin: 0; padding: 0; list-style: none; }
-  .ladder li { display: grid; justify-items: center; gap: 8px; }
+  .ladder { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+  .ladder button { display: grid; justify-items: center; gap: 8px; height: auto; padding: 3px 1px; background: none; border-color: transparent; }
+  .ladder button[aria-pressed='true'] { border-color: var(--line); background: #0006; }
+  .under { display: grid; justify-items: center; gap: 1rem; }
+  .all { display: grid; grid-template-columns: repeat(6, auto); justify-content: center; gap: .35rem .5rem; }
   small { color: var(--muted); }
   header small { color: inherit; }
 

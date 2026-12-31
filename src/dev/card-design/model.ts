@@ -2,6 +2,7 @@
 import type { ChallengeType, InvestigationMethod } from '../../content/cards.ts';
 
 export type { ChallengeType, InvestigationMethod };
+import type { Metal } from './parts/metals.ts';
 
 export interface PathwayRef {
   id: string;
@@ -64,6 +65,8 @@ export interface MethodProps {
 }
 
 export interface TierProps {
+  /** Colourway, see parts/metals.ts. */
+  metal?: Metal;
   /** `pathway.sequence`, 9 down to 1, is the level to draw. */
   pathway: PathwayRef;
   /** Width in px. */

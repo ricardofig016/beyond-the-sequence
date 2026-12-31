@@ -112,7 +112,7 @@
   {#if card.foreign}<b class="foreign">Foreign</b>{/if}
 
   <div class="cost">
-    <Flame {card} size={76} tone="violet" />
+    <Flame {card} size={91} tone="violet" />
     {#if card.cost !== card.baseCost}<s>{card.baseCost}</s>{/if}
   </div>
 </article>

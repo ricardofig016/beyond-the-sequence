@@ -7,8 +7,11 @@ export const liked: readonly string[] = [
   'fronts/challenges-torn-leaf',
   'fronts/reliquary',
   'fronts/arcanum',
+  'fronts/rite-offering',
+  'fronts/arcana-crimson-star',
   'fronts/turning-prayer-drum',
   'fronts/challenges-astrolabe',
+  'fronts/arcana-blasphemy',
   'fronts/object-leaded-window',
   'fronts/identity-ribbon',
 
@@ -21,16 +24,19 @@ export const liked: readonly string[] = [
 
   'selectors/wax-drops',
   'selectors/prayer-beads',
-  'selectors/sealed-drops',
   'selectors/bone-studs',
 
   'methods/brass-amulets',
   'methods/divining-stones',
   'methods/node-tokens',
 
-  'costs/ritual-flame',
+  'costs/spirit-flame-violet',
   'costs/spirit-flame',
+  'costs/ritual-flame',
   'costs/cogitation',
+
+  'tiers/crest-tracery',
+  'tiers/crests',
 
   'studies/challenges-peeking',
   'studies/identity-board',
@@ -41,6 +47,7 @@ export const liked: readonly string[] = [
 ];
 
 export const disliked: readonly string[] = [
+  'fronts/rite-altar-cloth',
   'fronts/occult-spirit-board',
   'fronts/turning-grimoire',
   'fronts/artfirst-keyhole',
@@ -56,7 +63,8 @@ export const disliked: readonly string[] = [
   'costs/spirituality-wall',
   'costs/ether-aura',
 
-  'tiers/crests',
+  'tiers/crest-luminaries',
+  'tiers/crest-seals',
 ];
 
 /** Unjudged designs keep their alphabetical order. */

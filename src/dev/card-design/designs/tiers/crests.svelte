@@ -9,7 +9,7 @@
   import type { TierProps } from '../../model.ts';
   import Crest from '../../parts/identity/identity-Crest.svelte';
 
-  let { pathway, size }: TierProps = $props();
+  let { pathway, size, metal }: TierProps = $props();
 </script>
 
-<Crest {pathway} {size} />
+<Crest {pathway} {size} {metal} />
