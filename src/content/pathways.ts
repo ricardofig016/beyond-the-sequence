@@ -15,8 +15,6 @@ export interface Pathway {
   readonly id: string;
   readonly name: string;
   readonly archetype: Archetype;
-  /** Position within the roster, which decides the order on the selection screen. */
-  readonly order: number;
   readonly earlyPowers: string;
   readonly color: string;
   /** Cards added to the shared starting deck, one entry per copy. */
@@ -42,7 +40,6 @@ export function loadPathways(records: Record<string, string>): readonly Pathway[
     const invalid = [
       !isText(data.name) && 'name',
       !Object.hasOwn(archetypes, data.archetype) && 'archetype',
-      !Number.isInteger(data.order) && 'order',
       !isText(data.earlyPowers) && 'earlyPowers',
       !/^#[0-9a-f]{6}$/i.test(data.color) && 'color',
       data.startingCards !== undefined && !(Array.isArray(data.startingCards) && data.startingCards.every(isText)) && 'startingCards',
@@ -52,6 +49,5 @@ export function loadPathways(records: Record<string, string>): readonly Pathway[
     if (invalid.length) throw new Error(`Invalid ${invalid.join(', ')} in ${path}`);
     return { id, ...data };
   });
-  if (new Set(pathways.map(({ order }) => order)).size !== pathways.length) throw new Error('Duplicate pathway order');
-  return pathways.sort((a, b) => a.order - b.order);
+  return pathways.sort((a, b) => a.name.localeCompare(b.name));
 }

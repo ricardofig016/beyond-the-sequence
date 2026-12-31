@@ -1,6 +1,5 @@
 name: Red Priest
 archetype: Combat
-order: 5
 earlyPowers: Tracking, traps and provocation
 color: "#BC352D"
 character:

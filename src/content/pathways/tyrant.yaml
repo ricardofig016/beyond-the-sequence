@@ -1,6 +1,5 @@
 name: Tyrant
 archetype: Combat
-order: 4
 earlyPowers: Physical enhancement and rage
 color: "#6E99E3"
 character:

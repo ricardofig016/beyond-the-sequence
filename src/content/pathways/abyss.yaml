@@ -1,6 +1,5 @@
 name: Abyss
 archetype: Combat
-order: 7
 earlyPowers: Physical enhancement and criminal expertise
 color: "#F4684E"
 character:

@@ -25,6 +25,7 @@
     reads += 1;
   }
   const byId = new Map(pathways.map((pathway) => [pathway.id, pathway]));
+  const rank = new Map(pathways.map((pathway, index) => [pathway.id, index]));
   const capitalize = (word: string) => word[0].toUpperCase() + word.slice(1);
   const startingCopies = (id: string) => STARTING_DECK.filter((cardId) => cardId === id).length;
   const poolNames = (card: CardRecord) =>
@@ -84,7 +85,7 @@
   const filtered = $derived(Object.values(filters).some((value) => value !== ''));
   const matching = $derived(cards.filter((card) => matchesContent(card, filters)));
   const poolKey = (card: CardRecord) =>
-    Math.min(...card.origins.map(({ pathway, sequence }) => (byId.get(pathway)?.order ?? 0) * 10 + 9 - sequence), card.origins.length ? Infinity : -1);
+    Math.min(...card.origins.map(({ pathway, sequence }) => (rank.get(pathway) ?? 0) * 10 + 9 - sequence), card.origins.length ? Infinity : -1);
   const sorters: Record<string, (a: CardRecord, b: CardRecord) => number> = {
     name: () => 0,
     cost: (a, b) => a.cost - b.cost,

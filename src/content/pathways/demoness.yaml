@@ -1,6 +1,5 @@
 name: Demoness
 archetype: Combat
-order: 6
 earlyPowers: Stealth and assassination
 color: "#EE9DC8"
 character:

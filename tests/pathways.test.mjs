@@ -17,7 +17,6 @@ test('invalid pathway data is rejected', () => {
   const source = readFileSync(new URL('../src/content/pathways/fool.yaml', import.meta.url), 'utf8');
   assert.throws(() => loadPathways({ 'a.yaml': source.replace('Adaptation', 'Stealth') }), /archetype/);
   assert.throws(() => loadPathways({ 'a.yaml': source.replace(/\s+1: .*/, '') }), /sequences/);
-  assert.throws(() => loadPathways({ 'a.yaml': source, 'b.yaml': source }), /order/);
 });
 
 test('pathway art lookups resolve all symbols and defined portraits', () => {

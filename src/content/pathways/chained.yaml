@@ -1,6 +1,5 @@
 name: Chained
 archetype: Combat
-order: 8
 earlyPowers: Physical enhancement and restraint
 color: "#534287"
 character:

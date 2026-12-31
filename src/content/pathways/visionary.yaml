@@ -1,6 +1,5 @@
 name: Visionary
 archetype: Control
-order: 2
 earlyPowers: Observation and mind reading
 color: "#B0E4FB"
 startingCards:
