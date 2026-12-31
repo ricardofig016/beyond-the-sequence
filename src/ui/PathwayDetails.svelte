@@ -2,7 +2,7 @@
   import gsap from 'gsap';
   import { finalSequence, MAX_CONVERGENCE } from '../engine/convergence.ts';
   import type { SequenceNumber } from '../engine/convergence.ts';
-  import { STARTING_DECK } from '../engine/deck.ts';
+  import { startingCards } from '../engine/deck.ts';
   import { archetypes } from '../content/pathways.ts';
   import type { Pathway } from '../content/pathways.ts';
   import { MAX_SPIRITUALITY, startingResources } from '../engine/route.ts';
@@ -29,9 +29,10 @@
     { name: 'Spirituality', value: MAX_SPIRITUALITY, tint: 'var(--spirituality)' },
     { name: 'Money', value: startingResources.money, tint: 'var(--money)' },
   ];
-  const deck = [...new Set(STARTING_DECK)].map((cardId) => ({
-    cardId, copies: STARTING_DECK.filter((id) => id === cardId).length,
-  }));
+  const cards = $derived(startingCards(pathway));
+  const deck = $derived([...new Set(cards)].map((cardId) => ({
+    cardId, copies: cards.filter((id) => id === cardId).length,
+  })));
 
   function reveal(element: HTMLElement) {
     const timeline = gsap.timeline()
@@ -97,7 +98,7 @@
   </section>
 
   <section class="reveal">
-    <h3>Starting deck <span>{STARTING_DECK.length} cards</span></h3>
+    <h3>Starting deck <span>{cards.length} cards</span></h3>
     <ul class="deck">
       {#each deck as { cardId, copies } (cardId)}
         <li>

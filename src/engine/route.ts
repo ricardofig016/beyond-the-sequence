@@ -1,5 +1,5 @@
 import { finalSequence } from './convergence.ts';
-import { createDeck, STARTING_DECK } from './deck.ts';
+import { createDeck, startingCards } from './deck.ts';
 import type { Deck } from './deck.ts';
 import type { Pathway } from '../content/pathways.ts';
 
@@ -73,7 +73,7 @@ export function startRoute(pathway: Pathway, convergence = 0): RouteRun {
 
   return {
     pathway, convergence, ...startingResources,
-    deck: createDeck(STARTING_DECK),
+    deck: createDeck(startingCards(pathway)),
     phase: 'map', sequence: 9, current: conceptMap, cleared: [conceptMap.id],
   };
 }

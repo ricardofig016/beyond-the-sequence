@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { conceptMap, enterRoom, nodeStatus, resolveRoom, startRoute } from '../src/engine/route.ts';
 import { pathway, pathways } from './pathwayRecords.mjs';
 
-test('every pathway starts a route with the same resources and deck', () => {
+test('every pathway starts a route with the same resources and its starting deck', () => {
   for (const chosen of pathways) {
     const run = startRoute(chosen);
     assert.equal(run.pathway, chosen);
@@ -14,6 +14,7 @@ test('every pathway starts a route with the same resources and deck', () => {
     assert.deepEqual([run.health, run.stability, run.money], [100, 100, 100]);
     assert.deepEqual(run.deck.map(({ id }) => id), [
       'punch-1', 'punch-2', 'revolver-1', 'caution-1', 'caution-2', 'insight-1', 'insight-2',
+      ...(chosen.id === 'visionary' ? ['enhanced-vision-1', 'enhanced-vision-2'] : []),
     ]);
   }
   assert.throws(() => startRoute(pathway('hermit'), 11), RangeError);

@@ -19,6 +19,8 @@ export interface Pathway {
   readonly order: number;
   readonly earlyPowers: string;
   readonly color: string;
+  /** Cards added to the shared starting deck, one entry per copy. */
+  readonly startingCards?: readonly string[];
   readonly character?: {
     readonly name: string;
     /** How far across the image the face sits, in percent. */
@@ -43,6 +45,7 @@ export function loadPathways(records: Record<string, string>): readonly Pathway[
       !Number.isInteger(data.order) && 'order',
       !isText(data.earlyPowers) && 'earlyPowers',
       !/^#[0-9a-f]{6}$/i.test(data.color) && 'color',
+      data.startingCards !== undefined && !(Array.isArray(data.startingCards) && data.startingCards.every(isText)) && 'startingCards',
       character && !(isText(character.name) && Number.isFinite(character.face)) && 'character',
       !(Object.keys(sequences ?? {}).join() === '1,2,3,4,5,6,7,8,9' && Object.values(sequences).every(isText)) && 'sequences',
     ].filter(Boolean);

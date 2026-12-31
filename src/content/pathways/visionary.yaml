@@ -3,6 +3,9 @@ archetype: Control
 order: 2
 earlyPowers: Observation and mind reading
 color: "#B0E4FB"
+startingCards:
+  - enhanced-vision
+  - enhanced-vision
 character:
   name: Audrey Hall
   face: 63
