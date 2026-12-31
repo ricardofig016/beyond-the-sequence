@@ -1,4 +1,4 @@
-// The user's ranking of the lab's designs, best first. The reasons are in docs/design/possessions/card-design.md.
+// The user's ranking of the lab's designs, best first.
 // Ids are paths under ./designs. A design in neither list is unjudged: it sits between the two and is marked new.
 
 export const liked: readonly string[] = [

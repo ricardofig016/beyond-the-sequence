@@ -12,8 +12,6 @@
 - Write `todo` as the text of an effect that isn't designed yet.
 - Only pathway cards have an `origin`, which lists every pathway and Sequence the card comes from. Use the pathway IDs from the filenames in `src/content/pathways/`. Sequence names follow the [English wiki](https://lordofmysteries.wiki.gg/wiki/Pathways/List_of_Sequence_Names).
 
-Looks and on-card behaviour are in [card design decisions](card-design.md).
-
 ## Card effects
 
 - A card may have different effects in different challenge types.
