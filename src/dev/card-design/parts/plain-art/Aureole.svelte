@@ -8,7 +8,12 @@
   import Crest from '../../designs/tiers/crest-tracery.svelte';
   import Token from '../occult/occult-Token.svelte';
   import WaxDrops from '../selectors/WaxDrops.svelte';
+  import Border from './Border.svelte';
   import Halo from './Halo.svelte';
+  import { lowerWindow, notched, outline, window_ } from './shape.ts';
+
+  // The gilded band is a little wider than the frame it replaces.
+  const gildedWindow = notched(10);
 
   // Framed holds the painting in a medallion inside the ring, so any opaque rectangle works.
   let { card, challenge, onchallenge, framed = false, gilded = false }: FrontProps & { framed?: boolean; gilded?: boolean } = $props();
@@ -21,11 +26,8 @@
   const text = $derived(effect?.text ?? '');
   const turn = $derived(challengeTypes.indexOf(challenge) * 60);
 
-  // Scalloped corners: the one liberty taken with the rectangle.
-  const outline = 'M20 2H340C340 12 348 20 358 20V484C348 484 340 492 340 502H20C20 492 12 484 2 484V20C12 20 20 12 20 2Z';
-  const window_ = 'M25 11H335C337 22 342 27 349 29V475C342 477 337 482 335 493H25C23 482 18 477 11 475V29C18 27 23 22 25 11Z';
   // The text field rises in a shallow arc, echoing the ring above it.
-  const field = 'M11 326Q180 288 349 326V475C342 477 337 482 335 493H25C23 482 18 477 11 475Z';
+  const field = lowerWindow(326, 288);
 
   // Methods orbit the right side of the ring; alone on a card they take the text field instead.
   const orbit = (index: number, count: number) => {
@@ -68,6 +70,15 @@
     <path class="arc" d="M11 326Q180 288 349 326" />
     <path class="arc-inner" d="M11 333Q180 295 349 333" />
 
+    {#if gilded}
+      <linearGradient id="{id}-leaf" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8d6a32" /><stop offset=".32" stop-color="#f6dc9a" /><stop offset=".5" stop-color="#a98240" /><stop offset=".72" stop-color="#eecf88" /><stop offset="1" stop-color="#7d5c2a" />
+      </linearGradient>
+      <path class="ground" d="{outline}{gildedWindow}" fill-rule="evenodd" />
+      <path d="{outline}{gildedWindow}" fill-rule="evenodd" fill="url(#{id}-grain)" />
+      {#if card.upgraded}<path d="{outline}{gildedWindow}" fill-rule="evenodd" fill="url(#{id}-gold)" />{/if}
+      <Border gold="url(#{id}-leaf)" inner={gildedWindow} width={3} />
+    {:else}
     <!-- The frame is the band between the card's outline and the painting's window. -->
     <path d="{outline}{window_}" fill-rule="evenodd" fill={card.upgraded ? `url(#${id}-gold)` : `url(#${id}-frame)`} />
     <path d="{outline}{window_}" fill-rule="evenodd" fill="url(#{id}-grain)" />
@@ -81,6 +92,7 @@
     <g class="studs">
       <path d="M6.500 244l4.500 8-4.500 8-4.500-8zM353.5 244l4.500 8-4.500 8-4.500-8zM180 493.500l9 4.500-9 4.500-9-4.500z" />
     </g>
+    {/if}
   </svg>
 
   <header>
@@ -156,14 +168,8 @@
   .studs { fill: #f6e8c1; stroke: #1a1014; stroke-width: 1.5; }
   /* Gilded: the engraving's gold on the linework only, leaving the pathway its fields. */
   .gilded { --gold-line: #dcb76a; --gold-pale: #f3dc9d; }
-  .gilded .edge { stroke: var(--gold-line); stroke-width: 4; }
-  .gilded .hair { stroke: var(--gold-line); stroke-width: 3.5; }
-  .gilded .lit, .gilded .mid { stop-color: var(--way); }
-  .gilded .deep { stop-color: color-mix(in oklab, var(--way) 72%, #171018); }
-  .gilded .hair.gilt { stroke: var(--way); }
+  .ground { fill: oklch(from var(--way) .24 min(c, .09) h); }
   .gilded .arc-inner { stroke: var(--gold-line); stroke-width: 2.6; }
-  .gilded .scroll { stroke: #9a7430; opacity: .9; }
-  .gilded .studs { fill: var(--gold-line); }
   .gilded .halo { --lit: var(--gold-pale); }
   .gilded small { color: var(--gold-pale); }
   .gilded small i { background: linear-gradient(90deg, var(--gold-line), transparent); }
