@@ -104,7 +104,7 @@
   <div class="cost"><CaseSeal {card} size={94} /></div>
   {#if card.pathways[0]}
     {@const pathway = card.pathways[0]}
-    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={66} /></div>
+    <div class="crest"><Crest {pathway} size={66} /></div>
   {/if}
 </article>
 

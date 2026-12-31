@@ -8,7 +8,7 @@
   const info = $derived(methodInfo[method]);
 </script>
 
-<span class={look} role="img" aria-label="{info.label}. {methodEffects[method]}" title="{info.label}: {methodEffects[method]}">
+<span class={look} role="img" aria-label="{info.label}. {methodEffects[method]}" data-tip="{info.label}: {methodEffects[method]}">
   <info.icon size={27} strokeWidth={2.3} />
 </span>
 

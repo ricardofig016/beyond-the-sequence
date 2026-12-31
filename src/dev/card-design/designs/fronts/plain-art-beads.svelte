@@ -114,7 +114,7 @@
   </div>
 
   <div class="cost"><Flame {card} tone="pathway" /></div>
-  {#if pathway}<div class="crest" class:haloed={pathway.sequence === 1} title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={pathway.sequence === 1 ? 80 : 86} /></div>{/if}
+  {#if pathway}<div class="crest" class:haloed={pathway.sequence === 1}><Crest {pathway} size={pathway.sequence === 1 ? 80 : 86} /></div>{/if}
 </article>
 
 <style>

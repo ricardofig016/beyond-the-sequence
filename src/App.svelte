@@ -8,6 +8,7 @@
   import MapView from './ui/MapView.svelte';
   import PathwaySelect from './ui/PathwaySelect.svelte';
   import RoomView from './ui/RoomView.svelte';
+  import Tooltips from './ui/Tooltips.svelte';
   import TopBar from './ui/TopBar.svelte';
   import { parallax } from './ui/motion.ts';
 
@@ -23,6 +24,8 @@
     run = null;
   }
 </script>
+
+<Tooltips />
 
 <div class="skyline" aria-hidden="true">
   <div class="painting sky" {@attach parallax(2, 1)}></div>

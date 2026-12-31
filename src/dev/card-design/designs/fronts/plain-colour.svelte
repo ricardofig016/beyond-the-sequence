@@ -86,7 +86,7 @@
   </div>
 
   {#if pathway}
-    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={66} /></div>
+    <div class="crest"><Crest {pathway} size={66} /></div>
   {:else}
     <div class="blank" aria-label="Generic" role="img"></div>
   {/if}

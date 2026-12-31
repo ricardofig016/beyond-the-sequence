@@ -55,7 +55,7 @@
   {#if card.pathways[0]}
     {@const pathway = card.pathways[0]}
     {@const at = onRim(44)}
-    <div class="crest" style:left="{at.x}px" style:top="{at.y}px" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={68} /></div>
+    <div class="crest" style:left="{at.x}px" style:top="{at.y}px"><Crest {pathway} size={68} /></div>
   {/if}
 
   {#if effect && effect.text}

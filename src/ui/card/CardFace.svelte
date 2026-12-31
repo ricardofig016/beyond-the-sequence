@@ -150,4 +150,6 @@
   .field-deep { stop-color: oklch(from var(--way) .19 min(c, .07) h); }
   .cost { position: absolute; left: -15px; top: -17px; }
   .crest { position: absolute; right: -6px; top: 4px; filter: drop-shadow(0 4px 4px #000a); }
+  /* These have tooltips, so they take the pointer even where the card around them ignores it. */
+  .orbit span, .alone, .crest { pointer-events: auto; }
 </style>

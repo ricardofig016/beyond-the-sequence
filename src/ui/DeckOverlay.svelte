@@ -132,7 +132,7 @@
 
   .slot:hover { z-index: 1; }
 
-  /* The lifted card ignores the pointer, apart from its wax drops. */
+  /* The lifted card ignores the pointer, apart from its beads and tooltips. */
   .lift :global([role='group']) { pointer-events: auto; }
 
   .return {

@@ -104,7 +104,7 @@
   <div class="beads"><PrayerBeads {card} {challenge} {onchallenge} /></div>
 
   {#if pathway}
-    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={76} /></div>
+    <div class="crest"><Crest {pathway} size={76} /></div>
   {:else}
     <div class="keystone" role="img" aria-label="No pathway" title="No pathway">
       <svg viewBox="-50 -50 100 100" aria-hidden="true">

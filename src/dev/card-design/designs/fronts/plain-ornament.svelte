@@ -103,7 +103,7 @@
 
   <div class="crest">
     {#if pathway}
-      <span title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Tracery {pathway} size={66} /></span>
+      <span><Tracery {pathway} size={66} /></span>
     {:else}
       <svg viewBox="0 0 66 66" role="img" aria-label="Generic">
         <circle cx="33" cy="33" r="27" /><circle cx="33" cy="33" r="21" />

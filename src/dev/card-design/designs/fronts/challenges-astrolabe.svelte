@@ -114,7 +114,7 @@
   <div class="cost"><Cost {card} variant="cogitation" size={88} /></div>
   {#if card.pathways[0]}
     {@const pathway = card.pathways[0]}
-    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={70} /></div>
+    <div class="crest"><Crest {pathway} size={70} /></div>
   {/if}
 </article>
 

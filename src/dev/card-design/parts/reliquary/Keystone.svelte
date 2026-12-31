@@ -7,7 +7,7 @@
 </script>
 
 {#if pathway}
-  <div title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={62} /></div>
+  <div><Crest {pathway} size={62} /></div>
 {:else}
   <svg viewBox="-37 -37 74 74" width="62" height="62" aria-hidden="true">
     <circle r="24" fill="#4a4541" stroke="#120c08" stroke-width="3" />

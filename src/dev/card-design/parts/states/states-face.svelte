@@ -49,7 +49,7 @@
 
   {#if card.pathways[0]}
     {@const pathway = card.pathways[0]}
-    <div class="spine" style:--path={pathway.color} title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={60} /></div>
+    <div class="spine" style:--path={pathway.color}><Crest {pathway} size={60} /></div>
   {/if}
 
   {#if card.foreign}

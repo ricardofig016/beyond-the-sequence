@@ -85,7 +85,7 @@
 
   <div class="stole" class:generic={!pathway} style:--path={pathway?.color ?? GENERIC}
     role="img" aria-label={pathway ? `${pathway.name}, Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'}
-    title={pathway ? `${pathway.name} · Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'}>
+    title={pathway ? undefined : 'Generic'}>
     <i></i>
     {#if pathway}<Crest {pathway} size={64} />{/if}
   </div>

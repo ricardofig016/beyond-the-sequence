@@ -8,7 +8,7 @@
   const label = $derived(pathway ? `${pathway.name}, Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic');
 </script>
 
-<div class="marker" class:generic={!pathway} style:--path={pathway?.color ?? GENERIC} role="img" aria-label={label} title={label}>
+<div class="marker" class:generic={!pathway} style:--path={pathway?.color ?? GENERIC} role="img" aria-label={label} title={pathway ? undefined : 'Generic'}>
   <i></i>
   {#if pathway}<Crest {pathway} size={64} />{/if}
 </div>

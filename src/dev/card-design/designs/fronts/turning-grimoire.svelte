@@ -88,7 +88,7 @@
   {/if}
 
   {#if pathway}
-    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={78} /></div>
+    <div class="crest"><Crest {pathway} size={78} /></div>
   {/if}
 
   {#if card.foreign}

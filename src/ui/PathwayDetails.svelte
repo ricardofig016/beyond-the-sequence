@@ -396,7 +396,7 @@
     z-index: 1;
   }
 
-  /* Once magnified, only the wax drops take the pointer, so the card never covers its neighbours. */
+  /* Once magnified, only the beads and tooltips take the pointer, so the card never covers its neighbours. */
   .deck li:is(:hover, :focus-within) .magnify {
     transform: scale(1.65);
   }

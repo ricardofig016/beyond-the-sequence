@@ -51,7 +51,7 @@
       {#if card.foreign}<svg class="pin" viewBox="0 0 90 30" aria-label="Foreign pathway"><path d="M8 20L76 6C90 8 86 24 72 22L20 20C4 26 0 8 14 8L66 18" /></svg>{/if}
     </div>
     {@const pathway = card.pathways[0]}
-    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={72} /></div>
+    <div class="crest"><Crest {pathway} size={72} /></div>
   {/if}
 
   <div class="name" class:long={card.name.length > 14}><h4 data-fit>{card.name}</h4></div>

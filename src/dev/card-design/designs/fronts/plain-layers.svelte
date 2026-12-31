@@ -96,7 +96,7 @@
   <h4 data-fit class:generic={!pathway} class:two={card.name.length > 20} style:font-size="{size}px">{card.name}</h4>
 
   {#if pathway}
-    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={72} /></div>
+    <div class="crest"><Crest {pathway} size={72} /></div>
   {/if}
 
   <div class="text" class:long={length > 60} class:longest={length > 95} data-fit>

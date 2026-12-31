@@ -1,4 +1,5 @@
-<!-- Replaces the browser's slow `title` tooltips inside the lab with one that appears almost at once. -->
+<!-- Replaces the browser's slow `title` tooltips with one that appears almost at once. Mount it once per page.
+     SVG elements have no `title` attribute, so they use `data-tip`. -->
 <script lang="ts">
   let tip: HTMLElement;
   let text = $state('');
@@ -14,6 +15,7 @@
     // Moving the title away keeps the native tooltip from appearing on top of this one.
     if (found.title) {
       found.dataset.tip = found.title;
+      found.setAttribute('aria-description', found.title);
       if (!found.hasAttribute('aria-label') && !found.textContent?.trim()) found.setAttribute('aria-label', found.title);
       found.removeAttribute('title');
     }

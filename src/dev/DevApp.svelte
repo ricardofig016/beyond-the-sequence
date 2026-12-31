@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Tooltips from '../ui/Tooltips.svelte';
   import CardDesignLab from './card-design/CardDesignLab.svelte';
   import CardLab from './CardLab.svelte';
   import CursorLab from './CursorLab.svelte';
@@ -20,6 +21,8 @@
 <svelte:head>
   <title>{titles[page]} | Beyond the Sequence</title>
 </svelte:head>
+
+<Tooltips />
 
 <div class="workshop">
   <nav aria-label="Workshop">

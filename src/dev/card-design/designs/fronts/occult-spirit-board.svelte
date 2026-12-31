@@ -70,7 +70,7 @@
   </div>
 
   <div class="seal" role="img" aria-label={pathway ? `${pathway.name}, Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'}
-    title={pathway ? `${pathway.name} · Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'} style:--path={pathway?.color ?? GENERIC}>
+    title={pathway ? undefined : 'Generic'} style:--path={pathway?.color ?? GENERIC}>
     <i class="tail one"></i><i class="tail two"></i>
     {#if pathway}<Crest {pathway} size={70} />{:else}<span></span>{/if}
   </div>

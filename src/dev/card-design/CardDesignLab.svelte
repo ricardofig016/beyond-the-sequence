@@ -13,7 +13,6 @@
   import { byPreference, isNew } from './preferences.ts';
   import { pathwayRef, realCards, stressCards } from './samples.ts';
   import Specimen from './Specimen.svelte';
-  import Tooltips from './Tooltips.svelte';
 
   type Kind = DesignMeta['kind'];
   interface Design { id: string; meta: DesignMeta; component: Component<any> }
@@ -209,8 +208,6 @@
     {/each}
   </div>
 {/snippet}
-
-<Tooltips />
 
 <header>
   <h1>Card designs</h1>
