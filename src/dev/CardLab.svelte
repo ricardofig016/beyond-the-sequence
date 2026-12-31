@@ -1,5 +1,7 @@
 <script lang="ts">
   import Card from '../ui/Card.svelte';
+  import ChallengeLens from '../ui/ChallengeLens.svelte';
+  import type { ChallengeType } from '../content/cards.ts';
   import { fitCheck } from '../ui/fit.ts';
   import { hasCardArt } from '../ui/CardArt.svelte';
   import { cardIds, getCardDefinition, getCardPath } from '../content/cards.ts';
@@ -16,6 +18,12 @@
 
   const cards = cardIds.map((id) => toRecord(id, getCardDefinition(id), getCardPath(id), hasCardArt(id)));
   const overflowing = $state<Record<string, boolean>>({});
+  let lens = $state<ChallengeType>('combat');
+  let reads = $state(0);
+  function read(type: ChallengeType) {
+    lens = type;
+    reads += 1;
+  }
   const byId = new Map(pathways.map((pathway) => [pathway.id, pathway]));
   const capitalize = (word: string) => word[0].toUpperCase() + word.slice(1);
   const startingCopies = (id: string) => STARTING_DECK.filter((cardId) => cardId === id).length;
@@ -184,6 +192,10 @@
         </label>
       </div>
 
+      {#if view.layout === 'gallery' && selected.length}
+        <div class="lens"><ChallengeLens value={lens} onread={read} /></div>
+      {/if}
+
       {#if !selected.length}
         <p>No cards match these filters.</p>
       {:else if view.layout === 'table'}
@@ -209,7 +221,7 @@
         <ul>
           {#each selected as card (card.id)}
             <li>
-              <div class="face" {@attach fitCheck((over) => (overflowing[card.id] = over))}><Card cardId={card.id} run={chosen} /></div>
+              <div class="face" {@attach fitCheck((over) => (overflowing[card.id] = over))}>{#key reads}<Card cardId={card.id} run={chosen} {lens} />{/key}</div>
               {#if overflowing[card.id]}<p class="flag">Text does not fit</p>{/if}
               <div class="caption">
                 <p>{poolNames(card)}</p>
@@ -252,6 +264,7 @@
   .side { position: sticky; top: .75rem; max-height: calc(100vh - 1.5rem); overflow-y: auto; scrollbar-width: thin; border: 1px solid var(--line); background: var(--panel); }
   .bar { display: grid; grid-template-columns: repeat(2, var(--col)); gap: .75rem; }
 
+  .lens { display: flex; justify-content: center; margin-top: 1rem; }
   .scroll { overflow-x: auto; margin-top: 1rem; }
   table { width: 100%; min-width: 48rem; table-layout: fixed; border-collapse: collapse; font-size: .9rem; }
   th, td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }

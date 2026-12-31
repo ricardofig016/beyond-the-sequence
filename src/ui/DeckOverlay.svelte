@@ -3,8 +3,17 @@
   import type { Deck } from '../engine/deck.ts';
   import type { Pathway } from '../content/pathways.ts';
   import Card from './Card.svelte';
+  import ChallengeLens from './ChallengeLens.svelte';
+  import type { ChallengeType } from '../content/cards.ts';
 
   let { deck, pathway, onClose }: { deck: Deck; pathway: Pathway; onClose: () => void } = $props();
+
+  let lens = $state<ChallengeType>('combat');
+  let reads = $state(0);
+  function read(type: ChallengeType) {
+    lens = type;
+    reads += 1;
+  }
 
   let dialog: HTMLDialogElement;
   let closing = false;
@@ -49,10 +58,11 @@
     <header>
       <h2 id="deck-title">Deck</h2>
       <p>{deck.length} cards</p>
+      <ChallengeLens value={lens} onread={read} />
     </header>
     <ul class="grid">
       {#each deck as card (card.id)}
-        <li class="slot"><div class="lift"><div class="deal"><Card cardId={card.cardId} run={pathway} /></div></div></li>
+        <li class="slot"><div class="lift"><div class="deal">{#key reads}<Card cardId={card.cardId} run={pathway} {lens} />{/key}</div></div></li>
       {/each}
     </ul>
     <!-- svelte-ignore a11y_autofocus (a modal would otherwise focus, and ring, the first card's drop) -->
@@ -104,7 +114,7 @@
   }
 
   header p {
-    margin: 0.2rem 0 0;
+    margin: 0.2rem 0 1rem;
     color: var(--muted);
     font-style: italic;
   }

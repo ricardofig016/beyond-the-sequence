@@ -14,8 +14,10 @@
     cardId: CardId;
     /** The pathway of the run. */
     run?: Pathway;
+    /** The challenge the surrounding set is read as. */
+    lens?: ChallengeType;
   }
-  let { cardId, run }: Props = $props();
+  let { cardId, run, lens }: Props = $props();
 
   const ref = (pathway: Pathway, sequence: keyof Pathway['sequences']): PathwayRef => ({
     id: pathway.id, name: pathway.name, color: pathway.color, sequence, sequenceName: pathway.sequences[sequence],
@@ -38,8 +40,8 @@
       foreign: !!shown && !!current && shown.id !== current.id,
     };
   });
-  // It opens on the first challenge the card works in. A peek lasts until the card changes.
-  let shown = $derived<ChallengeType>(challengeTypes.find((type) => card.challenges[type]) ?? 'combat');
+  // Without a lens it opens on the first challenge the card works in. A peek lasts until the lens or the card changes.
+  let shown = $derived<ChallengeType>(lens ?? challengeTypes.find((type) => card.challenges[type]) ?? 'combat');
 </script>
 
 <CardStage>

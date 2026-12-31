@@ -8,6 +8,7 @@
 
 <script lang="ts">
   import CardStage from '../../../../ui/CardStage.svelte';
+  import ChallengeLens from '../../../../ui/ChallengeLens.svelte';
   import { challengeInfo, challengeTypes, methodInfo, methodNames } from '../../../../ui/challenges.ts';
   import type { CardModel, ChallengeType, InvestigationMethod, StudyProps } from '../../model.ts';
   import CardFace from '../../../../ui/card/CardFace.svelte';
@@ -59,10 +60,6 @@
     if (clicked === index) pinned[index] = type;
     clicked = null;
     previews[index] = type;
-  }
-  function lensKeys(event: KeyboardEvent) {
-    const type = challengeTypes[Number(event.key) - 1];
-    if (type) read(type);
   }
   // Ends a preview. Added after the drops' own leave handler, so it also overrides what that restores.
   function ownDrops(node: HTMLElement, index: number) {
@@ -132,15 +129,9 @@
   <output>Played {plays.hand ?? 0} ×</output>
 </section>
 
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<section onkeydown={lensKeys} aria-label="Deck view">
+<section aria-label="Deck view">
   <h2>Deck view</h2>
-  <div class="lens" role="group" aria-label="Read the deck as">
-    {#each challengeTypes as type, index (type)}
-      {@const info = challengeInfo[type]}
-      <button style:--tint={info.tint} aria-pressed={lens === type} aria-label={info.label} onclick={() => read(type)}><info.icon size={22} /><kbd>{index + 1}</kbd></button>
-    {/each}
-  </div>
+  <div class="lens"><ChallengeLens value={lens} onread={read} /></div>
   <div class="deck">
     {#each deck as model, index (index)}
       <div use:ownDrops={index}><CardStage scale={0.5}><CardFace card={model} challenge={previews[index] ?? pinned[index] ?? lens} onchallenge={(type) => choose(index, type)} /></CardStage></div>
@@ -197,10 +188,7 @@
   .hand { display: flex; justify-content: center; padding: 1rem 0 2rem; }
   .fan { margin-inline: -8px; translate: 0 var(--drop); rotate: var(--turn); transition: translate .16s, rotate .16s, scale .16s; }
   .fan:is(:hover, :focus-within) { z-index: 2; translate: 0 -20px; rotate: 0deg; scale: 1.15; }
-  .lens { display: inline-flex; gap: .4rem; margin-bottom: 1.25rem; }
-  .lens button { display: flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border: 2px solid var(--tint); border-radius: 4px; background: var(--panel); color: var(--tint); }
-  .lens button[aria-pressed='true'] { background: var(--tint); color: #180f0b; }
-  kbd { font: 700 .8rem var(--font-display); }
+  .lens { margin-bottom: 1.25rem; }
   .deck, .offers { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.5rem; }
   .offer { display: grid; justify-items: center; gap: .75rem; }
   .take { padding: .4rem .9rem; border: 1px solid var(--gold); border-radius: 3px; background: var(--panel); color: var(--ink); }
