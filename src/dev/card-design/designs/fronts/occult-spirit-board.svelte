@@ -1,6 +1,6 @@
 <script lang="ts" module>
   export const meta = {
-    title: 'Spirit board',
+    title: 'Spirit board', group: 'Occult and ritual',
     kind: 'front' as const,
   };
 </script>

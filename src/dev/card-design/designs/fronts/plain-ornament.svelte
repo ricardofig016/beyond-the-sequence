@@ -1,6 +1,6 @@
 <script lang="ts" module>
   export const meta = {
-    title: 'Ritual filigree',
+    title: 'Ritual filigree', group: 'Layers and ornament',
     kind: 'front' as const,
   };
 </script>

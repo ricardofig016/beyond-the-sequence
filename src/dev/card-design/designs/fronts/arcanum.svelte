@@ -1,6 +1,6 @@
 <script lang="ts" module>
   export const meta = {
-    title: 'Arcanum',
+    title: 'Arcanum', group: 'Occult and ritual',
     kind: 'front' as const,
   };
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export const meta = { title: 'Crimson star', kind: 'front' as const };
+  export const meta = { title: 'Crimson star', group: 'Occult and ritual', kind: 'front' as const };
 </script>
 
 <script lang="ts">

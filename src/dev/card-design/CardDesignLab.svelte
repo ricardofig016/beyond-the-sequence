@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Folder, FolderOpen } from '@lucide/svelte';
   import type { Component } from 'svelte';
   import CardStage from '../../ui/CardStage.svelte';
   import { challengeInfo, challengeTypes, methodInfo, methodNames } from '../../ui/challenges.ts';
@@ -8,7 +9,8 @@
   import { present } from './pathway.ts';
   import PathwaySelect from './PathwaySelect.svelte';
   import { pathways } from '../../ui/pathwayCatalog';
-  import { byPreference, unjudged } from './preferences.ts';
+  import Pickable from './Pickable.svelte';
+  import { byPreference, isNew } from './preferences.ts';
   import { pathwayRef, realCards, stressCards } from './samples.ts';
   import Specimen from './Specimen.svelte';
   import Tooltips from './Tooltips.svelte';
@@ -52,6 +54,8 @@
   let tab = $state<Kind>(saved.tab ?? 'front');
   let viewing = $state<Partial<Record<Kind, string>>>(saved.viewing ?? {});
   let chosen = $state<Partial<Record<Kind, string>>>(saved.chosen ?? {});
+  // The front shown beside the chosen one.
+  let against = $state<string>(saved.against ?? '');
   let source = $state<number>(saved.source < sources.length ? saved.source : 0);
   let draft = $state<CardModel>(saved.draft ?? structuredClone(sources[0].card));
   let runId = $state<string>(saved.runId ?? 'visionary');
@@ -63,12 +67,21 @@
   let light = $state<boolean>(saved.light ?? false);
 
   $effect(() => {
-    sessionStorage.setItem(STORE, JSON.stringify({ tab, viewing, chosen, source, draft: { ...draft, art: null }, runId, room, size, light, sequence, emblem: metal }));
+    sessionStorage.setItem(STORE, JSON.stringify({ tab, viewing, chosen, against, source, draft: { ...draft, art: null }, runId, room, size, light, sequence, emblem: metal }));
   });
 
   const listed = $derived(designs.filter((design) => design.meta.kind === tab));
   const design = $derived(listed.find((entry) => entry.id === chosen[tab]) ?? listed[0]);
   const view = $derived(viewing[tab] ?? views[tab][0]?.id);
+  // Folders follow the order of their best design, so the one with the newest work comes first.
+  const folders = $derived.by(() => {
+    const groups = new Map<string, Design[]>();
+    for (const entry of listed) if (entry.meta.group) groups.set(entry.meta.group, [...(groups.get(entry.meta.group) ?? []), entry]);
+    return [...groups].map(([name, entries]) => ({ name, entries }));
+  });
+  const open = $derived(folders.find((folder) => folder.name === design?.meta.group));
+  const comparing = $derived(tab === 'front' && view !== 'all');
+  const other = $derived(comparing ? listed.find((entry) => entry.id === against && entry.id !== design?.id) : undefined);
   const scale = $derived(size / 100);
   const run = $derived(pathwayRef(runId, 9));
   const card = $derived(present(draft, run));
@@ -90,6 +103,12 @@
   const sample = $derived({ ...card, name: 'Caution', pathways: [run], foreign: false, challenges: stress[0].card.challenges });
   // Each example keeps its own shown challenge.
   let peeks = $state<Record<string, ChallengeType>>({});
+
+  function pick(entry: Design) {
+    chosen[tab] = entry.id;
+    viewing[tab] = 'focus';
+    window.scrollTo({ top: 0 });
+  }
 
   function load(index: number) {
     source = index;
@@ -119,7 +138,7 @@
 </script>
 
 {#snippet title(entry: Design)}
-  {entry.meta.title}{#if unjudged(entry.id)}<em>new</em>{/if}
+  {entry.meta.title}{#if isNew(entry.id)}<em>new</em>{/if}
 {/snippet}
 
 {#snippet selector(entry: Design)}
@@ -156,7 +175,7 @@
     <Emblem card={{ ...sample, affordable: false }} size={44} />
     <Emblem card={sample} size={28} />
   </div>
-  {#if entry.id === 'costs/spirit-flame-pathway'}
+  {#if entry.meta.everyPathway}
     <!-- Every pathway at once, since pale and dark colours behave differently. -->
     <div class="all">
       {#each pathwayIds as id (id)}
@@ -316,66 +335,119 @@
 
   <section class:light={light && uses.has('light')}>
     <div class="bar">
-      <div class="designs" role="group" aria-label="Design">
-        {#each ['front', 'back', 'study'].includes(tab) ? listed : [] as entry (entry.id)}
-          <button aria-pressed={design?.id === entry.id && view !== 'all'} onclick={() => { chosen[tab] = entry.id; if (view === 'all') viewing[tab] = 'focus'; }}>{@render title(entry)}</button>
-        {/each}
-      </div>
-      {#if views[tab].length}
-        <div class="segments views" role="group" aria-label="View">
-          {#each views[tab] as entry (entry.id)}
-            <button aria-pressed={view === entry.id} onclick={() => (viewing[tab] = entry.id)}>{entry.label}</button>
+      {#if ['front', 'back', 'study'].includes(tab) && view !== 'all'}
+        {#if folders.length}
+          <div class="folders" role="group" aria-label="Folder">
+            {#each folders as folder (folder.name)}
+              {@const Icon = open?.name === folder.name ? FolderOpen : Folder}
+              <button aria-pressed={open?.name === folder.name} onclick={() => (chosen[tab] = folder.entries[0].id)}>
+                <Icon size={16} /> {folder.name} <small>{folder.entries.length}</small>
+                {#if folder.entries.some((entry) => isNew(entry.id))}<em>new</em>{/if}
+              </button>
+            {/each}
+          </div>
+        {/if}
+        <div class="designs" role="group" aria-label="Design">
+          {#each open?.entries ?? listed as entry (entry.id)}
+            <button aria-pressed={design?.id === entry.id} onclick={() => (chosen[tab] = entry.id)}>{@render title(entry)}</button>
           {/each}
+        </div>
+      {/if}
+      {#if views[tab].length}
+        <div class="controls">
+          <div class="segments" role="group" aria-label="View">
+            {#each views[tab] as entry (entry.id)}
+              <button aria-pressed={view === entry.id} onclick={() => (viewing[tab] = entry.id)}>{entry.label}</button>
+            {/each}
+          </div>
+          {#if comparing}
+            <label class="compare">Compare with
+              <select bind:value={against}>
+                <option value="">Nothing</option>
+                {#each folders as folder (folder.name)}
+                  <optgroup label={folder.name}>
+                    {#each folder.entries as entry (entry.id)}<option value={entry.id} disabled={entry.id === design?.id}>{entry.meta.title}</option>{/each}
+                  </optgroup>
+                {/each}
+              </select>
+            </label>
+          {/if}
         </div>
       {/if}
     </div>
 
     {#if design}
       {#if tab === 'front'}
-        {@const front = design.component as Component<FrontProps>}
+        {@const sides = other ? [design, other] : [design]}
         {#if view === 'focus'}
           <div class="focus">
-            <Specimen {front} {card} {room} scale={Math.min(1.1, scale * 2)} />
-            <Specimen {front} {card} {room} {scale} />
+            {#each sides as side (side.id)}
+              {@const front = side.component as Component<FrontProps>}
+              <div class="side" class:solo={!other}>
+                {#if other}<h2>{side.meta.title}</h2>{/if}
+                <Specimen {front} {card} {room} scale={Math.min(1.1, scale * 2)} />
+                <Specimen {front} {card} {room} {scale} />
+              </div>
+            {/each}
           </div>
         {:else if view === 'stress'}
+          {#if other}<p class="legend">Left: {design.meta.title}. Right: {other.meta.title}.</p>{/if}
           <div class="grid">
             {#each stress as entry (entry.label)}
-              <Specimen {front} card={entry.card} {room} {scale} />
+              <div class:duo={other}>
+                {#each sides as side (side.id)}
+                  <Specimen front={side.component as Component<FrontProps>} card={entry.card} {room} {scale} />
+                {/each}
+              </div>
             {/each}
           </div>
         {:else if view === 'hand'}
-          <div class="hand">
-            {#each [card, ...stress.slice(0, 4).map((entry) => entry.card)] as held, index (index)}
-              <div class="fan" style:--turn="{(index - 2) * 5}deg" style:--drop="{Math.abs(index - 2) ** 2 * 6}px">
-                <Specimen {front} card={held} {room} {scale} />
+          <div class="hands">
+            {#each sides as side (side.id)}
+              <div>
+                {#if other}<h2>{side.meta.title}</h2>{/if}
+                <div class="hand">
+                  {#each [card, ...stress.slice(0, 4).map((entry) => entry.card)] as held, index (index)}
+                    <div class="fan" style:--turn="{(index - 2) * 5}deg" style:--drop="{Math.abs(index - 2) ** 2 * 6}px">
+                      <Specimen front={side.component as Component<FrontProps>} card={held} {room} {scale} />
+                    </div>
+                  {/each}
+                </div>
               </div>
             {/each}
           </div>
         {:else}
-          <div class="grid">
-            {#each listed as entry (entry.id)}
-              <Specimen front={entry.component as Component<FrontProps>} {card} {room} {scale} label={entry.meta.title} />
-            {/each}
-          </div>
+          {#each folders as folder (folder.name)}
+            <h2 class="heading">{folder.name}</h2>
+            <div class="grid">
+              {#each folder.entries as entry (entry.id)}
+                <Pickable label={entry.meta.title} onpick={() => pick(entry)}>
+                  <Specimen front={entry.component as Component<FrontProps>} {card} {room} {scale} />
+                </Pickable>
+              {/each}
+            </div>
+          {/each}
         {/if}
       {:else if tab === 'back'}
-        <div class="grid">
-          {#each view === 'all' ? listed : [design] as entry (entry.id)}
-            {@const Back = entry.component as Component<BackProps>}
-            <figure>
-              {#if view !== 'all'}
-                <div class="focus">
-                  <CardStage scale={Math.min(1.1, scale * 2)}><Back pathway={run} /></CardStage>
-                  <CardStage {scale}><Back pathway={run} /></CardStage>
-                </div>
-              {:else}
+        {#if view === 'all'}
+          <div class="grid">
+            {#each listed as entry (entry.id)}
+              {@const Back = entry.component as Component<BackProps>}
+              <Pickable label={entry.meta.title} onpick={() => pick(entry)}>
                 <CardStage {scale}><Back pathway={run} /></CardStage>
-              {/if}
-              <figcaption>{entry.meta.title}</figcaption>
-            </figure>
-          {/each}
-        </div>
+              </Pickable>
+            {/each}
+          </div>
+        {:else}
+          {@const Back = design.component as Component<BackProps>}
+          <figure>
+            <div class="focus">
+              <CardStage scale={Math.min(1.1, scale * 2)}><Back pathway={run} /></CardStage>
+              <CardStage {scale}><Back pathway={run} /></CardStage>
+            </div>
+            <figcaption>{design.meta.title}</figcaption>
+          </figure>
+        {/if}
       {:else if tab !== 'study'}
         <ul class="boards" class:wide={tab === 'tier'} style:--rows={tab === 'selector' ? 2 : 3}>
           {#each listed as entry (entry.id)}
@@ -439,7 +511,22 @@
   .bar:not(:has(button)) { display: none; }
   .bar:not(:has(button)) + * { margin-top: 1.25rem; }
   .designs button { padding: 0 .8rem; }
-  .views { justify-self: start; }
+  .folders { display: flex; flex-wrap: wrap; gap: .4rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+  .folders button { display: flex; align-items: center; gap: .4rem; padding: 0 .8rem; }
+  .folders small { color: inherit; opacity: .6; }
+  .folders em { margin-left: 0; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; }
+  .compare { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+  .compare select { width: 16rem; }
+  .side { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+  .side.solo { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4rem; }
+  .legend { margin: 0 0 1.5rem; text-align: center; color: var(--muted); }
+  .duo { display: flex; gap: .75rem; padding: 1.5rem .75rem .75rem; border: 1px solid var(--line); border-radius: 6px; }
+  .hands { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 3rem; }
+  .hands h2 { text-align: center; }
+  .hands:has(> div + div) .hand { padding: 3.5rem 0 1.5rem; }
+  .heading { margin: 2rem 0 1rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
+  .heading:first-of-type { margin-top: 0; }
 
   .focus { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4rem; }
   .grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.5rem 2rem; }

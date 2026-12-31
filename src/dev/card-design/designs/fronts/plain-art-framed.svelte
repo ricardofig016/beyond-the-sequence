@@ -1,6 +1,6 @@
 <script lang="ts" module>
   export const meta = {
-    title: 'Aureole framed',
+    title: 'Aureole framed', group: 'Aureole',
     kind: 'front' as const,
   };
 </script>

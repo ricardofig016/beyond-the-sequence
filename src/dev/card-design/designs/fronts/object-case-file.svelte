@@ -1,6 +1,6 @@
 <script lang="ts" module>
   export const meta = {
-    title: 'Case file',
+    title: 'Case file', group: 'Books and files',
     kind: 'front' as const,
   };
 </script>

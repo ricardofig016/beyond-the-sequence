@@ -1,6 +1,6 @@
 <script lang="ts" module>
   export const meta = {
-    title: 'Mirror shard',
+    title: 'Mirror shard', group: 'Art first',
     kind: 'front' as const,
   };
 </script>

@@ -1,13 +1,14 @@
-// The user's ranking of the lab's designs, best first.
-// Ids are paths under ./designs. A design in neither list is unjudged: it comes before both and is marked new.
+// The user's ranking of the lab's designs, best first. Ids are paths under ./designs.
 
-/** Add each new design at the top of this list, so the newest comes first. */
+/** Only the latest additions, newest first. They lead their tab and are marked new. */
 export const recent: readonly string[] = [
-  'fronts/plain-art-gilded-dark-2',
-  'fronts/plain-art-gilded-dark',
+  'fronts/plain-art-gilded-dark-3',
+  'costs/spirit-flame-dark',
 ];
 
 export const liked: readonly string[] = [
+  'fronts/plain-art-gilded-dark-2',
+  'fronts/plain-art-gilded-dark',
   'fronts/plain-art-gilded',
   'fronts/plain-art',
   'fronts/plain-art-beads',
@@ -83,13 +84,13 @@ export const disliked: readonly string[] = [
 ];
 
 export function byPreference(a: string, b: string) {
+  // Recent additions, then liked, then unjudged, then disliked.
   const rank = (id: string) => {
+    if (recent.includes(id)) return recent.indexOf(id) - recent.length;
     if (liked.includes(id)) return liked.indexOf(id);
-    if (disliked.includes(id)) return liked.length + disliked.indexOf(id);
-    // Unjudged: ahead of everything, in the order of `recent`.
-    return (recent.includes(id) ? recent.indexOf(id) : recent.length) - recent.length - 1;
+    return disliked.includes(id) ? liked.length + 1 + disliked.indexOf(id) : liked.length;
   };
   return rank(a) - rank(b);
 }
 
-export const unjudged = (id: string) => !liked.includes(id) && !disliked.includes(id);
+export const isNew = (id: string) => recent.includes(id);

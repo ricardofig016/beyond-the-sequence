@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export const meta = { title: 'Pathway spirit flame', kind: 'cost' as const };
+  export const meta = { title: 'Pathway spirit flame', kind: 'cost' as const, everyPathway: true };
 </script>
 
 <script lang="ts">

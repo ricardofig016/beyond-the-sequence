@@ -1,6 +1,6 @@
 <script lang="ts" module>
   export const meta = {
-    title: 'Ribbon and pendulum',
+    title: 'Ribbon and pendulum', group: 'Objects',
     kind: 'front' as const,
   };
 </script>

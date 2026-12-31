@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export const meta = { title: 'Votive', kind: 'front' as const };
+  export const meta = { title: 'Votive', group: 'Reliquary', kind: 'front' as const };
 </script>
 
 <script lang="ts">

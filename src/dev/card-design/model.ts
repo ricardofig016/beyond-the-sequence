@@ -56,6 +56,10 @@ export type Control = 'room' | 'card' | 'run';
 
 export interface DesignMeta {
   title: string;
+  /** The folder a front is filed under in the lab. */
+  group?: string;
+  /** Costs only: also show the design in every pathway's colour. */
+  everyPathway?: boolean;
   /** `front` and `back` are whole card faces, `study` a free-form board, the rest single card elements. */
   kind: 'front' | 'back' | 'selector' | 'method' | 'cost' | 'tier' | 'study';
   /** Studies only: the sidebar groups that change what the study shows. */

@@ -24,10 +24,12 @@
     dark?: boolean;
     /** With `dark`: quieter grain, a large symbol behind the text and a dark flame. */
     calm?: boolean;
+    /** With `calm`: the width of the symbol behind the text. */
+    symbolSize?: number;
     /** Replaces the wax drops. */
     selector?: Snippet;
   }
-  let { card, challenge, onchallenge, dark = false, calm = false, selector }: Props = $props();
+  let { card, challenge, onchallenge, dark = false, calm = false, symbolSize = 170, selector }: Props = $props();
   const id = $props.id();
   const pathway = $derived(card.pathways[0]);
   const effect = $derived(card.challenges[challenge]);
@@ -73,12 +75,13 @@
         <stop class="field-lit" offset="0" /><stop class="field-deep" offset=".75" />
       </radialGradient>
       <pattern id="{id}-grain" width="192" height="192" patternUnits="userSpaceOnUse"><image href={grain} width="192" height="192" /></pattern>
+      <clipPath id="{id}-text"><path d={field} /></clipPath>
     </defs>
 
     <path class="paper" d={field} />
     <path class="grain" d={field} fill="url(#{id}-grain)" />
     {#if pathway && calm}
-      <image class="watermark" href={pathway.symbol.line} x="95" y="328" width="170" height="170" style="clip-path: inset(0 0 5px 0)" />
+      <image class="watermark" href={pathway.symbol.line} x={180 - symbolSize / 2} y={413 - symbolSize / 2} width={symbolSize} height={symbolSize} clip-path="url(#{id}-text)" />
     {/if}
     {#if pathway && !calm}
       <image class="watermark" href={pathway.symbol.line} x="238" y="370" width="130" height="130" style="clip-path: inset(0 19px 21px 0)" />
