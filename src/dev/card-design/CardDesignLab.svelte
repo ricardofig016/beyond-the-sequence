@@ -4,7 +4,7 @@
   import { challengeInfo, challengeTypes, methodInfo, methodNames } from '../../ui/challenges.ts';
   import type { BackProps, CardModel, ChallengeType, Control, CostProps, DesignMeta, FrontProps, InvestigationMethod, MethodProps, SelectorProps, StudyProps, TierProps } from './model.ts';
   import SimpleCard from './SimpleCard.svelte';
-  import { metals, type Metal } from './parts/metals.ts';
+  import { isMetal, metals, type Metal } from './parts/metals.ts';
   import { present } from './pathway.ts';
   import PathwaySelect from './PathwaySelect.svelte';
   import { pathways } from '../../ui/pathwayCatalog';
@@ -58,7 +58,7 @@
   let room = $state<ChallengeType>(saved.room ?? 'combat');
   let size = $state<number>(saved.size ?? 50);
   let sequence = $state<number>(saved.sequence ?? 9);
-  let metal = $state<Metal>(saved.metal ?? 'silver');
+  let metal = $state<Metal>(isMetal(saved.metal) ? saved.metal : 'ascent');
   const pathwayIds = [...pathways].sort((a, b) => a.name.localeCompare(b.name)).map((pathway) => pathway.id);
   let light = $state<boolean>(saved.light ?? false);
 
@@ -161,7 +161,7 @@
     <div class="all">
       {#each pathwayIds as id (id)}
         {@const pathway = pathwayRef(id, 9)}
-        <span title={pathway.name}><Emblem card={{ ...sample, pathways: [pathway] }} size={34} /></span>
+        <span title={pathway.name}><Emblem card={{ ...sample, run: pathway, pathways: [pathway] }} size={34} /></span>
       {/each}
       <span title="Generic"><Emblem card={{ ...sample, pathways: [] }} size={34} /></span>
     </div>
@@ -457,7 +457,7 @@
   .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; min-height: 56px; }
   .ladders { display: grid; gap: .75rem; }
   .ladder { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: .6rem; margin: 0; padding: 0; list-style: none; }
-  .ladder button { display: grid; justify-items: center; gap: 8px; height: auto; padding: 3px 1px; background: none; border-color: transparent; }
+  .ladder button { display: grid; justify-items: center; gap: 8px; height: auto; padding: 24px 1px 3px; background: none; border-color: transparent; }
   .ladder button[aria-pressed='true'] { border-color: var(--line); background: #0006; }
   .under { display: grid; justify-items: center; gap: 1rem; }
   .all { display: grid; grid-template-columns: repeat(6, auto); justify-content: center; gap: .35rem .5rem; }

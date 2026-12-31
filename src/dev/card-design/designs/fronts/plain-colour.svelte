@@ -94,7 +94,7 @@
   <div class="drops"><Drops {card} {challenge} {onchallenge} /></div>
 
   <div class="cost">
-    <Flame {card} tone="pathway" size={104} />
+    <Flame {card} tone="pathway" />
     {#if card.cost !== card.baseCost}<s>{card.baseCost}</s>{/if}
   </div>
 </article>

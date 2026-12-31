@@ -1,6 +1,6 @@
 <script lang="ts">
-  /** The ring around the painting's subject: a six-pointed star in a ticked circle, turned by `turn` degrees. */
-  let { turn }: { turn: number } = $props();
+  /** The ring around the painting's subject: a six-pointed star in a ticked circle, turned by `turn` degrees, centred at height `y` with radius `r`. */
+  let { turn, y, r }: { turn: number; y: number; r: number } = $props();
 
   const at = (step: number, r: number) =>
     `${(180 + Math.sin((step * Math.PI) / 3) * r).toFixed(1)} ${(174 - Math.cos((step * Math.PI) / 3) * r).toFixed(1)}`;
@@ -10,6 +10,7 @@
 </script>
 
 <svg viewBox="0 0 360 504" width="360" height="504" aria-hidden="true" fill="none">
+  <g transform="translate(180 {y}) scale({r / 147}) translate(-180 -174)">
   <g class="ring" style:transform="rotate({turn}deg)">
     <circle cx="180" cy="174" r="147" class="under" />
     <circle cx="180" cy="174" r="147" class="line" />
@@ -19,6 +20,7 @@
     {#each { length: 6 } as _, i (i)}
       <circle cx="180" cy="27" r={i ? 3.5 : 7} class="bead" transform="rotate({i * 60} 180 174)" />
     {/each}
+  </g>
   </g>
 </svg>
 

@@ -22,12 +22,6 @@
     [-90, 370, 250, 0], [60, 405, 270, 40], [200, 365, 250, -30],
     [-105, 220, 190, 70], [275, 210, 195, -60], [-60, 80, 140, 20], [285, 50, 150, -15],
   ];
-  // Ordered from foot to crown, so the fog climbs outside the art window and gathers where the sigil burns in.
-  const climb = [
-    [-80, 415, 180, 0], [260, 420, 180, -30], [-95, 305, 160, 70], [295, 295, 160, -60],
-    [-85, 185, 140, 20], [305, 175, 140, -15], [-70, 75, 130, 40], [300, 65, 130, -40],
-    [50, -105, 140, 15], [170, -105, 140, -20],
-  ];
 </script>
 
 {#snippet sigil(color: string, symbol: string)}
@@ -46,19 +40,18 @@
 
   {#if outside}
     <div class="over" aria-hidden="true">
-      {#if effect === 'brand'}
-        {@render sigil(outside.color, outside.symbol.color)}
-      {:else}
-        {#each effect === 'fog' ? puffs : climb as [x, y, size, turn], i (i)}
+      {#if effect !== 'brand'}
+        {#each puffs as [x, y, size, turn], i (i)}
           <span class="puff" style:left="{x}px" style:top="{y}px" style:width="{size}px" style:--c={outside.color} style:--turn="{turn}deg" style:--i={i}>
             <svg viewBox="0 0 100 100">
               <path d="M8 66C10 40 34 30 50 42C66 54 86 42 80 28C74 16 58 24 66 34M20 84C40 62 62 82 92 60" />
             </svg>
           </span>
         {/each}
-        {#if effect === 'fogbrand'}
-          {@render sigil(outside.color, outside.symbol.color)}
-        {/if}
+      {/if}
+      <!-- After the fog, so the brand stays crisp on top of it. -->
+      {#if effect !== 'fog'}
+        {@render sigil(outside.color, outside.symbol.color)}
       {/if}
     </div>
   {/if}
@@ -81,16 +74,10 @@
   .puff svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #f4f0e6; stroke-width: 2.2; stroke-linecap: round; opacity: .75; }
   .on .puff { opacity: .95; transform: rotate(var(--turn)); transition: transform .9s cubic-bezier(.2, .8, .3, 1) calc(var(--i) * 40ms), opacity .45s calc(var(--i) * 40ms); }
 
-  /* The same sigil, shrunk to sit on the top edge, between the cost and the banner and clear of the art. */
-  .fogbrand .sigil { top: -163px; transform: scale(1) rotate(-24deg); }
-  .fogbrand.on .sigil { transform: scale(.66) rotate(-8deg); }
-  .fogbrand .sigil svg { stroke-width: 6; }
-
   @media (prefers-reduced-motion: no-preference) {
-    .warn.brand.on { animation: thud .22s .26s ease-out; }
+    .brand.on { animation: thud .22s .26s ease-out; }
     .fog.on { animation: shiver 1s ease-out; }
-    .warn.fogbrand.on { animation: thud .22s .6s ease-out; }
-    .fogbrand.on .sigil { transition: transform .28s .32s cubic-bezier(.5, 0, .75, 0), opacity .2s .32s; }
+    .fogbrand.on { animation: shiver 1s ease-out, thud .22s .26s ease-out; }
   }
   @media (prefers-reduced-motion: reduce) {
     .sigil, .puff, .on .puff { transition: none; }
@@ -104,7 +91,7 @@
     85% { transform: translateX(2px); }
   }
   @keyframes thud {
-    30% { transform: translateY(12px) scale(.965); }
-    65% { transform: translateY(-3px) scale(1.008); }
+    30% { translate: 0 12px; scale: .965; }
+    65% { translate: 0 -3px; scale: 1.008; }
   }
 </style>

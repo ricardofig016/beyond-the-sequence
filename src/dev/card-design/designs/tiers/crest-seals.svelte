@@ -4,15 +4,15 @@
 
 <script lang="ts">
   import type { TierProps } from '../../model.ts';
+  import { tierPaint } from '../../parts/metals.ts';
+  import Frame from '../../parts/identity/identity-Frame.svelte';
 
-  let { pathway, size }: TierProps = $props();
+  let { pathway, size, metal = 'silver' }: TierProps = $props();
   const uid = $props.id();
 
   const tier = $derived(pathway.sequence >= 8 ? 0 : pathway.sequence >= 5 ? 1 : pathway.sequence >= 3 ? 2 : 3);
   const marks = $derived([9, 7, 4, 2][tier] - pathway.sequence + 1);
-  const metal = $derived([
-    ['#bbb4ab', '#59524d'], ['#f4f7fa', '#76818d'], ['#ffe7a0', '#9a6a1c'], ['#fff6cf', '#c08a24'],
-  ][tier]);
+  const paint = $derived(tierPaint(metal, tier, pathway.color));
 
   const at = (turn: number, r: number) =>
     `${(50 + Math.sin(turn * 2 * Math.PI) * r).toFixed(1)} ${(50 - Math.cos(turn * 2 * Math.PI) * r).toFixed(1)}`;
@@ -31,24 +31,39 @@
 
 <svg width={size} height={size} viewBox="0 0 100 100" aria-label="{pathway.name}, Sequence {pathway.sequence}" role="img">
   <defs>
-    <linearGradient id="{uid}-m" x1="0" y1="0" x2=".6" y2="1">
-      <stop stop-color={metal[0]} /><stop offset="1" stop-color={metal[1]} />
-    </linearGradient>
     <radialGradient id="{uid}-h"><stop offset=".3" stop-color={pathway.color} stop-opacity=".65" /><stop offset="1" stop-color={pathway.color} stop-opacity=".12" /></radialGradient>
     <clipPath id="{uid}-c"><circle cx="50" cy="50" r="30" /></clipPath>
+    {#if paint.radial}
+      <radialGradient id="{uid}-m" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="68">
+        {#each paint.stops as [offset, color], i (i)}<stop {offset} style:stop-color={color} />{/each}
+      </radialGradient>
+    {:else}
+      <linearGradient id="{uid}-m" x1="0" y1="0" x2=".6" y2="1">
+        {#each paint.stops as [offset, color], i (i)}<stop {offset} style:stop-color={color} />{/each}
+      </linearGradient>
+    {/if}
   </defs>
+  {#if pathway.sequence === 1}
+    <!-- A thin ring of light, level above the seal's point. -->
+    <g fill="none">
+      <ellipse cx="50" cy="-20" rx="29" ry="9" style:stroke={paint.halo} stroke-width="14" opacity=".22" />
+      <ellipse cx="50" cy="-20" rx="29" ry="9" stroke="#120c08" stroke-width="9" />
+      <ellipse cx="50" cy="-20" rx="29" ry="9" style:stroke={paint.halo} stroke-width="5.5" />
+    </g>
+  {/if}
+  <!-- The seal is linework, so the colourway runs along the lines; enamel fills their core. -->
   <g fill="#1b141d" stroke-linejoin="round">
-    <path d={outline} stroke="#120c08" stroke-width="13" />
+    <path d={outline} style:stroke={paint.edge} stroke-width="13" />
     <path d={outline} fill="none" stroke="url(#{uid}-m)" stroke-width="8" />
+    {#if paint.enamel}<path d={outline} fill="none" style:stroke={paint.enamel[1]} stroke-width="4.5" />
+    {:else if paint.bevel}<path d={outline} fill="none" style:stroke={paint.bevel.color} stroke-width="1.5" />{/if}
   </g>
-  <circle cx="50" cy="50" r="35" fill="url(#{uid}-m)" stroke="#120c08" stroke-width="2.5" />
+  <circle cx="50" cy="50" r="35" fill="url(#{uid}-m)" style:stroke={paint.edge} stroke-width="2.5" />
   <circle cx="50" cy="50" r="30" fill="#140e12" />
   <circle cx="50" cy="50" r="30" fill="url(#{uid}-h)" />
   <image href={pathway.symbol.color} x="17.5" y="17.5" width="65" height="65" clip-path="url(#{uid}-c)" />
-  {#if pathway.sequence === 1}
-    <path d="M31 6L26-24L40-11L50-31L60-11L74-24L69 6Q50-4 31 6Z" fill="url(#{uid}-m)" stroke="#120c08" stroke-width="2.5" stroke-linejoin="round" />
-  {/if}
-  <g fill={tier < 2 ? metal[0] : '#fff'} stroke="#120c08" stroke-width="3">
+  {#if paint.collar}<circle cx="50" cy="50" r="31.5" fill="none" style:stroke={paint.collar.color} stroke-width={paint.collar.width} />{/if}
+  <g style:fill={paint.mark} stroke="#120c08" stroke-width="3">
     {#each { length: marks } as _, i (i)}
       <circle cx={50 + (i - (marks - 1) / 2) * 19} cy="90" r="8.5" />
     {/each}

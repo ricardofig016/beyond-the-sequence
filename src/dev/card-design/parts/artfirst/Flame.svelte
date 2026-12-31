@@ -2,9 +2,9 @@
   import type { CardModel } from '../../model.ts';
 
   /** Spirituality cost as a spirit flame. It gutters out to smoke when the card cannot be paid for. */
-  /** `size` is the height. `pathway` tints the flame with the card's pathway, violet for a generic card. */
-  let { card, size = 108, tone = 'teal' }: { card: CardModel; size?: number; tone?: 'teal' | 'violet' | 'pathway' } = $props();
-  const color = $derived(tone === 'pathway' ? card.pathways[0]?.color : undefined);
+  /** `size` is the height. `pathway` tints the flame with the run's pathway, whatever pathway the card shows. */
+  let { card, size = 92, tone = 'teal' }: { card: CardModel; size?: number; tone?: 'teal' | 'pathway' } = $props();
+  const color = $derived(tone === 'pathway' ? card.run?.color : undefined);
   const mix = (share: number, base: string) => `color-mix(in srgb, ${color} ${share}%, ${base})`;
   const stops = $derived(color
     ? [mix(22, '#0b0710'), mix(62, '#150c22'), mix(78, '#fff'), mix(14, '#fff')]

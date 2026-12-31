@@ -76,7 +76,7 @@
   {#if card.foreign}
     <div class="foreign" title="Foreign card"><Shuffle size={24} aria-label="Foreign" /></div>
   {/if}
-  <div class="cost"><Flame {card} /></div>
+  <div class="cost"><Flame {card} tone="pathway" /></div>
 </article>
 
 <style>

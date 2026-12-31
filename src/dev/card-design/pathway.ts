@@ -22,5 +22,5 @@ export function shownPathway(origins: readonly PathwayRef[], run: PathwayRef): P
 /** The card as a front should draw it, given every pathway it comes from in `pathways`. */
 export function present(card: CardModel, run: PathwayRef): CardModel {
   const shown = shownPathway(card.pathways, run);
-  return { ...card, origins: card.pathways, pathways: shown ? [shown] : [], foreign: !!shown && shown.id !== run.id };
+  return { ...card, run, origins: card.pathways, pathways: shown ? [shown] : [], foreign: !!shown && shown.id !== run.id };
 }

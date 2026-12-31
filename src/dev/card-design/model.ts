@@ -23,6 +23,8 @@ export interface CardModel {
   baseCost: number;
   /** The pathway to draw: empty for generic cards, otherwise exactly one by the time a front gets it. */
   pathways: PathwayRef[];
+  /** The pathway of the run. The lab sets it. */
+  run?: PathwayRef;
   /** Every pathway the card comes from. Fronts draw `pathways`, not this. */
   origins?: PathwayRef[];
   /** Only the challenges the card works in. `methods` is only ever filled for investigation. */

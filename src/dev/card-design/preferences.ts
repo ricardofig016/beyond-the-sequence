@@ -2,10 +2,13 @@
 // Ids are paths under ./designs. A design in neither list is unjudged: it sits between the two and is marked new.
 
 export const liked: readonly string[] = [
+  'fronts/plain-art',
   'fronts/occult-grimoire',
   'fronts/object-case-file',
   'fronts/challenges-torn-leaf',
   'fronts/reliquary',
+  'fronts/plain-ornament',
+  'fronts/plain-layers',
   'fronts/arcanum',
   'fronts/rite-offering',
   'fronts/arcana-crimson-star',
@@ -24,13 +27,12 @@ export const liked: readonly string[] = [
 
   'selectors/wax-drops',
   'selectors/prayer-beads',
-  'selectors/bone-studs',
 
   'methods/brass-amulets',
   'methods/divining-stones',
   'methods/node-tokens',
 
-  'costs/spirit-flame-violet',
+  'costs/spirit-flame-pathway',
   'costs/spirit-flame',
   'costs/ritual-flame',
   'costs/cogitation',
@@ -47,6 +49,7 @@ export const liked: readonly string[] = [
 ];
 
 export const disliked: readonly string[] = [
+  'fronts/plain-colour',
   'fronts/rite-altar-cloth',
   'fronts/occult-spirit-board',
   'fronts/turning-grimoire',

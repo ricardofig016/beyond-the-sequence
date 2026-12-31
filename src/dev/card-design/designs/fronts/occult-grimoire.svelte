@@ -115,7 +115,7 @@
     {/if}
   </div>
 
-  <div class="drops"><Drops {card} {challenge} {onchallenge} look="wax" /></div>
+  <div class="drops"><Drops {card} {challenge} {onchallenge} /></div>
 
   <div class="flame">
     <Cost {card} variant="flame" size={94} />

@@ -14,7 +14,7 @@
   import { grain } from '../../parts/grain.ts';
   import Token from '../../parts/occult/occult-Token.svelte';
   import { GENERIC } from '../../parts/palette.ts';
-  import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
+  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
   import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
@@ -109,14 +109,14 @@
 
   {#if methods.length}
     <div class="methods" class:alone={!effect?.text}>
-      {#each methods as method (method)}<Token {method} look="amulet" />{/each}
+      {#each methods as method (method)}<Token {method} look="stone" />{/each}
     </div>
   {/if}
 
-  <div class="drops"><WaxDrops {card} {challenge} {onchallenge} /></div>
+  <div class="drops"><PrayerBeads {card} {challenge} {onchallenge} /></div>
 
   <div class="cost">
-    <Flame {card} size={104} tone="pathway" />
+    <Flame {card} tone="pathway" />
     {#if card.cost !== card.baseCost}<s>{card.baseCost}</s>{/if}
   </div>
 </article>
@@ -160,7 +160,7 @@
   .methods :global(span:nth-child(even)) { translate: 8px 0; }
   .methods.alone { left: 36px; top: 344px; width: 292px; display: flex; justify-content: center; gap: 26px; scale: 1.3; }
   .methods.alone :global(span) { translate: none; }
-  .drops { position: absolute; left: 140px; top: 455px; width: 204px; height: 56px; }
+  .drops { position: absolute; left: 136px; top: 452px; width: 216px; height: 54px; }
   .cost { position: absolute; left: -15px; top: -16px; }
   s { position: absolute; right: -6px; bottom: 6px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ecdfbd; border: 2px solid #1d120c; font: 700 19px/1 var(--font-display); text-decoration-thickness: 3px; }
 </style>

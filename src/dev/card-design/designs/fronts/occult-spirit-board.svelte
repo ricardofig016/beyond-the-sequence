@@ -11,7 +11,7 @@
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
-  import Drops from '../../parts/occult/occult-Drops.svelte';
+  import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
   import Token from '../../parts/occult/occult-Token.svelte';
   import { GENERIC, roman } from '../../parts/palette.ts';
 
@@ -91,7 +91,7 @@
     {/if}
   </div>
 
-  <div class="drops"><Drops {card} {challenge} {onchallenge} look="bone" /></div>
+  <div class="drops"><WaxDrops {card} {challenge} {onchallenge} /></div>
 
   {#if card.foreign}
     <div class="ward" role="img" aria-label="Foreign pathway" title="Foreign pathway: warded">

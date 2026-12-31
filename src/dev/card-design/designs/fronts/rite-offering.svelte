@@ -94,7 +94,7 @@
   <div class="drops"><WaxDrops {card} {challenge} {onchallenge} /></div>
 
   <div class="cost">
-    <Flame {card} tone="violet" size={101} />
+    <Flame {card} tone="pathway" />
     {#if card.cost !== card.baseCost}<s>{card.baseCost}</s>{/if}
   </div>
 </article>

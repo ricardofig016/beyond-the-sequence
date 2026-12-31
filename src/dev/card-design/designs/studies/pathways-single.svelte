@@ -12,16 +12,16 @@
   import { present } from '../../pathway.ts';
   import Warning, { type Effect } from '../../parts/pathways-Card.svelte';
   import { pathwayRef } from '../../samples.ts';
-  import Front from '../fronts/occult-grimoire.svelte';
+  import Front from '../fronts/plain-art.svelte';
 
   let { run }: StudyProps = $props();
 
   const effects: { id: Effect; label: string }[] = [
-    { id: 'fog', label: 'Fog' },
     { id: 'fogbrand', label: 'Fogbrand' },
+    { id: 'fog', label: 'Fog' },
     { id: 'brand', label: 'Brand' },
   ];
-  let effect = $state<Effect>('fog');
+  let effect = $state<Effect>('fogbrand');
 
   const base = { art: null, upgraded: false, foreign: false, affordable: true };
   const card = (id: string, name: string, cost: number, ids: string[], challenges: CardModel['challenges']): CardModel =>

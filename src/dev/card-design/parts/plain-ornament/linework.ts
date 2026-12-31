@@ -1,7 +1,7 @@
 // Engraved line geometry for the Ritual filigree front, in card coordinates.
 
 /** The centre and radius of the art circle everything else is drawn around. */
-export const hub = { x: 194, y: 162, r: 122 };
+export const hub = { x: 194, y: 140, r: 102 };
 
 /** A point on a circle around the hub. Degrees run clockwise from three o'clock. */
 export function around(degrees: number, r: number) {
