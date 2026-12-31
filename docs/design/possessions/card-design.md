@@ -21,7 +21,7 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 - One pathway, never all of them. Its colour plays a part in the card beyond the symbol. Generic cards are grey.
 - No permanent mark for a card from outside the run: the warning appears on hover or hold.
-- The Sequence, with a **Gothic tracery** or **Metal crests** emblem, and a title and pathway symbol with character.
+- The pathway and Sequence as a **Gothic tracery** emblem in **Ascension**, and a title with character.
 - Spirituality cost as **Pathway spirit flame**, always in the run's pathway colour, even on a card that shows another pathway. No larger than the other cost emblems.
 - Challenges through **Wax drops** or **Prayer beads**: hover previews, leaving restores, a click pins without playing.
 - Investigation methods apart from the text, never as words: **Brass amulets**, **Divining stones** or **Node tokens**, whichever fits.
@@ -34,10 +34,13 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 ## Decided
 
+- Closed: the Sequence emblem is **Gothic tracery** in **Ascension**, and the Spirituality cost is **Pathway spirit flame**.
+- Changing challenge plays a transition on the card. That is the only motion wanted on a front: no looping ambient animation.
+- **Aureole** with **Prayer beads** and the pathway emblem at the bottom centre will probably be the game's card.
 - In hand, a card shows the effect for the current room (**Peeking without playing**, "Hand").
 - The deck view also has one lens that switches every card. It never locks them: each card can still be switched on its own.
 - Hovering an investigation method highlights the matching nodes (**Peeking without playing**, "Learning the method marks").
-- A card from outside the run's pathway warns with **Fogbrand** while hovered or held (**Foreign pathway**): **Fog** together with the **Brand** sigil.
+- A card from outside the run's pathway warns with the **Brand** stamp while hovered or held (**Foreign pathway**). The fog clashed with it.
 - All three method looks are loved, and so are **Wax drops** and **Prayer beads**. **Bone studs** is rejected.
 - The **Spirit pendulum** is not the Spirituality cost. It may be used for something else.
 
@@ -88,4 +91,4 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 ### Sequence tiers
 
-- **Gothic tracery** and **Metal crests** have the wanted simplicity and organisation: one drawing per canon tier, Low (9 and 8), Mid (7 to 5), Saint (4 and 3), Angel (2 and 1). Rejected: sets built around one object or story, and anything more detailed. Sequence 1 wears a halo, not a crown. **Gothic tracery** is all but chosen; its colour is open. The selectable colourways are liked, and the pathway-based one needs more life than the flat pathway colour.
+- **Gothic tracery** and **Metal crests** have the wanted simplicity and organisation: one drawing per canon tier, Low (9 and 8), Mid (7 to 5), Saint (4 and 3), Angel (2 and 1). Rejected: sets built around one object or story, and anything more detailed. Sequence 1 wears a halo, not a crown. **Gothic tracery** in **Ascension** is chosen and closed.
