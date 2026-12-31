@@ -16,7 +16,7 @@
   const gildedWindow = notched(10);
 
   // Framed holds the painting in a medallion inside the ring, so any opaque rectangle works.
-  let { card, challenge, onchallenge, framed = false, gilded = false }: FrontProps & { framed?: boolean; gilded?: boolean } = $props();
+  let { card, challenge, onchallenge, framed = false, gilded = false }: Omit<FrontProps, 'onchallenge'> & { onchallenge?: FrontProps['onchallenge']; framed?: boolean; gilded?: boolean } = $props();
   // The ring's centre height and radius.
   const ring = $derived(framed ? { y: 147, r: 129 } : { y: 174, r: 147 });
   const id = $props.id();

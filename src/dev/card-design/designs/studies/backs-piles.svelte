@@ -12,8 +12,9 @@
   import CardStage from '../../../../ui/CardStage.svelte';
   import type { StudyProps } from '../../model.ts';
   import { realCards } from '../../samples.ts';
-  import Front from '../fronts/reliquary.svelte';
+  import Front from '../fronts/plain-art-gilded.svelte';
   import { present } from '../../pathway.ts';
+  import { notched } from '../../parts/plain-art/shape.ts';
   import { byPreference } from '../../preferences.ts';
 
   let { card, challenge, run }: StudyProps = $props();
@@ -24,6 +25,8 @@
     .map(([, module]) => ({ title: module.meta.title, component: module.default }));
   let chosen = $state(0);
   const Back = $derived(backs[chosen].component);
+  // The stack under the Aureole back takes its notches.
+  const stack = $derived(backs[chosen].title === 'Aureole back' ? `path('${notched(0)}')` : undefined);
 
   // Board coordinates. A card is 180×252 and shrinks to 0.6 on a pile.
   const DRAW = { x: 30, y: 150, scale: 0.6, rotation: 0 };
@@ -106,7 +109,7 @@
 
   <div class="board">
     <button class="pile draw" onclick={draw} disabled={!left || held.length === 3} aria-label="Draw from the draw pile, {left} cards">
-      {#each Array(Math.max(left - 1, 0)) as _, i (i)}<i style:translate="{(left - 1 - i) * 1.2}px {(left - 1 - i) * 1.6}px"></i>{/each}
+      {#each Array(Math.max(left - 1, 0)) as _, i (i)}<i class:notched={stack} style:clip-path={stack} style:translate="{(left - 1 - i) * 1.2}px {(left - 1 - i) * 1.6}px"></i>{/each}
       {#if left}<CardStage scale={0.3}><Back pathway={run} /></CardStage>{/if}
     </button>
     <div class="pile empty" aria-hidden="true"></div>
@@ -149,6 +152,8 @@
   .board { position: relative; flex: none; width: 860px; height: 420px; border-radius: 180px / 90px; background: radial-gradient(ellipse, #2b2230, #100d13 72%); perspective: 1400px; }
   .pile { position: absolute; left: 30px; top: 150px; width: 108px; height: 151px; padding: 0; border: 0; border-radius: 6px; background: none; }
   .draw:disabled { opacity: 1; }
+  /* Laid out at the card's own size so the outline fits, then scaled to the pile. */
+  .draw i.notched { width: 360px; height: 504px; right: auto; bottom: auto; scale: .3; transform-origin: 0 0; box-shadow: inset 0 0 0 4px #a58750; }
   .draw i { position: absolute; inset: 0; border-radius: 6px; background: #241b17; box-shadow: inset 0 0 0 1px #a58750; }
   .draw :global(.card-box) { position: absolute; inset: 0; transition: translate .14s; }
   .draw:not(:disabled):hover :global(.card-box) { translate: 0 -5px; }

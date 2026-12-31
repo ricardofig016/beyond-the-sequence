@@ -11,10 +11,20 @@
   import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
   import type { CardModel, ChallengeType, StudyProps } from '../../model.ts';
   import { pathwayRef, stressCards } from '../../samples.ts';
-  import Face from '../../parts/states/states-face.svelte';
-  import { methodTerms, terms } from '../../parts/states/states-terms.ts';
+  import Warning from '../../parts/pathways-Card.svelte';
+  import { methodTerms, terms, tokens } from '../../parts/states/states-terms.ts';
+  import Front from '../fronts/plain-art-gilded.svelte';
 
-  let { card, challenge }: StudyProps = $props();
+  let { card, challenge, run }: StudyProps = $props();
+
+  // A bonus changes the first number of each effect and marks which way it went.
+  function weighed(model: CardModel, bonus = 0): CardModel {
+    const challenges = Object.fromEntries(Object.entries(model.challenges).map(([type, effect]) =>
+      [type, { ...effect, text: tokens(effect.text, bonus).map((part) => (part.change ? (part.change === 'up' ? '▲' : '▼') : '') + part.text).join('') }]));
+    return { ...model, challenges };
+  }
+  // A foreign card warns only while pointed at or focused.
+  let warned = $state(false);
 
   const generic = stressCards[0].card;
   const base: CardModel = { ...generic, pathways: [pathwayRef('twilight-giant', 9)] };
@@ -64,9 +74,18 @@
   <h2>States</h2>
   <div class="states">
     {#each states as state (state.title)}
+      {@const model = { ...weighed(state.card, state.bonus), run, upgraded: !!state.mastered }}
       <figure>
-        <div class:lifted={state.lifted}>
-          <CardStage scale={0.5}><Face card={state.card} challenge={state.room ?? 'combat'} onchallenge={() => {}} level={state.level} mastered={state.mastered} bonus={state.bonus} /></CardStage>
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_static_element_interactions -->
+        <div class:lifted={state.lifted} tabindex={model.foreign ? 0 : undefined}
+          onpointerenter={() => model.foreign && (warned = true)} onpointerleave={() => model.foreign && (warned = false)}
+          onfocus={() => (warned = true)} onblur={() => (warned = false)}>
+          <CardStage scale={0.5}>
+            <Warning outside={model.foreign ? model.pathways[0] : undefined} effect="fogbrand" on={warned}>
+              <Front card={model} challenge={state.room ?? 'combat'} onchallenge={() => {}} />
+            </Warning>
+            {#if state.level}<span class="level" title="Upgraded {state.level} times">+{state.level}</span>{/if}
+          </CardStage>
         </div>
         <figcaption>{state.title}</figcaption>
       </figure>
@@ -75,9 +94,9 @@
 
   <h2>Dragged</h2>
   <div class="demo">
-    <div class="drag" class:dragging={drag} role="group" aria-label="Draggable card" style:translate={drag ? `${drag.x}px ${drag.y}px` : '0 0'}
+    <div class="drag" class:matched={over === 'node'} class:dragging={drag} role="group" aria-label="Draggable card" style:translate={drag ? `${drag.x}px ${drag.y}px` : '0 0'}
       onpointerdown={down} onpointermove={move} onpointerup={release} onpointercancel={release} onlostpointercapture={release}>
-      <CardStage scale={0.5}><Face card={demo} challenge={demoRoom} onchallenge={(next) => (peek = next)} bonus={over === 'opponent' ? 1 : 0} matched={over === 'node' ? 'divination' : null} /></CardStage>
+      <CardStage scale={0.5}><Front card={{ ...weighed(demo, over === 'opponent' ? 1 : 0), run }} challenge={demoRoom} onchallenge={(next) => (peek = next)} /></CardStage>
     </div>
     <div class="target social" class:hot={over === 'opponent'} data-target="opponent">Receptive opponent</div>
     <div class="target node" class:hot={over === 'node'} data-target="node">Divination node</div>
@@ -85,7 +104,7 @@
 
   <h2>Inspect</h2>
   <div class="inspect">
-    <CardStage scale={0.95}><Face {card} challenge={picked} onchallenge={(next) => (picked = next)} /></CardStage>
+    <CardStage scale={0.95}><Front {card} challenge={picked} onchallenge={(next) => (picked = next)} /></CardStage>
     <div class="notes">
       {#each challengeTypes as type (type)}
         {#if card.challenges[type]}
@@ -109,6 +128,9 @@
   figure { margin: 0; width: 13rem; display: grid; justify-items: center; align-content: start; gap: 1rem; }
   figcaption { font-size: .95rem; text-align: center; }
   .lifted { translate: 0 -10px; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px #9fd4ff); }
+  /* The method shared with the node under the card. */
+  .matched :global([aria-label^='Divination']) { border-radius: 50%; box-shadow: 0 0 0 4px #2f86c4, 0 0 18px 8px #8fd0ff; }
+  .level { position: absolute; left: 14px; bottom: 16px; display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid #1d120c; border-radius: 50%; background: #9fd28c; color: #241608; font: 800 24px var(--font-display); }
   .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3rem; min-height: 19rem; }
   .drag { position: relative; z-index: 2; cursor: url('../../../../art/cursors/brass-hand.svg') 11 3, grab; touch-action: none; user-select: none; transition: translate .22s cubic-bezier(.2, .9, .3, 1.2), scale .15s, rotate .15s; }
   .drag.dragging { scale: .85; rotate: 3deg; transition: scale .15s, rotate .15s; filter: drop-shadow(0 18px 14px rgb(0 0 0 / .7)); }

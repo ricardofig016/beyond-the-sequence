@@ -10,8 +10,7 @@
   import CardStage from '../../../../ui/CardStage.svelte';
   import type { StudyProps } from '../../model.ts';
   import Painting from '../../parts/artfirst/Painting.svelte';
-  import Keyhole from '../fronts/artfirst-keyhole.svelte';
-  import Shard from '../fronts/artfirst-shard.svelte';
+  import Front from '../fronts/plain-art-gilded.svelte';
 
   let { card, challenge }: StudyProps = $props();
   let peek = $derived(challenge);
@@ -55,12 +54,8 @@ THUMBNAIL TEST: the silhouette still reads when the image is 172 px wide.`);
       <figcaption>4:5 master</figcaption>
     </figure>
     <figure>
-      <CardStage scale={0.8}><Keyhole {card} challenge={peek} onchallenge={(next) => (peek = next)} /></CardStage>
-      <figcaption>Keyhole</figcaption>
-    </figure>
-    <figure>
-      <CardStage scale={0.8}><Shard {card} challenge={peek} onchallenge={(next) => (peek = next)} /></CardStage>
-      <figcaption>Shard</figcaption>
+      <CardStage scale={0.8}><Front {card} challenge={peek} onchallenge={(next) => (peek = next)} /></CardStage>
+      <figcaption>Aureole gilded</figcaption>
     </figure>
   </section>
 

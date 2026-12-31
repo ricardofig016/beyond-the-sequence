@@ -12,7 +12,7 @@
   import { present } from '../../pathway.ts';
   import Warning, { type Effect } from '../../parts/pathways-Card.svelte';
   import { pathwayRef } from '../../samples.ts';
-  import Front from '../fronts/plain-art.svelte';
+  import Front from '../fronts/plain-art-gilded.svelte';
 
   let { run }: StudyProps = $props();
 

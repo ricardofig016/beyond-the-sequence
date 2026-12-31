@@ -10,7 +10,7 @@
   import CardStage from '../../../../ui/CardStage.svelte';
   import { challengeInfo, challengeTypes, methodInfo, methodNames } from '../../../../ui/challenges.ts';
   import type { CardModel, ChallengeType, InvestigationMethod, StudyProps } from '../../model.ts';
-  import Leaf from '../../parts/challenges/challenges-Leaf.svelte';
+  import Aureole from '../../parts/plain-art/Aureole.svelte';
   import Method from '../../parts/challenges/challenges-Method.svelte';
   import { presentOn, step } from '../../parts/challenges/challenges-keys.ts';
   import { stressCards } from '../../samples.ts';
@@ -18,14 +18,6 @@
 
   let { card, challenge, run }: StudyProps = $props();
 
-  const options = [
-    { id: 'drops', title: 'A. Point at a wax drop' },
-    { id: 'wheel', title: 'B. Scroll or right-click' },
-    { id: 'corner', title: 'C. Turn the corner' },
-    { id: 'slips', title: 'D. Unfold beside' },
-  ] as const;
-
-  type Option = (typeof options)[number]['id'];
   // A peek is forgotten when the room changes.
   let peeks = $derived.by(() => {
     void challenge;
@@ -48,16 +40,6 @@
 
   function left(event: FocusEvent & { currentTarget: HTMLElement }, key: string) {
     if (!event.currentTarget.contains(event.relatedTarget as Node)) rest(key);
-  }
-
-  function wheel(node: HTMLElement, key: Option) {
-    const listen = (event: WheelEvent) => {
-      if (key !== 'wheel') return;
-      event.preventDefault();
-      peek(key, step(card, shown(key), Math.sign(event.deltaY) || 1));
-    };
-    node.addEventListener('wheel', listen, { passive: false });
-    return { destroy: () => node.removeEventListener('wheel', listen) };
   }
 
   const stress = (label: string) => present(stressCards.find((entry) => entry.label === label)!.card, run);
@@ -127,30 +109,13 @@
 {/snippet}
 
 <section>
-  <h2>Ways to peek</h2>
-  <div class="options">
-    {#each options as option (option.id)}
-      <article>
-        <h3>{option.title}</h3>
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
-        <div class="hold way-{option.id}" role="group" tabindex="0" aria-label="{option.title}: {card.name}" use:wheel={option.id}
-          onclick={() => play(option.id)} onkeydown={(e) => keys(e, option.id, card)}
-          onpointerleave={() => (option.id === 'wheel' || option.id === 'corner') && rest(option.id)} onfocusout={(e) => left(e, option.id)}
-          oncontextmenu={(e) => { if (option.id !== 'wheel') return; e.preventDefault(); peek(option.id, step(card, shown(option.id), 1)); }}>
-          <CardStage scale={0.55}>
-            <Leaf {card} challenge={shown(option.id)} onpeek={option.id === 'drops' ? (type) => peek(option.id, type) : undefined} />
-          </CardStage>
-          {#if option.id === 'corner' && presentOn(card).length}
-            {@const next = challengeInfo[step(card, shown(option.id), 1)]}
-            <button type="button" class="corner" style:--tint={next.tint} aria-label="Show {next.label}"
-              onclick={(e) => { e.stopPropagation(); peek(option.id, step(card, shown(option.id), 1)); }}><next.icon size={18} /></button>
-          {/if}
-          {#if option.id === 'slips'}{@render slips(card, shown(option.id))}{/if}
-        </div>
-        <output>Played {plays[option.id] ?? 0} ×</output>
-      </article>
-    {/each}
+  <h2>Point at a wax drop</h2>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
+  <div class="hold" role="group" tabindex="0" aria-label={card.name}
+    onclick={() => play('single')} onkeydown={(e) => keys(e, 'single', card)} onfocusout={(e) => left(e, 'single')}>
+    <CardStage scale={0.55}><Aureole gilded {card} challenge={shown('single')} onchallenge={(type) => peek('single', type)} /></CardStage>
   </div>
+  <output>Played {plays.single ?? 0} ×</output>
 </section>
 
 <section>
@@ -160,7 +125,7 @@
       <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
       <div class="fan" style:--turn="{(index - 2) * 4}deg" style:--drop="{(index - 2) ** 2 * 5}px" role="group" tabindex="0" aria-label={model.name}
         onclick={() => play('hand')} onkeydown={(e) => keys(e, `hand${index}`, model, 'hand')} onpointerleave={() => rest(`hand${index}`)} onfocusout={(e) => left(e, `hand${index}`)}>
-        <CardStage scale={0.5}><Leaf card={model} challenge={shown(`hand${index}`)} onpeek={(type) => peek(`hand${index}`, type)} /></CardStage>
+        <CardStage scale={0.5}><Aureole gilded card={model} challenge={shown(`hand${index}`)} onchallenge={(type) => peek(`hand${index}`, type)} /></CardStage>
       </div>
     {/each}
   </div>
@@ -178,7 +143,7 @@
   </div>
   <div class="deck">
     {#each deck as model, index (index)}
-      <div use:ownDrops={index}><CardStage scale={0.5}><Leaf card={model} challenge={previews[index] ?? pinned[index] ?? lens} onpeek={(type) => choose(index, type)} /></CardStage></div>
+      <div use:ownDrops={index}><CardStage scale={0.5}><Aureole gilded card={model} challenge={previews[index] ?? pinned[index] ?? lens} onchallenge={(type) => choose(index, type)} /></CardStage></div>
     {/each}
   </div>
 </section>
@@ -189,7 +154,7 @@
     {#each offers as model, index (index)}
       {@const lead = model.challenges[challenge] ? challenge : presentOn(model)[0]}
       <div class="offer">
-        <CardStage scale={0.55}><Leaf card={model} challenge={lead ?? challenge} /></CardStage>
+        <CardStage scale={0.55}><Aureole gilded card={model} challenge={lead ?? challenge} /></CardStage>
         {@render slips(model, lead)}
         <button class="take" aria-pressed={taken === model.name} onclick={() => (taken = model.name)}>Take {model.name}</button>
       </div>
@@ -220,21 +185,15 @@
 <style>
   section { margin-bottom: 3rem; text-align: center; }
   h2 { margin: 0 0 1rem; font-size: 1.25rem; }
-  h3 { margin: 0; font-size: 1rem; }
-  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
-  article { display: grid; align-content: start; justify-items: center; gap: .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
   .hold, .fan { position: relative; cursor: url('../../../../art/cursors/brass-hand.svg') 11 3, pointer; }
   .hold:focus-visible, .fan:focus-visible { outline: 3px solid #fff1b8; outline-offset: 6px; }
+  .hold { width: max-content; margin-inline: auto; }
   output { display: block; margin-top: .5rem; font-variant-numeric: tabular-nums; color: var(--gold); }
-  .corner { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: end; width: 52px; height: 52px; padding: 0 8px 8px 0; border: 0; color: #1d100b; background: var(--tint); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-  .corner:focus-visible { clip-path: none; outline: 3px solid #fff; }
   .slips { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
   .slips li { display: flex; align-items: center; gap: .5rem; width: 190px; padding: .4rem .6rem; border-left: 5px solid var(--tint); border-radius: 2px 10px 10px 2px; background: color-mix(in srgb, var(--tint) 26%, #171014); color: var(--ink); font-size: .88rem; line-height: 1.25; text-align: left; box-shadow: 0 6px 14px #000a; }
   .slips .nothing { justify-content: center; color: var(--muted); border-color: var(--line); background: #171014; }
   .mark { color: var(--tint); }
   .row { display: flex; justify-content: center; gap: 8px; margin: 3px 0; }
-  .hold .slips { position: absolute; right: calc(100% - 24px); top: 45%; z-index: 3; visibility: hidden; opacity: 0; translate: 8px 0; transition: .15s; }
-  .hold:is(:hover, :focus-within) .slips { visibility: visible; opacity: 1; translate: 0; transition-delay: .25s; }
   .hand { display: flex; justify-content: center; padding: 1rem 0 2rem; }
   .fan { margin-inline: -8px; translate: 0 var(--drop); rotate: var(--turn); transition: translate .16s, rotate .16s, scale .16s; }
   .fan:is(:hover, :focus-within) { z-index: 2; translate: 0 -20px; rotate: 0deg; scale: 1.15; }
