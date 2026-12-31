@@ -56,9 +56,9 @@
   <circle cx="50" cy="50" r="34" fill="url(#{uid}-h)" />
   <image href={pathway.symbol.color} x="13" y="13" width="74" height="74" clip-path="url(#{uid}-c)" />
   {#if paint.collar}<circle cx="50" cy="50" r="35" fill="none" style:stroke={paint.collar.color} stroke-width={paint.collar.width} />{/if}
-  <g style:fill={paint.mark} stroke="#120c08" stroke-width="2.5" stroke-linejoin="round">
+  <g style:fill={paint.mark} stroke="#120c08" stroke-width="2.5">
     {#each { length: marks } as _, i (i)}
-      <path transform="translate({50 + (i - (marks - 1) / 2) * 19} 90)" d="M0-12Q9-6 9 0Q9 6 0 12Q-9 6-9 0Q-9-6 0-12Z" />
+      <path transform="translate({50 + (i - (marks - 1) / 2) * 19} 90)" d="M0-10L9 0L0 10L-9 0Z" />
     {/each}
   </g>
 </svg>
