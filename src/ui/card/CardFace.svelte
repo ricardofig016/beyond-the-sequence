@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { challengeInfo, challengeTypes } from '../challenges.ts';
   import CardArt from '../CardArt.svelte';
   import type { ChallengeType } from '../../content/cards.ts';
@@ -19,8 +20,14 @@
     challenge: ChallengeType;
     /** Lets the player peek at the card's other challenges. */
     onchallenge?: (challenge: ChallengeType) => void;
+    /** A smoked-ink text panel, with the pathway colours of the card's back. */
+    dark?: boolean;
+    /** With `dark`: quieter grain, a large symbol behind the text and a dark flame. */
+    calm?: boolean;
+    /** Replaces the wax drops. */
+    selector?: Snippet;
   }
-  let { card, challenge, onchallenge }: Props = $props();
+  let { card, challenge, onchallenge, dark = false, calm = false, selector }: Props = $props();
   const id = $props.id();
   const pathway = $derived(card.pathways[0]);
   const effect = $derived(card.challenges[challenge]);
@@ -42,7 +49,7 @@
   };
 </script>
 
-<article style:--way={pathway?.color ?? '#8b8682'} style:--tint={challengeInfo[challenge].tint}>
+<article class:dark class:calm style:--way={pathway?.color ?? '#8b8682'} style:--tint={challengeInfo[challenge].tint}>
   <div class="art" class:absent={!effect} style:clip-path="path('{window_}')">
     {#if card.art}
       <img src={card.art} alt="" draggable="false" />
@@ -62,19 +69,25 @@
       <linearGradient id="{id}-upgraded" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#fff0b4" /><stop offset=".35" stop-color="#c8972f" /><stop offset=".65" stop-color="#ffe391" /><stop offset="1" stop-color="#916515" />
       </linearGradient>
+      <radialGradient id="{id}-field" gradientUnits="userSpaceOnUse" cx="180" cy="252" r="310">
+        <stop class="field-lit" offset="0" /><stop class="field-deep" offset=".75" />
+      </radialGradient>
       <pattern id="{id}-grain" width="192" height="192" patternUnits="userSpaceOnUse"><image href={grain} width="192" height="192" /></pattern>
     </defs>
 
     <path class="paper" d={field} />
-    <path d={field} fill="url(#{id}-grain)" />
-    {#if pathway}
+    <path class="grain" d={field} fill="url(#{id}-grain)" />
+    {#if pathway && calm}
+      <image class="watermark" href={pathway.symbol.line} x="95" y="328" width="170" height="170" style="clip-path: inset(0 0 5px 0)" />
+    {/if}
+    {#if pathway && !calm}
       <image class="watermark" href={pathway.symbol.line} x="238" y="370" width="130" height="130" style="clip-path: inset(0 19px 21px 0)" />
     {/if}
     <path class="arc" d="M11 326Q180 288 349 326" />
     <path class="arc-inner" d="M11 333Q180 295 349 333" />
 
     <!-- The pathway's band between two notched gold lines. An upgraded card fills it with gold. -->
-    <path class="ground" d={band} fill-rule="evenodd" />
+    <path class="ground" d={band} fill-rule="evenodd" style:fill={dark ? `url(#${id}-field)` : undefined} />
     <path d={band} fill-rule="evenodd" fill="url(#{id}-grain)" />
     {#if card.upgraded}<path d={band} fill-rule="evenodd" fill="url(#{id}-upgraded)" />{/if}
     <Border gold="url(#{id}-gold)" inner={window_} width={3} />
@@ -93,7 +106,9 @@
     </div>
   {/if}
 
-  <div class="drops"><WaxDrops {card} {challenge} {onchallenge} /></div>
+  <div class="drops">
+    {#if selector}{@render selector()}{:else}<WaxDrops {card} {challenge} {onchallenge} />{/if}
+  </div>
 
   <div class="text" class:long={text.length > 60} data-fit>
     {#if text}
@@ -105,7 +120,7 @@
     {/if}
   </div>
 
-  <div class="cost"><SpiritFlame {card} tone="pathway" /></div>
+  <div class="cost"><SpiritFlame {card} tone={calm ? 'dark' : 'pathway'} /></div>
   {#if pathway}<div class="crest"><SequenceCrest {pathway} size={72} /></div>{/if}
 </article>
 
@@ -143,6 +158,19 @@
   p { margin: 0; font: 600 28px/33px var(--font-body); text-wrap: balance; }
   .long p { font-size: 24px; line-height: 28px; }
   .alone { display: flex; gap: 22px; scale: 1.35; }
+  /* The colours of the card's back. */
+  .field-lit { stop-color: oklch(from var(--way) .33 min(calc(c * 1.4), .12) h); }
+  .field-deep { stop-color: oklch(from var(--way) .19 min(c, .07) h); }
+  .dark .art {
+    background:
+      repeating-conic-gradient(at 50% 34%, #ffffff08 0 5deg, transparent 5deg 15deg),
+      radial-gradient(circle 250px at 50% 34%, oklch(from var(--way) .44 min(calc(c * 1.4), .13) h), oklch(from var(--way) .17 min(c, .06) h));
+  }
+  .dark .paper { fill: #1d161c; }
+  .dark .text { color: #e8dab8; }
+  .dark .watermark { opacity: .11; filter: brightness(0) invert(.9) sepia(.3); }
+  .calm .grain { opacity: .3; }
+  .calm .text p { text-shadow: 0 1px 3px #000, 0 0 6px #1d161c; }
   .cost { position: absolute; left: -15px; top: -17px; }
   .crest { position: absolute; right: -6px; top: 4px; filter: drop-shadow(0 4px 4px #000a); }
 </style>

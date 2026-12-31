@@ -1,5 +1,11 @@
 // The user's ranking of the lab's designs, best first.
-// Ids are paths under ./designs. A design in neither list is unjudged: it sits between the two and is marked new.
+// Ids are paths under ./designs. A design in neither list is unjudged: it comes before both and is marked new.
+
+/** Add each new design at the top of this list, so the newest comes first. */
+export const recent: readonly string[] = [
+  'fronts/plain-art-gilded-dark-2',
+  'fronts/plain-art-gilded-dark',
+];
 
 export const liked: readonly string[] = [
   'fronts/plain-art-gilded',
@@ -76,10 +82,13 @@ export const disliked: readonly string[] = [
   'tiers/crest-seals',
 ];
 
-/** Unjudged designs keep their alphabetical order. */
 export function byPreference(a: string, b: string) {
-  const rank = (id: string) =>
-    liked.includes(id) ? liked.indexOf(id) : disliked.includes(id) ? liked.length + 1 + disliked.indexOf(id) : liked.length;
+  const rank = (id: string) => {
+    if (liked.includes(id)) return liked.indexOf(id);
+    if (disliked.includes(id)) return liked.length + disliked.indexOf(id);
+    // Unjudged: ahead of everything, in the order of `recent`.
+    return (recent.includes(id) ? recent.indexOf(id) : recent.length) - recent.length - 1;
+  };
   return rank(a) - rank(b);
 }
 
