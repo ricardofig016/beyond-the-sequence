@@ -11,7 +11,7 @@
   import Flame from '../../../../ui/card/SpiritFlame.svelte';
   import { grain } from '../../../../ui/card/grain.ts';
   import Token from '../../../../ui/card/MethodToken.svelte';
-  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
+  import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const effect = $derived(card.challenges[challenge]);

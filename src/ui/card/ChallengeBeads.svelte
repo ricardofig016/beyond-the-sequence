@@ -1,24 +1,43 @@
 <script lang="ts">
-  // Prayer drum's selector. Hovering a bead previews, leaving restores, a click pins and never plays.
-  import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
-  import type { CardModel, ChallengeType } from '../../model.ts';
-  import { peek } from '../turning/turning-peek.ts';
+  // Hovering a bead previews, leaving restores, a click pins and never plays.
+  import { challengeInfo, challengeTypes } from '../challenges.ts';
+  import type { ChallengeType } from '../../content/cards.ts';
+  import type { CardModel } from './model.ts';
 
   interface Props {
     card: CardModel;
     challenge: ChallengeType;
-    onchallenge: (challenge: ChallengeType) => void;
+    /** Leave unset for beads that only show which challenges the card has. */
+    onchallenge?: (challenge: ChallengeType) => void;
   }
   let { card, challenge, onchallenge }: Props = $props();
-  const beads = peek(() => ({ card, challenge, onchallenge }));
+
+  let home: ChallengeType | null = null;
+  function show(type: ChallengeType) {
+    home ??= challenge;
+    onchallenge?.(type);
+  }
+  function restore() {
+    if (home) onchallenge?.(home);
+    home = null;
+  }
+  function pin(event: Event, type: ChallengeType) {
+    if (!onchallenge) return;
+    event.stopPropagation();
+    home = type;
+    onchallenge(type);
+  }
+  function left(event: FocusEvent & { currentTarget: HTMLElement }) {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) restore();
+  }
 </script>
 
-<div role="group" aria-label="Challenges" {...beads.group}>
+<div role="group" aria-label="Challenges" onpointerleave={restore} onfocusout={left}>
   {#each challengeTypes as type (type)}
     {@const info = challengeInfo[type]}
     {#if card.challenges[type]}
-      <button type="button" style:--tint={info.tint} aria-pressed={challenge === type} aria-label="Show {info.label}"
-        onpointerenter={() => beads.show(type)} onfocus={() => beads.show(type)} onclick={(event) => beads.pin(event, type)}>
+      <button type="button" style:--tint={info.tint} aria-pressed={challenge === type} aria-label="Show {info.label}" tabindex={onchallenge ? 0 : -1}
+        onpointerenter={() => show(type)} onfocus={() => show(type)} onclick={(event) => pin(event, type)}>
         <span><info.icon size={26} strokeWidth={2.3} /></span>
       </button>
     {:else}

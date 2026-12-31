@@ -4,7 +4,7 @@
 
 <script lang="ts">
   import type { SelectorProps } from '../../model.ts';
-  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
+  import PrayerBeads from '../../../../ui/card/ChallengeBeads.svelte';
 
   let { card, challenge, onchallenge }: SelectorProps = $props();
 </script>

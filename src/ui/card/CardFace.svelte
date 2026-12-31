@@ -1,18 +1,17 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
-  import { challengeInfo, challengeTypes } from '../challenges.ts';
+  import { challengeTypes } from '../challenges.ts';
   import CardArt from '../CardArt.svelte';
   import type { ChallengeType } from '../../content/cards.ts';
   import AbsentMark from './AbsentMark.svelte';
   import Border from './Border.svelte';
   import { grain } from './grain.ts';
   import Halo from './Halo.svelte';
+  import ChallengeBeads from './ChallengeBeads.svelte';
   import MethodToken from './MethodToken.svelte';
   import type { CardModel } from './model.ts';
   import SequenceCrest from './SequenceCrest.svelte';
   import { lowerWindow, notched, outline } from './shape.ts';
   import SpiritFlame from './SpiritFlame.svelte';
-  import WaxDrops from './WaxDrops.svelte';
 
   interface Props {
     card: CardModel;
@@ -20,16 +19,8 @@
     challenge: ChallengeType;
     /** Lets the player peek at the card's other challenges. */
     onchallenge?: (challenge: ChallengeType) => void;
-    /** A smoked-ink text panel, with the pathway colours of the card's back. */
-    dark?: boolean;
-    /** With `dark`: quieter grain, a large symbol behind the text and a dark flame. */
-    calm?: boolean;
-    /** With `calm`: the width of the symbol behind the text. */
-    symbolSize?: number;
-    /** Replaces the wax drops. */
-    selector?: Snippet;
   }
-  let { card, challenge, onchallenge, dark = false, calm = false, symbolSize = 170, selector }: Props = $props();
+  let { card, challenge, onchallenge }: Props = $props();
   const id = $props.id();
   const pathway = $derived(card.pathways[0]);
   const effect = $derived(card.challenges[challenge]);
@@ -51,7 +42,7 @@
   };
 </script>
 
-<article class:dark class:calm style:--way={pathway?.color ?? '#8b8682'} style:--tint={challengeInfo[challenge].tint}>
+<article style:--way={pathway?.color ?? '#8b8682'}>
   <div class="art" class:absent={!effect} style:clip-path="path('{window_}')">
     {#if card.art}
       <img src={card.art} alt="" draggable="false" />
@@ -80,17 +71,14 @@
 
     <path class="paper" d={field} />
     <path class="grain" d={field} fill="url(#{id}-grain)" />
-    {#if pathway && calm}
-      <image class="watermark" href={pathway.symbol.line} x={180 - symbolSize / 2} y={413 - symbolSize / 2} width={symbolSize} height={symbolSize} clip-path="url(#{id}-text)" />
-    {/if}
-    {#if pathway && !calm}
-      <image class="watermark" href={pathway.symbol.line} x="238" y="370" width="130" height="130" style="clip-path: inset(0 19px 21px 0)" />
+    {#if pathway}
+      <image class="watermark" href={pathway.symbol.line} x="68" y="301" width="224" height="224" clip-path="url(#{id}-text)" />
     {/if}
     <path class="arc" d="M11 326Q180 288 349 326" />
     <path class="arc-inner" d="M11 333Q180 295 349 333" />
 
     <!-- The pathway's band between two notched gold lines. An upgraded card fills it with gold. -->
-    <path class="ground" d={band} fill-rule="evenodd" style:fill={dark ? `url(#${id}-field)` : undefined} />
+    <path class="ground" d={band} fill-rule="evenodd" style:fill="url(#{id}-field)" />
     <path d={band} fill-rule="evenodd" fill="url(#{id}-grain)" />
     {#if card.upgraded}<path d={band} fill-rule="evenodd" fill="url(#{id}-upgraded)" />{/if}
     <Border gold="url(#{id}-gold)" inner={window_} width={3} />
@@ -109,9 +97,7 @@
     </div>
   {/if}
 
-  <div class="drops">
-    {#if selector}{@render selector()}{:else}<WaxDrops {card} {challenge} {onchallenge} />{/if}
-  </div>
+  <div class="beads"><ChallengeBeads {card} {challenge} {onchallenge} /></div>
 
   <div class="text" class:long={text.length > 60} data-fit>
     {#if text}
@@ -123,19 +109,18 @@
     {/if}
   </div>
 
-  <div class="cost"><SpiritFlame {card} tone={calm ? 'dark' : 'pathway'} /></div>
+  <div class="cost"><SpiritFlame {card} tone="dark" /></div>
   {#if pathway}<div class="crest"><SequenceCrest {pathway} size={72} /></div>{/if}
 </article>
 
 <style>
   article { --gold-line: #dcb76a; --gold-pale: #f3dc9d; position: relative; width: 360px; height: 504px; }
   .art, .face, .halo { position: absolute; inset: 0; }
+  /* The pathway colours of the card's back. */
   .art {
     background:
-      radial-gradient(ellipse 58% 40% at 50% 33%, color-mix(in oklab, var(--way) 68%, #ead9b0), transparent),
-      radial-gradient(ellipse 80% 45% at 90% 58%, color-mix(in oklab, var(--way) 55%, transparent), transparent),
-      repeating-conic-gradient(at 50% 34%, #ffffff0b 0 5deg, transparent 5deg 15deg),
-      linear-gradient(#2a1e30, #0e0a12 75%);
+      repeating-conic-gradient(at 50% 34%, #ffffff08 0 5deg, transparent 5deg 15deg),
+      radial-gradient(circle 250px at 50% 34%, oklch(from var(--way) .44 min(calc(c * 1.4), .13) h), oklch(from var(--way) .17 min(c, .06) h));
   }
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
   .art img, .placeholder { transition: filter .2s; }
@@ -144,9 +129,9 @@
   .shade { position: absolute; inset: 0; background: linear-gradient(transparent 36%, #100a12b8 51%, #100a12f0 63%); }
   .halo { --lit: var(--gold-pale); pointer-events: none; -webkit-mask-image: linear-gradient(#000 204px, transparent 264px); mask-image: linear-gradient(#000 204px, transparent 264px); }
   .face { overflow: visible; pointer-events: none; }
-  .paper { fill: color-mix(in oklab, var(--tint) 20%, #ecdfbd); transition: fill .2s; }
-  .ground { fill: oklch(from var(--way) .24 min(c, .09) h); }
-  .watermark { opacity: .13; filter: brightness(0); }
+  .paper { fill: #1d161c; }
+  .grain { opacity: .3; }
+  .watermark { opacity: .11; filter: brightness(0) invert(.9) sepia(.3); }
   .arc { fill: none; stroke: color-mix(in oklab, var(--way) 70%, #2a1b16); stroke-width: 7; }
   .arc-inner { fill: none; stroke: var(--gold-line); stroke-width: 2.6; }
   header { position: absolute; left: 26px; right: 26px; bottom: 221px; color: #fff4dc; text-shadow: 0 2px 3px #000, 0 0 12px #000c; pointer-events: none; }
@@ -156,24 +141,13 @@
   h4 { display: flex; flex-direction: column; justify-content: flex-end; height: 72px; box-sizing: border-box; padding-bottom: 5px; margin: 0; overflow: hidden; font: 700 34px/36px var(--font-display); }
   h4.long { font-size: 27px; line-height: 30px; }
   .orbit span { position: absolute; }
-  .drops { position: absolute; left: 77px; top: 286px; width: 206px; height: 56px; }
-  .text { position: absolute; left: 24px; right: 24px; top: 340px; height: 146px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: #25160f; }
-  p { margin: 0; font: 600 28px/33px var(--font-body); text-wrap: balance; }
+  .beads { position: absolute; left: 77px; top: 286px; width: 206px; height: 56px; }
+  .text { position: absolute; left: 24px; right: 24px; top: 340px; height: 146px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: #e8dab8; }
+  p { margin: 0; font: 600 28px/33px var(--font-body); text-wrap: balance; text-shadow: 0 1px 3px #000, 0 0 6px #1d161c; }
   .long p { font-size: 24px; line-height: 28px; }
   .alone { display: flex; gap: 22px; scale: 1.35; }
-  /* The colours of the card's back. */
   .field-lit { stop-color: oklch(from var(--way) .33 min(calc(c * 1.4), .12) h); }
   .field-deep { stop-color: oklch(from var(--way) .19 min(c, .07) h); }
-  .dark .art {
-    background:
-      repeating-conic-gradient(at 50% 34%, #ffffff08 0 5deg, transparent 5deg 15deg),
-      radial-gradient(circle 250px at 50% 34%, oklch(from var(--way) .44 min(calc(c * 1.4), .13) h), oklch(from var(--way) .17 min(c, .06) h));
-  }
-  .dark .paper { fill: #1d161c; }
-  .dark .text { color: #e8dab8; }
-  .dark .watermark { opacity: .11; filter: brightness(0) invert(.9) sepia(.3); }
-  .calm .grain { opacity: .3; }
-  .calm .text p { text-shadow: 0 1px 3px #000, 0 0 6px #1d161c; }
   .cost { position: absolute; left: -15px; top: -17px; }
   .crest { position: absolute; right: -6px; top: 4px; filter: drop-shadow(0 4px 4px #000a); }
 </style>

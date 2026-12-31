@@ -13,7 +13,7 @@
   import { pathwayRef, stressCards } from '../../samples.ts';
   import Warning from '../../parts/pathways-Card.svelte';
   import { methodTerms, terms, tokens } from '../../parts/states/states-terms.ts';
-  import Front from '../fronts/plain-art-gilded.svelte';
+  import Front from '../fronts/plain-art-gilded-dark-3.svelte';
 
   let { card, challenge, run }: StudyProps = $props();
 

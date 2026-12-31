@@ -11,7 +11,7 @@
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
-  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
+  import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
   import Token from '../../../../ui/card/MethodToken.svelte';
   import { GENERIC } from '../../parts/palette.ts';
   import Crest from '../tiers/crest-tracery.svelte';

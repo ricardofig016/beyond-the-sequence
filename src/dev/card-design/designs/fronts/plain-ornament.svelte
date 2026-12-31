@@ -15,7 +15,7 @@
   import Token from '../../../../ui/card/MethodToken.svelte';
   import { GENERIC } from '../../parts/palette.ts';
   import { arc, around, curl, hub, leaf, polygon, ticks } from '../../parts/plain-ornament/linework.ts';
-  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
+  import PrayerBeads from '../../../../ui/card/ChallengeBeads.svelte';
   import Tracery from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();

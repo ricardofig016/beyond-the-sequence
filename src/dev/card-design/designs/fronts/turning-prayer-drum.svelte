@@ -9,7 +9,7 @@
   import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
   import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
-  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
+  import PrayerBeads from '../../../../ui/card/ChallengeBeads.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
   import Method from '../../parts/challenges/challenges-Method.svelte';

@@ -7,7 +7,7 @@
   import { grain } from '../../../../ui/card/grain.ts';
   import Crest from '../../designs/tiers/crest-tracery.svelte';
   import Token from '../../../../ui/card/MethodToken.svelte';
-  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
+  import WaxDrops from '../selectors/WaxDrops.svelte';
   import Halo from '../../../../ui/card/Halo.svelte';
   import { lowerWindow, outline, window_ } from '../../../../ui/card/shape.ts';
 

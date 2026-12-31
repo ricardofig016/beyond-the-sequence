@@ -1,8 +1,8 @@
 <script lang="ts">
   // Hovering a drop previews, leaving restores, a click pins and never plays.
-  import { challengeInfo, challengeTypes } from '../challenges.ts';
-  import type { ChallengeType } from '../../content/cards.ts';
-  import type { CardModel } from './model.ts';
+  import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
+  import type { ChallengeType } from '../../../../content/cards.ts';
+  import type { CardModel } from '../../../../ui/card/model.ts';
 
   interface Props {
     card: CardModel;

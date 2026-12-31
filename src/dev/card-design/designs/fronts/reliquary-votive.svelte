@@ -14,7 +14,7 @@
   import Keystone from '../../parts/reliquary/Keystone.svelte';
   import { roll } from '../../parts/reliquary/motion.ts';
   import { silhouette } from '../../parts/reliquary/shape.ts';
-  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
+  import PrayerBeads from '../../../../ui/card/ChallengeBeads.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const uid = $props.id();

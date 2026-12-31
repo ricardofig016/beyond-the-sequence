@@ -14,7 +14,7 @@
   import Keystone from '../../parts/reliquary/Keystone.svelte';
   import { bloom, linger } from '../../parts/reliquary/motion.ts';
   import { silhouette } from '../../parts/reliquary/shape.ts';
-  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
+  import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const uid = $props.id();

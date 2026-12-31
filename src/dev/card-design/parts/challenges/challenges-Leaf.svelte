@@ -2,7 +2,7 @@
   import { challengeInfo } from '../../../../ui/challenges.ts';
   import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
-  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
+  import WaxDrops from '../selectors/WaxDrops.svelte';
   import type { CardModel, ChallengeType } from '../../model.ts';
   import Cost from '../Cost.svelte';
   import { bands, colorsOf } from '../palette.ts';

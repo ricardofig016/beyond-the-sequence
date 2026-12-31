@@ -12,7 +12,7 @@
   import { grain } from '../../../../ui/card/grain.ts';
   import Crest from '../tiers/crest-tracery.svelte';
   import Token from '../../../../ui/card/MethodToken.svelte';
-  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
+  import PrayerBeads from '../../../../ui/card/ChallengeBeads.svelte';
   import Halo from '../../../../ui/card/Halo.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();

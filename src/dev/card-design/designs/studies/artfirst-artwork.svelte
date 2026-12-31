@@ -10,7 +10,7 @@
   import CardStage from '../../../../ui/CardStage.svelte';
   import type { StudyProps } from '../../model.ts';
   import Painting from '../../parts/artfirst/Painting.svelte';
-  import Front from '../fronts/plain-art-gilded.svelte';
+  import Front from '../fronts/plain-art-gilded-dark-3.svelte';
 
   let { card, challenge }: StudyProps = $props();
   let peek = $derived(challenge);

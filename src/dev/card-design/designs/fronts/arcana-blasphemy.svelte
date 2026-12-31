@@ -11,7 +11,7 @@
   import Cost from '../../parts/Cost.svelte';
   import { grain } from '../../../../ui/card/grain.ts';
   import Token from '../../../../ui/card/MethodToken.svelte';
-  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
+  import PrayerBeads from '../../../../ui/card/ChallengeBeads.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const methods = $derived(card.challenges[challenge]?.methods ?? []);

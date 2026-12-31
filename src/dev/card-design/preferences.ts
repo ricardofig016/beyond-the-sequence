@@ -1,12 +1,10 @@
 // The user's ranking of the lab's designs, best first. Ids are paths under ./designs.
 
 /** Only the latest additions, newest first. They lead their tab and are marked new. */
-export const recent: readonly string[] = [
-  'fronts/plain-art-gilded-dark-3',
-  'costs/spirit-flame-dark',
-];
+export const recent: readonly string[] = [];
 
 export const liked: readonly string[] = [
+  'fronts/plain-art-gilded-dark-3',
   'fronts/plain-art-gilded-dark-2',
   'fronts/plain-art-gilded-dark',
   'fronts/plain-art-gilded',
@@ -45,6 +43,7 @@ export const liked: readonly string[] = [
   'methods/divining-stones',
   'methods/node-tokens',
 
+  'costs/spirit-flame-dark',
   'costs/spirit-flame-pathway',
   'costs/spirit-flame',
   'costs/ritual-flame',

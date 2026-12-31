@@ -11,7 +11,7 @@
   import { GENERIC } from '../../parts/palette.ts';
   import Charms from '../../parts/rite/Charms.svelte';
   import { ragged } from '../../parts/rite/edge.ts';
-  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
+  import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
   import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();

@@ -12,7 +12,7 @@
   import CardStage from '../../../../ui/CardStage.svelte';
   import type { StudyProps } from '../../model.ts';
   import { realCards } from '../../samples.ts';
-  import Front from '../fronts/plain-art-gilded.svelte';
+  import Front from '../fronts/plain-art-gilded-dark-3.svelte';
   import { present } from '../../pathway.ts';
   import { notched } from '../../../../ui/card/shape.ts';
   import { byPreference } from '../../preferences.ts';

@@ -106,7 +106,7 @@
 {/snippet}
 
 <section>
-  <h2>Point at a wax drop</h2>
+  <h2>Point at a bead</h2>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
   <div class="hold" role="group" tabindex="0" aria-label={card.name}
     onclick={() => play('single')} onkeydown={(e) => keys(e, 'single', card)} onfocusout={(e) => left(e, 'single')}>

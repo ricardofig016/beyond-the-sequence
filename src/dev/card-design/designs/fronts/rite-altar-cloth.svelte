@@ -10,7 +10,7 @@
   import type { FrontProps } from '../../model.ts';
   import { GENERIC } from '../../parts/palette.ts';
   import Charms from '../../parts/rite/Charms.svelte';
-  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
+  import PrayerBeads from '../../../../ui/card/ChallengeBeads.svelte';
   import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
