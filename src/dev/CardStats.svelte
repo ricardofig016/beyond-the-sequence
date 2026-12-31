@@ -80,7 +80,6 @@
     </tbody>
   </table>
 
-  <p class="legend">Count, % of selection, % of all (tick). Click to filter.</p>
   {#each breakdowns.filter(({ rows }) => rows.length) as { title, rows } (title)}
     <h3>{title}</h3>
     {#each rows as entry (entry.label)}
@@ -111,8 +110,7 @@
   p { margin: .15rem 0 .35rem; }
   .total strong { font-size: 1.6rem; color: var(--gold-bright); }
   small { font-size: inherit; }
-  .total span, .legend, small { color: var(--muted); }
-  .legend { margin: .4rem 0 0; font-size: .78rem; }
+  .total span, small { color: var(--muted); }
   table { width: 100%; table-layout: fixed; border-collapse: collapse; }
   th, td { padding: .1rem 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
   th:first-child { width: 40%; text-align: left; }

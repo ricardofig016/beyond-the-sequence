@@ -47,7 +47,6 @@
   }
   interface Table {
     title: string;
-    note: string;
     head: string;
     lines: Line[];
   }
@@ -72,7 +71,6 @@
     }
     return {
       title: sequenceLabel ? `${sequenceLabel} across pathways` : 'Pathways',
-      note: `Marked against the ${options.against === 'all' ? 'all-pathway' : 'archetype'} average of pathways that have cards${sequenceLabel ? ' there' : ''}.`,
       head: 'Pathway',
       lines,
     };
@@ -91,7 +89,6 @@
     lines.push({ row: row('total', `${chosen.name} total`, { pathway: chosen.id, seq: filters.seq }, matching, all, [chosen.id], scope), peers: [], kind: 'summary' });
     return {
       title: `${chosen.name} by Sequence`,
-      note: `Each pool is marked against the same Sequence in ${options.against === 'all' ? 'all pathways' : `${chosen.archetype} pathways`} that have cards there.`,
       head: 'Pool',
       lines,
     };
@@ -105,7 +102,6 @@
     const peers = members.map((pathway) => poolRow(pathway, seq, pathway.name));
     return {
       title: `Sequence ${seq} across ${options.against === 'all' ? 'all' : chosen.archetype} pathways`,
-      note: 'Each pool is marked against the average of the others that have cards.',
       head: 'Pathway',
       lines: peers
         .map((entry): Line => ({ row: entry, peers, kind: 'row', current: entry.key === `${chosen.id}-${seq}` }))
@@ -120,7 +116,7 @@
 
   const tables = $derived.by((): Table[] => {
     if (filters.pathway === 'generic') {
-      return [{ title: 'Generic cards', note: 'Generic cards have no Sequence, so there is nothing to compare them with.', head: 'Cards', lines: [{ row: generic, peers: [], kind: 'summary' }] }];
+      return [{ title: 'Generic cards', head: 'Cards', lines: [{ row: generic, peers: [], kind: 'summary' }] }];
     }
     // One pool has no other Sequences to sit beside, so only its peers are listed.
     if (chosen) return [filters.seq && filters.seq !== 'mvp' ? peerTable : sequenceTable].filter((table) => table !== null);
@@ -196,12 +192,10 @@
     Show empty rows
   </label>
 </div>
-<p class="legend"><span class="above">▲ above</span> and <span class="below">▼ below</span> the other peers. Shares and averages need {MIN_SAMPLE}+ cards to be marked. Hover for the figure compared against; click a name to list its cards.</p>
 
 {#each tables as table (table.title)}
   <section>
     <h2>{table.title}</h2>
-    <p class="note">{table.note}</p>
     <div class="scroll">
       <table style:--columns={columns.length}>
         <thead><tr><th scope="col" class="who">{table.head}</th>{#each columns as metric (metric.key)}<th scope="col">{metric.label}</th>{/each}</tr></thead>
@@ -217,7 +211,7 @@
               {/each}
             </tr>
           {:else}
-            <tr><td colspan={columns.length + 1}>No cards here yet. Tick “Show empty rows” to see the gaps.</td></tr>
+            <tr><td colspan={columns.length + 1}>No cards</td></tr>
           {/each}
         </tbody>
       </table>
@@ -235,7 +229,6 @@
         </select>
       </label>
     </div>
-    <p class="note">How each pool changes from early to late game. Each cell is marked against the same Sequence in {options.against === 'all' ? 'all pathways' : 'the same archetype'}.</p>
     <div class="scroll">
       <table class="seqs" style:--columns={sequences.length}>
         <thead><tr><th scope="col" class="who">Pathway</th>{#each sequences as seq}<th scope="col">Seq {seq}</th>{/each}</tr></thead>
@@ -254,7 +247,7 @@
               {/each}
             </tr>
           {:else}
-            <tr><td colspan={sequences.length + 1}>No pathway cards here yet.</td></tr>
+            <tr><td colspan={sequences.length + 1}>No cards</td></tr>
           {/each}
           {#if !chosen && matrix.lines.length}
             <tr class="summary">
@@ -271,8 +264,7 @@
 <style>
   h2 { margin: 0; font-size: 1.1rem; }
   section { margin-top: 1.75rem; }
-  .note, .legend { margin: .35rem 0 .5rem; color: var(--muted); font-size: .85rem; line-height: 1.35; }
-  .legend { margin-top: .75rem; }
+  h2 + .scroll, h2 + .options { margin-top: .5rem; }
   .options { display: grid; grid-template-columns: repeat(auto-fill, var(--col)); align-items: end; gap: .75rem; }
   section .options { margin-top: .5rem; }
   label { display: grid; gap: .25rem; min-width: 0; color: var(--muted); font-size: .85rem; line-height: 1.2; }

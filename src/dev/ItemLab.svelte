@@ -32,7 +32,7 @@
 
 <header>
   <h1>Beyonder items</h1>
-  <p>{items.length} items. Pick one to check its art and record.</p>
+  <p>{items.length} items</p>
   <div class="backdrops" role="group" aria-label="Art background">
     <button class="btn" aria-pressed={!parchment} onclick={() => (parchment = false)}>Dark</button>
     <button class="btn" aria-pressed={parchment} onclick={() => (parchment = true)}>Light</button>
@@ -78,7 +78,7 @@
   {#if selected}
   <article aria-live="polite">
     <div class="stage">
-      {#if selected.image}<img src={selected.image} alt={selected.name} />{:else}<span class="missing">No art on the wiki</span>{/if}
+      {#if selected.image}<img src={selected.image} alt={selected.name} />{:else}<span class="missing">No art</span>{/if}
     </div>
     <h2>{selected.name}</h2>
     <p class="tags">{tags.join(' · ')}</p>

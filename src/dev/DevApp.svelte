@@ -40,35 +40,30 @@
       <a class="entry" href={cardUrl}>
         <div>
           <h2>Cards</h2>
-          <span>Find cards, check their stats and compare pathways.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="entry" href={designUrl}>
         <div>
           <h2>Card designs</h2>
-          <span>Try card fronts, backs and elements against any content.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="entry" href={cursorUrl}>
         <div>
           <h2>Cursors</h2>
-          <span>Compare every pointer on dark and parchment targets.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="entry" href={faviconUrl}>
         <div>
           <h2>Favicons</h2>
-          <span>Compare favicon ideas at tab size.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="entry" href={itemUrl}>
         <div>
           <h2>Beyonder items</h2>
-          <span>Browse every item with its art and record.</span>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
@@ -92,6 +87,7 @@
   @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
     .workshop :global(:is(select, summary, input:is([type='checkbox'], [type='radio'], [type='range'], [type='file']), label:has(> input:is([type='checkbox'], [type='radio'])), [role='button'])),
     .workshop :global(input::file-selector-button) { cursor: url('../art/cursors/brass-hand.svg') 11 3, pointer; }
+    .workshop :global(label:not(:has(> input:is([type='checkbox'], [type='radio'])))) { cursor: url('../art/cursors/needle.svg') 4 3, auto; }
     .workshop :global(:is(button, select, input):disabled) { cursor: url('../art/cursors/needle.svg') 4 3, auto; }
   }
   .workshop { width: min(100% - 2rem, 90rem); margin-inline: auto; }
@@ -102,7 +98,7 @@
   .game { margin-inline-start: auto; }
   main { padding: clamp(1.75rem, 5vw, 4rem) 0 3rem; }
   h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1rem; }
-  .entry { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border-block: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+  .entry { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border-block: 1px solid var(--line); text-decoration: none; }
   .entry + .entry { border-top: 0; }
   .entry:hover { background: var(--panel); }
   .entry h2, .arrow { color: var(--ink); }
