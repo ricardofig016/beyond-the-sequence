@@ -22,7 +22,7 @@
   const wing = 'M28 24C10 22-8 16-16-3C-17 17-9 29 4 36C-4 37-12 34-19 27C-17 46-5 55 8 56C3 59-3 59-9 56C-4 71 10 78 28 76Z';
 </script>
 
-<svg width={size} height={size} viewBox="0 0 100 100" aria-label="{pathway.name}, Sequence {pathway.sequence} {pathway.sequenceName}" role="img" data-tip="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}">
+<svg width={size} height={size} viewBox="0 0 100 100" aria-label="{pathway.name}, Sequence {pathway.sequence} {pathway.sequenceName}" role="img" data-tip="{pathway.name} · Sequence {pathway.sequence}: {pathway.sequenceName}">
   <defs>
     <radialGradient id="{uid}-h"><stop offset=".3" stop-color={pathway.color} stop-opacity=".65" /><stop offset="1" stop-color={pathway.color} stop-opacity=".12" /></radialGradient>
     <clipPath id="{uid}-c"><circle cx="50" cy="50" r="34" /></clipPath>
