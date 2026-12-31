@@ -101,7 +101,7 @@
     <ul class="deck">
       {#each deck as { cardId, copies } (cardId)}
         <li>
-          <div class="magnify"><Card {cardId} /></div>
+          <div class="magnify"><Card {cardId} run={pathway} /></div>
           {#if copies > 1}<span class="copies" aria-label="{copies} copies">×{copies}</span>{/if}
         </li>
       {/each}
@@ -391,12 +391,17 @@
   .deck li:first-child .magnify { transform-origin: 0 100%; }
   .deck li:last-child .magnify { transform-origin: 100% 100%; }
 
-  .deck li:hover {
+  .deck li:is(:hover, :focus-within) {
     z-index: 1;
   }
 
-  .deck li:hover .magnify {
+  /* Once magnified, only the wax drops take the pointer, so the card never covers its neighbours. */
+  .deck li:is(:hover, :focus-within) .magnify {
     transform: scale(1.65);
+  }
+
+  .deck li:is(:hover, :focus-within) .magnify :global([role='group']) {
+    pointer-events: auto;
   }
 
   .copies {

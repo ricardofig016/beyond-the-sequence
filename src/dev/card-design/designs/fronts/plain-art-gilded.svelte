@@ -3,10 +3,10 @@
 </script>
 
 <script lang="ts">
+  import CardFace from '../../../../ui/card/CardFace.svelte';
   import type { FrontProps } from '../../model.ts';
-  import Aureole from '../../parts/plain-art/Aureole.svelte';
 
   let props: FrontProps = $props();
 </script>
 
-<Aureole {...props} gilded />
+<CardFace {...props} />

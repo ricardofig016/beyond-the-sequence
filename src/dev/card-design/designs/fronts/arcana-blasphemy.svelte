@@ -6,11 +6,11 @@
   import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
-  import AbsentMark from '../../parts/AbsentMark.svelte';
+  import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
   import Marker from '../../parts/arcana/Marker.svelte';
   import Cost from '../../parts/Cost.svelte';
-  import { grain } from '../../parts/grain.ts';
-  import Token from '../../parts/occult/occult-Token.svelte';
+  import { grain } from '../../../../ui/card/grain.ts';
+  import Token from '../../../../ui/card/MethodToken.svelte';
   import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();

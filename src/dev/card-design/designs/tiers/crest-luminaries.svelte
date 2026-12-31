@@ -5,7 +5,7 @@
 <script lang="ts">
   import type { TierProps } from '../../model.ts';
   import { tierPaint } from '../../parts/metals.ts';
-  import Frame from '../../parts/identity/identity-Frame.svelte';
+  import Frame from '../../../../ui/card/EmblemFrame.svelte';
 
   let { pathway, size, metal = 'silver' }: TierProps = $props();
   const uid = $props.id();

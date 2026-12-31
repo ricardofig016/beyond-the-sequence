@@ -1,9 +1,10 @@
 <script lang="ts">
   import gsap from 'gsap';
   import type { Deck } from '../engine/deck.ts';
+  import type { Pathway } from '../content/pathways.ts';
   import Card from './Card.svelte';
 
-  let { deck, onClose }: { deck: Deck; onClose: () => void } = $props();
+  let { deck, pathway, onClose }: { deck: Deck; pathway: Pathway; onClose: () => void } = $props();
 
   let dialog: HTMLDialogElement;
   let closing = false;
@@ -51,10 +52,11 @@
     </header>
     <ul class="grid">
       {#each deck as card (card.id)}
-        <li class="slot"><div class="lift"><div class="deal"><Card cardId={card.cardId} /></div></div></li>
+        <li class="slot"><div class="lift"><div class="deal"><Card cardId={card.cardId} run={pathway} /></div></div></li>
       {/each}
     </ul>
-    <button class="btn return" onclick={close}>Return</button>
+    <!-- svelte-ignore a11y_autofocus (a modal would otherwise focus, and ring, the first card's drop) -->
+    <button class="btn return" autofocus onclick={close}>Return</button>
   </div>
 </dialog>
 
@@ -119,6 +121,9 @@
   }
 
   .slot:hover { z-index: 1; }
+
+  /* The lifted card ignores the pointer, apart from its wax drops. */
+  .lift :global([role='group']) { pointer-events: auto; }
 
   .return {
     position: fixed;

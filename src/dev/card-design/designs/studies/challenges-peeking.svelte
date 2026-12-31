@@ -10,7 +10,7 @@
   import CardStage from '../../../../ui/CardStage.svelte';
   import { challengeInfo, challengeTypes, methodInfo, methodNames } from '../../../../ui/challenges.ts';
   import type { CardModel, ChallengeType, InvestigationMethod, StudyProps } from '../../model.ts';
-  import Aureole from '../../parts/plain-art/Aureole.svelte';
+  import CardFace from '../../../../ui/card/CardFace.svelte';
   import Method from '../../parts/challenges/challenges-Method.svelte';
   import { presentOn, step } from '../../parts/challenges/challenges-keys.ts';
   import { stressCards } from '../../samples.ts';
@@ -113,7 +113,7 @@
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
   <div class="hold" role="group" tabindex="0" aria-label={card.name}
     onclick={() => play('single')} onkeydown={(e) => keys(e, 'single', card)} onfocusout={(e) => left(e, 'single')}>
-    <CardStage scale={0.55}><Aureole gilded {card} challenge={shown('single')} onchallenge={(type) => peek('single', type)} /></CardStage>
+    <CardStage scale={0.55}><CardFace {card} challenge={shown('single')} onchallenge={(type) => peek('single', type)} /></CardStage>
   </div>
   <output>Played {plays.single ?? 0} ×</output>
 </section>
@@ -125,7 +125,7 @@
       <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
       <div class="fan" style:--turn="{(index - 2) * 4}deg" style:--drop="{(index - 2) ** 2 * 5}px" role="group" tabindex="0" aria-label={model.name}
         onclick={() => play('hand')} onkeydown={(e) => keys(e, `hand${index}`, model, 'hand')} onpointerleave={() => rest(`hand${index}`)} onfocusout={(e) => left(e, `hand${index}`)}>
-        <CardStage scale={0.5}><Aureole gilded card={model} challenge={shown(`hand${index}`)} onchallenge={(type) => peek(`hand${index}`, type)} /></CardStage>
+        <CardStage scale={0.5}><CardFace card={model} challenge={shown(`hand${index}`)} onchallenge={(type) => peek(`hand${index}`, type)} /></CardStage>
       </div>
     {/each}
   </div>
@@ -143,7 +143,7 @@
   </div>
   <div class="deck">
     {#each deck as model, index (index)}
-      <div use:ownDrops={index}><CardStage scale={0.5}><Aureole gilded card={model} challenge={previews[index] ?? pinned[index] ?? lens} onchallenge={(type) => choose(index, type)} /></CardStage></div>
+      <div use:ownDrops={index}><CardStage scale={0.5}><CardFace card={model} challenge={previews[index] ?? pinned[index] ?? lens} onchallenge={(type) => choose(index, type)} /></CardStage></div>
     {/each}
   </div>
 </section>
@@ -154,7 +154,7 @@
     {#each offers as model, index (index)}
       {@const lead = model.challenges[challenge] ? challenge : presentOn(model)[0]}
       <div class="offer">
-        <CardStage scale={0.55}><Aureole gilded card={model} challenge={lead ?? challenge} /></CardStage>
+        <CardStage scale={0.55}><CardFace card={model} challenge={lead ?? challenge} /></CardStage>
         {@render slips(model, lead)}
         <button class="take" aria-pressed={taken === model.name} onclick={() => (taken = model.name)}>Take {model.name}</button>
       </div>

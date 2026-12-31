@@ -7,7 +7,7 @@
 
 <script lang="ts">
   import type { CostProps } from '../../model.ts';
-  import Flame from '../../parts/artfirst/Flame.svelte';
+  import Flame from '../../../../ui/card/SpiritFlame.svelte';
 
   let { card, size }: CostProps = $props();
 </script>

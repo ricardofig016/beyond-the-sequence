@@ -9,8 +9,8 @@
   import { grain } from '../../parts/backs/backs-shared.ts';
   import type { BackProps } from '../../model.ts';
   import { GENERIC } from '../../parts/palette.ts';
-  import Border from '../../parts/plain-art/Border.svelte';
-  import { outline } from '../../parts/plain-art/shape.ts';
+  import Border from '../../../../ui/card/Border.svelte';
+  import { outline } from '../../../../ui/card/shape.ts';
 
   let { pathway }: BackProps = $props();
 

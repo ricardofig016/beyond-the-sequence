@@ -14,7 +14,7 @@
   import { realCards } from '../../samples.ts';
   import Front from '../fronts/plain-art-gilded.svelte';
   import { present } from '../../pathway.ts';
-  import { notched } from '../../parts/plain-art/shape.ts';
+  import { notched } from '../../../../ui/card/shape.ts';
   import { byPreference } from '../../preferences.ts';
 
   let { card, challenge, run }: StudyProps = $props();

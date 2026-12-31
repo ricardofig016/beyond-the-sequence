@@ -6,12 +6,12 @@
   import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
-  import AbsentMark from '../../parts/AbsentMark.svelte';
+  import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
   import Marker from '../../parts/arcana/Marker.svelte';
-  import Flame from '../../parts/artfirst/Flame.svelte';
-  import { grain } from '../../parts/grain.ts';
-  import Token from '../../parts/occult/occult-Token.svelte';
-  import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
+  import Flame from '../../../../ui/card/SpiritFlame.svelte';
+  import { grain } from '../../../../ui/card/grain.ts';
+  import Token from '../../../../ui/card/MethodToken.svelte';
+  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const effect = $derived(card.challenges[challenge]);

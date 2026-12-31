@@ -48,7 +48,7 @@
       {/if}
     </main>
     {#if deckOpen}
-      <DeckOverlay deck={run.deck} onClose={() => (deckOpen = false)} />
+      <DeckOverlay deck={run.deck} pathway={run.pathway} onClose={() => (deckOpen = false)} />
     {/if}
   </div>
 {:else}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import type { TierPaint } from '../metals.ts';
+  import type { TierPaint } from './paint.ts';
 
   /** Paints a tier emblem's outline: the metal, then whatever the colourway sets into it. `shape` must not paint itself. */
   let { uid, paint, shape }: { uid: string; paint: TierPaint; shape: Snippet } = $props();

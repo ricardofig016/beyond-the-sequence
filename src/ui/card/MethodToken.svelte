@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { methodInfo } from '../../../../ui/challenges.ts';
-  import type { InvestigationMethod } from '../../model.ts';
-  import { methodEffects } from '../challenges/challenges-methods.ts';
+  import { methodInfo } from '../challenges.ts';
+  import type { InvestigationMethod } from '../../content/cards.ts';
+  import { methodEffects } from './methodEffects.ts';
 
   /** An investigation method as a struck amulet or a black divining stone. */
   let { method, look }: { method: InvestigationMethod; look: 'amulet' | 'stone' } = $props();

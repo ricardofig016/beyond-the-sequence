@@ -1,4 +1,4 @@
-import type { InvestigationMethod } from '../../../../content/cards.ts';
+import type { InvestigationMethod } from '../../content/cards.ts';
 
 /** What a shared method does on a node. From docs/design/rooms/challenge/investigation.md. */
 export const methodEffects: Record<InvestigationMethod, string> = {

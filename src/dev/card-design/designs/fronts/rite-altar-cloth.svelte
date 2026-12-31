@@ -3,10 +3,10 @@
 </script>
 
 <script lang="ts">
-  import AbsentMark from '../../parts/AbsentMark.svelte';
+  import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
   import Cost from '../../parts/Cost.svelte';
-  import { grain } from '../../parts/grain.ts';
+  import { grain } from '../../../../ui/card/grain.ts';
   import type { FrontProps } from '../../model.ts';
   import { GENERIC } from '../../parts/palette.ts';
   import Charms from '../../parts/rite/Charms.svelte';

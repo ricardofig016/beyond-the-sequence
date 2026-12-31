@@ -2,21 +2,17 @@
   import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
-  import AbsentMark from '../AbsentMark.svelte';
-  import Flame from '../artfirst/Flame.svelte';
-  import { grain } from '../grain.ts';
+  import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
+  import Flame from '../../../../ui/card/SpiritFlame.svelte';
+  import { grain } from '../../../../ui/card/grain.ts';
   import Crest from '../../designs/tiers/crest-tracery.svelte';
-  import Token from '../occult/occult-Token.svelte';
-  import WaxDrops from '../selectors/WaxDrops.svelte';
-  import Border from './Border.svelte';
-  import Halo from './Halo.svelte';
-  import { lowerWindow, notched, outline, window_ } from './shape.ts';
-
-  // The gilded band is a little wider than the frame it replaces.
-  const gildedWindow = notched(10);
+  import Token from '../../../../ui/card/MethodToken.svelte';
+  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
+  import Halo from '../../../../ui/card/Halo.svelte';
+  import { lowerWindow, outline, window_ } from '../../../../ui/card/shape.ts';
 
   // Framed holds the painting in a medallion inside the ring, so any opaque rectangle works.
-  let { card, challenge, onchallenge, framed = false, gilded = false }: Omit<FrontProps, 'onchallenge'> & { onchallenge?: FrontProps['onchallenge']; framed?: boolean; gilded?: boolean } = $props();
+  let { card, challenge, onchallenge, framed = false }: FrontProps & { framed?: boolean } = $props();
   // The ring's centre height and radius.
   const ring = $derived(framed ? { y: 147, r: 129 } : { y: 174, r: 147 });
   const id = $props.id();
@@ -36,7 +32,7 @@
   };
 </script>
 
-<article class:framed class:gilded style:--way={pathway?.color ?? '#8b8682'} style:--tint={challengeInfo[challenge].tint}>
+<article class:framed style:--way={pathway?.color ?? '#8b8682'} style:--tint={challengeInfo[challenge].tint}>
   <div class="art" class:absent={!effect} style:clip-path="path('{window_}')">
     {#if card.art && !framed}
       <Artwork {card} focus="50% 20%" />
@@ -70,15 +66,6 @@
     <path class="arc" d="M11 326Q180 288 349 326" />
     <path class="arc-inner" d="M11 333Q180 295 349 333" />
 
-    {#if gilded}
-      <linearGradient id="{id}-leaf" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#8d6a32" /><stop offset=".32" stop-color="#f6dc9a" /><stop offset=".5" stop-color="#a98240" /><stop offset=".72" stop-color="#eecf88" /><stop offset="1" stop-color="#7d5c2a" />
-      </linearGradient>
-      <path class="ground" d="{outline}{gildedWindow}" fill-rule="evenodd" />
-      <path d="{outline}{gildedWindow}" fill-rule="evenodd" fill="url(#{id}-grain)" />
-      {#if card.upgraded}<path d="{outline}{gildedWindow}" fill-rule="evenodd" fill="url(#{id}-gold)" />{/if}
-      <Border gold="url(#{id}-leaf)" inner={gildedWindow} width={3} />
-    {:else}
     <!-- The frame is the band between the card's outline and the painting's window. -->
     <path d="{outline}{window_}" fill-rule="evenodd" fill={card.upgraded ? `url(#${id}-gold)` : `url(#${id}-frame)`} />
     <path d="{outline}{window_}" fill-rule="evenodd" fill="url(#{id}-grain)" />
@@ -92,7 +79,6 @@
     <g class="studs">
       <path d="M6.500 244l4.500 8-4.500 8-4.500-8zM353.5 244l4.500 8-4.500 8-4.500-8zM180 493.500l9 4.500-9 4.500-9-4.500z" />
     </g>
-    {/if}
   </svg>
 
   <header>
@@ -166,13 +152,6 @@
   .hair { stroke: var(--lit); stroke-width: 1; }
   .hair.gilt { stroke: var(--way); stroke-width: 2; }
   .studs { fill: #f6e8c1; stroke: #1a1014; stroke-width: 1.5; }
-  /* Gilded: the engraving's gold on the linework only, leaving the pathway its fields. */
-  .gilded { --gold-line: #dcb76a; --gold-pale: #f3dc9d; }
-  .ground { fill: oklch(from var(--way) .24 min(c, .09) h); }
-  .gilded .arc-inner { stroke: var(--gold-line); stroke-width: 2.6; }
-  .gilded .halo { --lit: var(--gold-pale); }
-  .gilded small { color: var(--gold-pale); }
-  .gilded small i { background: linear-gradient(90deg, var(--gold-line), transparent); }
   header { position: absolute; left: 26px; right: 26px; bottom: 221px; color: #fff4dc; text-shadow: 0 2px 3px #000, 0 0 12px #000c; pointer-events: none; }
   small i { flex: 1; height: 1px; background: linear-gradient(90deg, var(--lit), transparent); }
   small { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; font: 700 14px/18px var(--font-display); letter-spacing: .2em; text-transform: uppercase; color: var(--lit); }

@@ -6,10 +6,10 @@
   import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
-  import AbsentMark from '../../parts/AbsentMark.svelte';
-  import Flame from '../../parts/artfirst/Flame.svelte';
-  import { grain } from '../../parts/grain.ts';
-  import Token from '../../parts/occult/occult-Token.svelte';
+  import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
+  import Flame from '../../../../ui/card/SpiritFlame.svelte';
+  import { grain } from '../../../../ui/card/grain.ts';
+  import Token from '../../../../ui/card/MethodToken.svelte';
   import { GENERIC } from '../../parts/palette.ts';
   import Keystone from '../../parts/reliquary/Keystone.svelte';
   import { roll } from '../../parts/reliquary/motion.ts';

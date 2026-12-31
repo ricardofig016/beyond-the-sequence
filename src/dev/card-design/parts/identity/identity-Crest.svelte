@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tierPaint, type Metal } from '../metals.ts';
-  import Frame from './identity-Frame.svelte';
+  import Frame from '../../../../ui/card/EmblemFrame.svelte';
   import type { PathwayRef } from '../../model.ts';
 
   /** The pathway symbol in a frame whose outline grows with the Sequence tier. */

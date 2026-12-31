@@ -7,7 +7,7 @@
 
 <script lang="ts">
   import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
-  import AbsentMark from '../../parts/AbsentMark.svelte';
+  import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
   import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
   import type { FrontProps } from '../../model.ts';

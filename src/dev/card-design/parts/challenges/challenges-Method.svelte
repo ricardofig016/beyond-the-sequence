@@ -6,7 +6,7 @@
 <script lang="ts">
   import { methodInfo } from '../../../../ui/challenges.ts';
   import type { InvestigationMethod } from '../../model.ts';
-  import { methodEffects } from './challenges-methods.ts';
+  import { methodEffects } from '../../../../ui/card/methodEffects.ts';
 
   let { method, size = 44, lit = false }: { method: InvestigationMethod; size?: number; lit?: boolean } = $props();
   const info = $derived(methodInfo[method]);

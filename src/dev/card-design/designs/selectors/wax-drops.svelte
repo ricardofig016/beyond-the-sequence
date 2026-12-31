@@ -4,7 +4,7 @@
 
 <script lang="ts">
   import type { SelectorProps } from '../../model.ts';
-  import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
+  import WaxDrops from '../../../../ui/card/WaxDrops.svelte';
 
   let { card, challenge, onchallenge }: SelectorProps = $props();
 </script>

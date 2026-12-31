@@ -209,7 +209,7 @@
         <ul>
           {#each selected as card (card.id)}
             <li>
-              <div class="face" {@attach fitCheck((over) => (overflowing[card.id] = over))}><Card cardId={card.id} /></div>
+              <div class="face" {@attach fitCheck((over) => (overflowing[card.id] = over))}><Card cardId={card.id} run={chosen} /></div>
               {#if overflowing[card.id]}<p class="flag">Text does not fit</p>{/if}
               <div class="caption">
                 <p>{poolNames(card)}</p>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { InvestigationMethod } from '../../model.ts';
-  import Token from '../occult/occult-Token.svelte';
+  import Token from '../../../../ui/card/MethodToken.svelte';
 
   /** Brass amulets on one cord, the middle one swung aside. */
   let { methods }: { methods: InvestigationMethod[] } = $props();

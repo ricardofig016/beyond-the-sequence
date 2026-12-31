@@ -9,7 +9,7 @@
   import Shuffle from '@lucide/svelte/icons/shuffle';
   import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
   import type { FrontProps } from '../../model.ts';
-  import Flame from '../../parts/artfirst/Flame.svelte';
+  import Flame from '../../../../ui/card/SpiritFlame.svelte';
   import Painting from '../../parts/artfirst/Painting.svelte';
   import { bands, colorsOf } from '../../parts/palette.ts';
   import Crest from '../tiers/crest-tracery.svelte';

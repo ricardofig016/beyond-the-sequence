@@ -7,13 +7,13 @@
 
 <script lang="ts">
   import { challengeInfo } from '../../../../ui/challenges.ts';
-  import AbsentMark from '../../parts/AbsentMark.svelte';
+  import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
   import Drops from '../../parts/occult/occult-Drops.svelte';
   import { tear } from '../../parts/occult/occult-tear.ts';
-  import Token from '../../parts/occult/occult-Token.svelte';
+  import Token from '../../../../ui/card/MethodToken.svelte';
   import { GENERIC } from '../../parts/palette.ts';
   import Crest from '../tiers/crest-tracery.svelte';
 

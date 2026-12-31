@@ -4,7 +4,7 @@
 
 <script lang="ts">
   import type { MethodProps } from '../../model.ts';
-  import Token from '../../parts/occult/occult-Token.svelte';
+  import Token from '../../../../ui/card/MethodToken.svelte';
 
   let { method }: MethodProps = $props();
 </script>

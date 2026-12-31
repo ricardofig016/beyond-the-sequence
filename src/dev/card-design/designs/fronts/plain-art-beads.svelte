@@ -7,13 +7,13 @@
   import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
-  import AbsentMark from '../../parts/AbsentMark.svelte';
-  import Flame from '../../parts/artfirst/Flame.svelte';
-  import { grain } from '../../parts/grain.ts';
+  import AbsentMark from '../../../../ui/card/AbsentMark.svelte';
+  import Flame from '../../../../ui/card/SpiritFlame.svelte';
+  import { grain } from '../../../../ui/card/grain.ts';
   import Crest from '../tiers/crest-tracery.svelte';
-  import Token from '../../parts/occult/occult-Token.svelte';
+  import Token from '../../../../ui/card/MethodToken.svelte';
   import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
-  import Halo from '../../parts/plain-art/Halo.svelte';
+  import Halo from '../../../../ui/card/Halo.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   // The ring's centre height and radius.

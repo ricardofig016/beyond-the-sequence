@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { challengeInfo } from '../../../ui/challenges.ts';
-  import type { ChallengeType } from '../model.ts';
+  import { challengeInfo } from '../challenges.ts';
+  import type { ChallengeType } from '../../content/cards.ts';
 
   /** Stands where a card's text would be when it has no use in a challenge. */
   let { challenge, size = 60 }: { challenge: ChallengeType; size?: number } = $props();
