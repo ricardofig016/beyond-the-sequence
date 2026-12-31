@@ -22,8 +22,8 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 - One pathway, never all of them. Its colour plays a part in the card beyond the symbol. Generic cards are grey.
 - No permanent mark for a card from outside the run: the warning appears on hover or hold.
 - The Sequence, with a **Gothic tracery** or **Metal crests** emblem, and a title and pathway symbol with character.
-- Spirituality cost as **Violet spirit flame**, no larger than the other cost emblems.
-- Challenges through **Wax drops**, **Prayer beads** or **Bone studs**: hover previews, leaving restores, a click pins without playing.
+- Spirituality cost as **Pathway spirit flame**, always in the run's pathway colour, even on a card that shows another pathway. No larger than the other cost emblems.
+- Challenges through **Wax drops** or **Prayer beads**: hover previews, leaving restores, a click pins without playing.
 - Investigation methods apart from the text, never as words: **Brass amulets**, **Divining stones** or **Node tokens**, whichever fits.
 - A challenge with no text shows its icon struck through, with the stroke across the magnifying glass's handle.
 - An upgraded card may take a golden border.
@@ -37,15 +37,13 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 - In hand, a card shows the effect for the current room (**Peeking without playing**, "Hand").
 - The deck view also has one lens that switches every card. It never locks them: each card can still be switched on its own.
 - Hovering an investigation method highlights the matching nodes (**Peeking without playing**, "Learning the method marks").
-- A card from outside the run's pathway warns with **Fog** while hovered or held (**Foreign pathway**). Chosen for now because it leaves the artwork visible; **Brand** is also genuinely very good.
-- All three method looks are loved, and so are **Wax drops**, **Prayer beads** and **Bone studs**. **Bone studs** tints the challenges that are not selected.
+- A card from outside the run's pathway warns with **Fogbrand** while hovered or held (**Foreign pathway**): **Fog** together with the **Brand** sigil.
+- All three method looks are loved, and so are **Wax drops** and **Prayer beads**. **Bone studs** is rejected.
 - The **Spirit pendulum** is not the Spirituality cost. It may be used for something else.
 
 ## Trying
 
 - Which pathway a card shows: the run's pathway if the card belongs to it, otherwise the card's pathway whose colour contrasts most with the run's.
-- Tinting the **Violet spirit flame** with the pathway colour (**Pathway spirit flame**).
-- A warning that fuses **Brand** and **Fog**. **Recoil** is rejected.
 
 ## Deferred
 
@@ -59,11 +57,15 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 ### Fronts
 
-- **Candlelit grimoire**: the favourite, despite the book idea. Great: the amulets and their arrangement, the stained paper with the six-pointed star, the pathway banner, the colours, the vibe. The flame is preferred without the candle.
+- **Aureole**: incredible, the favourite. Worry: it must work with ordinary rectangular artwork, not only transparent cutouts, and it needs a little more text space. Tested: **Aureole** already takes opaque art, cropped to fill the window, with the lower half fading to dark, so the subject sits high. **Aureole framed** keeps the art inside the ring instead.
+- **Candlelit grimoire**: second, despite the book idea. Great: the amulets and their arrangement, the stained paper with the six-pointed star, the pathway banner, the colours, the vibe. The flame is preferred without the candle.
 - **Case file**: superb, but its detective theme does not fit. Keep it.
 - **Torn leaf**: the challenge selection is excellent. The rest is fine.
-- **Reliquary**: the one to use if the card should be simple.
+- **Reliquary**: liked for its pathway position, shape and texture. Too simple; its title and text box are disliked.
 - **Arcanum**: really good, but plain next to the others.
+- **Ritual filigree**: nice patterns and pathway placement; needs more text space.
+- **Strata**: good, but not quite the vibe. Wants **Divining stones** and **Prayer beads**.
+- **Inlay**: disliked.
 - **Burnt offering**: the card is good, with a great spirituality flame. The burnt corner looks bad and adds nothing.
 - **Crimson star**: cool animation; not a favourite.
 - **Prayer drum**: great selector, flip and pathway. The shape is disliked.
@@ -86,4 +88,4 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 ### Sequence tiers
 
-- **Gothic tracery** and **Metal crests** have the wanted simplicity and organisation: one drawing per canon tier, Low (9 and 8), Mid (7 to 5), Saint (4 and 3), Angel (2 and 1). Rejected: sets built around one object or story, and anything more detailed. Their gold does not fit; other colours are being tried.
+- **Gothic tracery** and **Metal crests** have the wanted simplicity and organisation: one drawing per canon tier, Low (9 and 8), Mid (7 to 5), Saint (4 and 3), Angel (2 and 1). Rejected: sets built around one object or story, and anything more detailed. Sequence 1 wears a halo, not a crown. **Gothic tracery** is all but chosen; its colour is open. The selectable colourways are liked, and the pathway-based one needs more life than the flat pathway colour.
