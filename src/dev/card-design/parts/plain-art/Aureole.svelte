@@ -11,7 +11,7 @@
   import Halo from './Halo.svelte';
 
   // Framed holds the painting in a medallion inside the ring, so any opaque rectangle works.
-  let { card, challenge, onchallenge, framed = false }: FrontProps & { framed?: boolean } = $props();
+  let { card, challenge, onchallenge, framed = false, gilded = false }: FrontProps & { framed?: boolean; gilded?: boolean } = $props();
   // The ring's centre height and radius.
   const ring = $derived(framed ? { y: 147, r: 129 } : { y: 174, r: 147 });
   const id = $props.id();
@@ -34,7 +34,7 @@
   };
 </script>
 
-<article class:framed style:--way={pathway?.color ?? '#8b8682'} style:--tint={challengeInfo[challenge].tint}>
+<article class:framed class:gilded style:--way={pathway?.color ?? '#8b8682'} style:--tint={challengeInfo[challenge].tint}>
   <div class="art" class:absent={!effect} style:clip-path="path('{window_}')">
     {#if card.art && !framed}
       <Artwork {card} focus="50% 20%" />
@@ -154,6 +154,19 @@
   .hair { stroke: var(--lit); stroke-width: 1; }
   .hair.gilt { stroke: var(--way); stroke-width: 2; }
   .studs { fill: #f6e8c1; stroke: #1a1014; stroke-width: 1.5; }
+  /* Gilded: the engraving's gold on the linework only, leaving the pathway its fields. */
+  .gilded { --gold-line: #dcb76a; --gold-pale: #f3dc9d; }
+  .gilded .edge { stroke: var(--gold-line); stroke-width: 4; }
+  .gilded .hair { stroke: var(--gold-line); stroke-width: 3.5; }
+  .gilded .lit, .gilded .mid { stop-color: var(--way); }
+  .gilded .deep { stop-color: color-mix(in oklab, var(--way) 72%, #171018); }
+  .gilded .hair.gilt { stroke: var(--way); }
+  .gilded .arc-inner { stroke: var(--gold-line); stroke-width: 2.6; }
+  .gilded .scroll { stroke: #9a7430; opacity: .9; }
+  .gilded .studs { fill: var(--gold-line); }
+  .gilded .halo { --lit: var(--gold-pale); }
+  .gilded small { color: var(--gold-pale); }
+  .gilded small i { background: linear-gradient(90deg, var(--gold-line), transparent); }
   header { position: absolute; left: 26px; right: 26px; bottom: 221px; color: #fff4dc; text-shadow: 0 2px 3px #000, 0 0 12px #000c; pointer-events: none; }
   small i { flex: 1; height: 1px; background: linear-gradient(90deg, var(--lit), transparent); }
   small { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; font: 700 14px/18px var(--font-display); letter-spacing: .2em; text-transform: uppercase; color: var(--lit); }

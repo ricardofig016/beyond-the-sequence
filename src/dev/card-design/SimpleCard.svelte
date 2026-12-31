@@ -33,7 +33,7 @@
   article { position: relative; width: 360px; height: 504px; border: 5px solid #8c7a58; border-radius: 20px; background: #1d161b; box-shadow: 0 0 0 3px #100b0d; }
   .art { position: absolute; left: 12px; right: 12px; top: 12px; height: 222px; overflow: hidden; border-radius: 10px; background: radial-gradient(circle at 50% 45%, #4a354c, #100a12 80%); }
   h4 { position: absolute; left: 20px; right: 20px; top: 244px; margin: 0; overflow: hidden; white-space: nowrap; text-align: center; font: 700 28px/40px var(--font-display); }
-  p { position: absolute; left: 24px; right: 24px; top: 292px; height: 142px; margin: 0; display: grid; place-items: center; overflow: hidden; text-align: center; font: 600 26px/31px var(--font-body); background: #e6dabb; color: #24150d; border-radius: 10px; padding: 0 12px; }
+  p { position: absolute; left: 24px; right: 24px; top: 292px; height: 134px; margin: 0; display: grid; place-items: center; overflow: hidden; text-align: center; font: 600 26px/31px var(--font-body); background: #e6dabb; color: #24150d; border-radius: 10px; padding: 0 12px; }
   .cost { position: absolute; left: -18px; top: -18px; }
   .crest { position: absolute; right: -16px; top: -16px; }
   .methods { position: absolute; right: 2px; top: 110px; display: grid; gap: 8px; }

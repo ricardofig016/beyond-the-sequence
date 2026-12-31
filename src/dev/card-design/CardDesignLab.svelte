@@ -58,12 +58,12 @@
   let room = $state<ChallengeType>(saved.room ?? 'combat');
   let size = $state<number>(saved.size ?? 50);
   let sequence = $state<number>(saved.sequence ?? 9);
-  let metal = $state<Metal>(isMetal(saved.metal) ? saved.metal : 'ascent');
+  let metal = $state<Metal>(isMetal(saved.emblem) ? saved.emblem : 'muted');
   const pathwayIds = [...pathways].sort((a, b) => a.name.localeCompare(b.name)).map((pathway) => pathway.id);
   let light = $state<boolean>(saved.light ?? false);
 
   $effect(() => {
-    sessionStorage.setItem(STORE, JSON.stringify({ tab, viewing, chosen, source, draft: { ...draft, art: null }, runId, room, size, light, sequence, metal }));
+    sessionStorage.setItem(STORE, JSON.stringify({ tab, viewing, chosen, source, draft: { ...draft, art: null }, runId, room, size, light, sequence, emblem: metal }));
   });
 
   const listed = $derived(designs.filter((design) => design.meta.kind === tab));
@@ -449,7 +449,7 @@
   figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   figcaption { font-size: .85rem; color: var(--muted); }
 
-  .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, 18rem); justify-content: center; gap: .75rem; margin: 0; padding: 0; list-style: none; }
   .boards.wide { grid-template-columns: minmax(0, 1fr); }
   .boards > li { display: grid; grid-template-rows: subgrid; grid-row: span var(--rows); justify-items: center; align-items: start; row-gap: 1rem; margin-bottom: 0; min-width: 0; padding: 1rem .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); text-align: center; }
   .boards.wide > li { grid-template-rows: none; grid-row: auto; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 2rem; padding-inline: 1.5rem; }

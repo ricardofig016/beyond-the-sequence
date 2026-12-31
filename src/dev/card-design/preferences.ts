@@ -2,12 +2,16 @@
 // Ids are paths under ./designs. A design in neither list is unjudged: it sits between the two and is marked new.
 
 export const liked: readonly string[] = [
-  'fronts/plain-art-beads',
+  'fronts/plain-art-gilded',
   'fronts/plain-art',
+  'fronts/plain-art-beads',
+  'fronts/plain-art-framed',
   'fronts/occult-grimoire',
   'fronts/object-case-file',
   'fronts/challenges-torn-leaf',
   'fronts/reliquary',
+  'fronts/reliquary-nocturne',
+  'fronts/reliquary-votive',
   'fronts/plain-ornament',
   'fronts/plain-layers',
   'fronts/arcanum',
@@ -19,6 +23,7 @@ export const liked: readonly string[] = [
   'fronts/object-leaded-window',
   'fronts/identity-ribbon',
 
+  'backs/backs-aureole',
   'backs/backs-blasphemy',
   'backs/backs-crimson-moon',
   'backs/pathway-banner',
