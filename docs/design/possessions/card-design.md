@@ -21,7 +21,7 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 - One pathway, never all of them. Its colour plays a part in the card beyond the symbol. Generic cards are grey.
 - No permanent mark for a card from outside the run: the warning appears on hover or hold.
-- The pathway and Sequence as a **Gothic tracery** emblem in **Ascension**, and a title with character.
+- The pathway and Sequence as a **Gothic tracery** emblem in **Ascension, muted**, and a title with character.
 - Spirituality cost as **Pathway spirit flame**, always in the run's pathway colour, even on a card that shows another pathway. No larger than the other cost emblems.
 - Challenges through **Wax drops** or **Prayer beads**: hover previews, leaving restores, a click pins without playing.
 - Investigation methods apart from the text, never as words: **Brass amulets**, **Divining stones** or **Node tokens**, whichever fits.
@@ -34,13 +34,14 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 ## Decided
 
-- Closed: the Sequence emblem is **Gothic tracery** in **Ascension**, and the Spirituality cost is **Pathway spirit flame**.
+- Closed: the Spirituality cost is **Pathway spirit flame**, the Sequence emblem is **Gothic tracery** in **Ascension, muted**, and the outside-run warning is **Fogbrand**.
 - Changing challenge plays a transition on the card. That is the only motion wanted on a front: no looping ambient animation.
-- **Aureole** with **Prayer beads** and the pathway emblem at the bottom centre will probably be the game's card.
+- **Aureole gilded** is the favourite card front: **Aureole** with some of **Roselle's engraving**'s gold, so the pathway colour does not overwhelm it. Its border had too many colour changes and is being simplified.
+- **Aureole back** is nearly perfect: **Roselle's engraving** in the pathway colour, with a large pathway symbol in the middle and Aureole's star in the corners.
 - In hand, a card shows the effect for the current room (**Peeking without playing**, "Hand").
 - The deck view also has one lens that switches every card. It never locks them: each card can still be switched on its own.
 - Hovering an investigation method highlights the matching nodes (**Peeking without playing**, "Learning the method marks").
-- A card from outside the run's pathway warns with the **Brand** stamp while hovered or held (**Foreign pathway**). The fog clashed with it.
+- A card from outside the run's pathway warns with **Fogbrand** while hovered or held (**Foreign pathway**): fog and the **Brand** stamp, without the shake. **Fog** and **Brand** stay for comparison.
 - All three method looks are loved, and so are **Wax drops** and **Prayer beads**. **Bone studs** is rejected.
 - The **Spirit pendulum** is not the Spirituality cost. It may be used for something else.
 
@@ -60,7 +61,7 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 ### Fronts
 
-- **Aureole**: incredible, the favourite. Worry: it must work with ordinary rectangular artwork, not only transparent cutouts, and it needs a little more text space. Tested: **Aureole** already takes opaque art, cropped to fill the window, with the lower half fading to dark, so the subject sits high. **Aureole framed** keeps the art inside the ring instead.
+- **Aureole**: incredible. Worry: it must work with ordinary rectangular artwork, not only transparent cutouts, and it needs a little more text space. Tested: **Aureole** already takes opaque art, cropped to fill the window, with the lower half fading to dark, so the subject sits high. **Aureole framed** keeps the art inside the ring instead.
 - **Candlelit grimoire**: second, despite the book idea. Great: the amulets and their arrangement, the stained paper with the six-pointed star, the pathway banner, the colours, the vibe. The flame is preferred without the candle.
 - **Case file**: superb, but its detective theme does not fit. Keep it.
 - **Torn leaf**: the challenge selection is excellent. The rest is fine.
@@ -91,4 +92,4 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 ### Sequence tiers
 
-- **Gothic tracery** and **Metal crests** have the wanted simplicity and organisation: one drawing per canon tier, Low (9 and 8), Mid (7 to 5), Saint (4 and 3), Angel (2 and 1). Rejected: sets built around one object or story, and anything more detailed. Sequence 1 wears a halo, not a crown. **Gothic tracery** in **Ascension** is chosen and closed.
+- **Gothic tracery** and **Metal crests** have the wanted simplicity and organisation: one drawing per canon tier, Low (9 and 8), Mid (7 to 5), Saint (4 and 3), Angel (2 and 1). Rejected: sets built around one object or story, and anything more detailed. Sequence 1 wears a halo, not a crown. **Gothic tracery** in **Ascension, muted** is chosen. Plain **Ascension** is too high-key and shiny at the stronger Sequences.
