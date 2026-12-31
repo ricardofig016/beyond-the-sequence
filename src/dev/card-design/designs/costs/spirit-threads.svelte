@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Spirit Body Threads',
     kind: 'cost' as const,
-    note: 'Thin black lines running out from a crystal.',
   };
 </script>
 

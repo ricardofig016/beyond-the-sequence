@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Leaded window',
     kind: 'front' as const,
-    note: 'A cathedral lancet: the glass around the art takes the pathway colours, the lower pane glows in the challenge’s colour, and upgrading gilds the lead.',
   };
 </script>
 

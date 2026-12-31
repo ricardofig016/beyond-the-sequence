@@ -29,7 +29,7 @@
 
 <style>
   div { display: flex; width: 100%; height: 100%; }
-  button { flex: 1; min-width: 0; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+  button { flex: 1; min-width: 0; display: grid; place-items: center; padding: 0; border: 0; background: none; }
   span { position: relative; display: grid; place-items: center; width: 45px; height: 45px; transition: scale .12s, translate .12s; }
   .wax span { color: #22130c; background: var(--tint); border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%; box-shadow: inset 0 0 0 3px #0004, inset 0 3px 3px #fff5, 0 0 0 2px #1c100b, 0 3px 5px #0008; }
   .bone span { color: #241a14; border-radius: 50%; background: #f1e8d2; box-shadow: 0 0 0 3px #1b1411, inset 0 -3px 5px #6a543466, 0 3px 4px #0006; }

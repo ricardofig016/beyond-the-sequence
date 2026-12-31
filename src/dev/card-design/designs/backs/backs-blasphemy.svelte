@@ -2,7 +2,6 @@
   export const meta = {
     title: "Roselle's engraving",
     kind: 'back' as const,
-    note: 'A Card of Blasphemy: banknote lathe-work, the 22 arcana numbered in a ring, and the miniature book a card unfolds into.',
   };
 </script>
 

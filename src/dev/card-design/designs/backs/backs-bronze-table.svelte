@@ -2,7 +2,6 @@
   export const meta = {
     title: 'The long bronze table',
     kind: 'back' as const,
-    note: 'Sefirah Castle seen from the dome: ten high-backed chairs a side, each lit with a constellation that does not exist.',
   };
 </script>
 

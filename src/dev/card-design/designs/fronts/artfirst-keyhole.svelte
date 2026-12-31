@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Keyhole',
     kind: 'front' as const,
-    note: 'You look at the painting through a keyhole. Pathways are seals on its rim, the name crosses the neck, and three fixed wards below it pick the challenge. Gold rim: upgraded.',
   };
 </script>
 

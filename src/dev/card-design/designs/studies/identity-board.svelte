@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Pathway and Sequence identity',
     kind: 'study' as const,
-    note: 'All 22 pathways, which colours collide, several pathways at once, and what the border may mean.',
   };
 </script>
 
@@ -28,8 +27,7 @@
 </script>
 
 <div class="board">
-  <h2>22 pathways and generic</h2>
-  <p>Ribbon colour narrows it down; the symbol decides. Small crest is the size on a half-size card.</p>
+  <h2>Pathways</h2>
   <ul class="all">
     {#each all as pathway (pathway.id)}
       <li>
@@ -39,10 +37,10 @@
         <small>{pathway.name}</small>
       </li>
     {/each}
-    <li><span class="ribbon none" style:background={GENERIC}></span><span class="blank"></span><small>Generic: no ribbon, no crest</small></li>
+    <li><span class="ribbon none" style:background={GENERIC}></span><span class="blank"></span><small>Generic</small></li>
   </ul>
 
-  <h2>Colours that collide ({close.length} pairs closer than 8 in OKLab)</h2>
+  <h2>Colour collisions ({close.length})</h2>
   <ul class="pairs">
     {#each close as pair (pair.a.id + pair.b.id)}
       <li>
@@ -61,7 +59,7 @@
           {#each mix as pathway (pathway.id)}<Crest {pathway} size={58} />{/each}
         </span>
       {/each}
-      <figcaption>Chosen: one ribbon, woven in stripes, one full crest per pathway with its own Sequence.</figcaption>
+      <figcaption>Striped ribbon</figcaption>
     </figure>
     <figure>
       {#each mixes as mix, index (index)}
@@ -69,29 +67,28 @@
           {#each mix as pathway (pathway.id)}<img src={pathway.symbol.color} alt={pathway.name} style:width="{mix.length > 1 ? 46 : 80}px" />{/each}
         </span>
       {/each}
-      <figcaption>Rejected: a split disc. Symbols shrink, and there is nowhere to put separate Sequences.</figcaption>
+      <figcaption>Split disc · rejected</figcaption>
     </figure>
     <figure>
       {#each mixes as mix, index (index)}
         <span class="frame" style:border-image="{bands(mix.map((p) => p.color), 135)} 1"></span>
       {/each}
-      <figcaption>Rejected: coloured border alone. Tyrant with Black Emperor looks like one pathway.</figcaption>
+      <figcaption>Border · rejected</figcaption>
     </figure>
   </div>
 
   <h2>Shape and border</h2>
   <div class="compare">
-    <figure><span class="edge"></span><figcaption>Every card shares one deckled outline. Shape stays put so layout never changes.</figcaption></figure>
-    <figure><span class="edge gilt"></span><figcaption>Gilt edge: upgraded, and nothing else.</figcaption></figure>
-    <figure><span class="strip askew" style:background={mixes[0][0].color}><i></i></span><figcaption>Foreign: ribbon pinned on askew. It was not bound into this book.</figcaption></figure>
-    <figure><span class="shapes"><i></i><i></i><i></i></span><figcaption>Rejected: card outline by Sequence or type. Hard to read in a fanned hand, where only the left strip shows.</figcaption></figure>
+    <figure><span class="edge"></span><figcaption>Deckled outline</figcaption></figure>
+    <figure><span class="edge gilt"></span><figcaption>Upgraded</figcaption></figure>
+    <figure><span class="strip askew" style:background={mixes[0][0].color}><i></i></span><figcaption>Foreign</figcaption></figure>
+    <figure><span class="shapes"><i></i><i></i><i></i></span><figcaption>Shapes · rejected</figcaption></figure>
   </div>
 </div>
 
 <style>
   .board { display: grid; gap: 1rem; justify-items: start; }
   h2 { font-size: 1.15rem; margin: 1.25rem 0 0; }
-  p { margin: 0; color: var(--muted); }
   ul { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; list-style: none; }
   .all li { display: grid; grid-template-columns: 14px 66px 40px; align-items: center; justify-items: center; gap: 8px; padding: 12px 10px 8px; width: 150px; background: #231d1f; border-radius: 4px; }
   .all small { grid-column: 1 / -1; }

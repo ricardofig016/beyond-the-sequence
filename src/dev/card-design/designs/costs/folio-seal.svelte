@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Cracked wax seal',
     kind: 'cost' as const,
-    note: 'Violet wax from Folio. It cracks when you cannot pay and tags a changed cost with the old one.',
   };
 </script>
 

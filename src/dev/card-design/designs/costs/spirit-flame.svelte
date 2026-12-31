@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Spirit flame',
     kind: 'cost' as const,
-    note: 'A cold teal flame that gutters to grey when you cannot pay. Used by Keyhole and Mirror shard.',
   };
 </script>
 

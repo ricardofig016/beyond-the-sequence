@@ -2,13 +2,14 @@
   export const meta = {
     title: 'Prayer drum',
     kind: 'front' as const,
-    note: 'A shrine under a pointed arch. The effects are cut into the three sides of a drum that rolls between challenges. Point at a bead to roll to it, move off to roll back, click to stay.',
   };
 </script>
 
 <script lang="ts">
-  import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
+  import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
+  import AbsentMark from '../../parts/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
+  import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
   import Method from '../../parts/challenges/challenges-Method.svelte';
@@ -68,14 +69,11 @@
         {@const effect = card.challenges[type]}
         {@const info = challengeInfo[type]}
         <div class="side" class:front={type === challenge} style:--tint={info.tint} style:--at="{-i * (360 / count)}deg" aria-hidden={type !== challenge}>
-          <span class="head"><info.icon size={16} strokeWidth={2.4} />{info.label}</span>
           <div class="text" data-fit>
             {#if !effect}
-              <p class="absent" role="img" aria-label="No use in {info.label}"><info.icon size={62} strokeWidth={1.5} /></p>
+              <AbsentMark challenge={type} size={62} />
             {:else if effect.text}
               <p class:long={effect.text.length > 70}>{effect.text}</p>
-            {:else}
-              <p class="names">{#each effect.methods as method (method)}<span>{methodInfo[method].label}</span>{/each}</p>
             {/if}
           </div>
         </div>
@@ -102,19 +100,7 @@
     </div>
   {/if}
 
-  <div class="beads" role="group" aria-label="Challenges" {...turner.group}>
-    {#each challengeTypes as type (type)}
-      {@const info = challengeInfo[type]}
-      {#if card.challenges[type]}
-        <button type="button" style:--tint={info.tint} aria-pressed={challenge === type} aria-label="Show {info.label}"
-          onpointerenter={() => turner.show(type)} onfocus={() => turner.show(type)} onclick={(e) => turner.pin(e, type)}>
-          <span><info.icon size={26} strokeWidth={2.3} /></span>
-        </button>
-      {:else}
-        <i class="socket" class:current={challenge === type} aria-hidden="true"><span></span></i>
-      {/if}
-    {/each}
-  </div>
+  <div class="beads"><PrayerBeads {card} {challenge} {onchallenge} /></div>
 
   <!-- The keystone: one lit ray for every step of advancement. -->
   <div class="keystone" role="img" aria-label={pathway ? `${pathway.name}, Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'No pathway'}
@@ -160,25 +146,16 @@
     background: radial-gradient(ellipse 80% 85% at 50% 62%, color-mix(in srgb, var(--tint) 30%, #1d141a), #171015 85%);
     border-top: 5px solid var(--tint); border-bottom: 3px solid #8a6a35; filter: brightness(.45); transition: filter .4s; }
   .side.front { filter: none; }
-  .head { position: absolute; left: 0; right: 0; top: 14px; display: flex; justify-content: center; align-items: center; gap: 6px; font: 700 13px/16px var(--font-display); letter-spacing: .15em; text-transform: uppercase; color: color-mix(in srgb, var(--tint) 45%, #fff3da); }
-  .text { position: absolute; left: 14px; right: 14px; top: 34px; height: 132px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .text { position: absolute; left: 14px; right: 14px; top: 14px; height: 152px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
   p { margin: 0; font: 600 27px/30px var(--font-body); text-shadow: 0 2px 3px #000; }
   p.long { font-size: 23px; line-height: 26px; }
-  .names { display: grid; font-style: italic; font-weight: 400; }
-  .absent { display: grid; place-items: center; width: 114px; height: 92px; opacity: .55; background: linear-gradient(to top right, transparent 48.5%, #fff3da 48.5% 51.5%, transparent 51.5%); }
   .wheel { position: absolute; top: 284px; width: 20px; height: 156px; border: 3px solid #0d080b; border-radius: 9px; box-shadow: inset 0 14px 14px #000a, inset 0 -14px 14px #000a;
     background-image: repeating-linear-gradient(#e8d29a 0 6px, #94713a 6px 11px, #3b2a16 11px 14px); transition: background-position-y .52s cubic-bezier(.45, .1, .3, 1.15); }
   .left { left: 8px; }
   .right { right: 8px; }
 
   .methods { position: absolute; right: -6px; top: 56px; display: grid; gap: 10px; padding: 8px 6px; background: #0d080b; border: 2px solid #d9c9a0; border-radius: 32px 32px 6px 6px; }
-  .beads { position: absolute; left: 66px; top: 450px; width: 228px; display: flex; justify-content: space-between; }
-  button, .socket { display: grid; place-items: center; width: 68px; height: 54px; padding: 0; border: 0; background: none; }
-  button span, .socket span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #d9c9a0; background: #241a1f; color: var(--tint); box-shadow: 0 0 0 3px #0d080b, 0 4px 6px #000a; transition: scale .14s, translate .14s; }
-  button[aria-pressed='true'] span { background: var(--tint); color: #180e0b; border-color: #fff3c8; scale: 1.14; translate: 0 -3px; }
-  button:focus-visible span { outline: 4px solid #fff; outline-offset: 4px; }
-  .socket span { width: 20px; height: 20px; border: 2px dashed #a99c84; background: #0d080b; }
-  .socket.current span { width: 34px; height: 34px; }
+  .beads { position: absolute; left: 66px; top: 450px; width: 228px; height: 54px; }
 
   .keystone { position: absolute; left: 132px; top: -4px; width: 96px; height: 96px; filter: drop-shadow(0 4px 4px #000a); }
   .keystone svg { width: 100%; height: 100%; overflow: visible; }
@@ -188,6 +165,6 @@
   s { position: absolute; right: -2px; bottom: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #e8dbb7; color: #180e0b; border: 2px solid #0d080b; font: 700 18px/1 var(--font-display); text-decoration-thickness: 3px; }
   .unaffordable .cost { filter: grayscale(.8) brightness(.8); }
   @media (prefers-reduced-motion: reduce) {
-    .drum, .side, .wheel, button span { transition: none; }
+    .drum, .side, .wheel { transition: none; }
   }
 </style>

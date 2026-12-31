@@ -2,10 +2,12 @@
 // Ids are paths under ./designs. A design in neither list is unjudged: it sits between the two and is marked new.
 
 export const liked: readonly string[] = [
+  'fronts/occult-grimoire',
   'fronts/object-case-file',
   'fronts/challenges-torn-leaf',
   'fronts/reliquary',
   'fronts/arcanum',
+  'fronts/turning-prayer-drum',
   'fronts/challenges-astrolabe',
   'fronts/object-leaded-window',
   'fronts/identity-ribbon',
@@ -17,9 +19,18 @@ export const liked: readonly string[] = [
   'backs/backs-bronze-table',
   'backs/gray-fog',
 
+  'selectors/wax-drops',
+  'selectors/prayer-beads',
+  'selectors/sealed-drops',
+  'selectors/bone-studs',
+
+  'methods/brass-amulets',
+  'methods/divining-stones',
+  'methods/node-tokens',
+
   'costs/ritual-flame',
+  'costs/spirit-flame',
   'costs/cogitation',
-  'costs/spirit-pendulum',
 
   'studies/challenges-peeking',
   'studies/identity-board',
@@ -30,10 +41,16 @@ export const liked: readonly string[] = [
 ];
 
 export const disliked: readonly string[] = [
+  'fronts/occult-spirit-board',
+  'fronts/turning-grimoire',
   'fronts/artfirst-keyhole',
   'fronts/artfirst-shard',
   'fronts/states-folio',
 
+  'costs/spirit-pendulum',
+  'costs/folio-seal',
+  'costs/rose-window',
+  'costs/case-seal',
   'costs/spirit-vision',
   'costs/spirit-threads',
   'costs/spirituality-wall',

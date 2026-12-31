@@ -2,12 +2,12 @@
   export const meta = {
     title: 'Spirit board',
     kind: 'front' as const,
-    note: 'A bone-pale séance board with the picture set in a black planchette that swings to point at the challenge shown. A crystal holds the spirituality, a wax seal the pathway, divining stones the methods; a foreign card has a black ward pasted over it.',
   };
 </script>
 
 <script lang="ts">
   import { challengeInfo, methodInfo } from '../../../../ui/challenges.ts';
+  import AbsentMark from '../../parts/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
@@ -87,7 +87,7 @@
     {#if effect}
       {#if effect.text}<p>{effect.text}</p>{:else}<p class="rite">{methods.map((method) => methodInfo[method].label).join(' and ')}</p>{/if}
     {:else}
-      <p class="none" role="img" aria-label="No use in {info.label}"><info.icon size={58} strokeWidth={1.5} /></p>
+      <AbsentMark {challenge} size={58} />
     {/if}
   </div>
 
@@ -138,7 +138,6 @@
   p { margin: 0; font: 600 25px/28px Georgia, serif; }
   .long p { font-size: 21px; line-height: 23px; }
   .rite { font: italic 600 23px/30px Georgia, serif; }
-  .none { opacity: .4; padding: 4px 16px; background: linear-gradient(to top right, transparent 48.5%, #24150d 48.5% 51.5%, transparent 51.5%); }
   .drops { position: absolute; left: 63px; top: 446px; width: 234px; height: 54px; }
   .ward { position: absolute; left: 298px; top: -12px; width: 62px; height: 146px; rotate: -24deg; filter: drop-shadow(2px 5px 4px #0009); }
   .ward svg { width: 100%; height: 100%; }

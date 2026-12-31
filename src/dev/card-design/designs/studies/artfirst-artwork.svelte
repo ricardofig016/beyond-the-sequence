@@ -3,7 +3,6 @@
     title: 'Artwork plan',
     kind: 'study' as const,
     uses: ['room' as const, 'card' as const],
-    note: 'One 4:5 painting per card, its safe area, how both art-first fronts frame it, and an art brief to copy. Use "Try an image" to test a painting.',
   };
 </script>
 
@@ -49,19 +48,19 @@ THUMBNAIL TEST: the silhouette still reads when the image is 172 px wide.`);
           <circle cx="200" cy="180" r="120" />
           <path d="M188 180H212M200 168V192" />
           <text x="46" y="60">subject</text>
-          <text x="200" y="88">focal circle, 60% of width</text>
-          <text x="200" y="420">calm and dark: covered by text</text>
+          <text x="200" y="88">focal 60%</text>
+          <text x="200" y="420">text</text>
         </svg>
       </div>
-      <figcaption>The master: 4:5, focal point at 50% / 36%</figcaption>
+      <figcaption>4:5 master</figcaption>
     </figure>
     <figure>
       <CardStage scale={0.8}><Keyhole {card} challenge={peek} onchallenge={(next) => (peek = next)} /></CardStage>
-      <figcaption>Keyhole: a 344 × 430 frame behind a 340 circle</figcaption>
+      <figcaption>Keyhole</figcaption>
     </figure>
     <figure>
       <CardStage scale={0.8}><Shard {card} challenge={peek} onchallenge={(next) => (peek = next)} /></CardStage>
-      <figcaption>Shard: a 360 × 450 frame, edge to edge</figcaption>
+      <figcaption>Shard</figcaption>
     </figure>
   </section>
 
@@ -73,17 +72,12 @@ THUMBNAIL TEST: the silhouette still reads when the image is 172 px wide.`);
           <tr><th>Supplied</th><td>4:5 PNG, 1600 × 2000 or larger, opaque</td></tr>
           <tr><th>Source kept in</th><td><code>src/art/cards/source/&lt;card-id&gt;.png</code></td></tr>
           <tr><th>Shipped</th><td><code>src/art/cards/&lt;card-id&gt;.webp</code>, 800 × 1000, quality 82</td></tr>
-          <tr><th>Why 800</th><td>360 px face × 1.1 largest zoom × 2 pixel ratio = 792</td></tr>
           <tr><th>Resize</th><td><code>magick in.png -resize 800x1000^ -gravity north -extent 800x1000 -quality 82 out.webp</code></td></tr>
         </tbody>
       </table>
-      <h3>Style</h3>
-      <p>Gaslit oil or gouache painting. One figure or one object, caught mid-action. The pathway colour appears as light inside the scene, so the art and the frame agree. Generic cards use plain gaslight.</p>
-      <h3>Until a painting arrives</h3>
-      <p>The current line drawing sits on a glow in the pathway's colour, or grey for a generic card. It looks deliberate and needs no new file. A supplied painting replaces both.</p>
     </div>
     <div>
-      <h3>Art brief for this card</h3>
+      <h3>Art brief</h3>
       <textarea readonly rows="22" value={brief}></textarea>
       <button onclick={copy}>{copied ? 'Copied' : 'Copy brief'}</button>
     </div>
@@ -102,7 +96,6 @@ THUMBNAIL TEST: the silhouette still reads when the image is 172 px wide.`);
   .master text:first-of-type { text-anchor: start; }
   .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 2rem; }
   h3 { margin: 0 0 .5rem; font-family: var(--font-display); color: var(--gold); }
-  p { margin: 0 0 1.25rem; }
   table { width: 100%; margin-bottom: 1.25rem; border-collapse: collapse; font-size: .9rem; }
   th, td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   th { white-space: nowrap; color: var(--muted); font-weight: 400; }

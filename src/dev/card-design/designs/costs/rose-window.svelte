@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Rose window',
     kind: 'cost' as const,
-    note: 'Six panes set in lead, from Leaded window. A struck-through number shows the printed cost.',
   };
 </script>
 

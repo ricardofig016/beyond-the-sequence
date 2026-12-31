@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Astrolabe',
     kind: 'front' as const,
-    note: 'The lower half is a dial. The challenge on show sits under the needle; click another on the rim, or use the arrow keys, to turn it. Empty rivets mark challenges the card lacks.',
   };
 </script>
 

@@ -10,13 +10,13 @@ export interface Term {
 }
 
 export const terms: Term[] = [
-  { word: 'Block', match: /\bblock\b/i, source: 'idea', explain: 'Protection against damage. The docs say "protection" and set no rules for it yet.' },
+  { word: 'Block', match: /\bblock\b/i, source: 'idea', explain: 'Protection against damage.' },
   { word: 'Disposition', match: /\bdisposition\b/i, source: 'docs', explain: 'From -4 to +4. Hostile up to -2, friendly from +2.' },
   { word: 'Intention', match: /\bintentions?\b/i, source: 'docs', explain: 'The action an opponent or node will take next.' },
   { word: 'Pressure', match: /\bpressure\b/i, source: 'docs', explain: 'Rises with turns. More orange nodes receive intentions.' },
   { word: 'Orange node', match: /\borange node\b/i, source: 'docs', explain: 'Not yours, but next to one of your nodes.' },
   { word: 'Stability', match: /\bstability\b/i, source: 'docs', explain: 'Mental and supernatural survival. At zero the run ends.' },
-  { word: 'Exhaust', match: /\bexhaust\b/i, source: 'idea', explain: 'Gone until the challenge ends. Not in the docs.' },
+  { word: 'Exhaust', match: /\bexhaust\b/i, source: 'idea', explain: 'Gone until the challenge ends.' },
 ];
 
 /** What each method does when the card and the node share it. */

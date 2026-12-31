@@ -24,8 +24,8 @@
       <Front {card} challenge={peek} onchallenge={(challenge) => (peek = challenge)} />
     </CardStage>
   </div>
-  {#if label !== undefined}
-    <figcaption class:bad={overflows}>{label}{overflows ? ' · does not fit' : ''}</figcaption>
+  {#if label !== undefined || overflows}
+    <figcaption class:bad={overflows}>{[label, overflows && 'does not fit'].filter(Boolean).join(' · ')}</figcaption>
   {/if}
 </figure>
 

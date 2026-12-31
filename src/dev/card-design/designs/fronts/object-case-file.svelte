@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Case file',
     kind: 'front' as const,
-    note: 'A detective’s dossier: taped photograph, torn report sheet tinted by the challenge, index dividers to switch it, pathway folder tabs and a wax seal for spirituality.',
   };
 </script>
 

@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Metal crests',
     kind: 'tier' as const,
-    note: 'The first attempt: circle, octagon, sunburst, then wings, with a crown at Sequence 1. Gems count the step inside a tier.',
   };
 </script>
 

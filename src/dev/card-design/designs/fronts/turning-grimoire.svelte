@@ -2,12 +2,12 @@
   export const meta = {
     title: 'Grimoire',
     kind: 'front' as const,
-    note: 'A bound book of rites. Each challenge is a leaf that swings on the binding. Point at a thumb tab to turn to it, move off to turn back, click to stay. Investigation methods hang from the spine.',
   };
 </script>
 
 <script lang="ts">
   import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
+  import AbsentMark from '../../parts/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
@@ -47,10 +47,9 @@
       {@const info = challengeInfo[type]}
       <div class="leaf" class:turned={i < at} style:--tint={info.tint} style:z-index={challengeTypes.length - i} aria-hidden={i !== at}>
         <div class="recto">
-          <span class="head"><info.icon size={16} strokeWidth={2.4} />{info.label}</span>
           <div class="text" data-fit>
             {#if !effect}
-              <p class="absent" role="img" aria-label="No use in {info.label}"><info.icon size={64} strokeWidth={1.5} /></p>
+              <AbsentMark {challenge} size={64} />
             {:else if effect.text}
               <p class:long={effect.text.length > 70}>{effect.text}</p>
             {:else}
@@ -136,7 +135,6 @@
   p { margin: 0; font: 600 27px/30px var(--font-body); }
   p.long { font-size: 24px; line-height: 27px; }
   .names { display: grid; gap: 4px; font-style: italic; font-weight: 400; }
-  .absent { display: grid; place-items: center; width: 116px; height: 96px; opacity: .5; background: linear-gradient(to top right, transparent 48.5%, #24150f 48.5% 51.5%, transparent 51.5%); }
 
   h4 { position: absolute; left: 30px; top: 238px; width: 304px; height: 56px; margin: 0; display: flex; align-items: center; gap: 1px; overflow: hidden; background: linear-gradient(#f6ecd0, #dcc693); box-shadow: inset 0 0 0 2px #24150f, inset 0 0 0 5px #b59455, 0 4px 7px #0008; rotate: -1.5deg; font-weight: 700; font-family: var(--font-display); }
   .initial { flex: none; padding-left: 16px; color: #7a1c20; font-size: 40px; line-height: 56px; }

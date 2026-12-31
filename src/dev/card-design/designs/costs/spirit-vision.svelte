@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Spirit Vision',
     kind: 'cost' as const,
-    note: 'An open eye in an astrological dial.',
   };
 </script>
 

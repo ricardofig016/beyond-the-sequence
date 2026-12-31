@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Grade 0 file',
     kind: 'back' as const,
-    note: 'A Sealed Artifact dossier: meaningless words around it as a sealing method, cord, wax, and a tab in the player\u2019s pathway colour.',
   };
 </script>
 

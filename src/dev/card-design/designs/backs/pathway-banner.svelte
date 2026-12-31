@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Pathway emblem',
     kind: 'back' as const,
-    note: 'Takes the colour and symbol of the pathway being played. Change the first pathway to see it.',
   };
 </script>
 

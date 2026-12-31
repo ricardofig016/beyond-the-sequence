@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Cogitation',
     kind: 'cost' as const,
-    note: 'The imagined sphere a Beyonder concentrates on.',
   };
 </script>
 

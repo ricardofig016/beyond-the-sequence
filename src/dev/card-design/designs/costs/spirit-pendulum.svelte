@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Spirit pendulum',
     kind: 'cost' as const,
-    note: 'Klein’s topaz pendulum. The arrow turns clockwise for a cheaper card, the other way for a dearer one. Wiki: Divination Arts.',
   };
 </script>
 

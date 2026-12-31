@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Ritual flame',
     kind: 'cost' as const,
-    note: 'Spirituality as what a ritual burns. Reads as a shape even when tiny.',
   };
 </script>
 

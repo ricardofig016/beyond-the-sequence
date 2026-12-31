@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Arcanum',
     kind: 'front' as const,
-    note: 'A tarot card: the art fills the face, the Sequence is its Roman numeral, and bookmarks on the right edge switch challenges.',
   };
 </script>
 

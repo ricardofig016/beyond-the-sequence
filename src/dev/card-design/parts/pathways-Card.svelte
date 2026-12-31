@@ -1,95 +1,116 @@
 <script lang="ts" module>
-  export type Mark = 'broken' | 'charm' | 'stitched';
+  export type Effect = 'recoil' | 'brand' | 'fog';
 </script>
 
 <script lang="ts">
-  import { challengeInfo, methodInfo } from '../../../ui/challenges.ts';
-  import Artwork from '../Artwork.svelte';
-  import type { CardModel, ChallengeType } from '../model.ts';
-  import { GENERIC } from './palette.ts';
+  // The outside-run warning, laid over a 360x504 front. A card with no `outside` pathway gets nothing.
+  import type { Snippet } from 'svelte';
+  import type { PathwayRef } from '../model.ts';
 
-  /** A plain 360x504 mock. `card` has been through present(), so it has at most one pathway. */
-  let { card, mark, challenge }: { card: CardModel; mark: Mark; challenge: ChallengeType } = $props();
+  interface Props {
+    children: Snippet;
+    /** The pathway shown on a card from outside the run. */
+    outside?: PathwayRef;
+    run: PathwayRef;
+    effect: Effect;
+    /** Hovered, focused or held. */
+    on: boolean;
+  }
+  let { children, outside, run, effect, on }: Props = $props();
 
-  const pathway = $derived(card.pathways[0]);
-  const color = $derived(pathway?.color ?? GENERIC);
-  const room = $derived(card.challenges[challenge] ? challenge : (Object.keys(card.challenges)[0] as ChallengeType));
-  const effect = $derived(card.challenges[room]);
-  const out = $derived(card.foreign ? mark : null);
+  // x, y, size, turn. They crowd the foot and climb the sides, leaving the name and text readable.
+  const puffs = [
+    [-90, 370, 250, 0], [60, 405, 270, 40], [200, 365, 250, -30],
+    [-105, 220, 190, 70], [275, 210, 195, -60], [-60, 80, 140, 20], [285, 50, 150, -15],
+  ];
 </script>
 
-<article title={pathway ? `${pathway.name}${card.foreign ? ', outside your pathway' : ''}` : 'Generic'}>
-  <svg viewBox="0 0 360 504" aria-hidden="true">
-    <rect x="2" y="2" width="356" height="500" rx="22" fill="#17121a" stroke="#050305" stroke-width="4" />
-    <!-- The pathway band. A broken one is cut into arcs: the circle does not close. -->
-    {#if out === 'broken'}
-      <!-- Pale edges keep the arcs readable when the colour is nearly as dark as the card. -->
-      <rect x="12" y="12" width="336" height="480" rx="15" fill="none" stroke="#d9ceb4" stroke-width="18" stroke-dasharray="46 30" />
-    {/if}
-    <rect x="12" y="12" width="336" height="480" rx="15" fill="none" stroke={color} stroke-width="14"
-      stroke-dasharray={out === 'broken' ? '46 30' : undefined} />
-    <rect x="22" y="22" width="316" height="460" rx="9" fill="none" stroke="#d9ceb4" stroke-width="2" opacity=".8" />
-    {#if out === 'stitched'}
-      <!-- Sewn along the spine, the side a fanned hand leaves in view. -->
-      <path d="M38 30V474" stroke="#050305" stroke-width="5" />
-      {#each { length: 9 } as _, i (i)}
-        <path d="M14 {106 + i * 42}L62 {130 + i * 42}M62 {106 + i * 42}L14 {130 + i * 42}" stroke="#050305" stroke-width="11" stroke-linecap="round" />
-        <path d="M14 {106 + i * 42}L62 {130 + i * 42}M62 {106 + i * 42}L14 {130 + i * 42}" stroke="#efe5cc" stroke-width="5" stroke-linecap="round" />
-      {/each}
-    {/if}
-  </svg>
-
-  <div class="art"><Artwork {card} /></div>
-  <h4 data-fit style:font-size="{card.name.length > 20 ? 23 : 29}px">{card.name}</h4>
-  <div class="text" data-fit>
-    {#if effect}
-      <small>{challengeInfo[room].label}</small>
-      {#if effect.text}<p>{effect.text}</p>{/if}
-      {#if effect.methods.length}
-        <ul>
-          {#each effect.methods as method (method)}
-            {@const info = methodInfo[method]}
-            <li title={info.label}><info.icon size={30} aria-label={info.label} /></li>
-          {/each}
-        </ul>
-      {/if}
-    {/if}
-  </div>
-  <strong>{card.cost}</strong>
-
-  {#if pathway}
-    {#if out === 'charm'}
-      <!-- Not set into the card: tied on. -->
-      <svg class="cord" viewBox="0 0 360 504" aria-hidden="true">
-        <path d="M66 62C110 92 70 124 46 150M46 62C4 90 8 122 34 150" fill="none" stroke="#050305" stroke-width="8" />
-        <path d="M66 62C110 92 70 124 46 150M46 62C4 90 8 122 34 150" fill="none" stroke="#efe5cc" stroke-width="3.5" />
-      </svg>
-      <span class="charm"><img src={pathway.symbol.color} alt={pathway.name} draggable="false" /></span>
-    {:else}
-      <span class="socket" class:open={out === 'broken'} style:--c={color}>
-        <img src={pathway.symbol.color} alt={pathway.name} draggable="false" />
-      </span>
-    {/if}
+<div class="warn {outside ? effect : ''}" class:on={on && !!outside}>
+  {#if outside && effect === 'recoil'}
+    <!-- The run's own rim is thrown off the card and cannot settle back onto it. -->
+    <svg class="rim" viewBox="0 0 360 504" aria-hidden="true">
+      <g fill="none" stroke-linejoin="round">
+        <path d="M150 4H24Q4 4 4 24V480Q4 500 24 500H336Q356 500 356 480V24Q356 4 336 4H210" stroke="#efe6cf" stroke-width="20" />
+        <path d="M150 4H24Q4 4 4 24V480Q4 500 24 500H336Q356 500 356 480V24Q356 4 336 4H210" stroke={run.color} stroke-width="13" />
+      </g>
+    </svg>
   {/if}
-</article>
+
+  <div class="body">{@render children()}</div>
+
+  {#if outside}
+    <div class="over" aria-hidden="true">
+      {#if effect === 'recoil'}
+        <span class="seal" style:--c={run.color}>
+          <img src={run.symbol.color} alt="" draggable="false" />
+          <svg viewBox="0 0 120 120"><path d="M70 2L52 42L70 56L44 82L54 118" /></svg>
+        </span>
+      {:else if effect === 'brand'}
+        <span class="sigil" style:--c={outside.color}>
+          <i class="scorch"></i>
+          <svg viewBox="-110 -110 220 220">
+            <circle r="86" /><circle r="72" stroke-dasharray="3 9" />
+            <path d="M0-108V-86M94-54L74-43M94 54L74 43M0 108V86M-94 54L-74 43M-94-54L-74-43" />
+          </svg>
+          <img src={outside.symbol.color} alt="" draggable="false" />
+        </span>
+      {:else}
+        {#each puffs as [x, y, size, turn], i (i)}
+          <span class="puff" style:left="{x}px" style:top="{y}px" style:width="{size}px" style:--c={outside.color} style:--turn="{turn}deg" style:--i={i}>
+            <svg viewBox="0 0 100 100">
+              <path d="M8 66C10 40 34 30 50 42C66 54 86 42 80 28C74 16 58 24 66 34M20 84C40 62 62 82 92 60" />
+            </svg>
+          </span>
+        {/each}
+      {/if}
+    </div>
+  {/if}
+</div>
 
 <style>
-  article { position: relative; width: 360px; height: 504px; color: #27170c; text-shadow: none; }
-  svg { position: absolute; inset: 0; overflow: visible; }
-  .cord { pointer-events: none; }
-  .art { position: absolute; left: 30px; top: 30px; width: 300px; height: 224px; overflow: hidden; border-radius: 6px; background: radial-gradient(circle at 55% 45%, #4a3c55, #0d0a10 80%); }
-  .art :global(svg) { position: static; color: #e7dcc0; }
-  h4 { position: absolute; left: 30px; top: 258px; width: 300px; height: 44px; margin: 0; overflow: hidden; white-space: nowrap; text-align: center; font-family: var(--font-display); line-height: 44px; color: #f4ead0; }
-  .text { position: absolute; left: 66px; top: 306px; width: 260px; height: 168px; padding: 0 6px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; background: #e8dcbc; border-radius: 4px; }
-  small { font: 700 17px/20px var(--font-display); letter-spacing: 2px; text-transform: uppercase; opacity: .7; }
-  p { margin: 0; font: 600 24px/28px Georgia, serif; }
-  ul { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
-  li { display: grid; place-items: center; width: 44px; height: 44px; border: 3px double currentColor; border-radius: 50%; }
-  strong { position: absolute; left: 14px; top: 14px; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: #17121a; border: 3px solid #d9ceb4; font: 700 44px/1 var(--font-display); color: #fff3d6; }
-  .socket { position: absolute; left: 6px; top: 118px; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #0b080d; border: 6px solid var(--c); box-shadow: 0 0 0 2px #d9ceb4; }
-  .socket.open { border: 5px dashed #efe5cc; box-shadow: 0 0 0 4px #0b080d; }
-  img { width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 0 2px #000); }
-  .charm { position: absolute; left: -16px; top: 140px; display: grid; place-items: center; width: 108px; height: 108px; }
-  .charm::before { content: ''; position: absolute; inset: 16px; rotate: 45deg; background: #0b080d; border: 4px solid #efe5cc; box-shadow: 0 0 0 3px #050305, 6px 6px 14px #000c; }
-  .charm img { position: relative; width: 60px; height: 60px; }
+  .warn, .body, .over, .rim { position: absolute; inset: 0; }
+  .over { pointer-events: none; }
+  .body { transition: transform .25s ease-out; }
+  svg { overflow: visible; }
+
+  .rim { width: 360px; height: 504px; opacity: 0; transition: transform .35s cubic-bezier(.2, 1.8, .4, 1), opacity .15s; }
+  .recoil.on .rim { opacity: 1; transform: translate(34px, -30px) rotate(9deg) scale(1.03); }
+  .recoil.on .body { transform: rotate(-6deg); }
+  .seal { position: absolute; left: 292px; top: -34px; width: 120px; height: 120px; display: grid; place-items: center; box-sizing: border-box; border: 8px solid var(--c); border-radius: 50%; background: #100b10; box-shadow: 0 0 0 4px #efe6cf; opacity: 0; transform: translate(-130px, 190px) scale(.6); transition: transform .35s cubic-bezier(.2, 1.7, .4, 1), opacity .15s; }
+  .seal img { width: 72px; height: 72px; object-fit: contain; }
+  .seal svg { position: absolute; inset: -8px; width: 120px; height: 120px; fill: none; stroke: #fff6df; stroke-width: 9; filter: none; }
+  .recoil.on .seal { opacity: 1; transform: rotate(18deg); }
+
+  .sigil { position: absolute; left: 65px; top: 14px; width: 230px; height: 230px; opacity: 0; transform: scale(1.6) rotate(-24deg); transition: transform .28s cubic-bezier(.5, 0, .75, 0), opacity .2s; }
+  .sigil > * { position: absolute; inset: 0; }
+  .scorch { border-radius: 50%; background: radial-gradient(circle, #080406 0 50%, #170906e6 58%, color-mix(in srgb, var(--c) 75%, transparent) 65%, #1a0a05b0 69%, transparent 72%); }
+  .sigil svg { width: 100%; height: 100%; fill: none; stroke: #ffe2ad; stroke-width: 4; }
+  .sigil img { inset: 55px; width: 120px; height: 120px; object-fit: contain; }
+  .on .sigil { opacity: 1; transform: rotate(-8deg); }
+
+  .puff { position: absolute; aspect-ratio: 1; opacity: 0; transform: translateY(90px) scale(.5) rotate(var(--turn)); transition: transform .3s ease-in, opacity .2s; }
+  .puff::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 70%, #fff) 0, color-mix(in srgb, var(--c) 88%, transparent) 30%, color-mix(in srgb, var(--c) 45%, transparent) 50%, transparent 70%); }
+  .puff svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #f4f0e6; stroke-width: 2.2; stroke-linecap: round; opacity: .75; }
+  .on .puff { opacity: .95; transform: rotate(var(--turn)); transition: transform .9s cubic-bezier(.2, .8, .3, 1) calc(var(--i) * 40ms), opacity .45s calc(var(--i) * 40ms); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .recoil.on { animation: shiver .5s ease-out; }
+    .warn.brand.on { animation: thud .22s .26s ease-out; }
+    .fog.on { animation: shiver 1s ease-out; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .body, .rim, .seal, .sigil, .puff, .on .puff { transition: none; }
+  }
+  @keyframes shiver {
+    10% { transform: translateX(-13px) rotate(-2deg); }
+    22% { transform: translateX(12px) rotate(2deg); }
+    36% { transform: translateX(-9px) rotate(-1.4deg); }
+    52% { transform: translateX(7px) rotate(1deg); }
+    70% { transform: translateX(-4px); }
+    85% { transform: translateX(2px); }
+  }
+  @keyframes thud {
+    30% { transform: translateY(12px) scale(.965); }
+    65% { transform: translateY(-3px) scale(1.008); }
+  }
 </style>

@@ -3,7 +3,6 @@
     title: 'Piles and flip',
     kind: 'study' as const,
     uses: ['room' as const, 'card' as const, 'run' as const],
-    note: 'Draw flips a card from the pile into the hand, discard drops it face up, reshuffle turns the discards back over. Try each back.',
   };
 </script>
 
@@ -135,7 +134,7 @@
       {@const Small = back.component}
       <figure>
         <div class="pair"><CardStage scale={0.5}><Small pathway={run} /></CardStage><CardStage scale={0.25}><Small pathway={run} /></CardStage></div>
-        <figcaption>{back.title}: 180 and 90 wide</figcaption>
+        <figcaption>{back.title}</figcaption>
       </figure>
     {/each}
   </div>

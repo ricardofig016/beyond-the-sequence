@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Ribbon and pendulum',
     kind: 'front' as const,
-    note: 'Pathways are a bookmark ribbon with one crest each; the crest outline grows with Sequence. Cost is a topaz spirit pendulum. Gilt edge means upgraded.',
   };
 </script>
 

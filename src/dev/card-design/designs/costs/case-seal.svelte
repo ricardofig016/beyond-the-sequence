@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Thread seal',
     kind: 'cost' as const,
-    note: 'Red wax with spirit threads coiling off it, from Case file. A struck-through number shows the printed cost.',
   };
 </script>
 

@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Reliquary',
     kind: 'front' as const,
-    note: 'A shaped brass object: arched art, folded name ribbon, wax seals for pathway and Sequence, and challenge medallions that switch the text.',
   };
 </script>
 

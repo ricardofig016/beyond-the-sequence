@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Torn leaf',
     kind: 'front' as const,
-    note: 'The effect is inked on a torn leaf washed in the challenge’s tint. Point at a wax drop to preview it and move off to go back; a click pins it. Arrow keys on the focused card do the same.',
   };
 </script>
 

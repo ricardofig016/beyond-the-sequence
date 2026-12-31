@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Mirror shard',
     kind: 'front' as const,
-    note: 'The whole card is a broken piece of a mirror, painting edge to edge. Smaller splinters carry Sequences on the right and the challenges on the left. Gold edge: upgraded.',
   };
 </script>
 

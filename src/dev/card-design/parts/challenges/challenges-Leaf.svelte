@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
+  import { challengeInfo } from '../../../../ui/challenges.ts';
+  import AbsentMark from '../AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
+  import WaxDrops from '../selectors/WaxDrops.svelte';
   import type { CardModel, ChallengeType } from '../../model.ts';
   import Cost from '../Cost.svelte';
   import { bands, colorsOf } from '../palette.ts';
@@ -17,11 +19,6 @@
   const id = $props.id();
   const effect = $derived(card.challenges[challenge]);
   const info = $derived(challengeInfo[challenge]);
-
-  // Leaving the foot goes back to what the card showed before, unless a click pinned the peek.
-  let home: ChallengeType | null = null;
-  const enter = () => (home = challenge);
-  const leave = () => { if (home) onpeek?.(home); home = null; };
 
   const outline = 'M18 4H342L356 18V486L340 500H224L212 492H148L136 500H20L4 486V18Z';
   const tear = 'M0 292L22 284 41 289 70 274 96 279 130 268 158 272 190 259 221 266 250 254 281 257 309 246 336 250 360 240V504H0Z';
@@ -60,22 +57,11 @@
       {/if}
       {#if effect.text}<p>{effect.text}</p>{/if}
     {:else}
-      <p class="none" role="img" aria-label="No use in {info.label}"><span><info.icon size={56} strokeWidth={1.5} /></span></p>
+      <AbsentMark {challenge} size={56} />
     {/if}
   </div>
 
-  <div class="drops" role="group" aria-label="Challenges" onpointerenter={onpeek ? enter : undefined} onpointerleave={onpeek ? leave : undefined}>
-    {#each challengeTypes as type (type)}
-      {@const entry = challengeInfo[type]}
-      {#if card.challenges[type]}
-        <button type="button" style:--drop={entry.tint} aria-pressed={challenge === type} aria-label="Show {entry.label}" tabindex={onpeek ? 0 : -1}
-          onpointerenter={() => onpeek?.(type)} onfocus={() => onpeek?.(type)}
-          onclick={(e) => { if (!onpeek) return; e.stopPropagation(); home = null; onpeek(type); }}><span><entry.icon size={28} strokeWidth={2.4} /></span></button>
-      {:else}
-        <i class="hole" aria-hidden="true"></i>
-      {/if}
-    {/each}
-  </div>
+  <div class="drops"><WaxDrops {card} {challenge} onchallenge={onpeek} /></div>
 
   <div class="cost"><Cost {card} variant="cogitation" size={88} /></div>
   <div class="seals">{#each card.pathways as pathway (pathway.id)}<Seal {pathway} size={46} />{/each}</div>
@@ -100,13 +86,7 @@
   p { margin: 0; font-size: 23px; line-height: 26px; font-weight: 600; }
   .methods { display: flex; gap: 14px; padding: 4px; }
   .methods.alone { gap: 24px; }
-  .none span { display: grid; place-items: center; width: 100px; height: 80px; opacity: .45; background: linear-gradient(to bottom right, transparent 48%, #24150d 48% 52%, transparent 52%); }
-  .drops { position: absolute; left: 24px; right: 24px; top: 448px; height: 56px; display: flex; }
-  .drops button, .hole { flex: 1; min-width: 0; height: 56px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
-  .drops span { display: grid; place-items: center; width: 44px; height: 44px; color: #241510; background: var(--drop); border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%; box-shadow: inset 0 0 0 3px #0004, 0 2px 4px #0007; transition: scale .12s, translate .12s; }
-  .drops button[aria-pressed='true'] span { scale: 1.18; translate: 0 -2px; box-shadow: inset 0 0 0 3px #0004, 0 0 0 3px #23161d, 0 4px 8px #0008; }
-  .drops button:focus-visible span { outline: 4px solid #23161d; outline-offset: 5px; }
-  .hole::after { content: ''; width: 14px; height: 14px; border: 2px dashed #6c5940; border-radius: 50%; }
+  .drops { position: absolute; left: 24px; right: 24px; top: 448px; height: 56px; }
   .cost { position: absolute; left: -18px; top: -16px; }
   .seals { position: absolute; right: 10px; top: 14px; display: grid; gap: 8px; }
 </style>

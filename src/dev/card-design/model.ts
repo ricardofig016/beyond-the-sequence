@@ -53,6 +53,16 @@ export interface CostProps {
   size: number;
 }
 
+export interface SelectorProps {
+  card: CardModel;
+  challenge: ChallengeType;
+  onchallenge: (challenge: ChallengeType) => void;
+}
+
+export interface MethodProps {
+  method: InvestigationMethod;
+}
+
 export interface TierProps {
   /** `pathway.sequence`, 9 down to 1, is the level to draw. */
   pathway: PathwayRef;
@@ -72,10 +82,8 @@ export type Control = 'room' | 'card' | 'run';
 
 export interface DesignMeta {
   title: string;
-  /** `front` and `back` are whole card faces, `cost` and `tier` single emblems, `study` a free-form board. */
-  kind: 'front' | 'back' | 'cost' | 'tier' | 'study';
-  /** One or two sentences on the idea, shown next to the design. */
-  note: string;
+  /** `front` and `back` are whole card faces, `study` a free-form board, the rest single card elements. */
+  kind: 'front' | 'back' | 'selector' | 'method' | 'cost' | 'tier' | 'study';
   /** Studies only: the sidebar groups that change what the study shows. */
   uses?: Control[];
 }

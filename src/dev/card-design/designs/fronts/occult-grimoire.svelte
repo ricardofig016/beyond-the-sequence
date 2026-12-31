@@ -2,12 +2,12 @@
   export const meta = {
     title: 'Candlelit grimoire',
     kind: 'front' as const,
-    note: 'A spell book with its page edges showing: an arched window in the leather, a vellum leaf pasted askew, a silk marker for the pathway, a candle for spirituality and wax drops to turn the challenge. Methods hang as amulets; a foreign card is chained.',
   };
 </script>
 
 <script lang="ts">
-  import { challengeInfo, methodInfo } from '../../../../ui/challenges.ts';
+  import { challengeInfo } from '../../../../ui/challenges.ts';
+  import AbsentMark from '../../parts/AbsentMark.svelte';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
@@ -109,21 +109,16 @@
 
   <div class="text" class:long data-fit>
     {#if effect}
-      {#if effect.text}<p>{effect.text}</p>{:else}<p class="rite">{methods.map((method) => methodInfo[method].label).join(' and ')}</p>{/if}
+      {#if effect.text}<p>{effect.text}</p>{/if}
     {:else}
-      <p class="none" role="img" aria-label="No use in {info.label}"><info.icon size={60} strokeWidth={1.5} /></p>
+      <AbsentMark {challenge} size={60} />
     {/if}
   </div>
 
   <div class="drops"><Drops {card} {challenge} {onchallenge} look="wax" /></div>
 
-  <div class="candle">
-    <svg viewBox="0 0 100 130" aria-hidden="true">
-      <path d="M22 86Q50 74 78 86L76 114Q84 122 70 124H28Q18 122 24 112L24 102Q18 98 22 86Z" fill="#ded1ae" stroke="#1d120c" stroke-width="3" />
-      <path d="M22 87Q34 94 33 104Q34 113 40 105Q40 93 52 94Q66 95 64 112Q70 118 73 104V88Q50 78 22 87Z" fill="#f5ecd2" />
-      {#if !card.affordable}<path d="M50 20C36 8 62 4 48 -12" fill="none" stroke="#b9b3bd" stroke-width="3" opacity=".8" />{/if}
-    </svg>
-    <div class="flame"><Cost {card} variant="flame" size={92} /></div>
+  <div class="flame">
+    <Cost {card} variant="flame" size={94} />
     {#if card.cost !== card.baseCost}<s>{card.baseCost}</s>{/if}
   </div>
 </article>
@@ -158,12 +153,8 @@
   .text { position: absolute; left: 28px; top: 298px; width: 290px; height: 146px; overflow: hidden; display: grid; place-items: center; text-align: center; }
   p { margin: 0; font: 600 25px/29px Georgia, serif; }
   .long p { font-size: 21px; line-height: 24px; }
-  .rite { font: italic 600 23px/30px Georgia, serif; }
-  .none { opacity: .4; rotate: -8deg; padding: 6px 16px; background: linear-gradient(to top right, transparent 48.5%, #24150d 48.5% 51.5%, transparent 51.5%); }
   .drops { position: absolute; left: 62px; top: 446px; width: 228px; height: 58px; rotate: -1deg; }
-  .candle { position: absolute; left: -16px; top: -18px; width: 100px; height: 130px; }
-  .candle > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 4px #0009); }
-  .flame { position: absolute; left: 4px; top: -2px; }
+  .flame { position: absolute; left: -16px; top: -18px; }
   .unaffordable .flame { filter: grayscale(1) brightness(.65); }
-  s { position: absolute; right: -2px; top: 62px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ecdfbd; border: 2px solid #1d120c; font: 700 19px/1 var(--font-display); text-decoration-thickness: 3px; }
+  s { position: absolute; right: -2px; bottom: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ecdfbd; border: 2px solid #1d120c; font: 700 19px/1 var(--font-display); text-decoration-thickness: 3px; }
 </style>

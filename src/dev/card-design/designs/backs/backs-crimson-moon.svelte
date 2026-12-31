@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Crimson moon over Backlund',
     kind: 'back' as const,
-    note: 'A penny-dreadful plate: the red moon, the smog and chimneys of the Capital of Dust, and someone on the roof who should not be.',
   };
 </script>
 

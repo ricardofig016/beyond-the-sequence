@@ -2,7 +2,6 @@
   export const meta = {
     title: 'Above the Gray Fog',
     kind: 'back' as const,
-    note: 'The same back for every run: a crimson star seen through drifting fog, ringed like a ritual circle.',
   };
 </script>
 
