@@ -11,7 +11,7 @@
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
   import { bands, colorsOf } from '../../parts/palette.ts';
-  import Seal from '../../parts/Seal.svelte';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const effect = $derived(card.challenges[challenge]);
@@ -63,9 +63,10 @@
   </div>
 
   <div class="cost"><Cost {card} variant="flame" size={94} /></div>
-  <div class="seals">
-    {#each card.pathways as pathway (pathway.id)}<Seal {pathway} size={46} />{/each}
-  </div>
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={60} /></div>
+  {/if}
 </article>
 
 <style>
@@ -93,5 +94,5 @@
   li { display: grid; place-items: center; width: 40px; height: 40px; rotate: 45deg; border: 2px solid #7fbde4; border-radius: 6px; background: #13222e; color: #cdeaff; }
   li :global(svg) { rotate: -45deg; }
   .cost { position: absolute; left: -22px; top: -18px; }
-  .seals { position: absolute; left: 0; right: 0; bottom: -8px; display: flex; justify-content: center; gap: 12px; }
+  .crest { position: absolute; left: 150px; top: 456px; filter: drop-shadow(0 4px 4px #000a); }
 </style>

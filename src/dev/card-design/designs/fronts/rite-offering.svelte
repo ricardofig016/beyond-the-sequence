@@ -8,10 +8,11 @@
   import Flame from '../../parts/artfirst/Flame.svelte';
   import { grain } from '../../parts/grain.ts';
   import type { FrontProps } from '../../model.ts';
-  import { GENERIC, roman } from '../../parts/palette.ts';
+  import { GENERIC } from '../../parts/palette.ts';
   import Charms from '../../parts/rite/Charms.svelte';
   import { ragged } from '../../parts/rite/edge.ts';
   import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const uid = $props.id();
@@ -76,7 +77,7 @@
     role="img" aria-label={pathway ? `${pathway.name}, Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'}
     title={pathway ? `${pathway.name} · Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'}>
     <i></i>
-    {#if pathway}<span><img src={pathway.symbol.color} alt="" draggable="false" /></span><b>{roman[pathway.sequence]}</b>{/if}
+    {#if pathway}<Crest {pathway} size={64} />{/if}
   </div>
 
   {#if methods.length}<div class="charms"><Charms {methods} /></div>{/if}
@@ -108,9 +109,7 @@
   .marker i { position: absolute; inset: 0; background: #160d09; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }
   .marker i::after { content: ''; position: absolute; inset: 3px; background: linear-gradient(90deg, #0004, #fff3 40%, #0003), var(--path); border-inline: 3px double #f3e7c6; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%); }
   .marker.generic { height: 104px; }
-  .marker span { position: absolute; left: 5px; top: 37px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #140d14; border: 2px solid #f3e7c6; }
-  .marker img { width: 31px; height: 31px; object-fit: contain; }
-  .marker b { position: absolute; left: 6px; right: 6px; top: 85px; font: 700 17px/22px var(--font-display); text-align: center; color: #fff6de; background: #140d14; border-radius: 3px; }
+  .marker :global(svg) { position: absolute; left: -6px; top: 40px; }
   .charms { text-decoration-thickness: 2px !important; position: absolute; left: 298px; top: 144px; }
   h4 { position: absolute; left: 36px; top: 252px; width: 262px; height: 46px; margin: 0; overflow: hidden; display: grid; place-items: center; text-align: center; font: 700 31px/44px var(--font-display); color: #35170f; white-space: nowrap; }
   h4.mid { font-size: 23px; }

@@ -12,6 +12,7 @@
   import type { FrontProps } from '../../model.ts';
   import CaseSeal from '../../parts/costs/CaseSeal.svelte';
   import { GENERIC } from '../../parts/palette.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const uid = $props.id();
@@ -57,14 +58,6 @@
     <circle cx="300" cy="278" r="38" fill="none" stroke="#5a2f12" stroke-width="5" opacity=".2" />
   </svg>
 
-  <div class="tabs">
-    {#each card.pathways as pathway, i (pathway.id)}
-      <span style:left="{83 + i * 74}px" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}">
-        <img src={pathway.symbol.color} alt={pathway.name} draggable="false" /><b>{pathway.sequence}</b>
-      </span>
-    {/each}
-  </div>
-
   <div class="photo"><div class="art"><Artwork {card} /></div></div>
   <i class="tape one"></i><i class="tape two"></i>
 
@@ -109,15 +102,17 @@
   </div>
 
   <div class="cost"><CaseSeal {card} size={94} /></div>
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={66} /></div>
+  {/if}
 </article>
 
 <style>
   article { position: relative; width: 360px; height: 504px; color: #27170c; text-shadow: none; }
   .paper { position: absolute; inset: 0; overflow: visible; pointer-events: none; filter: drop-shadow(0 4px 4px rgb(0 0 0 / .45)); }
   .upgraded > .paper:first-child { filter: drop-shadow(0 0 9px #f2bd45); }
-  .tabs span { position: absolute; top: -1px; width: 70px; height: 34px; display: flex; align-items: center; justify-content: center; gap: 4px; }
-  .tabs img { width: 31px; height: 31px; object-fit: contain; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
-  .tabs b { font: 700 25px/28px var(--font-display); color: #fff8e6; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+  .crest { position: absolute; left: 85px; top: 0; filter: drop-shadow(0 4px 4px #000a); }
   .photo { position: absolute; left: 24px; top: 48px; width: 298px; height: 216px; padding: 8px; background: #e9dfc8; rotate: -1.8deg; box-shadow: 1px 4px 8px rgb(0 0 0 / .5); }
   .art { width: 100%; height: 100%; overflow: hidden; background: radial-gradient(circle at 50% 45%, #6b5540, #1b130e 80%); filter: sepia(.35); }
   .art :global(svg) { color: #ffe3ad; }

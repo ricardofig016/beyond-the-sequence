@@ -12,6 +12,7 @@
   import type { FrontProps } from '../../model.ts';
   import RoseWindow from '../../parts/costs/RoseWindow.svelte';
   import { colorsOf } from '../../parts/palette.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const uid = $props.id();
@@ -115,13 +116,10 @@
     {/each}
   </div>
 
-  <div class="sequences">
-    {#each card.pathways as pathway (pathway.id)}
-      <span style:--path={pathway.color} title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}">
-        <img src={pathway.symbol.color} alt={pathway.name} draggable="false" /><b>{pathway.sequence}</b>
-      </span>
-    {/each}
-  </div>
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={70} /></div>
+  {/if}
 
   {#if card.foreign}
     <div class="foreign" role="img" aria-label="Foreign pathway" title="Foreign pathway"><Globe size={30} /></div>
@@ -153,10 +151,7 @@
   button span { display: grid; place-items: center; rotate: -45deg; }
   button[aria-pressed='true'] { background: radial-gradient(#fff4, transparent 70%), var(--mode); outline: 2px solid #fff3c4; box-shadow: 0 0 14px var(--mode); color: #170d0a; }
   button.off { background: #3b383e; color: #8c8790; }
-  .sequences { position: absolute; left: 0; right: 0; top: 468px; display: flex; justify-content: center; gap: 8px; }
-  .sequences span { display: flex; align-items: center; justify-content: center; gap: 4px; width: 68px; height: 46px; padding-bottom: 5px; background: linear-gradient(color-mix(in srgb, var(--path) 70%, #111), color-mix(in srgb, var(--path) 30%, #111)); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); box-shadow: inset 0 0 0 3px var(--lead); }
-  .sequences img { width: 27px; height: 27px; object-fit: contain; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
-  .sequences b { font: 700 24px/28px var(--font-display); text-shadow: 0 0 4px #000, 0 1px 2px #000; }
-  .foreign { position: absolute; right: 0; top: 60px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9d83d8, #34215e); border: 4px solid var(--lead); outline: 1px solid #bbb; }
+  .crest { position: absolute; right: 4px; top: 34px; filter: drop-shadow(0 4px 4px #000a); }
+  .foreign { position: absolute; right: 0; top: 130px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9d83d8, #34215e); border: 4px solid var(--lead); outline: 1px solid #bbb; }
   .cost { position: absolute; left: -16px; top: -12px; }
 </style>

@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { challengeInfo } from '../../../../ui/challenges.ts';
+  import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import AbsentMark from '../../parts/AbsentMark.svelte';
@@ -12,6 +12,7 @@
   import Token from '../../parts/occult/occult-Token.svelte';
   import { GENERIC } from '../../parts/palette.ts';
   import Keystone from '../../parts/reliquary/Keystone.svelte';
+  import { bloom, linger } from '../../parts/reliquary/motion.ts';
   import { silhouette } from '../../parts/reliquary/shape.ts';
   import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
 
@@ -27,6 +28,10 @@
   const inner = 'M36 18H324L334 31L344 41V424L329 443L313 474L222 478L180 489L138 478L47 474L31 443L16 424V41L26 31Z';
   // The paper's head is a low pointed arch.
   const paper = 'M16 340Q100 334 180 312Q260 334 344 340V424L329 443L313 474L222 478L180 489L138 478L47 474L31 443L16 424Z';
+  // Inside the paper's rule, so the running wax never covers it.
+  const page = 'M18 343Q100 337 180 315Q260 337 342 343V423L328 442L312 472L222 476L180 487L138 476L48 472L32 442L18 423Z';
+  // The centre of the drop that was chosen.
+  const origin = $derived({ x: 111 + challengeTypes.indexOf(challenge) * 69, y: 328 });
 </script>
 
 <article class:upgraded={card.upgraded} style:--way={pathway?.color ?? GENERIC} style:--tint={challengeInfo[challenge].tint}>
@@ -36,8 +41,6 @@
     <div class:placeholder={!card.art}><Artwork {card} focus="50% 25%" /></div>
     <span></span>
   </div>
-
-  <div class="glint" style:clip-path="path(evenodd, '{silhouette}{inner}')"><i></i></div>
 
   <svg class="layer" viewBox="0 0 360 504" aria-hidden="true" fill="none">
     <defs>
@@ -59,17 +62,24 @@
 
   <h4 data-fit class:two style:font-size="{two ? 24 : Math.min(34, 420 / card.name.length)}px">{card.name}</h4>
 
-  <div class="drops"><WaxDrops {card} {challenge} {onchallenge} /></div>
-
-  <div class="text" class:long={text.length > 55} class:longest={text.length > 95} data-fit>
-    {#if text}
-      <p>{text}</p>
-    {:else if methods.length}
-      <div class="alone">{#each methods as method (method)}<Token {method} look="stone" />{/each}</div>
-    {:else}
-      <AbsentMark {challenge} size={52} />
-    {/if}
+  <div class="pages" style:clip-path="path('{page}')">
+    {#key challenge}
+      <div class="page" style:--tint={challengeInfo[challenge].tint} style:background-image="url({grain})" in:bloom={origin} out:linger>
+        <svg viewBox="0 0 360 504" aria-hidden="true" fill="none"><circle cx="180" cy="406" r="60" /><path d="M180 346L232 436H128ZM180 466L128 376H232Z" /></svg>
+        <div class="text" class:long={text.length > 55} class:longest={text.length > 95} data-fit>
+          {#if text}
+            <p>{text}</p>
+          {:else if methods.length}
+            <div class="alone">{#each methods as method (method)}<Token {method} look="stone" />{/each}</div>
+          {:else}
+            <AbsentMark {challenge} size={52} />
+          {/if}
+        </div>
+      </div>
+    {/key}
   </div>
+
+  <div class="drops"><WaxDrops {card} {challenge} {onchallenge} /></div>
 
   {#if methods.length && text}
     <div class="methods">{#each methods as method (method)}<Token {method} look="stone" />{/each}</div>
@@ -84,7 +94,7 @@
 
 <style>
   article { --lit: color-mix(in oklab, var(--way) 42%, #f6e6bd); position: relative; width: 360px; height: 504px; }
-  .shadow, .shell, .art, .glint, .layer { position: absolute; inset: 0; }
+  .shadow, .shell, .art, .layer { position: absolute; inset: 0; }
   .layer { width: 360px; height: 504px; overflow: visible; pointer-events: none; }
   .shadow { filter: drop-shadow(0 5px 5px #0008); }
   .upgraded .shadow { filter: drop-shadow(0 0 10px #f2bd45); }
@@ -97,9 +107,12 @@
   .art > div.placeholder { left: 66px; top: 58px; width: 228px; height: 200px; color: #ffe3ad; }
   .art.absent > div { filter: saturate(.3) brightness(.65); }
   .art span { position: absolute; left: 0; right: 0; top: 215px; height: 125px; background: linear-gradient(transparent, #100a12e0 70%); }
-  .glint { pointer-events: none; overflow: hidden; }
-  .glint i { position: absolute; top: -120px; left: -200px; width: 90px; height: 760px; rotate: 28deg; background: linear-gradient(90deg, transparent, #fff3cf99, transparent); animation: sweep 8s ease-in-out infinite; }
-  @keyframes sweep { 0%, 62% { transform: translateX(0); } 92%, 100% { transform: translateX(720px); } }
+  .pages, .page, .page > svg { position: absolute; inset: 0; }
+  .pages { pointer-events: none; }
+  .page { background-color: color-mix(in oklab, var(--tint) 19%, #ecdcb6); }
+  .page .text { opacity: var(--words, 1); }
+  .page > svg { width: 360px; height: 504px; stroke: color-mix(in oklab, var(--way) 45%, #5a2c1a); stroke-width: 2; opacity: .17; }
+  .alone { pointer-events: auto; }
   .paper { fill: color-mix(in oklab, var(--tint) 19%, #ecdcb6); transition: fill .2s; }
   .inlay { fill: none; stroke: var(--lit); }
   .thread { fill: none; stroke: color-mix(in oklab, var(--way) 55%, #4a3020); }
@@ -119,5 +132,5 @@
   .cost { position: absolute; left: -18px; top: -18px; }
   s { position: absolute; right: -6px; bottom: 4px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ecdfbd; border: 2px solid #1d120c; color: #24150d; font: 700 19px/1 var(--font-display); text-decoration-thickness: 3px; }
   .keystone { position: absolute; left: 149px; top: 460px; filter: drop-shadow(0 4px 3px #0009); }
-  @media (prefers-reduced-motion: reduce) { .glint { display: none; } .paper { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .paper { transition: none; } }
 </style>

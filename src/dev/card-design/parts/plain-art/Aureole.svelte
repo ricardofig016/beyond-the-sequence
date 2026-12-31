@@ -5,7 +5,7 @@
   import AbsentMark from '../AbsentMark.svelte';
   import Flame from '../artfirst/Flame.svelte';
   import { grain } from '../grain.ts';
-  import Crest from '../identity/identity-Crest.svelte';
+  import Crest from '../../designs/tiers/crest-tracery.svelte';
   import Token from '../occult/occult-Token.svelte';
   import WaxDrops from '../selectors/WaxDrops.svelte';
   import Halo from './Halo.svelte';
@@ -109,7 +109,7 @@
   </div>
 
   <div class="cost"><Flame {card} tone="pathway" /></div>
-  {#if pathway}<div class="crest"><Crest {pathway} size={70} /></div>{/if}
+  {#if pathway}<div class="crest"><Crest {pathway} size={72} /></div>{/if}
 </article>
 
 <style>
@@ -167,5 +167,5 @@
   .long p { font-size: 24px; line-height: 28px; }
   .alone { display: flex; gap: 22px; scale: 1.35; }
   .cost { position: absolute; left: -15px; top: -17px; }
-  .crest { position: absolute; right: -8px; top: -9px; filter: drop-shadow(0 4px 4px #000a); }
+  .crest { position: absolute; right: -6px; top: 4px; filter: drop-shadow(0 4px 4px #000a); }
 </style>

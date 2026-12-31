@@ -6,7 +6,7 @@
   import type { CardModel, ChallengeType } from '../../model.ts';
   import Cost from '../Cost.svelte';
   import { bands, colorsOf } from '../palette.ts';
-  import Seal from '../Seal.svelte';
+  import Crest from '../../designs/tiers/crest-tracery.svelte';
   import Method from './challenges-Method.svelte';
 
   interface Props {
@@ -64,7 +64,10 @@
   <div class="drops"><WaxDrops {card} {challenge} onchallenge={onpeek} /></div>
 
   <div class="cost"><Cost {card} variant="cogitation" size={88} /></div>
-  <div class="seals">{#each card.pathways as pathway (pathway.id)}<Seal {pathway} size={46} />{/each}</div>
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={72} /></div>
+  {/if}
 </article>
 
 <style>
@@ -88,5 +91,5 @@
   .methods.alone { gap: 24px; }
   .drops { position: absolute; left: 24px; right: 24px; top: 448px; height: 56px; }
   .cost { position: absolute; left: -18px; top: -16px; }
-  .seals { position: absolute; right: 10px; top: 14px; display: grid; gap: 8px; }
+  .crest { position: absolute; right: 6px; top: 30px; filter: drop-shadow(0 4px 4px #000a); }
 </style>

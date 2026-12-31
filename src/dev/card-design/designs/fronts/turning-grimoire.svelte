@@ -12,8 +12,9 @@
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
   import Method from '../../parts/challenges/challenges-Method.svelte';
-  import { GENERIC, roman } from '../../parts/palette.ts';
+  import { GENERIC } from '../../parts/palette.ts';
   import { peek } from '../../parts/turning/turning-peek.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const turner = peek(() => ({ card, challenge, onchallenge }));
@@ -87,17 +88,7 @@
   {/if}
 
   {#if pathway}
-    <div class="amulet" role="img" aria-label="{pathway.name}, Sequence {pathway.sequence} {pathway.sequenceName}" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}">
-      <svg viewBox="0 0 84 118" aria-hidden="true">
-        <path d="M42 -12V16" stroke="#120a0c" stroke-width="7" /><path d="M42 -12V16" stroke="#d8c08a" stroke-width="3" stroke-dasharray="6 3" />
-        <path d="M42 10L52 26L70 20L65 39L82 49L66 60L75 78L55 77L50 95L42 82L34 95L29 77L9 78L18 60L2 49L19 39L14 20L32 26Z" fill="#d8c08a" stroke="#120a0c" stroke-width="3" stroke-linejoin="round" />
-        <circle cx="42" cy="52" r="28" fill="var(--path)" stroke="#120a0c" stroke-width="3" />
-        <circle cx="42" cy="52" r="28" fill="#0c0709" opacity=".42" />
-        <path d="M30 99H54L42 117Z" fill="#d8c08a" stroke="#120a0c" stroke-width="2" />
-      </svg>
-      <img src={pathway.symbol.line} alt="" draggable="false" />
-      <b>{roman[pathway.sequence]}</b>
-    </div>
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={78} /></div>
   {/if}
 
   {#if card.foreign}
@@ -150,10 +141,7 @@
   .stub.current span { width: 32px; }
 
   .methods { position: absolute; left: -10px; top: 300px; display: grid; gap: 9px; padding: 8px 6px; background: #120a0c; border: 2px solid #d8c08a; border-radius: 30px; z-index: 4; }
-  .amulet { position: absolute; right: -8px; top: 12px; width: 84px; height: 118px; filter: drop-shadow(0 4px 4px #000a); }
-  .amulet svg { width: 100%; height: 100%; overflow: visible; }
-  .amulet img { position: absolute; left: 21px; top: 31px; width: 42px; height: 42px; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 1px 1px #000); }
-  .amulet b { position: absolute; left: 20px; top: 84px; width: 44px; height: 20px; text-align: center; background: #120a0c; border: 1.5px solid #d8c08a; border-radius: 10px; color: #fff3d0; font: 700 14px/17px var(--font-display); }
+  .crest { position: absolute; right: -4px; top: 30px; filter: drop-shadow(0 4px 4px #000a); }
   .ward { position: absolute; left: 48px; top: 90px; width: 46px; height: 146px; display: grid; place-items: center; background: repeating-linear-gradient(-45deg, #f3e8c9 0 9px, #d9c595 9px 18px); border: 3px solid #120a0c; box-shadow: 0 4px 7px #000a; rotate: -4deg; }
   .ward span { writing-mode: vertical-rl; rotate: 180deg; padding: 8px 2px; background: #120a0c; color: #fff3d0; font: 700 21px/28px var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
   .cost { position: absolute; left: -16px; top: -18px; }

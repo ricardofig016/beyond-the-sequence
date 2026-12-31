@@ -12,10 +12,10 @@
   import AbsentMark from '../../parts/AbsentMark.svelte';
   import Flame from '../../parts/artfirst/Flame.svelte';
   import { grain } from '../../parts/grain.ts';
-  import Crest from '../../parts/identity/identity-Crest.svelte';
   import Token from '../../parts/occult/occult-Token.svelte';
   import { GENERIC } from '../../parts/palette.ts';
   import Drops from '../../parts/selectors/WaxDrops.svelte';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const uid = $props.id();
@@ -134,7 +134,7 @@
   .art :global(img), .art :global(svg) { width: 100%; height: 100%; }
   .window:has(:global(img)) .art { inset: 0; }
   .absent .window, .absent .ring { filter: saturate(.35) brightness(.7); }
-  .methods { position: absolute; left: 28px; top: 112px; display: grid; gap: 4px; }
+  .methods { position: absolute; left: 28px; top: 100px; display: grid; gap: 4px; }
   h4 { position: absolute; left: 92px; top: 257px; width: 254px; height: 80px; margin: 0; overflow: hidden; display: flex; align-items: center;
     font-family: var(--font-display); font-weight: 700; line-height: 1.02; letter-spacing: -.005em; color: #fff6e0; text-shadow: 0 2px 0 #0c080a, 0 0 10px #000c; text-wrap: balance; }
   .plate { position: absolute; left: 14px; top: 338px; width: 332px; height: 106px; box-sizing: border-box; padding: 4px 14px; overflow: hidden; display: grid; place-items: center; text-align: center;
@@ -143,7 +143,7 @@
   p { position: relative; margin: 0; font: 600 24px/28px Georgia, serif; text-wrap: balance; }
   .long p { font-size: 20px; line-height: 24px; }
   .only { position: relative; display: flex; gap: 18px; scale: 1.25; }
-  .crest { position: absolute; left: 17px; top: 262px; }
+  .crest { position: absolute; left: 17px; top: 268px; }
   .blank { position: absolute; left: 31px; top: 278px; width: 34px; height: 34px; rotate: 45deg; background: var(--night); border: 3px solid var(--glow); box-shadow: 0 0 0 3px #0c080a, inset 0 0 0 5px var(--mid); }
   .drops { position: absolute; left: 92px; top: 444px; width: 230px; height: 56px; }
   .cost { position: absolute; left: -12px; top: -14px; }

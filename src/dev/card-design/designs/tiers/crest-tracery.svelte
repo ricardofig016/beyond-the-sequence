@@ -7,7 +7,7 @@
   import { tierPaint } from '../../parts/metals.ts';
   import Frame from '../../parts/identity/identity-Frame.svelte';
 
-  let { pathway, size, metal = 'silver' }: TierProps = $props();
+  let { pathway, size, metal = 'ascent' }: TierProps = $props();
   const uid = $props.id();
 
   const tier = $derived(pathway.sequence >= 8 ? 0 : pathway.sequence >= 5 ? 1 : pathway.sequence >= 3 ? 2 : 3);

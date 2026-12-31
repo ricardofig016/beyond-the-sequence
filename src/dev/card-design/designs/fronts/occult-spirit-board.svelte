@@ -13,7 +13,8 @@
   import Cost from '../../parts/Cost.svelte';
   import WaxDrops from '../../parts/selectors/WaxDrops.svelte';
   import Token from '../../parts/occult/occult-Token.svelte';
-  import { GENERIC, roman } from '../../parts/palette.ts';
+  import { GENERIC } from '../../parts/palette.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const uid = $props.id();
@@ -71,8 +72,7 @@
   <div class="seal" role="img" aria-label={pathway ? `${pathway.name}, Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'}
     title={pathway ? `${pathway.name} · Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'} style:--path={pathway?.color ?? GENERIC}>
     <i class="tail one"></i><i class="tail two"></i>
-    <span>{#if pathway}<img src={pathway.symbol.color} alt="" draggable="false" />{/if}</span>
-    {#if pathway}<b>{roman[pathway.sequence]}</b>{/if}
+    {#if pathway}<Crest {pathway} size={70} />{:else}<span></span>{/if}
   </div>
 
   {#if methods.length}
@@ -123,12 +123,11 @@
   .seal { position: absolute; left: 282px; top: 186px; width: 70px; height: 114px; filter: drop-shadow(0 3px 3px #0008); }
   .seal span { position: absolute; left: 3px; top: 0; display: grid; place-items: center; width: 64px; height: 64px; border: 3px solid #160f10; border-radius: 47% 53% 45% 55% / 52% 46% 54% 48%; background: var(--path); box-shadow: inset 0 0 0 3px #fff5, inset 0 0 0 6px #0004; }
   .seal span::before { content: ''; position: absolute; width: 44px; height: 44px; border-radius: 50%; background: #150f17; border: 2px solid #f1e6c8; }
-  .seal img { position: relative; width: 33px; height: 33px; object-fit: contain; }
+  .seal :global(svg) { position: relative; }
   .tail { position: absolute; top: 40px; width: 24px; height: 66px; background: #160f10; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
   .tail::after { content: ''; position: absolute; inset: 2px 3px 6px; background: var(--path); }
   .tail.one { left: 12px; rotate: 16deg; }
   .tail.two { left: 36px; rotate: -12deg; }
-  .seal b { position: absolute; left: 14px; top: 57px; width: 42px; font: 700 17px/22px var(--font-display); text-align: center; color: #fff6de; background: #150f17; border: 1px solid #f1e6c8; border-radius: 3px; }
   .stones { position: absolute; left: 12px; top: 126px; display: grid; gap: 4px; }
   .stones :global(span:nth-child(2)) { translate: 13px 0; }
   .stones :global(span:nth-child(3)) { translate: 30px 0; }

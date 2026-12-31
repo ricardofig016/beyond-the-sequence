@@ -8,9 +8,10 @@
   import Cost from '../../parts/Cost.svelte';
   import { grain } from '../../parts/grain.ts';
   import type { FrontProps } from '../../model.ts';
-  import { GENERIC, roman } from '../../parts/palette.ts';
+  import { GENERIC } from '../../parts/palette.ts';
   import Charms from '../../parts/rite/Charms.svelte';
   import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const uid = $props.id();
@@ -86,7 +87,7 @@
     role="img" aria-label={pathway ? `${pathway.name}, Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'}
     title={pathway ? `${pathway.name} · Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'Generic'}>
     <i></i>
-    {#if pathway}<span><img src={pathway.symbol.color} alt="" draggable="false" /></span><b>{roman[pathway.sequence]}</b>{/if}
+    {#if pathway}<Crest {pathway} size={64} />{/if}
   </div>
 
   {#if methods.length}<div class="charms"><Charms {methods} /></div>{/if}
@@ -123,9 +124,7 @@
   .stole i { position: absolute; inset: 0; background: #160d09; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 87%, 0 100%); }
   .stole i::after { content: ''; position: absolute; inset: 3px; background: linear-gradient(#0006, transparent 12%, #fff2 20%, transparent), var(--path); border-inline: 4px double #f3e7c6; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%); }
   .stole.generic { height: 104px; }
-  .stole span { position: absolute; left: 5px; top: 28px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #140d14; border: 2px solid #f3e7c6; }
-  .stole img { width: 31px; height: 31px; object-fit: contain; }
-  .stole b { position: absolute; left: 6px; right: 6px; top: 77px; font: 700 17px/22px var(--font-display); text-align: center; color: #fff6de; background: #140d14; border-radius: 3px; }
+  .stole :global(svg) { position: absolute; left: -6px; top: 34px; }
   .charms { text-decoration-thickness: 2px !important; position: absolute; left: 298px; top: 154px; }
   h4 { position: absolute; left: 34px; top: 222px; width: 262px; height: 46px; box-sizing: border-box; padding: 0 9px; margin: 0; overflow: hidden; display: grid; place-items: center; text-align: center; font: 700 30px/40px var(--font-display); color: #ffebbd; background: #2d141b; border-block: 3px double #c4a466; white-space: nowrap; }
   h4.mid { font-size: 22px; }

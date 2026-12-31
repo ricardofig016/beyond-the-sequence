@@ -12,6 +12,7 @@
   import Flame from '../../parts/artfirst/Flame.svelte';
   import Painting from '../../parts/artfirst/Painting.svelte';
   import { bands, colorsOf } from '../../parts/palette.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const effect = $derived(card.challenges[challenge]);
@@ -37,13 +38,10 @@
     <path d="M46 24L212 13M15 100L32 236M346 134L329 248" stroke="#fff" stroke-width="3" opacity=".35" />
   </svg>
 
-  {#each card.pathways as pathway, i (pathway.id)}
-    <div class="splinter" style:top="{34 + i * 70}px" style:--path={pathway.color}
-      title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}">
-      <img src={pathway.symbol.color} alt={pathway.name} draggable="false" />
-      <b>{pathway.sequence}</b>
-    </div>
-  {/each}
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={74} /></div>
+  {/if}
 
   <div class="modes" role="group" aria-label="Challenge">
     {#each challengeTypes as type (type)}
@@ -90,9 +88,7 @@
   .band { position: absolute; left: -10px; right: -10px; top: 334px; height: 6px; rotate: -2.5deg; background: var(--bands); box-shadow: 0 0 0 1.5px #000a; }
   .frame { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 
-  .splinter { position: absolute; right: -10px; width: 84px; height: 66px; display: flex; align-items: center; justify-content: center; gap: 3px; padding-left: 5px; box-sizing: border-box; background: linear-gradient(135deg, color-mix(in srgb, var(--path) 90%, #fff), color-mix(in srgb, var(--path) 50%, #100a10) 70%); clip-path: polygon(0 46%, 30% 4%, 100% 0, 90% 100%, 24% 88%); }
-  .splinter img { width: 40px; height: 40px; object-fit: contain; }
-  .splinter b { font: 700 31px/1 var(--font-display); font-variant-numeric: lining-nums; color: #fff; text-shadow: 0 0 3px #000, 0 1px 3px #000; margin-right: 8px; }
+  .crest { position: absolute; right: -4px; top: 34px; filter: drop-shadow(0 4px 4px #000a); }
 
   .modes { position: absolute; left: -12px; top: 108px; display: grid; gap: 4px; }
   button { display: grid; place-items: center; width: 58px; height: 56px; padding: 0 5px 0 0; border: 0; background: linear-gradient(90deg, var(--mode) 0 12px, #1b141e 12px); color: var(--mode); clip-path: polygon(0 8%, 68% 0, 100% 52%, 72% 100%, 6% 90%); }

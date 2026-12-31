@@ -13,6 +13,7 @@
   import Flame from '../../parts/artfirst/Flame.svelte';
   import Painting from '../../parts/artfirst/Painting.svelte';
   import { colorsOf } from '../../parts/palette.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const id = $props.id();
@@ -21,7 +22,7 @@
   const length = $derived(effect?.text.length ?? 0);
 
   const outline = 'M92.9 322A170 170 0 1 1 267.1 322L356 486Q359 500 344 500H16Q1 500 4 486Z';
-  // Seals sit on the rim: pathways clockwise from the top right, methods down the left.
+  // Marks sit on the rim: the pathway at the top right, methods down the left.
   const onRim = (degrees: number) => ({
     x: 180 + 166 * Math.sin((degrees * Math.PI) / 180),
     y: 176 - 166 * Math.cos((degrees * Math.PI) / 180),
@@ -51,14 +52,11 @@
     <circle cx="180" cy="176" r="158" stroke="#e8d29a" stroke-width="1.5" stroke-dasharray="2 10" opacity=".75" />
   </svg>
 
-  {#each card.pathways as pathway, i (pathway.id)}
-    {@const at = onRim(44 + i * 24)}
-    <div class="seal" style:left="{at.x}px" style:top="{at.y}px" style:--path={pathway.color}
-      title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}">
-      <img src={pathway.symbol.color} alt={pathway.name} draggable="false" />
-      <b>{pathway.sequence}</b>
-    </div>
-  {/each}
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    {@const at = onRim(44)}
+    <div class="crest" style:left="{at.x}px" style:top="{at.y}px" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={68} /></div>
+  {/if}
 
   {#if effect && effect.text}
     {#each effect.methods as method, i (method)}
@@ -113,9 +111,7 @@
   .skirt { position: absolute; left: 0; right: 0; top: 312px; bottom: 0; background: linear-gradient(#150e16, color-mix(in srgb, var(--tint) 36%, #150e16)); }
   .frame { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 
-  .seal { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #e2c98f; background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--path) 85%, #fff), color-mix(in srgb, var(--path) 45%, #100a10) 75%); box-shadow: 0 3px 7px #000b; }
-  .seal img { width: 48px; height: 48px; object-fit: contain; }
-  .seal b { position: absolute; right: -9px; bottom: -9px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #f3e3b8; border: 2px solid #1b1218; font: 700 21px/1 var(--font-display); font-variant-numeric: lining-nums; color: #1b1218; }
+  .crest { position: absolute; translate: -50% -50%; filter: drop-shadow(0 4px 4px #000a); }
   .method { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 48px; height: 48px; rotate: 45deg; border-radius: 12px; border: 2px solid #bfe4ff; background: #17344a; color: #eaf7ff; box-shadow: 0 3px 7px #000b; }
   .method :global(svg) { rotate: -45deg; }
 

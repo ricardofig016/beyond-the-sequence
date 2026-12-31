@@ -11,7 +11,7 @@
   import type { ChallengeType, FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
   import { bands, colorsOf } from '../../parts/palette.ts';
-  import Seal from '../../parts/Seal.svelte';
+  import Crest from '../tiers/crest-tracery.svelte';
   import Method from '../../parts/challenges/challenges-Method.svelte';
   import { step } from '../../parts/challenges/challenges-keys.ts';
 
@@ -112,7 +112,10 @@
   </div>
 
   <div class="cost"><Cost {card} variant="cogitation" size={88} /></div>
-  <div class="seals">{#each card.pathways as pathway (pathway.id)}<Seal {pathway} size={46} />{/each}</div>
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={70} /></div>
+  {/if}
 </article>
 
 <style>
@@ -147,6 +150,6 @@
   .methods { display: flex; gap: 14px; padding: 4px; }
   .methods.alone { gap: 24px; }
   .cost { position: absolute; left: -18px; top: -16px; }
-  .seals { position: absolute; right: 12px; top: 70px; display: grid; gap: 8px; }
+  .crest { position: absolute; right: 10px; top: 90px; filter: drop-shadow(0 4px 4px #000a); }
   @media (prefers-reduced-motion: reduce) { .spoke, .dial g { transition: none; } }
 </style>

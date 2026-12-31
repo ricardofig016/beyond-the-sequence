@@ -2,6 +2,7 @@
   import HeartCrack from '@lucide/svelte/icons/heart-crack';
   import { challengeInfo, challengeTypes, methodInfo } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
+  import Crest from '../../designs/tiers/crest-tracery.svelte';
   import FolioSeal from '../costs/FolioSeal.svelte';
   import type { FrontProps, InvestigationMethod } from '../../model.ts';
   import { methodEffects, tokens } from './states-terms.ts';
@@ -46,13 +47,10 @@
 
   <div class="art"><Artwork {card} /></div>
 
-  <ul class="spine">
-    {#each card.pathways as pathway (pathway.id)}
-      <li style:--path={pathway.color} title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}">
-        <img src={pathway.symbol.line} alt={pathway.name} draggable="false" /><b>{pathway.sequence}</b>
-      </li>
-    {/each}
-  </ul>
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    <div class="spine" style:--path={pathway.color} title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={60} /></div>
+  {/if}
 
   {#if card.foreign}
     <!-- A leaf sewn into a book it does not belong to. -->
@@ -105,10 +103,8 @@
   .art { position: absolute; left: 52px; top: 14px; width: 290px; height: 244px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #4a3347, #0e090f 78%);
     clip-path: polygon(0 0, 100% 0, 100% 93%, 86% 96%, 70% 92%, 52% 98%, 33% 94%, 16% 99%, 0 95%); }
   .idle .art { filter: grayscale(1) brightness(.45); }
-  .spine { position: absolute; left: 0; top: 92px; width: 52px; display: grid; gap: 6px; }
-  .spine li { display: grid; justify-items: center; align-content: center; height: 66px; background: color-mix(in srgb, var(--path) 72%, #000); border: 2px solid #120c09; border-width: 2px 0; }
-  .spine img { width: 38px; height: 36px; object-fit: contain; filter: brightness(0) invert(.95); }
-  .spine b { font: 700 24px/24px var(--font-display); color: #fff6e0; text-shadow: 0 1px 3px #000; }
+  .spine { position: absolute; left: 0; top: 92px; width: 52px; height: 70px; display: flex; justify-content: center; align-items: center; background: color-mix(in srgb, var(--path) 72%, #000); border: solid #120c09; border-width: 2px 0; }
+  .spine :global(svg) { flex: none; }
   .stitches { position: absolute; left: 49px; top: 0; width: 22px; height: 504px; fill: none; stroke: #c43f7c; stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 1px 1px #000); }
   .toll { position: absolute; right: -10px; top: 24px; display: flex; align-items: center; gap: 4px; padding: 6px 12px 6px 22px; background: #6b1f46; color: #ffdbe9; font: 700 28px/30px var(--font-display); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); }
   h4 { position: absolute; left: 62px; right: 16px; top: 236px; height: 46px; margin: 0; overflow: hidden; white-space: nowrap; text-align: center; font: 700 27px/42px var(--font-display); background: #efe3c2; border: 2px solid #4a3320; rotate: -1.2deg; box-shadow: 0 4px 6px rgb(0 0 0 / .35); }

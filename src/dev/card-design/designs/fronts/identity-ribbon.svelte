@@ -10,8 +10,8 @@
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/identity/identity-Cost.svelte';
-  import Crest from '../../parts/identity/identity-Crest.svelte';
   import { bands, colorsOf } from '../../parts/palette.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const effect = $derived(card.challenges[challenge]);
@@ -50,11 +50,8 @@
       <div></div>
       {#if card.foreign}<svg class="pin" viewBox="0 0 90 30" aria-label="Foreign pathway"><path d="M8 20L76 6C90 8 86 24 72 22L20 20C4 26 0 8 14 8L66 18" /></svg>{/if}
     </div>
-    <ul class="crests">
-      {#each card.pathways as pathway (pathway.id)}
-        <li title="{pathway.name}, Sequence {pathway.sequence}"><Crest {pathway} size={66} /></li>
-      {/each}
-    </ul>
+    {@const pathway = card.pathways[0]}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={72} /></div>
   {/if}
 
   <div class="name" class:long={card.name.length > 14}><h4 data-fit>{card.name}</h4></div>
@@ -96,8 +93,7 @@
   .ribbon::before { content: ''; position: absolute; z-index: 1; left: 3px; right: 3px; top: 0; bottom: 28px; border-inline: 2px dashed #f3e3b4; opacity: .65; }
   .ribbon.foreign { rotate: -3.5deg; }
   .pin { position: absolute; z-index: 2; left: -12px; top: 118px; width: 90px; height: 30px; rotate: -12deg; fill: none; stroke: #e8c878; stroke-width: 4; stroke-linecap: round; }
-  .crests { position: absolute; left: 18px; top: 126px; display: grid; justify-items: center; width: 66px; gap: 6px; }
-  .crests li { height: 66px; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .7)); }
+  .crest { position: absolute; left: 15px; top: 134px; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .7)); }
 
   .name { position: absolute; left: 92px; top: 294px; width: 266px; height: 46px; box-sizing: border-box; background: #171013; border: 2px solid #b89b61; rotate: -1.6deg; box-shadow: 0 5px 8px rgb(0 0 0 / .5);
     clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 8px 50%); }

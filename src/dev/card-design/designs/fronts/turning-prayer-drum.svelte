@@ -15,6 +15,7 @@
   import Method from '../../parts/challenges/challenges-Method.svelte';
   import { GENERIC } from '../../parts/palette.ts';
   import { peek } from '../../parts/turning/turning-peek.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const id = $props.id();
@@ -102,22 +103,18 @@
 
   <div class="beads"><PrayerBeads {card} {challenge} {onchallenge} /></div>
 
-  <!-- The keystone: one lit ray for every step of advancement. -->
-  <div class="keystone" role="img" aria-label={pathway ? `${pathway.name}, Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'No pathway'}
-    title={pathway ? `${pathway.name} · Sequence ${pathway.sequence} ${pathway.sequenceName}` : 'No pathway'}>
-    <svg viewBox="-50 -50 100 100" aria-hidden="true">
-      {#if pathway}
-        {#each Array(9) as _, i (i)}
-          <path d="M-7 -30L0 -50L7 -30Z" transform="rotate({i * 40})" fill={i < 10 - pathway.sequence ? '#ffe3a0' : '#392b2b'} stroke="#0d080b" stroke-width="2.5" />
-        {/each}
-      {/if}
-      <circle r="34" fill="#d9c9a0" stroke="#0d080b" stroke-width="3" />
-      <circle r="28" fill="var(--path)" stroke="#0d080b" stroke-width="2.5" />
-      <circle r="28" fill="#0d080b" opacity=".4" />
-      {#if !pathway}<path d="M0 -17L5 -5L17 0L5 5L0 17L-5 5L-17 0L-5 -5Z" fill="#e9e1cf" />{/if}
-    </svg>
-    {#if pathway}<img src={pathway.symbol.line} alt="" draggable="false" />{/if}
-  </div>
+  {#if pathway}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={76} /></div>
+  {:else}
+    <div class="keystone" role="img" aria-label="No pathway" title="No pathway">
+      <svg viewBox="-50 -50 100 100" aria-hidden="true">
+        <circle r="34" fill="#d9c9a0" stroke="#0d080b" stroke-width="3" />
+        <circle r="28" fill="var(--path)" stroke="#0d080b" stroke-width="2.5" />
+        <circle r="28" fill="#0d080b" opacity=".4" />
+        <path d="M0 -17L5 -5L17 0L5 5L0 17L-5 5L-17 0L-5 -5Z" fill="#e9e1cf" />
+      </svg>
+    </div>
+  {/if}
 
   {#if card.foreign}<b class="foreign">Foreign</b>{/if}
 
@@ -159,7 +156,7 @@
 
   .keystone { position: absolute; left: 132px; top: -4px; width: 96px; height: 96px; filter: drop-shadow(0 4px 4px #000a); }
   .keystone svg { width: 100%; height: 100%; overflow: visible; }
-  .keystone img { position: absolute; left: 27px; top: 27px; width: 42px; height: 42px; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 1px 1px #000); }
+  .crest { position: absolute; left: 142px; top: 24px; filter: drop-shadow(0 4px 4px #000a); }
   .foreign { position: absolute; left: 116px; top: 88px; width: 128px; height: 30px; text-align: center; background: #e9e1cf; color: #120a0d; border: 3px solid #0d080b; font: 700 18px/24px var(--font-display); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%); box-shadow: inset 0 0 0 3px #e9e1cf; }
   .cost { position: absolute; left: -16px; top: -12px; }
   s { position: absolute; right: -2px; bottom: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #e8dbb7; color: #180e0b; border: 2px solid #0d080b; font: 700 18px/1 var(--font-display); text-decoration-thickness: 3px; }

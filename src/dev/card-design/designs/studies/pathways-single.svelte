@@ -10,18 +10,11 @@
   import CardStage from '../../../../ui/CardStage.svelte';
   import type { CardModel, StudyProps } from '../../model.ts';
   import { present } from '../../pathway.ts';
-  import Warning, { type Effect } from '../../parts/pathways-Card.svelte';
+  import Warning from '../../parts/pathways-Card.svelte';
   import { pathwayRef } from '../../samples.ts';
   import Front from '../fronts/plain-art.svelte';
 
   let { run }: StudyProps = $props();
-
-  const effects: { id: Effect; label: string }[] = [
-    { id: 'fogbrand', label: 'Fogbrand' },
-    { id: 'fog', label: 'Fog' },
-    { id: 'brand', label: 'Brand' },
-  ];
-  let effect = $state<Effect>('fogbrand');
 
   const base = { art: null, upgraded: false, foreign: false, affordable: true };
   const card = (id: string, name: string, cost: number, ids: string[], challenges: CardModel['challenges']): CardModel =>
@@ -80,12 +73,6 @@
 <svelte:window onkeydown={(event) => { if (event.key === 'Escape') drag = null; }} />
 
 <div class="study-root" bind:clientWidth={room}>
-  <div class="switch" role="group" aria-label="Effect">
-    {#each effects as entry (entry.id)}
-      <button aria-pressed={effect === entry.id} onclick={() => (effect = entry.id)}>{entry.label}</button>
-    {/each}
-  </div>
-
   <div class="table" style:height="{520 * zoom}px">
     <div class="hand" style:width="{width}px" style:transform="translateX(-50%) scale({zoom})">
       {#each hand as c, i (i)}
@@ -93,7 +80,7 @@
         <div class="slot" style:left="{x}px" style:z-index={active === i ? 20 : i} class:held={drag?.index === i}
           style:transform={place(i)}>
           <CardStage {scale}>
-            <Warning outside={c.foreign ? c.pathways[0] : undefined} {effect} on={active === i}>
+            <Warning outside={c.foreign ? c.pathways[0] : undefined} on={active === i}>
               <Front card={{ ...c, foreign: false }} challenge="combat" onchallenge={() => {}} />
             </Warning>
           </CardStage>
@@ -113,10 +100,6 @@
 
 <style>
   .study-root { width: 100%; min-width: 0; }
-  .switch { display: flex; justify-content: center; gap: .5rem; }
-  .switch button { font: inherit; padding: .4rem 1.1rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; transition: transform .08s; }
-  .switch button:active { transform: scale(.96); }
-  .switch button[aria-pressed='true'] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
   .table { position: relative; margin-top: 2.5rem; overflow-x: clip; }
   .hand { position: absolute; left: 50%; top: 0; height: 520px; transform-origin: 50% 0; }
   .slot, .hit { position: absolute; top: 130px; width: 201.6px; height: 282.24px; transform-origin: 50% 100%; }

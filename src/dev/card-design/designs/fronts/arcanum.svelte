@@ -10,7 +10,8 @@
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import Cost from '../../parts/Cost.svelte';
-  import { bands, colorsOf, roman } from '../../parts/palette.ts';
+  import { bands, colorsOf } from '../../parts/palette.ts';
+  import Crest from '../tiers/crest-tracery.svelte';
 
   let { card, challenge, onchallenge }: FrontProps = $props();
   const effect = $derived(card.challenges[challenge]);
@@ -26,14 +27,9 @@
     <path d="M34 18H326Q328 36 342 36V468Q328 468 326 486H34Q32 468 18 468V36Q32 36 34 18Z" stroke-width=".8" opacity=".6" />
   </svg>
 
-  {#if card.pathways.length}
-    <header>
-      {#each card.pathways as pathway (pathway.id)}
-        <span style:--path={pathway.color} title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}">
-          <img src={pathway.symbol.line} alt={pathway.name} draggable="false" />{roman[pathway.sequence]}
-        </span>
-      {/each}
-    </header>
+  {#if card.pathways[0]}
+    {@const pathway = card.pathways[0]}
+    <div class="crest" title="{pathway.name} · Sequence {pathway.sequence} {pathway.sequenceName}"><Crest {pathway} size={66} /></div>
   {/if}
 
   <div class="modes" role="group" aria-label="Challenge">
@@ -76,9 +72,7 @@
   .scrim { position: absolute; inset: 0; background: linear-gradient(transparent 38%, #100a10 63%, color-mix(in srgb, var(--tint) 34%, #100a10)); }
   .dim .art { filter: grayscale(1) brightness(.55); }
   .lines { position: absolute; inset: 0; pointer-events: none; }
-  header { position: absolute; top: 2px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
-  header span { display: flex; align-items: center; gap: 4px; min-width: 62px; justify-content: center; padding: 3px 8px 6px; border: 2px solid var(--path); border-top: 0; border-radius: 0 0 14px 14px; background: #130d14ee; font: 700 19px/26px var(--font-display); color: #f6e3b4; }
-  header img { width: 26px; height: 26px; object-fit: contain; filter: brightness(0) invert(.92); }
+  .crest { position: absolute; left: 147px; top: 14px; filter: drop-shadow(0 4px 4px #000a); }
   .modes { position: absolute; right: -8px; top: 74px; display: grid; gap: 8px; }
   button { display: grid; place-items: center; width: 42px; height: 46px; padding: 0 0 0 4px; border: 2px solid #e6cd8c; border-right: 0; border-radius: 4px; background: #171016; color: var(--mode); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 9px 50%); }
   button[aria-pressed='true'] { width: 54px; margin-left: -12px; background: var(--mode); color: #160e0c; }

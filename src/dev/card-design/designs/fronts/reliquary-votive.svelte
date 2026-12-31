@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { challengeInfo } from '../../../../ui/challenges.ts';
+  import { challengeInfo, challengeTypes } from '../../../../ui/challenges.ts';
   import Artwork from '../../Artwork.svelte';
   import type { FrontProps } from '../../model.ts';
   import AbsentMark from '../../parts/AbsentMark.svelte';
@@ -12,6 +12,7 @@
   import Token from '../../parts/occult/occult-Token.svelte';
   import { GENERIC } from '../../parts/palette.ts';
   import Keystone from '../../parts/reliquary/Keystone.svelte';
+  import { roll } from '../../parts/reliquary/motion.ts';
   import { silhouette } from '../../parts/reliquary/shape.ts';
   import PrayerBeads from '../../parts/selectors/PrayerBeads.svelte';
 
@@ -27,8 +28,18 @@
   const window_ = 'M22 252V88C22 46 98 30 180 18C262 30 338 46 338 88V252Z';
   const paper = 'M22 314H338L346 326V424L328 446L314 474L224 478L180 488L136 478L46 474L32 446L14 424V326Z';
   const star = 'M180 344L232 434H128ZM180 464L128 374H232Z';
-  // Left, delay and size of each mote.
-  const motes = [[58, 0, 5], [112, 2.6, 3], [238, 1.3, 4], [296, 3.9, 5], [178, 5.2, 3]];
+  // The pages roll the short way round, and the rays turn with them.
+  let previous = -1;
+  let turns = 0;
+  const turn = $derived.by(() => {
+    const at = challengeTypes.indexOf(challenge);
+    const count = challengeTypes.length;
+    let by = 0;
+    if (previous >= 0) by = ((at - previous + count + 1) % count) - 1;
+    previous = at;
+    turns += by;
+    return { turns, from: by < 0 ? -1 : 1 };
+  });
 </script>
 
 <article class:upgraded={card.upgraded} style:--way={pathway?.color ?? GENERIC} style:--tint={challengeInfo[challenge].tint}>
@@ -44,10 +55,8 @@
   </svg>
 
   <div class="art" class:absent={!effect} style:clip-path="path('{window_}')">
+    <span class="rays" style:rotate="{turn.turns * 40}deg"></span>
     <div class:placeholder={!card.art}><Artwork {card} focus="50% 30%" /></div>
-    {#each motes as [left, delay, size] (left)}
-      <i style:left="{left}px" style:width="{size}px" style:height="{size}px" style:animation-delay="{delay}s"></i>
-    {/each}
   </div>
 
   <svg class="layer" viewBox="0 0 360 504" aria-hidden="true" fill="none">
@@ -72,14 +81,18 @@
 
   <div class="beads"><PrayerBeads {card} {challenge} {onchallenge} /></div>
 
-  <div class="text" class:long={text.length > 55} class:longest={text.length > 95} data-fit>
-    {#if text}
-      <p>{text}</p>
-    {:else if methods.length}
-      <div class="alone">{#each methods as method (method)}<Token {method} look="amulet" />{/each}</div>
-    {:else}
-      <AbsentMark {challenge} size={56} />
-    {/if}
+  <div class="pages">
+    {#key challenge}
+      <div class="text" class:long={text.length > 55} class:longest={text.length > 95} data-fit in:roll={{ from: turn.from }} out:roll={{ from: -turn.from }}>
+        {#if text}
+          <p>{text}</p>
+        {:else if methods.length}
+          <div class="alone">{#each methods as method (method)}<Token {method} look="amulet" />{/each}</div>
+        {:else}
+          <AbsentMark {challenge} size={56} />
+        {/if}
+      </div>
+    {/key}
   </div>
 
   {#if methods.length && text}
@@ -101,14 +114,12 @@
   .top { stop-color: color-mix(in oklab, var(--way) 74%, #6d5038); }
   .middle { stop-color: color-mix(in oklab, var(--way) 46%, #2a1a1f); }
   .foot { stop-color: color-mix(in oklab, var(--way) 26%, #140d12); }
+  .rays { position: absolute; left: -140px; top: -180px; width: 640px; height: 640px; border-radius: 50%; background: repeating-conic-gradient(#ffffff12 0 4deg, transparent 4deg 12deg); transition: rotate .6s cubic-bezier(.3, 1.3, .5, 1); }
   .art { position: absolute; inset: 0; overflow: hidden; background:
-    repeating-conic-gradient(at 180px 140px, #ffffff0c 0 4deg, transparent 4deg 12deg),
     radial-gradient(circle at 180px 140px, color-mix(in oklab, var(--way) 62%, #2b1c28), #100a12 62%); }
   .art > div { position: absolute; left: 22px; top: 18px; width: 316px; height: 234px; }
   .art > div.placeholder { left: 66px; top: 48px; width: 228px; height: 186px; color: #ffe3ad; }
   .art.absent > div { filter: saturate(.3) brightness(.65); }
-  .art i { position: absolute; top: 250px; border-radius: 50%; background: var(--lit); box-shadow: 0 0 8px 2px var(--way); opacity: 0; animation: rise 7s ease-in infinite; }
-  @keyframes rise { 0% { opacity: 0; transform: translate(0, 0); } 18% { opacity: .8; } 100% { opacity: 0; transform: translate(14px, -190px); } }
   .inlay { fill: none; stroke: var(--lit); }
   .rim { fill: none; stroke: var(--lit); stroke-width: 1.3; opacity: .65; }
   .upgraded .rim { stroke: #ffd25f; stroke-width: 5; opacity: 1; }
@@ -117,7 +128,8 @@
   h4 { position: absolute; left: 22px; top: 254px; width: 316px; height: 44px; margin: 0; overflow: hidden; white-space: nowrap; text-align: center; font-family: var(--font-display); font-weight: 700; line-height: 44px; letter-spacing: .02em; color: #fff1d0; text-shadow: 0 2px 2px #000, 0 0 10px #000a; }
   h4.two { top: 248px; line-height: 22px; white-space: normal; }
   .beads { position: absolute; left: 72px; top: 290px; width: 216px; height: 54px; }
-  .text { position: absolute; left: 30px; top: 345px; width: 300px; height: 101px; overflow: hidden; display: grid; grid-template-columns: 100%; align-content: center; justify-items: center; text-align: center; color: #24150d; }
+  .pages { position: absolute; left: 30px; top: 345px; width: 300px; height: 101px; }
+  .text { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template-columns: 100%; align-content: center; justify-items: center; text-align: center; color: #24150d; }
   p { margin: 0; font: 600 27px/31px var(--font-body); text-wrap: balance; }
   .long p { font-size: 23px; line-height: 25px; }
   .longest p { font-size: 21px; line-height: 24px; }
@@ -126,5 +138,5 @@
   .cost { position: absolute; left: -18px; top: -18px; }
   s { position: absolute; right: -6px; bottom: 4px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ecdfbd; border: 2px solid #1d120c; color: #24150d; font: 700 19px/1 var(--font-display); text-decoration-thickness: 3px; }
   .keystone { position: absolute; left: 149px; top: 460px; filter: drop-shadow(0 4px 3px #0009); }
-  @media (prefers-reduced-motion: reduce) { .art i { animation: none; } .paper { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .rays, .paper { transition: none; } }
 </style>
