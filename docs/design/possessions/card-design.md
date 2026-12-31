@@ -36,7 +36,7 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 - Closed: the Spirituality cost is **Pathway spirit flame**, the Sequence emblem is **Gothic tracery** in **Ascension, muted**, and the outside-run warning is **Fogbrand**.
 - Changing challenge plays a transition on the card. That is the only motion wanted on a front: no looping ambient animation.
-- **Aureole gilded** is the favourite card front: **Aureole** with some of **Roselle's engraving**'s gold, so the pathway colour does not overwhelm it. Its border had too many colour changes and is being simplified.
+- **Aureole gilded** is the favourite card front: **Aureole** with some of **Roselle's engraving**'s gold, so the pathway colour does not overwhelm it. Its border is open: a shaded band had too many colour changes, a flat one was textureless, and none of six textured bands was loved. Trying the two gold lines of **Aureole back**; its braided strip and inner rule were too much on the front.
 - **Aureole back** is nearly perfect: **Roselle's engraving** in the pathway colour, with a large pathway symbol in the middle and Aureole's star in the corners.
 - In hand, a card shows the effect for the current room (**Peeking without playing**, "Hand").
 - The deck view also has one lens that switches every card. It never locks them: each card can still be switched on its own.
