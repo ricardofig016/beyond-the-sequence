@@ -36,8 +36,9 @@ Feedback accumulates: a new front meets the whole list, not only the latest note
 
 - Closed: the Spirituality cost is **Pathway spirit flame**, the Sequence emblem is **Gothic tracery** in **Ascension, muted**, and the outside-run warning is **Fogbrand**.
 - Changing challenge plays a transition on the card. That is the only motion wanted on a front: no looping ambient animation.
-- **Aureole gilded** is the favourite card front: **Aureole** with some of **Roselle's engraving**'s gold, so the pathway colour does not overwhelm it. Its border is open: a shaded band had too many colour changes, a flat one was textureless, and none of six textured bands was loved. Trying the two gold lines of **Aureole back**; its braided strip and inner rule were too much on the front.
+- **Aureole gilded** is the favourite card front: **Aureole** with some of **Roselle's engraving**'s gold, so the pathway colour does not overwhelm it. Its border is closed: the two notched gold lines of **Aureole back** around a band of the pathway colour. A shaded band, a flat one, six textured ones and the back's braided strip were all rejected. The studies show this card.
 - **Aureole back** is nearly perfect: **Roselle's engraving** in the pathway colour, with a large pathway symbol in the middle and Aureole's star in the corners.
+- Peeking at another challenge is by pointing at its drop. Scrolling or right-clicking, turning a corner and unfolding slips beside the card are dropped.
 - In hand, a card shows the effect for the current room (**Peeking without playing**, "Hand").
 - The deck view also has one lens that switches every card. It never locks them: each card can still be switched on its own.
 - Hovering an investigation method highlights the matching nodes (**Peeking without playing**, "Learning the method marks").
