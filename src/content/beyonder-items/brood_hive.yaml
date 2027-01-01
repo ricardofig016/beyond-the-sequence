@@ -1,0 +1,64 @@
+id: brood_hive
+name: Brood Hive
+gameplay: {}
+canon:
+  types: [sefirah]
+  alternativeNames: [Mother Nest, Unborn Ancient Mother]
+  description: One of the nine Sefirot on Earth, torn from the Mother Goddess of Depravity. It developed self-awareness and was worshipped by the Luo Sect of the Western Continent.
+  composition:
+    constituents:
+      - kind: sefirah
+        name: Brood Hive
+        sefirah: brood_hive
+    powerSources:
+      - description: The authority of the Sefirah itself.
+        origin: sefirah
+  origin:
+    formationMethods: null
+    sourceEntities: [Mother Goddess of Depravity]
+    creationProcess: When the Original Creator split apart, part of the Mother Goddess of Depravity's Sefirah was torn away, drawn to Earth and completed itself into the Brood Hive.
+  appearance:
+    forms:
+      - name: wriggling mountain
+        description: A bulging mountain thousands or tens of thousands of meters high that wriggles and resembles both a bird's nest and a womb.
+  functions:
+    - name: Birth
+      description: With the Primordial God Almighty, it gave birth to Omebella and Zedus. Omebella was born as a Uniqueness-level King of Angels of the Mother Pathway.
+    - name: Self-completion
+      description: Mends itself. It recovered faster than the other inactive Sefirot because of its symbolism.
+      modes: [passive]
+      target: Itself
+  danger:
+    downsides:
+      - description: Borrowing its power inevitably corrupts the borrower, though the degree can vary and be resisted.
+        triggeringConditions: [Borrowing the Sefirah's power]
+        affectedTargets: [Borrower]
+      - description: Learning more about it or things related to it causes reverse corruption and forms a connection.
+        triggeringConditions: [Deepening one's understanding of the Sefirah]
+  mysticalAssociations:
+    pathways:
+      - pathway: moon
+      - pathway: mother
+    symbolisms: [Goddess of Origin, Mother of All Things, Brood Hive of Filth, Feminine aspect of the universe, Beauty]
+    sefirot: [brood_hive]
+    entities: [Mother Goddess of Depravity, Primordial God Almighty, Omebella, Zedus]
+  livingCharacteristics:
+    present: true
+    sentient: true
+    consciousness: Developed its own self-awareness. It is unknown whether, or how much, Dao Integrators affected it.
+    intentions: Wishes to see its eldest daughter Omebella truly reborn and resisted re-merging with the Mother Goddess of Depravity.
+  possession:
+    currentPossessors: [Mother Goddess of Depravity]
+    currentAccommodator: Mother Goddess of Depravity
+  state:
+    accommodated: true
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Brood_Hive
+      notes: Cites Lord of Mysteries chapters 1136, 1271 and 1369, and Circle of Inevitability chapters 1089, 1115, 1120, 1121, 1150, 1157 and 1159. Its accommodation by the Mother Goddess reflects the end of the Apocalypse.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Goddess_of_Origin
+      notes: Symbolisms, citing Lord of Mysteries chapter 1347.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Sefirot
+      notes: Recovery, possible Dao Integrator influence and corruption. Cites Lord of Mysteries chapters 1243, 1271 and 1286, and Circle of Inevitability chapter 1120.

@@ -1,0 +1,73 @@
+id: tenebrous_world
+name: Tenebrous World
+gameplay: {}
+canon:
+  types: [sefirah]
+  alternativeNames: [Shadow World]
+  description: One of the nine Sefirot on Earth, torn from the Mother Tree of Desire's Sefirah. At the end of the Apocalypse she took it back into the Astral World, where fully re-accommodating it should take decades at least.
+  composition:
+    constituents:
+      - kind: sefirah
+        name: Tenebrous World
+        sefirah: tenebrous_world
+    powerSources:
+      - description: The authority of the Sefirah itself.
+        origin: sefirah
+  origin:
+    formationMethods: null
+    sourceEntities: [Mother Tree of Desire]
+    creationProcess: Part of the Mother Tree of Desire's Sefirah was torn away when the Original Creator split, went to Earth and completed itself into the Tenebrous World.
+  appearance:
+    forms:
+      - name: shadow world
+        description: A boundless, pitch-black, shadowy world hidden deep beneath the earth.
+  functions:
+    - name: Boons
+      description: Served as the Sefirah of Western Continent cultivators such as the Master of the Shadow Cottage, who drew on it through the Talisman Bestowal System.
+      target: Western Continent cultivators
+    - name: Authority over the Chained and Abyss Pathways
+      description: Gives whoever accommodates it partial authority over curses, deviants, binding, objects, desire, degeneration, filth and corruption, even without the two Uniquenesses.
+      target: Accommodator
+    - name: Quasi-Father of Devils
+      description: The Master of the Shadow Cottage and Farbauti fused with it to become the Pitch-Black Fiend, whose self-curses wounded the Inextinguishable Ravings and, through a mystical connection, the Mother Tree of Desire.
+      correspondingLevel: above_the_sequence
+      limitations: [The fusion was temporary. The consciousnesses inside it perished in the self-curse.]
+  danger:
+    downsides:
+      - description: Borrowing its power inevitably corrupts the borrower, more or less.
+        triggeringConditions: [Borrowing the Sefirah's power]
+        affectedTargets: [Borrower]
+      - description: Learning more about it or things related to it causes reverse corruption, which forms a connection with it.
+        affectedTargets: [Those who study it]
+      - description: Beyonders of its Pathways must contend with a mixture of the Primordial God Almighty's mental imprint, left when he accommodated it.
+        affectedTargets: [Beyonders of the Chained and Abyss Pathways]
+  mysticalAssociations:
+    pathways:
+      - pathway: chained
+      - pathway: abyss
+    sefirot: [tenebrous_world]
+    entities: [Mother Tree of Desire, Primordial God Almighty, Master of the Shadow Cottage, Farbauti, Pitch-Black Fiend]
+  livingCharacteristics:
+    present: true
+    consciousness: Dao Integrators fused with it gave it a new consciousness. Its self-curses destroyed that consciousness, but its spirit remains indestructible.
+    personality: Egocentric, then chaotic and extreme.
+  corruption:
+    mentalImprints:
+      - previousOwner: Primordial God Almighty
+    externalCorruption:
+      - description: Corrupted by the City of Calamity, and corrupting it in turn, because the Primordial God Almighty accommodated both.
+        sourceEntity: City of Calamity
+  possession:
+    currentPossessors: [Mother Tree of Desire]
+    previousPossessors: [Primordial God Almighty, Pitch-Black Fiend]
+    location: Astral World, with the Mother Tree of Desire
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Tenebrous_World
+      notes: Cites Lord of Mysteries chapters 1136, 1271 and 1369, and Circle of Inevitability chapters 1125, 1160, 1164, 1166, 1168, 1169 and 1177.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Sefirot
+      notes: Borrowing corruption, reverse corruption and the Talisman Bestowal System. Cites Lord of Mysteries chapters 1243, 1271 and 1286 and author statements.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Mother_Tree_of_Desire
+      notes: Partial authorities gained through the Tenebrous World. Cites Circle of Inevitability chapter 1177 for its re-accommodation.

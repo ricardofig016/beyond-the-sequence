@@ -24,7 +24,7 @@
   // Which items are consumables is not in the item data yet, so the lab decides.
   const consumableIds = ['slumber_charm', 'aziks_copper_whistle'];
   // Art that fills its whole rectangle instead of being a cut-out object.
-  const paintingIds = ['angel_of_concealment', 'sefirah_castle', 'spirit_mediums_mirror'];
+  const paintingIds = ['angel_of_concealment', 'spirit_mediums_mirror'];
   const withArt = itemCatalog.items.filter((item) => item.image && !item.canon?.potion);
   const itemPool = [
     ...withArt.filter(({ id }) => id === 'creeping_hunger'),

@@ -1,0 +1,103 @@
+id: city_of_calamity
+name: City of Calamity
+gameplay: {}
+canon:
+  types: [sefirah]
+  alternativeNames: [City of Disaster]
+  description: One of the nine Sefirot on Earth and one of the two that symbolize the hidden Fourth Pillar. Lumian Lee defeated its consciousness and accommodated it.
+  composition:
+    constituents:
+      - kind: sefirah
+        name: City of Calamity
+        sefirah: city_of_calamity
+    powerSources:
+      - description: The authority of the Sefirah itself.
+        origin: sefirah
+  origin:
+    formationMethods: null
+    sourceEntities: [Original Creator]
+  appearance:
+    forms:
+      - name: city
+        description: A vast metropolis of two intersecting timelines, like an infinitely large or infinitely small Shanghai of the Cultural Revolution. Trolleybuses, yellow rickshaws and black cars fill wide streets. Its corrupted citizens include heads dragging bloody spines and well-dressed headless figures. The Dragon Lock Tower stands inside, a wooden temple over the well that sealed the Malevolent Dragon.
+      - name: Malevolent Dragon
+        description: A dragon the size of Trier with three heads. One is camel-like with antelope horns, one is a beautiful woman's, and a central head of swirling, many-colored liquid keeps them apart.
+        manifestationCondition: The form of the Sefirah's consciousness
+  functions:
+    - name: Boons
+      description: Acted as a source of Boons on the Western Continent through the Talisman Bestowal System.
+      target: Western Continent cultivators
+    - name: Borrowed flames
+      description: A connected Red Priest Angel can draw on it, turning their violet-tinged azure flames into violet tinged with blood red.
+      modes: [active]
+      pathway: red_priest
+      correspondingSequence: 2
+      conditions: [The user is at least Sequence 2 and has a connection to the City]
+    - name: Pact
+      description: A pact with the City gives access to higher knowledge or power.
+      modes: [active]
+      target: Pact maker
+    - name: Mirror World
+      description: The Mirror World originated from it. The Calamity of Destruction can unfold it and drag targets inside, including other Great Old Ones.
+      correspondingLevel: above_the_sequence
+      conditions: [Used by the Calamity of Destruction]
+  danger:
+    downsides:
+      - description: Connecting to it without the required level or protection corrupts the user and makes them lose control.
+        triggeringConditions: [Forming a pact with the Corpse Wax Candle]
+        affectedTargets: [Pact maker]
+      - description: Borrowing its power inevitably corrupts the borrower, more or less.
+        triggeringConditions: [Borrowing the Sefirah's power]
+        affectedTargets: [Borrower]
+      - description: Learning more about it or things related to it causes reverse corruption, which forms a connection with it.
+        affectedTargets: [Those who study it]
+      - description: Beyonders of its Pathways must contend with a mixture of the Primordial God Almighty's mental imprint, left when he accommodated it.
+        affectedTargets: [Beyonders of the Demoness and Red Priest Pathways]
+      - description: Accommodating it with yin and yang balanced but nothing to keep them apart would merge them and revive a Mirrored Original Creator.
+        triggeringConditions: [Accommodating the Sefirah]
+  mysticalAssociations:
+    pathways:
+      - pathway: demoness
+      - pathway: red_priest
+    symbolisms: [Calamity, Destruction]
+    sefirot: [city_of_calamity]
+    entities: [Original Creator, Primordial God Almighty, Malevolent Dragon, Alista Tudor, Lumian Lee]
+  usage:
+    activationMethods:
+      - Light the Corpse Wax Candle and use it for a pact, paired with a ritual. The Blood Emperor's residual aura or certain places, such as Bansy Harbor, let the user skip the ritual.
+  livingCharacteristics:
+    present: true
+    sentient: true
+    consciousness: The Malevolent Dragon, shaped by generations of Dao Integrators. It later fused into Lumian Lee, who was still confronting it at the end of Circle of Inevitability.
+  corruption:
+    mentalImprints:
+      - previousOwner: Primordial God Almighty
+    externalCorruption:
+      - description: Corrupted by the Tenebrous World, and corrupting it in turn, because the Primordial God Almighty accommodated both. Farbauti later neutralized the Tenebrous World's corruption.
+        sourceEntity: Tenebrous World
+  possession:
+    currentPossessors: [Lumian Lee]
+    previousPossessors: [Primordial God Almighty]
+    currentAccommodator: Lumian Lee
+    location: Western Continent, with reflections at Bansy Harbor, Fourth Epoch Trier and Morora
+  state:
+    accommodated: true
+  references:
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/City_of_Calamity
+      notes: Cites Lord of Mysteries chapter 1369 and Circle of Inevitability chapters 1079, 1080, 1086, 1088, 1107, 1125, 1152 to 1158 and 1166.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Malevolent_Dragon
+      notes: Consciousness and dragon form. Cites Circle of Inevitability chapters 1152 to 1154 and 1180.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Corpse_Wax_Candle
+      notes: The pact and its danger. Cites Circle of Inevitability chapters 745 to 748.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Calamity_of_Destruction
+      notes: Mirror World and accommodation. Cites Circle of Inevitability chapters 1152, 1157, 1158 and 1172.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Sefirot
+      notes: Fourth Pillar, borrowing corruption, reverse corruption and Boons. Cites Lord of Mysteries chapters 1243, 1271 and 1286, Circle of Inevitability chapter 1166 and author statements.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/Farbauti
+      notes: Neutralizing the Tenebrous World's corruption. Cites Circle of Inevitability chapter 1152.
