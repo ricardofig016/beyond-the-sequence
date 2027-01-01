@@ -15,13 +15,13 @@ function variants<P extends Record<string, any>>(modules: Record<string, unknown
 }
 
 export const items = variants<ItemProps>(import.meta.glob('./components/items/*.svelte', { eager: true }), ['bare', 'niche', 'socket']);
-export const vitals = variants<VitalsProps>(import.meta.glob('./components/vitals/*.svelte', { eager: true }), ['tubes-3', 'tubes', 'tubes-2', 'flasks', 'numerals']);
+export const vitals = variants<VitalsProps>(import.meta.glob('./components/vitals/*.svelte', { eager: true }), ['tubes-4', 'tubes-3', 'tubes', 'tubes-2', 'flasks', 'numerals']);
 export const convergences = variants<ConvergenceProps>(import.meta.glob('./components/convergence/*.svelte', { eager: true }), [
-  'moon-2', 'moon-numeral', 'plaque', 'drum', 'star', 'moon', 'beads', 'clock', 'orbit', 'seal',
+  'moon-3', 'moon-4', 'moon-5', 'moon-2', 'moon-numeral', 'plaque', 'drum', 'star', 'moon', 'beads', 'clock', 'orbit', 'seal',
 ]);
 export const decks = variants<DeckProps>(import.meta.glob('./components/deck/*.svelte', { eager: true }), ['pile-2', 'pile', 'fan']);
 export const settings = variants<SettingsProps>(import.meta.glob('./components/settings/*.svelte', { eager: true }), [
-  'meshed-2', 'meshed', 'gear', 'valve', 'gauge', 'medallion', 'diamond',
+  'meshed-3', 'meshed-4', 'meshed-5', 'meshed-2', 'meshed', 'gear', 'valve', 'gauge', 'medallion', 'diamond',
 ]);
 export const stabilityIcons: { id: string; title: string; icon: Icon }[] = [
   { id: 'brain', title: 'Mind', icon: Brain },
@@ -42,12 +42,12 @@ export type Slot = keyof typeof lists;
 
 export const picks = $state<Record<Slot, string>>({
   ...(Object.fromEntries(Object.entries(lists).map(([slot, list]) => [slot, list[0].id])) as Record<Slot, string>),
-  ...JSON.parse(localStorage.getItem('run-bar-picks-4') ?? '{}'),
+  ...JSON.parse(localStorage.getItem('run-bar-picks-5') ?? '{}'),
 });
 
 export function pick(slot: Slot, id: string) {
   picks[slot] = id;
-  localStorage.setItem('run-bar-picks-4', JSON.stringify(picks));
+  localStorage.setItem('run-bar-picks-5', JSON.stringify(picks));
 }
 
 const chosen = <T extends { id: string }>(list: T[], id: string) => list.find((entry) => entry.id === id) ?? list[0];

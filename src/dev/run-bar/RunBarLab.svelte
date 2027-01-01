@@ -127,7 +127,7 @@
     {@const Design = design.default}
     <section>
       {#if selected === 'all'}<h2><button onclick={() => { selected = design.id; scrollTo(0, 0); }}>{design.meta.title}</button></h2>{/if}
-      <Stage height={selected === 'all' ? (design.id.startsWith('spine') ? 540 : design.id === 'pennant-3' ? 340 : 300) : 600}>
+      <Stage height={selected === 'all' ? (design.id.startsWith('spine') ? 540 : 300) : 600}>
         <Design {hud} onDeck={note('Deck opened')} onSettings={note('Settings opened')} />
       </Stage>
     </section>
