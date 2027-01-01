@@ -83,7 +83,7 @@ body {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :is(:hover, :focus-visible) > .lift {
-    transform: translateY(-9px) rotate(-1deg) scale(1.045);
+    transform: scale(1.05);
   }
   button:active > .lift { transform: scale(.98); }
   button:not(:has(.lift)):active { scale: .96; }
