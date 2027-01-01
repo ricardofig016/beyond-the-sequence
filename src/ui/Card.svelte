@@ -14,8 +14,8 @@
     cardId: CardId;
     /** The pathway of the run. */
     run?: Pathway;
-    /** The challenge the surrounding set is read as. */
-    lens?: ChallengeType;
+    /** The challenge the surrounding set is read as. A new object on each read also resets a card switched on its own. */
+    lens?: { challenge: ChallengeType };
   }
   let { cardId, run, lens }: Props = $props();
 
@@ -41,7 +41,7 @@
     };
   });
   // Without a lens it opens on the first challenge the card works in. A peek lasts until the lens or the card changes.
-  let shown = $derived<ChallengeType>(lens ?? challengeTypes.find((type) => card.challenges[type]) ?? 'combat');
+  let shown = $derived<ChallengeType>(lens?.challenge ?? challengeTypes.find((type) => card.challenges[type]) ?? 'combat');
 </script>
 
 <CardStage>

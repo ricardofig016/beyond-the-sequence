@@ -18,11 +18,9 @@
 
   const cards = cardIds.map((id) => toRecord(id, getCardDefinition(id), getCardPath(id), hasCardArt(id)));
   const overflowing = $state<Record<string, boolean>>({});
-  let lens = $state<ChallengeType>('combat');
-  let reads = $state(0);
-  function read(type: ChallengeType) {
-    lens = type;
-    reads += 1;
+  let lens = $state.raw<{ challenge: ChallengeType }>({ challenge: 'combat' });
+  function read(challenge: ChallengeType) {
+    lens = { challenge };
   }
   const byId = new Map(pathways.map((pathway) => [pathway.id, pathway]));
   const rank = new Map(pathways.map((pathway, index) => [pathway.id, index]));
@@ -194,7 +192,7 @@
       </div>
 
       {#if view.layout === 'gallery' && selected.length}
-        <div class="lens"><ChallengeLens value={lens} onread={read} /></div>
+        <div class="lens"><ChallengeLens value={lens.challenge} onread={read} /></div>
       {/if}
 
       {#if !selected.length}
@@ -222,7 +220,7 @@
         <ul>
           {#each selected as card (card.id)}
             <li>
-              <div class="face" {@attach fitCheck((over) => (overflowing[card.id] = over))}>{#key reads}<Card cardId={card.id} run={chosen} {lens} />{/key}</div>
+              <div class="face" {@attach fitCheck((over) => (overflowing[card.id] = over))}><Card cardId={card.id} run={chosen} {lens} /></div>
               {#if overflowing[card.id]}<p class="flag">Text does not fit</p>{/if}
               <div class="caption">
                 <p>{poolNames(card)}</p>
