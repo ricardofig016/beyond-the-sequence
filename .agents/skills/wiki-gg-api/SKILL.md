@@ -11,12 +11,14 @@ Run the bundled script from the repository root. It handles API access without a
 uv run .agents/skills/wiki-gg-api/wiki.py search "potion formula"
 uv run .agents/skills/wiki-gg-api/wiki.py sections "Moon Pathway/Advancement"
 uv run .agents/skills/wiki-gg-api/wiki.py read "Moon Pathway/Advancement" --section "Sequence 9: Apothecary"
+uv run .agents/skills/wiki-gg-api/wiki.py read "Moon Pathway" "Sun Pathway" --wikitext
 uv run .agents/skills/wiki-gg-api/wiki.py files "Cropped Images"
-uv run .agents/skills/wiki-gg-api/wiki.py image "Adam Official Crop.png"
+uv run .agents/skills/wiki-gg-api/wiki.py image "Adam Official Crop.png" --usage --download "$env:TEMP/lotm"
 ```
 
-- `read` returns rendered HTML. Omit `--section` for the whole article, or use a section index from `sections`. Add `--wikitext` for raw markup.
-- Other commands return JSON. `image` accepts multiple filenames.
+- `read` returns rendered HTML. Omit `--section` for the whole article, or use a section index from `sections`. Add `--wikitext` for raw markup. Multiple pages are separated by `===== Title =====` lines.
+- Other commands return JSON. `image` accepts multiple filenames. `--download DIR` saves the originals, and `--usage` adds each file's categories and the pages using it.
+- To find related artwork, check a known file's categories with `image --usage`, then list the category with `files`.
 - If sandbox networking fails, retry the script through permitted network escalation.
 
 ## Research
