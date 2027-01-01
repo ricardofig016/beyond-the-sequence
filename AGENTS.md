@@ -9,7 +9,7 @@
 
 - Use only the maintained English Lord of the Mysteries wiki at https://lordofmysteries.wiki.gg for lore research.
 - Do not use other sources unless the user asks for them.
-- Use the [wiki.gg API skill](skills/wiki-gg-api/SKILL.md) by default for wiki research.
+- Use the [wiki.gg API skill](.agents/skills/wiki-gg-api/SKILL.md) by default for wiki research.
 
 ## Layout
 
