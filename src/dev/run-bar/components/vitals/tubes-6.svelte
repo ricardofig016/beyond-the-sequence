@@ -9,6 +9,22 @@
   let { hud, layout = 'row', icon }: VitalsProps = $props();
   const vitals = $derived(vitalsOf(hud, icon));
 
+  // A changing value wakes its liquid, as hover does, for the length of the count and a short tail.
+  const live = $state([false, false]);
+  const seen: number[] = [];
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  $effect(() => {
+    vitals.forEach(({ value }, index) => {
+      if (seen[index] !== undefined && seen[index] !== value) {
+        live[index] = true;
+        clearTimeout(timers[index]);
+        timers[index] = setTimeout(() => (live[index] = false), 1000);
+      }
+      seen[index] = value;
+    });
+  });
+  $effect(() => () => timers.forEach(clearTimeout));
+
   // The meniscus: a sine wave 18px long, repeated so it can slide by one length and loop.
   const wave = (phase: number) =>
     Array.from({ length: 55 }, (_, y) => `${(4 + 1.4 * Math.sin((y / 18) * 2 * Math.PI + phase)).toFixed(2)} ${y}`).join('L');
@@ -34,7 +50,7 @@
   {#each vitals as vital, index (vital.label)}
     {@const fill = (vital.value / vital.max) * 100}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (focus wakes the liquid, as hover does) -->
-    <div class="vital" tabindex="0" style:--deep={vital.deep} style:--lit={vital.lit} style:--sign={vital.sign} style:--shift="{index * 19}px"
+    <div class="vital" tabindex="0" data-live={live[index] ? '' : undefined} style:--deep={vital.deep} style:--lit={vital.lit} style:--sign={vital.sign} style:--shift="{index * 19}px"
       style:--level={fill > 0 ? `max(${Math.min(fill, 100)}%, 5px)` : '0px'} data-tip="{vital.label} · {vital.value} of {vital.max}">
       <vital.icon size={17} strokeWidth={1.9} />
       <div class="holder">
@@ -79,10 +95,11 @@
 
   /* Above the far ferrule's dark outline, so the liquid meets the brass at both ends. */
   .bore { position: absolute; z-index: 1; inset: 0; overflow: hidden; }
-  .empty { visibility: hidden; }
+  /* Hidden only once it has drained. */
+  .empty { visibility: hidden; transition: visibility 0s .5s; }
   .liquid { position: absolute; inset: 0 auto 0 0; width: var(--level); overflow: hidden; background: linear-gradient(var(--lit), var(--deep)); transition: width .5s ease-out; }
   .liquid i { position: absolute; }
-  /* At rest the liquid holds still and quiet; pointing at a stat sets that one moving. */
+  /* At rest the liquid holds still and quiet; pointing at a stat, or a change in it, sets that one moving. */
   .glow, .rise i { transition: opacity .7s ease; }
   .echo { transition: opacity .7s ease; }
   .shine { inset: 0; background: linear-gradient(#ffffff2e 12%, #0000 38%); }
@@ -96,6 +113,8 @@
   .surface { position: absolute; top: 0; bottom: 0; left: calc(var(--level) - 6px); width: 8px; transition: left .5s ease-out; }
   /* Brim full: the surface slides on out of the bore. */
   .full .surface { left: 100%; }
+  /* The liquid runs on with it, or a dark gap opens between the two on the way to full. */
+  .full .liquid { width: calc(100% + 6px); }
   .surface svg { display: block; overflow: visible; }
   .air { fill: #0a0709; }
   .echo, .rim { fill: none; stroke: var(--sign); }
@@ -113,11 +132,13 @@
     /* Paused rather than removed, so everything stops where it is and carries on from there. The delays make
        the first paused frame the same picture as the motionless one above. */
     .vital { --play: paused; }
-    .vital:is(:hover, :focus-visible) { --play: running; }
-    .vital:is(:hover, :focus-visible) .glow { opacity: .3; }
-    .vital:is(:hover, :focus-visible) .glow.far { opacity: .2; }
-    .vital:is(:hover, :focus-visible) .rise i { opacity: .75; }
-    .vital:is(:hover, :focus-visible) .echo { opacity: .3; }
+    .vital:is(:hover, :focus-visible, [data-live]) { --play: running; }
+    .vital:is(:hover, :focus-visible, [data-live]) .glow { opacity: .3; }
+    .vital:is(:hover, :focus-visible, [data-live]) .glow.far { opacity: .2; }
+    .vital:is(:hover, :focus-visible, [data-live]) .rise i { opacity: .75; }
+    .vital:is(:hover, :focus-visible, [data-live]) .echo { opacity: .3; }
+    /* A change is brief, so its effects come up faster than on hover. */
+    .vital[data-live] :is(.glow, .rise i, .echo) { transition-duration: .25s; }
     .surface svg { animation: ripple 4.2s linear infinite var(--play); }
     .echo { animation: slosh 4.6s ease-in-out -2.3s infinite alternate var(--play); }
     .glow { animation: drift 9s linear infinite var(--play); }
