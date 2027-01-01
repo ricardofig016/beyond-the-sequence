@@ -86,20 +86,10 @@
 {/if}
 
 <style>
-  /* Stays at the top while the page scrolls under it. Only the bar's own parts take the pointer. */
+  /* Above the page, so the pennant hangs over it. Only the bar's own parts take the pointer. */
   header {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 10;
     pointer-events: none;
-  }
-
-  /* A soft shade, so that whatever scrolls behind the bar fades away instead of tangling with it. */
-  header::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 -1.5rem;
-    z-index: -1;
-    background: linear-gradient(#0c0a0f 45%, #0c0a0fd9 70%, transparent);
   }
 </style>
