@@ -1,0 +1,24 @@
+<script lang="ts" module>
+  export const meta = { title: 'Brass socket' };
+</script>
+
+<script lang="ts">
+  import { itemTip, type HudItem } from '../../model.ts';
+  import ItemArt from './itemArt.svelte';
+  import Uses from './Uses.svelte';
+
+  let { item, size = 46 }: { item: HudItem; size?: number } = $props();
+</script>
+
+<button type="button" style:width="{size}px" style:height="{size}px" data-tip={itemTip(item)} aria-label={itemTip(item)}>
+  <span><ItemArt {item} /></span>
+  {#if item.uses}<Uses {...item.uses} />{/if}
+</button>
+
+<style>
+  button { position: relative; flex: none; display: block; padding: 0; border: 0; background: none; pointer-events: auto; }
+  span { position: absolute; inset: 0; transition: transform .14s cubic-bezier(.2,.8,.25,1.3); }
+  button:is(:hover, :focus-visible) span { transform: translateY(-3px) scale(1.12); }
+  span { --inset: 12%; --bleed: 3px; border-radius: 50%; border: 1px solid #c9a45c99; background: radial-gradient(circle at 50% 45%, #a2918c, #53434f 48%, #150f15 76%); box-shadow: inset 0 0 0 2px #0009, 0 3px 6px #000b; }
+  button:is(:hover, :focus-visible) span { border-color: #f0cf86; }
+</style>

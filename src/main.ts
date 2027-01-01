@@ -17,6 +17,7 @@ const path = location.pathname.replace(/\/$/, '');
 const devRoot = `${import.meta.env.BASE_URL}dev`;
 const devPages = new Map([
   [devRoot, 'hub'],
+  [`${devRoot}/run-bar`, 'run-bar'],
   [`${devRoot}/cards`, 'cards'],
   [`${devRoot}/card-design`, 'card-design'],
   [`${devRoot}/cursors`, 'cursors'],

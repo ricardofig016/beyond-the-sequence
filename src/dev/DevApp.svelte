@@ -3,14 +3,16 @@
   import CardDesignLab from './card-design/CardDesignLab.svelte';
   import CardLab from './CardLab.svelte';
   import CursorLab from './CursorLab.svelte';
+  import RunBarLab from './run-bar/RunBarLab.svelte';
   import FaviconLab from './FaviconLab.svelte';
   import ItemLab from './ItemLab.svelte';
   import favicon from '../art/identity/liquid-garnet-glass-glint.svg';
 
-  let { page }: { page: 'hub' | 'cards' | 'card-design' | 'cursors' | 'favicons' | 'items' } = $props();
-  const titles = { hub: 'Dev workshop', cards: 'Cards', 'card-design': 'Card designs', cursors: 'Cursors', favicons: 'Favicons', items: 'Beyonder items' };
+  let { page }: { page: 'hub' | 'run-bar' | 'cards' | 'card-design' | 'cursors' | 'favicons' | 'items' } = $props();
+  const titles = { hub: 'Dev workshop', 'run-bar': 'Run bar', cards: 'Cards', 'card-design': 'Card designs', cursors: 'Cursors', favicons: 'Favicons', items: 'Beyonder items' };
   const gameUrl = import.meta.env.BASE_URL;
   const hubUrl = `${gameUrl}dev/`;
+  const runBarUrl = `${hubUrl}run-bar`;
   const cardUrl = `${hubUrl}cards`;
   const designUrl = `${hubUrl}card-design`;
   const cursorUrl = `${hubUrl}cursors`;
@@ -29,6 +31,7 @@
     <a class="brand" href={hubUrl} aria-current={page === 'hub' ? 'page' : undefined}>
       <img src={favicon} width="26" height="26" alt="" /> Dev workshop
     </a>
+    <a href={runBarUrl} aria-current={page === 'run-bar' ? 'page' : undefined}>Run bar</a>
     <a href={cardUrl} aria-current={page === 'cards' ? 'page' : undefined}>Cards</a>
     <a href={designUrl} aria-current={page === 'card-design' ? 'page' : undefined}>Card designs</a>
     <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursors</a>
@@ -40,6 +43,12 @@
   <main>
     {#if page === 'hub'}
       <h1>Dev workshop</h1>
+      <a class="entry" href={runBarUrl}>
+        <div>
+          <h2>Run bar</h2>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
       <a class="entry" href={cardUrl}>
         <div>
           <h2>Cards</h2>
@@ -70,6 +79,8 @@
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
+    {:else if page === 'run-bar'}
+      <RunBarLab />
     {:else if page === 'cards'}
       <CardLab />
     {:else if page === 'card-design'}
