@@ -1,6 +1,7 @@
 <script lang="ts">
   // One lens over a whole set of cards: read them all as one challenge, with a click or the keys 1 to 3.
   import { challengeInfo, challengeTypes } from './challenges.ts';
+  import './hud/material.ts';
   import type { ChallengeType } from '../content/cards.ts';
 
   interface Props {
@@ -22,15 +23,23 @@
 <svelte:window onkeydown={keys} />
 
 <div role="group" aria-label="Read the cards as">
+  <i aria-hidden="true"></i>
   {#each challengeTypes as type, index (type)}
     {@const info = challengeInfo[type]}
-    <button type="button" style:--tint={info.tint} aria-pressed={value === type} aria-label={info.label} title={info.label} onclick={() => onread(type)}><info.icon size={22} /><kbd>{index + 1}</kbd></button>
+    <button type="button" style:--tint={info.tint} aria-pressed={value === type} aria-label={info.label} title={info.label} onclick={() => onread(type)}>
+      <span><info.icon size={24} strokeWidth={2.3} /><kbd>{index + 1}</kbd></span>
+    </button>
   {/each}
 </div>
 
 <style>
-  div { display: inline-flex; gap: .4rem; }
-  button { display: flex; align-items: center; gap: .5rem; height: auto; padding: .5rem 1rem; border: 2px solid var(--tint); border-radius: 4px; background: var(--panel); color: var(--tint); }
-  button[aria-pressed='true'] { background: var(--tint); color: #180f0b; }
-  kbd { font: 700 .8rem var(--font-display); }
+  /* Bookmarks hanging from a brass rod. The chosen one is pulled down. */
+  div { position: relative; display: inline-flex; align-items: flex-start; gap: 6px; height: 86px; padding: 0 14px; }
+  i { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 7px; border-radius: 4px; background: var(--brass-rod); box-shadow: 0 2px 4px #000c; }
+  button { padding: 0; border: 0; background: none; filter: drop-shadow(0 3px 3px #000b); }
+  span { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 48px; height: 66px; padding: 14px 0 15px; color: var(--tint); background: linear-gradient(#0006, #0000 30%), color-mix(in oklab, var(--tint) 24%, #17101a); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); transition: height .22s cubic-bezier(.3,1.4,.5,1), background-color .16s; }
+  kbd { font: 700 .65rem var(--font-display); }
+  button:hover span { height: 72px; }
+  button[aria-pressed='true'] span { height: 84px; color: #180e0b; background: linear-gradient(#0005, #0000 30%), var(--tint); }
+  button:focus-visible span { box-shadow: inset 0 0 0 3px #fff1b8; }
 </style>
