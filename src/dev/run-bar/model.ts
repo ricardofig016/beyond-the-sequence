@@ -46,7 +46,7 @@ export interface SettingsProps { onclick: () => void; size?: number }
 
 export const itemTip = ({ name, uses }: HudItem) => (uses ? `${name} · ${uses.left} of ${uses.max} uses` : name);
 
-export const convergenceTip = (value: number) => `Convergence ${value} · Run ends at Sequence ${finalSequence(value)}`;
+export const convergenceTip = (value: number) => `Convergence ${value} · Up to Sequence ${finalSequence(value)}`;
 
 export const vitalsOf = (hud: HudModel, stabilityIcon: Icon) => [
   { label: 'Health', icon: Heart, value: hud.hp, max: hud.maxHp, tint: health.lit, ...shades(health) },
