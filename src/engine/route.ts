@@ -49,6 +49,8 @@ interface RunResources {
   readonly health: number;
   readonly stability: number;
   readonly money: number;
+  /** Starts at 1 and goes up with each resolved room. */
+  readonly floor: number;
   readonly deck: Deck;
 }
 
@@ -64,15 +66,16 @@ export type RouteRun = RunResources & (
 );
 
 export const MAX_HEALTH = 100;
+export const MAX_STABILITY = 100;
 export const MAX_SPIRITUALITY = 3;
 export const REST_HEALING = 10;
-export const startingResources = { health: MAX_HEALTH, stability: 100, money: 100 } as const;
+export const startingResources = { health: MAX_HEALTH, stability: MAX_STABILITY, money: 100 } as const;
 
 export function startRoute(pathway: Pathway, convergence = 0): RouteRun {
   finalSequence(convergence);
 
   return {
-    pathway, convergence, ...startingResources,
+    pathway, convergence, ...startingResources, floor: 1,
     deck: createDeck(startingCards(pathway)),
     phase: 'map', sequence: 9, current: conceptMap, cleared: [conceptMap.id],
   };
@@ -95,7 +98,7 @@ export function resolveRoom(run: RouteRun, nodeId: string, action: 'rest' | 'cle
   const health = room.kind === 'safe-haven'
     ? Math.min(MAX_HEALTH, run.health + REST_HEALING)
     : run.health - (room.healthCost ?? 0);
-  const resources = { pathway, convergence, health, stability, money, deck };
+  const resources = { pathway, convergence, health, stability, money, floor: run.floor + 1, deck };
 
   if (active.children.length === 0) return { ...resources, phase: 'advanced', sequence: 8 };
   return { ...resources, phase: 'map', sequence: 9, current: active, cleared: [...cleared, active.id] };

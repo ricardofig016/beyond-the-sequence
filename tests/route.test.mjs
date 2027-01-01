@@ -61,7 +61,7 @@ test('Rest heals once and clearing the final room carries resources into Sequenc
   assert.equal(final.sequence, 9);
   const advanced = resolveRoom(final, 'final', 'clear');
   assert.deepEqual(advanced, {
-    phase: 'advanced', sequence: 8, pathway: start.pathway, convergence: 7, health: 90, stability: 100, money: 100, deck: start.deck,
+    phase: 'advanced', sequence: 8, pathway: start.pathway, convergence: 7, health: 90, stability: 100, money: 100, floor: 4, deck: start.deck,
   });
   assert.equal(enterRoom(advanced, 'final'), advanced);
   assert.equal(resolveRoom(advanced, 'final', 'clear'), advanced);
@@ -73,4 +73,17 @@ test('the shortcut reaches the same final room without losing Health', () => {
   const advanced = resolveRoom(enterRoom(shortcut, 'final'), 'final', 'clear');
   assert.equal(advanced.sequence, 8);
   assert.equal(advanced.health, 100);
+});
+
+test('the floor goes up only when a room is resolved, through to Sequence 8', () => {
+  const start = startRoute(pathway('hermit'));
+  assert.equal(start.floor, 1);
+  const room = enterRoom(start, 'right');
+  assert.equal(room.floor, 1);
+  assert.equal(resolveRoom(room, 'right', 'rest').floor, 1);
+  const map = resolveRoom(room, 'right', 'clear');
+  assert.equal(map.floor, 2);
+  const advanced = resolveRoom(enterRoom(map, 'final'), 'final', 'clear');
+  assert.equal(advanced.phase, 'advanced');
+  assert.equal(advanced.floor, 3);
 });
