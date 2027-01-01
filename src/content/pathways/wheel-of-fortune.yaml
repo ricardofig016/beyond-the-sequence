@@ -5,10 +5,6 @@ color: "#71A2C5"
 character:
   name: Will Auceptin
   face: 76
-  frame:
-    width: 760
-    height: 1400
-    top: 30
 sequences:
   9: Monster
   8: Robot

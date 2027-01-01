@@ -23,8 +23,6 @@ export interface Pathway {
     readonly name: string;
     /** How far across the image the face sits, in percent. */
     readonly face: number;
-    /** Canvas that scripts/wiki-art.mjs fits the portrait into. */
-    readonly frame?: { readonly width: number; readonly height: number; readonly top: number };
   };
   readonly sequences: Readonly<Record<SequenceNumber, string>>;
 }
