@@ -58,6 +58,8 @@ export const liked: readonly string[] = [
   'studies/artfirst-artwork',
   'studies/artwork-ratio',
   'studies/backs-piles',
+
+  'lenses/ribbons',
 ];
 
 export const disliked: readonly string[] = [

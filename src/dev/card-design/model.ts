@@ -31,6 +31,12 @@ export interface SelectorProps {
   onchallenge: (challenge: ChallengeType) => void;
 }
 
+export interface LensProps {
+  /** The challenge the whole set of cards is read as. */
+  value: ChallengeType;
+  onread: (challenge: ChallengeType) => void;
+}
+
 export interface MethodProps {
   method: InvestigationMethod;
 }
@@ -61,7 +67,7 @@ export interface DesignMeta {
   /** Costs only: also show the design in every pathway's colour. */
   everyPathway?: boolean;
   /** `front` and `back` are whole card faces, `study` a free-form board, the rest single card elements. */
-  kind: 'front' | 'back' | 'selector' | 'method' | 'cost' | 'tier' | 'study';
+  kind: 'front' | 'back' | 'selector' | 'lens' | 'method' | 'cost' | 'tier' | 'study';
   /** Studies only: the sidebar groups that change what the study shows. */
   uses?: Control[];
 }

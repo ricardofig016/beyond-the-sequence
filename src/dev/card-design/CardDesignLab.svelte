@@ -3,7 +3,7 @@
   import type { Component } from 'svelte';
   import CardStage from '../../ui/CardStage.svelte';
   import { challengeInfo, challengeTypes, methodInfo, methodNames } from '../../ui/challenges.ts';
-  import type { BackProps, CardModel, ChallengeType, Control, CostProps, DesignMeta, FrontProps, InvestigationMethod, MethodProps, SelectorProps, StudyProps, TierProps } from './model.ts';
+  import type { BackProps, CardModel, ChallengeType, Control, CostProps, DesignMeta, FrontProps, InvestigationMethod, LensProps, MethodProps, SelectorProps, StudyProps, TierProps } from './model.ts';
   import SimpleCard from './SimpleCard.svelte';
   import { isMetal, metals, type Metal } from './parts/metals.ts';
   import { present } from './pathway.ts';
@@ -28,6 +28,7 @@
     { kind: 'front', label: 'Fronts' },
     { kind: 'back', label: 'Backs' },
     { kind: 'selector', label: 'Selectors' },
+    { kind: 'lens', label: 'Lenses' },
     { kind: 'method', label: 'Methods' },
     { kind: 'cost', label: 'Costs' },
     { kind: 'tier', label: 'Tiers' },
@@ -37,6 +38,7 @@
     front: [{ id: 'focus', label: 'Focus' }, { id: 'stress', label: 'Stress test' }, { id: 'hand', label: 'Hand' }, { id: 'all', label: 'All designs' }],
     back: [{ id: 'focus', label: 'Focus' }, { id: 'all', label: 'All designs' }],
     selector: [],
+    lens: [],
     method: [],
     cost: [],
     tier: [],
@@ -92,6 +94,7 @@
     if (tab === 'front') return new Set(['room', 'run', 'card', 'size', 'light']);
     if (tab === 'back') return new Set(['run', 'size', 'light']);
     if (tab === 'selector') return new Set(['light']);
+    if (tab === 'lens') return new Set(['run']);
     if (tab === 'method') return new Set(['light']);
     if (tab === 'cost') return new Set(['cost', 'run', 'light']);
     if (tab === 'tier') return new Set(['run', 'sequence', 'metal', 'light']);
@@ -102,6 +105,9 @@
   const sample = $derived({ ...card, name: 'Caution', pathways: [run], foreign: false, challenges: stress[0].card.challenges });
   // Each example keeps its own shown challenge.
   let peeks = $state<Record<string, ChallengeType>>({});
+  // One reading for every lens, so the cards above follow whichever one is clicked.
+  let lens = $state<ChallengeType>('combat');
+  const read = (challenge: ChallengeType) => (lens = challenge);
 
   function pick(entry: Design) {
     chosen[tab] = entry.id;
@@ -445,6 +451,21 @@
             <figcaption>{design.meta.title}</figcaption>
           </figure>
         {/if}
+      {:else if tab === 'lens'}
+        <div class="read">
+          {#each stress.slice(0, 3) as entry (entry.label)}
+            <CardStage scale={0.45}><SimpleCard card={entry.card} challenge={lens} /></CardStage>
+          {/each}
+        </div>
+        <ul class="boards lenses">
+          {#each listed as entry (entry.id)}
+            {@const Lens = entry.component as Component<LensProps>}
+            <li>
+              <h2>{@render title(entry)}</h2>
+              <Lens value={lens} onread={read} />
+            </li>
+          {/each}
+        </ul>
       {:else if tab !== 'study'}
         <ul class="boards" class:wide={tab === 'tier'} style:--rows={tab === 'selector' ? 2 : 3}>
           {#each listed as entry (entry.id)}
@@ -538,6 +559,9 @@
   .boards > li { display: grid; grid-template-rows: subgrid; grid-row: span var(--rows); justify-items: center; align-items: start; row-gap: 1rem; margin-bottom: 0; min-width: 0; padding: 1rem .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); text-align: center; }
   .boards.wide > li { grid-template-rows: none; grid-row: auto; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 2rem; padding-inline: 1.5rem; }
   .boards.wide h2 { grid-column: 1 / -1; }
+  .read { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+  .boards.lenses { grid-template-columns: repeat(auto-fit, minmax(18rem, 22rem)); --rows: 2; }
+  .lenses > li { background: rgb(6 4 8 / .96); min-height: 11rem; }
   .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; min-height: 56px; }
   .ladders { display: grid; gap: .75rem; }
   .ladder { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: .6rem; margin: 0; padding: 0; list-style: none; }
