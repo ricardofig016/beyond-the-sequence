@@ -15,7 +15,7 @@ function variants<P extends Record<string, any>>(modules: Record<string, unknown
 }
 
 export const items = variants<ItemProps>(import.meta.glob('./components/items/*.svelte', { eager: true }), ['bare', 'niche', 'socket']);
-export const vitals = variants<VitalsProps>(import.meta.glob('./components/vitals/*.svelte', { eager: true }), ['tubes-5', 'tubes-4', 'tubes-3', 'tubes', 'tubes-2', 'flasks', 'numerals']);
+export const vitals = variants<VitalsProps>(import.meta.glob('./components/vitals/*.svelte', { eager: true }), ['tubes-6', 'tubes-5', 'tubes-4', 'tubes-3', 'tubes', 'tubes-2', 'flasks', 'numerals']);
 export const convergences = variants<ConvergenceProps>(import.meta.glob('./components/convergence/*.svelte', { eager: true }), [
   'moon-6', 'moon-7', 'moon-3', 'moon-4', 'moon-5', 'moon-2', 'moon-numeral', 'plaque', 'drum', 'star', 'moon', 'beads', 'clock', 'orbit', 'seal',
 ]);
@@ -42,12 +42,12 @@ export type Slot = keyof typeof lists;
 
 export const picks = $state<Record<Slot, string>>({
   ...(Object.fromEntries(Object.entries(lists).map(([slot, list]) => [slot, list[0].id])) as Record<Slot, string>),
-  ...JSON.parse(localStorage.getItem('run-bar-picks-6') ?? '{}'),
+  ...JSON.parse(localStorage.getItem('run-bar-picks-7') ?? '{}'),
 });
 
 export function pick(slot: Slot, id: string) {
   picks[slot] = id;
-  localStorage.setItem('run-bar-picks-6', JSON.stringify(picks));
+  localStorage.setItem('run-bar-picks-7', JSON.stringify(picks));
 }
 
 const chosen = <T extends { id: string }>(list: T[], id: string) => list.find((entry) => entry.id === id) ?? list[0];

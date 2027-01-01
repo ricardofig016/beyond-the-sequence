@@ -91,7 +91,7 @@
       100% { rotate: 0deg; }
     }
   }
-  .field { position: absolute; left: 248px; right: 18px; top: 8px; display: grid; gap: 14px; }
+  .field { position: absolute; left: 226px; right: 18px; top: 8px; display: grid; gap: 14px; }
   .top, .held { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
   .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; min-height: 62px; padding: 0 12px; pointer-events: auto; filter: drop-shadow(0 6px 8px #000b); }
   .stats > span { display: flex; align-items: center; gap: 6px; font-size: 20px; font-variant-numeric: lining-nums; }

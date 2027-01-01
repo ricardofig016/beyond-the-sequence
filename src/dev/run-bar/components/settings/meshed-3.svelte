@@ -6,7 +6,8 @@
   import type { SettingsProps } from '../../model.ts';
   import { gear } from './gear.ts';
 
-  let { onclick, size = 40 }: SettingsProps = $props();
+  // As tall as the deck's card pile beside it; the two wheels sit on a diagonal, so a smaller box reads as undersized.
+  let { onclick, size = 54 }: SettingsProps = $props();
   const uid = $props.id();
   // A spoked cast-iron wheel (12 teeth) driving a brass pinion (8). Both have a tooth pitch of 5.4 units radius per tooth.
   const wheel = gear(12, 36.45, 28.35);
