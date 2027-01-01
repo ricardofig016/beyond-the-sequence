@@ -58,6 +58,9 @@ canon:
       description: Temporarily turns the wielder into a mythical creature.
       target: Wielder
       conditions: [The wielder can withstand the form's mystical knowledge and mad thoughts.]
+    - name: Female characteristics
+      description: Can give the wielder all female characteristics.
+      target: Wielder
   danger:
     downsides:
       - description: Contact either cures all injuries and diseases or kills instantly. Divination can't predict which.
@@ -73,8 +76,6 @@ canon:
         mitigationMethods: [Be killed by a direct relative., Leave its range before dying.]
       - description: Land within 300 kilometers randomly becomes desolate, killing crops and plants until the effect ends.
         mitigationMethods: [Suppress it with Angel-level abilities similar to purification.]
-      - description: The wielder gains all female characteristics.
-        affectedTargets: [wielder]
     classifications:
       - system: orthodox_churches
         grade: 0
@@ -99,5 +100,8 @@ canon:
     destroyed: true
   references:
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Gift_of_the_Land
+      url: https://lordofmysteries.wiki.gg/wiki/Gift_of_the_Land
       notes: Cites Lord of Mysteries chapters 355 and 1266, and Circle of Inevitability chapters 747, 776, 890 to 892, 1101, 1102, 1121, 1150 and 1151.
+    - source: Lord of the Mysteries Wiki
+      url: https://lordofmysteries.wiki.gg/wiki/City_of_Silver
+      notes: The City of Silver's God-level designation for the artifact.

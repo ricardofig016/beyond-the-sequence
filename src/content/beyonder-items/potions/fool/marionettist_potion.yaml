@@ -28,7 +28,7 @@ canon:
         triggeringConditions: [Drinking the potion]
         affectedTargets: [drinker]
         mitigationMethods: [Listen to mermaids singing, or to a voice or Beyonder power with a similar effect.]
-      - description: The body becomes rigid and difficult to move, thoughts slow down, and tiny worms seem to bore into every cell and the Soul Body. During the recovery process, skin takes on a yellowish-brown appearance and tendrils squirm underneath it before the body returns to normal.
+      - description: The body becomes rigid and difficult to move, thoughts slow down, and tiny worms seem to bore into every cell and the Soul Body. During the recovery process, skin takes on a yellowish-brown appearance and tendrils squirm underneath it before the body returns to normal. Illusory ravings from the pathway also occur; Klein heard Antigonus's, much stronger than at earlier Sequences.
         triggeringConditions: [Drinking the potion]
         affectedTargets: [drinker]
         mitigationMethods: [The ritual's mermaid song stimulates desires and helps the drinker retain emotions and regain control of the body.]
@@ -60,5 +60,5 @@ canon:
     advancementRitual: Consume the potion while mermaids are singing. A voice or Beyonder ability with a similar balancing effect, such as that of an Ocean Songster, can theoretically substitute for their song.
   references:
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_5:_Marionettist
+      url: https://lordofmysteries.wiki.gg/wiki/Fool_Pathway/Advancement#Sequence_5:_Marionettist
       notes: Cites Lord of Mysteries chapters 251, 664 and 665.

@@ -16,7 +16,7 @@ canon:
   functions:
     - name: Dangerous reflection
       description: Reflects something dangerous that the viewer then encounters. The image and its danger usually change, even for the same viewer.
-      target: Whoever looks into the mirror first
+      target: Anyone who looks into the mirror
       limitations: [It affects the user as well.]
   danger:
     downsides:
@@ -43,8 +43,8 @@ canon:
     currentPossessors: [Church of the Evernight Goddess]
   references:
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Spirit_Medium%27s_Mirror
+      url: https://lordofmysteries.wiki.gg/wiki/Spirit_Medium%27s_Mirror
       notes: Cites Lord of Mysteries chapters 196, 198 and 210.
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Spirit_Medium%27s_Mirror/Confidential_Information
+      url: https://lordofmysteries.wiki.gg/wiki/Spirit_Medium%27s_Mirror/Confidential_Information
       notes: Church file from Lord of Mysteries chapter 196.

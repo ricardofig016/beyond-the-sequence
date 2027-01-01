@@ -27,7 +27,7 @@ canon:
       - description: The drinker experiences both sedation and hallucinations at the same time.
         triggeringConditions: [Drinking the potion]
         affectedTargets: [drinker]
-      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
+      - description: The drinker risks losing control while accommodating the Beyonder characteristic, especially if the advancement ritual is omitted.
         triggeringConditions: [Drinking the potion]
         affectedTargets: [drinker]
         mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
@@ -60,8 +60,8 @@ canon:
     advancementRitual: Gather gems, metals and Beyonder creature blood that represent distinct lunar phases. Consume the potion in the light of a full moon.
   references:
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_5:_Scarlet_Scholar
+      url: https://lordofmysteries.wiki.gg/wiki/Moon_Pathway/Advancement#Sequence_5:_Scarlet_Scholar
       notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway" and Lord of Mysteries chapter 1009. Sedation and hallucination are documented in the potion properties; no additional sequence-specific backlash is documented.
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      url: https://lordofmysteries.wiki.gg/wiki/Potion_System
       notes: General concoction, ritual requirements and risk of loss of control during advancement.

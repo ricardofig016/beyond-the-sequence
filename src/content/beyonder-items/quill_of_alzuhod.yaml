@@ -32,7 +32,7 @@ canon:
       correspondingSequence: 1
       range: Estimated at a city the size of Backlund
       limitations:
-        - Its stories should be logical. It can only rarely rely on vague or inexplicable reasons.
+        - It tries to keep its stories logical, but this isn't required. It rarely relies on vague or inexplicable reasons.
     - name: Mutual knowledge
       description: The more someone knows about the quill, the more it knows about them and everyone around them.
       modes: [passive]
@@ -71,8 +71,8 @@ canon:
     destroyed: true
   references:
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Quill_of_Alzuhod
-      notes: Cites Lord of Mysteries chapters 19, 210, 238, 480, 906, 945 and 1266.
+      url: https://lordofmysteries.wiki.gg/wiki/Quill_of_Alzuhod
+      notes: Cites Lord of Mysteries chapters 19, 210, 238, 480, 604, 906, 937, 942, 945 and 1266, and Cuttlefish's WeChat posts.
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Quill_of_Alzuhod/Confidential_Information
-      notes: Church file, including the sealing method and clearance.
+      url: https://lordofmysteries.wiki.gg/wiki/Quill_of_Alzuhod/Confidential_Information
+      notes: Church file, including the sealing method and clearance, attributed to Cuttlefish's WeChat post "0-08".

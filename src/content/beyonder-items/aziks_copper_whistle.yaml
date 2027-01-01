@@ -3,7 +3,7 @@ name: Azik's Copper Whistle
 gameplay: {}
 canon:
   types: [mystical_item]
-  description: A whistle Azik Eggers gave Klein so they could contact each other in secret.
+  description: A whistle Azik Eggers gave Klein so Klein could contact him quickly and in secret.
   composition:
     constituents:
       - kind: material
@@ -36,5 +36,5 @@ canon:
     previousPossessors: [Azik Eggers]
   references:
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Azik%27s_Copper_Whistle
+      url: https://lordofmysteries.wiki.gg/wiki/Azik%27s_Copper_Whistle
       notes: Cites Lord of Mysteries chapters 170, 173, 813, 900 and 901.

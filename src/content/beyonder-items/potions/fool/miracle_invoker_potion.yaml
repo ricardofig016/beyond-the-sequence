@@ -8,7 +8,7 @@ canon:
     powerSources:
       - pathway: fool
         sequence: 2
-        description: The main ingredients, or a Miracle Invoker Beyonder characteristic used in their place.
+        description: The main ingredient, or a Miracle Invoker Beyonder characteristic used in their place.
   origin:
     formationMethods: [potion_concoction]
   appearance:
@@ -53,9 +53,9 @@ canon:
         unit: milliliters
       - item: Worm of Time
       - item: Worm of Star
-    formula: A Miracle Invoker Beyonder characteristic can replace both main ingredients.
+    formula: A Miracle Invoker Beyonder characteristic can replace the Dark Demonic Wolf's heart.
     advancementRitual: Restore to the current era a neglected portion of history. Its reappearance creates a disturbance in the Historical Void that draws together the dispersed Worms of Spirit during advancement.
   references:
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Fool_Pathway/Advancement#Sequence_2:_Miracle_Invoker
+      url: https://lordofmysteries.wiki.gg/wiki/Fool_Pathway/Advancement#Sequence_2:_Miracle_Invoker
       notes: Cites Lord of Mysteries chapters 1170, 1267 and 1268 for the formula, appearance, consumption backlash and ritual effects.

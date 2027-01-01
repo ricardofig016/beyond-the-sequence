@@ -3,7 +3,7 @@ name: Beast Tamer Potion
 gameplay: {}
 canon:
   types: [potion]
-  description: The potion that advances a Apothecary to Beast Tamer, Sequence 8 of the Moon Pathway.
+  description: The potion that advances an Apothecary to Beast Tamer, Sequence 8 of the Moon Pathway.
   composition:
     powerSources:
       - pathway: moon
@@ -59,8 +59,8 @@ canon:
     advancementRitual: No advancement ritual is required at Sequence 8 in the standard human Potion System.
   references:
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Moon_Pathway/Advancement#Sequence_8:_Beast_Tamer
+      url: https://lordofmysteries.wiki.gg/wiki/Moon_Pathway/Advancement#Sequence_8:_Beast_Tamer
       notes: Cites Cuttlefish's WeChat post "Complete Formulas of the Moon Pathway" and Lord of Mysteries chapters 240 and 295. No sequence-specific consumption backlash is documented.
     - source: Lord of the Mysteries Wiki
-      url: https://lordofthemysteries.fandom.com/wiki/Potion_System
+      url: https://lordofmysteries.wiki.gg/wiki/Potion_System
       notes: General concoction, ritual requirements and risk of loss of control during advancement.
