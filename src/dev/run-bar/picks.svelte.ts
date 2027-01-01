@@ -1,5 +1,5 @@
 // The components chosen in the lab. Every bar design is built from these.
-import { Anchor, Brain, Flame, Hourglass, Scale } from '@lucide/svelte';
+import { Compass, FingerprintPattern, Lighthouse, Orbit, Sprout } from '@lucide/svelte';
 import type { Component } from 'svelte';
 import type { ConvergenceProps, DeckProps, Icon, ItemProps, SettingsProps, VitalsProps } from './model.ts';
 
@@ -12,17 +12,17 @@ function variants<P extends Record<string, any>>(modules: Record<string, unknown
     .sort((a, b) => Number(b.id === first) - Number(a.id === first));
 }
 
-export const items = variants<ItemProps>(import.meta.glob('./components/items/*.svelte', { eager: true }), 'socket');
-export const vitals = variants<VitalsProps>(import.meta.glob('./components/vitals/*.svelte', { eager: true }), 'tubes');
-export const convergences = variants<ConvergenceProps>(import.meta.glob('./components/convergence/*.svelte', { eager: true }), 'moon');
+export const items = variants<ItemProps>(import.meta.glob('./components/items/*.svelte', { eager: true }), 'bare');
+export const vitals = variants<VitalsProps>(import.meta.glob('./components/vitals/*.svelte', { eager: true }), 'tubes-2');
+export const convergences = variants<ConvergenceProps>(import.meta.glob('./components/convergence/*.svelte', { eager: true }), 'plaque');
 export const decks = variants<DeckProps>(import.meta.glob('./components/deck/*.svelte', { eager: true }), 'pile');
-export const settings = variants<SettingsProps>(import.meta.glob('./components/settings/*.svelte', { eager: true }), 'medallion');
+export const settings = variants<SettingsProps>(import.meta.glob('./components/settings/*.svelte', { eager: true }), 'gear');
 export const stabilityIcons: { id: string; title: string; icon: Icon }[] = [
-  { id: 'anchor', title: 'Anchor', icon: Anchor },
-  { id: 'brain', title: 'Mind', icon: Brain },
-  { id: 'scale', title: 'Scales', icon: Scale },
-  { id: 'flame', title: 'Flame', icon: Flame },
-  { id: 'hourglass', title: 'Hourglass', icon: Hourglass },
+  { id: 'compass', title: 'Compass', icon: Compass },
+  { id: 'fingerprint', title: 'Fingerprint', icon: FingerprintPattern },
+  { id: 'roots', title: 'Seedling', icon: Sprout },
+  { id: 'lighthouse', title: 'Lighthouse', icon: Lighthouse },
+  { id: 'orbit', title: 'Orrery', icon: Orbit },
 ];
 
 const lists = { item: items, vitals, convergence: convergences, deck: decks, settings, stabilityIcon: stabilityIcons };
@@ -30,12 +30,12 @@ export type Slot = keyof typeof lists;
 
 export const picks = $state<Record<Slot, string>>({
   ...(Object.fromEntries(Object.entries(lists).map(([slot, list]) => [slot, list[0].id])) as Record<Slot, string>),
-  ...JSON.parse(localStorage.getItem('run-bar-picks') ?? '{}'),
+  ...JSON.parse(localStorage.getItem('run-bar-picks-2') ?? '{}'),
 });
 
 export function pick(slot: Slot, id: string) {
   picks[slot] = id;
-  localStorage.setItem('run-bar-picks', JSON.stringify(picks));
+  localStorage.setItem('run-bar-picks-2', JSON.stringify(picks));
 }
 
 const chosen = <T extends { id: string }>(list: T[], id: string) => list.find((entry) => entry.id === id) ?? list[0];

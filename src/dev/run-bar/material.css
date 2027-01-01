@@ -1,0 +1,13 @@
+:root {
+  /* Light from the upper left: the dark and bright bands are what make it read as metal. */
+  --brass: linear-gradient(135deg, #6d4f23, #f6dc9a 22%, #a98240 42%, #6f5126 55%, #eecf88 76%, #7d5c2a);
+  /* The same metal turned round a horizontal rod. */
+  --brass-rod: linear-gradient(#5a401c, #f8e2a6 28%, #b08a45 52%, #4d3617 82%, #9a783c);
+}
+
+/* A framed panel with grain, as on the card's text box. */
+.m-plate { position: relative; isolation: isolate; border: 13px solid transparent; border-image: var(--frame) 26 fill / 13px stretch; }
+.m-plate::after { content: ''; position: absolute; inset: -6px; z-index: -1; background: var(--grain); opacity: .14; pointer-events: none; }
+
+/* Stamped lettering. */
+.m-stamp { color: #f1e4c2; text-shadow: 0 -1px 0 #000, 0 1px 0 #ffffff22, 0 2px 4px #000c; }

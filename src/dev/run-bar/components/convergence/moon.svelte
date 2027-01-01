@@ -1,21 +1,20 @@
 <script lang="ts" module>
-  export const meta = { title: 'Crimson moon' };
+  export const meta = { title: 'Blood moon numeral' };
 </script>
 
 <script lang="ts">
   import { convergenceTip, type ConvergenceProps } from '../../model.ts';
 
   let { value, size = 40 }: ConvergenceProps = $props();
-  // Ten steps from a new moon to a full blood moon.
 </script>
 
 <div role="img" aria-label={convergenceTip(value)} data-tip={convergenceTip(value)} style:--size="{size}px">
-  <i style:--dark="{100 - value * 10}%" class:full={value === 10}></i>
+  <b>{value}</b>
 </div>
 
 <style>
-  div { position: relative; flex: none; width: var(--size); height: var(--size); pointer-events: auto; font-family: var(--font-display); color: #f1e4c2; }
-  i { position: absolute; inset: 6%; overflow: hidden; border-radius: 50%; border: 1px solid #c9a45c; background: radial-gradient(circle at 38% 32%, #ff8a6e, #b5262f 55%, #5c0d18); box-shadow: 0 0 10px #b5262f66; }
-  i::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: #2a1016b8; box-shadow: inset -3px 0 4px -1px #ff8a6e99; translate: calc(var(--dark) - 100%); transition: translate .6s; }
-  i.full { box-shadow: 0 0 16px 4px #e0404aaa; }
+  div { position: relative; flex: none; display: grid; place-content: center; justify-items: center; height: var(--size); pointer-events: auto; font-family: var(--font-display); font-variant-numeric: lining-nums; }
+  div { width: var(--size); border-radius: 50%; border: 2px solid transparent; background: radial-gradient(circle at 34% 28%, #a83a3a, #6d141f 55%, #2c060d) padding-box, var(--brass) border-box; box-shadow: 0 0 0 1px #0b0709, 0 0 12px #b5262f55, 0 3px 7px #000b; }
+  div::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 70% 66%, #0004 0 9%, transparent 11%), radial-gradient(circle at 28% 70%, #0003 0 6%, transparent 8%), var(--grain); }
+  b { position: relative; font-size: calc(var(--size) * .52); line-height: 1; color: #ffeac4; text-shadow: 0 2px 2px #2a0408, 0 0 6px #2a0408; }
 </style>

@@ -8,12 +8,13 @@
   import { pathways } from '../../ui/pathwayCatalog.ts';
   import { symbol } from '../../ui/theme.ts';
   import Stage from './Stage.svelte';
+  import './material.ts';
   import { convergences, decks, items as frames, parts, pick, picks, settings, stabilityIcons, vitals, type Slot } from './picks.svelte.ts';
   import type { HudItem, HudModel, HudProps } from './model.ts';
 
   interface Module { default: Component<HudProps>; meta: { title: string } }
   // The user's ranking, best first; the game's own header stays last.
-  const order = ['spine', 'gilded-rail', 'pennant', 'corners', 'crown', 'current'];
+  const order = ['spine-2', 'gilded-rail-2', 'pennant-2', 'spine', 'gilded-rail', 'pennant', 'corners', 'crown', 'current'];
   const modules = import.meta.glob<Module>('./designs/*.svelte', { eager: true });
   const designs = Object.entries(modules)
     .map(([path, module]) => ({ id: path.slice('./designs/'.length, -'.svelte'.length), ...module }))
@@ -63,7 +64,7 @@
     };
   });
 
-  const tabs = ['Bars', 'Items', 'Health and Stability', 'Convergence', 'Buttons'] as const;
+  const tabs = ['Bars', 'Items', 'Health and Stability', 'Convergence', 'Deck', 'Settings'] as const;
   let tab = $state<(typeof tabs)[number]>((sessionStorage.getItem('run-bar-tab') as (typeof tabs)[number] | null) ?? 'Bars');
   $effect(() => sessionStorage.setItem('run-bar-tab', tab));
   const slots: [Slot, string, { id: string; title: string }[]][] = [
@@ -124,7 +125,7 @@
     {@const Design = design.default}
     <section>
       {#if selected === 'all'}<h2><button onclick={() => { selected = design.id; scrollTo(0, 0); }}>{design.meta.title}</button></h2>{/if}
-      <Stage height={selected === 'all' ? (design.id === 'spine' ? 540 : 300) : 600}>
+      <Stage height={selected === 'all' ? (design.id.startsWith('spine') ? 540 : 300) : 600}>
         <Design {hud} onDeck={note('Deck opened')} onSettings={note('Settings opened')} />
       </Stage>
     </section>
@@ -163,7 +164,7 @@
       </section>
     {/each}
   </div>
-{:else}
+{:else if tab === 'Deck'}
   <div class="grid">
     {#each decks as entry (entry.id)}
       <section class="tile">
@@ -171,10 +172,13 @@
         <div class="row"><entry.component {hud} onclick={note('Deck opened')} width={64} /><entry.component {hud} onclick={note('Deck opened')} /></div>
       </section>
     {/each}
+  </div>
+{:else}
+  <div class="grid">
     {#each settings as entry (entry.id)}
       <section class="tile">
         {@render use('settings', entry.id, entry.title)}
-        <div class="row"><entry.component onclick={note('Settings opened')} size={72} /><entry.component onclick={note('Settings opened')} /></div>
+        <div class="row"><entry.component onclick={note('Settings opened')} size={96} /><entry.component onclick={note('Settings opened')} /></div>
       </section>
     {/each}
   </div>
@@ -196,7 +200,7 @@
   h2 button { padding: 0; border: 0; background: none; font: inherit; }
   .tabs { border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
   .values { margin-bottom: .5rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(27rem, 1fr)); gap: 1rem; }
   .tile { padding: 1rem; border: 1px solid var(--line); background: #140f15; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; min-height: 4.5rem; padding-top: .75rem; }
   .icons { min-height: 0; padding: 0 0 1rem; gap: .5rem; }

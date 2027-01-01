@@ -19,5 +19,5 @@
   button { position: relative; flex: none; display: block; padding: 0; border: 0; background: none; pointer-events: auto; }
   span { position: absolute; inset: 0; transition: transform .14s cubic-bezier(.2,.8,.25,1.3); }
   button:is(:hover, :focus-visible) span { transform: translateY(-3px) scale(1.12); }
-  span { --inset: 2%; --bleed: 8%; --shape: 6px; background: radial-gradient(circle, #d9c9a84d, #3a2e3855 48%, transparent 70%); border-radius: 50%; }
+  span { --inset: 2%; --bleed: 8%; --shape: 6px; background: radial-gradient(circle, #d9c9a81c, transparent 66%); border-radius: 50%; }
 </style>
