@@ -1,19 +1,25 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["mwclient==0.11.0", "numpy", "Pillow"]
+# ///
 """Download the wiki art for Beyonder items and cut it into src/art/beyonder-items/.
 
-Needs Pillow and numpy. Run from anywhere: python scripts/beyonder-item-art.py
+Run from anywhere: uv run scripts/beyonder-item-art.py
 All coordinates are pixels in the original wiki image.
 Potion artwork is maintained by wiki-art.mjs.
 """
-from io import BytesIO
+import sys
 from pathlib import Path
-from urllib.request import Request, urlopen
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-ART = Path(__file__).resolve().parent.parent / 'src' / 'art' / 'beyonder-items'
-# This host serves WebP; the one in the wiki API's responses refuses scripted downloads.
-WIKI = 'https://images.wikia.com/lord-of-the-mystery/images/'
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / '.agents' / 'skills' / 'wiki-gg-api'))
+from wiki import Wiki
+
+ART = ROOT / 'src' / 'art' / 'beyonder-items'
 SIZE = 512
 
 LAMP = [(207, 52), (213, 57), (215, 66), (219, 72), (219, 81), (216, 87), (216, 95), (222, 102), (227, 110), (229, 117), (235, 119), (240, 116), (255, 107), (270, 99), (285, 88), (297, 79), (308, 76), (318, 81), (324, 92), (323, 107), (321, 115), (324, 121), (318, 123), (313, 133), (303, 141), (294, 142), (288, 141), (285, 155), (276, 175), (262, 197), (247, 213), (235, 222), (225, 226), (226, 230), (240, 233), (256, 241), (268, 253), (273, 266), (270, 278), (261, 289), (245, 299), (225, 304), (205, 305), (188, 302), (172, 293), (160, 281), (155, 268), (157, 255), (166, 245), (182, 236), (203, 230), (203, 229), (180, 229), (160, 226), (140, 219), (120, 220), (105, 226), (90, 234), (73, 243), (60, 249), (52, 249), (50, 243), (54, 230), (62, 220), (72, 214), (82, 205), (92, 198), (105, 196), (120, 187), (133, 180), (138, 170), (148, 157), (160, 148), (175, 138), (181, 133), (182, 126), (189, 120), (190, 110), (197, 102), (202, 97), (202, 88), (200, 80), (199, 65), (201, 55)]
@@ -95,33 +101,46 @@ def crop(*box):
 
 
 ITEMS = {
-    'quill_of_alzuhod': ('e/e4/Quill_of_Alzuhod.png', None),
-    'aziks_copper_whistle': ('d/de/Azik_Copper_Whistle.jpg', cut_whistle),
+    'quill_of_alzuhod': ('Quill of Alzuhod.png', None),
+    'aziks_copper_whistle': ('Azik Copper Whistle.jpg', cut_whistle),
     # The black paper is the mirror's glass, so this one keeps its background.
-    'spirit_mediums_mirror': ('f/fb/HK-Spirit_Medium%27s_Mirror.jpg', crop(93, 66, 302, 314)),
-    'axe_of_hurricane': ('d/d3/Axe_of_Hurricane.png', cut_axe),
-    'slumber_charm': ('c/c2/Slumber_Charm.png', None),
-    'arrodes': ('5/5a/Qidian_Arrodes.png', None),
-    'creeping_hunger': ('a/a9/CreepingHunger.jpg', cut_glove),
-    'die_of_probability': ('b/bf/Wheel_of_Fortune_A5.jpg', cut_outline(DIE)),
-    'magic_wishing_lamp': ('0/0d/Magic_Wishing_Lamp.png', cut_outline(LAMP, LAMP_HOLES)),
-    'angel_of_concealment': ('4/45/THvol32.jpg', crop(292, 90, 1382, 1180)),
-    'sefirah_castle': ('9/97/Sefirah_Castle.jpg', crop(460, 0, 1540, 1080)),
+    'spirit_mediums_mirror': ("HK-Spirit Medium's Mirror.jpg", crop(93, 66, 302, 314)),
+    'axe_of_hurricane': ('Axe of Hurricane.png', cut_axe),
+    'slumber_charm': ('Slumber Charm.png', None),
+    'arrodes': ('Qidian Arrodes.png', None),
+    'creeping_hunger': ('CreepingHunger.jpg', cut_glove),
+    'die_of_probability': ('Wheel of Fortune A5.jpg', cut_outline(DIE)),
+    'magic_wishing_lamp': ('Magic Wishing Lamp.png', cut_outline(LAMP, LAMP_HOLES)),
+    'angel_of_concealment': ('THvol32.jpg', crop(292, 90, 1382, 1180)),
+    'sefirah_castle': ('PathsoftheDivine SefirahCastle.png', None),
+    'chaos_sea': ('PathsoftheDivine ChaosSea.png', None),
+    'river_of_eternal_darkness': ('PathsoftheDivine RiverofDarkness.png', None),
+    'brood_hive': ('PathsoftheDivine BroodHive.png', None),
+    'knowledge_moor': ('PathsoftheDivine KnowledgeMoor.png', None),
+    'tenebrous_world': ('PathsoftheDivine TenebrousWorld.png', None),
+    'key_of_light': ('PathsoftheDivine KeyofLight.png', None),
+    'city_of_calamity': ('PathsoftheDivine Calamity.png', None),
+    'nation_of_disorder': ('PathsoftheDivine NationofDisorder.png', None),
 }
 
 
 def main():
     ART.mkdir(parents=True, exist_ok=True)
-    for item, (source, process) in ITEMS.items():
-        with urlopen(Request(WIKI + source, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as response:
-            image = Image.open(BytesIO(response.read()))
-        image = process(image) if process else image.convert('RGBA')
-        if image.mode == 'RGBA':
-            image = image.crop(image.getchannel('A').point(lambda value: 255 if value > 8 else 0).getbbox())
-        image.thumbnail((SIZE, SIZE), Image.Resampling.LANCZOS)
-        path = ART / f'{item}.webp'
-        image.save(path, quality=86, alpha_quality=95, method=6)
-        print(f'{path.name}: {image.width}x{image.height}, {path.stat().st_size / 1000:.0f} KB')
+    wiki = Wiki()
+    pages = {page['title']: page for page in wiki.images([source for source, _ in ITEMS.values()])}
+    with TemporaryDirectory() as folder:
+        for item, (source, process) in ITEMS.items():
+            save(item, Image.open(wiki.download(pages[f'File:{source}'], folder)), process)
+
+
+def save(item, image, process):
+    image = process(image) if process else image.convert('RGBA')
+    if image.mode == 'RGBA':
+        image = image.crop(image.getchannel('A').point(lambda value: 255 if value > 8 else 0).getbbox())
+    image.thumbnail((SIZE, SIZE), Image.Resampling.LANCZOS)
+    path = ART / f'{item}.webp'
+    image.save(path, quality=86, alpha_quality=95, method=6)
+    print(f'{path.name}: {image.width}x{image.height}, {path.stat().st_size / 1000:.0f} KB')
 
 
 main()
