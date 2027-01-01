@@ -1,9 +1,9 @@
 // The icon and tint of each challenge and investigation method, shared by the game card and the labs.
-import Brain from '@lucide/svelte/icons/brain';
 import Drama from '@lucide/svelte/icons/drama';
 import Eye from '@lucide/svelte/icons/eye';
 import Footprints from '@lucide/svelte/icons/footprints';
 import MessageCircleQuestion from '@lucide/svelte/icons/message-circle-question-mark';
+import Puzzle from '@lucide/svelte/icons/puzzle';
 import Search from '@lucide/svelte/icons/search';
 import Sparkles from '@lucide/svelte/icons/sparkles';
 import Swords from '@lucide/svelte/icons/swords';
@@ -19,7 +19,7 @@ export const challengeTypes = Object.keys(challengeInfo) as ChallengeType[];
 
 /** Icons follow docs/design/rooms/challenge/investigation.md. */
 export const methodInfo = {
-  deduction: { label: 'Deduction', icon: Brain },
+  deduction: { label: 'Deduction', icon: Puzzle },
   divination: { label: 'Divination', icon: Sparkles },
   infiltration: { label: 'Infiltration', icon: Footprints },
   interrogation: { label: 'Interrogation', icon: MessageCircleQuestion },

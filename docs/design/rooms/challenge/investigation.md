@@ -70,7 +70,7 @@ Provisional starting concealment:
 
 | Method        | Lucide icon               |
 | ------------- | ------------------------- |
-| Deduction     | `brain`                   |
+| Deduction     | `puzzle`                  |
 | Divination    | `sparkles`                |
 | Infiltration  | `footprints`              |
 | Interrogation | `message-circle-question` |
