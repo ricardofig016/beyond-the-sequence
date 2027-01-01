@@ -1,8 +1,8 @@
 <script lang="ts">
   import gsap from 'gsap';
   import { untrack } from 'svelte';
-  import { MAX_HEALTH } from '../engine/route.ts';
-  import type { RouteRun } from '../engine/route.ts';
+  import { MAX_HEALTH } from '../../engine/route.ts';
+  import type { RouteRun } from '../../engine/route.ts';
 
   let { run, onDeck, onAbandon }: { run: RouteRun; onDeck: () => void; onAbandon: () => void } = $props();
 

@@ -6,12 +6,12 @@
   import { STARTING_DECK } from '../../engine/deck.ts';
   import { itemCatalog } from '../../ui/itemCatalog.ts';
   import { pathways } from '../../ui/pathwayCatalog.ts';
-  import { symbol } from '../../ui/theme.ts';
+  import { pathwayRef } from '../../ui/theme.ts';
   import Stage from './Stage.svelte';
-  import './material.ts';
+  import '../../ui/hud/material.ts';
   import { stabilityColours } from './colours.ts';
   import { convergences, decks, items as frames, parts, pick, picks, settings, stabilityIcons, vitals, type Slot } from './picks.svelte.ts';
-  import type { HudItem, HudModel, HudProps } from './model.ts';
+  import type { HudItem, HudModel, HudProps } from '../../ui/hud/model.ts';
 
   interface Module { default: Component<HudProps>; meta: { title: string } }
   // The user's ranking, best first; the game's own header stays last.
@@ -54,10 +54,7 @@
     const pathway = pathways.find(({ id }) => id === pathwayId)!;
     return {
       ...values,
-      pathway: {
-        id: pathway.id, name: pathway.name, color: pathway.color, sequence, sequenceName: pathway.sequences[sequence],
-        symbol: { color: symbol(pathway.id, 'color'), line: symbol(pathway.id, 'line') },
-      },
+      pathway: pathwayRef(pathway, sequence),
       maxHp: MAX_HEALTH,
       maxStability: 100,
       stabilityColour: parts.stabilityColour,

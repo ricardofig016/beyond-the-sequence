@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import type { SettingsProps } from '../../model.ts';
+  import type { SettingsProps } from '../../../../ui/hud/model.ts';
 
   let { onclick, size = 40 }: SettingsProps = $props();
   const uid = $props.id();

@@ -3,8 +3,8 @@
 </script>
 
 <script lang="ts">
-  import Count from '../../Count.svelte';
-  import { vitalsOf, type VitalsProps } from '../../model.ts';
+  import Count from '../../../../ui/hud/Count.svelte';
+  import { vitalsOf, type VitalsProps } from '../../../../ui/hud/model.ts';
 
   let { hud, layout = 'row', icon }: VitalsProps = $props();
   const vitals = $derived(vitalsOf(hud, icon));

@@ -2,10 +2,10 @@
   import CardStage from './CardStage.svelte';
   import CardFace from './card/CardFace.svelte';
   import { shownPathway } from './card/pathway.ts';
-  import type { CardModel, PathwayRef } from './card/model.ts';
+  import type { CardModel } from './card/model.ts';
   import { challengeTypes } from './challenges.ts';
   import { pathways } from './pathwayCatalog';
-  import { symbol } from './theme.ts';
+  import { pathwayRef as ref } from './theme.ts';
   import { getCardDefinition } from '../content/cards.ts';
   import type { CardId, ChallengeType } from '../content/cards.ts';
   import type { Pathway } from '../content/pathways.ts';
@@ -18,11 +18,6 @@
     lens?: { challenge: ChallengeType };
   }
   let { cardId, run, lens }: Props = $props();
-
-  const ref = (pathway: Pathway, sequence: keyof Pathway['sequences']): PathwayRef => ({
-    id: pathway.id, name: pathway.name, color: pathway.color, sequence, sequenceName: pathway.sequences[sequence],
-    symbol: { color: symbol(pathway.id, 'color'), line: symbol(pathway.id, 'line') },
-  });
 
   const card = $derived.by((): CardModel => {
     const definition = getCardDefinition(cardId);

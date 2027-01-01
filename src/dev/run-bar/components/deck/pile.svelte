@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import type { DeckProps } from '../../model.ts';
+  import type { DeckProps } from '../../../../ui/hud/model.ts';
 
   let { hud, onclick, width = 34 }: DeckProps = $props();
 </script>

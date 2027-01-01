@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { convergenceTip, type ConvergenceProps } from '../../model.ts';
+  import { convergenceTip, type ConvergenceProps } from '../../../../ui/hud/model.ts';
 
   let { value, size = 40 }: ConvergenceProps = $props();
   // Ten steps from a new moon to a full blood moon.

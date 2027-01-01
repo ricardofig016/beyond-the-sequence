@@ -3,9 +3,9 @@
 </script>
 
 <script lang="ts">
-  import { itemTip, type HudItem } from '../../model.ts';
-  import ItemArt from './itemArt.svelte';
-  import Uses from './Uses.svelte';
+  import { itemTip, type HudItem } from '../../../../ui/hud/model.ts';
+  import ItemArt from '../../../../ui/hud/ItemArt.svelte';
+  import Uses from '../../../../ui/hud/Uses.svelte';
 
   let { item, size = 46 }: { item: HudItem; size?: number } = $props();
 </script>

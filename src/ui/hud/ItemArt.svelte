@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { HudItem } from '../../model.ts';
+  import type { HudItem } from './model.ts';
 
   /** An item's art, fitted inside whatever square holds it. Every frame uses this. */
   let { item }: { item: HudItem } = $props();

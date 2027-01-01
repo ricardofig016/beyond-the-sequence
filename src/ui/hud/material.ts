@@ -1,5 +1,5 @@
-// What the card fronts are made of, for the run bar: banded gold, grain and a notched double frame.
-import { grain } from '../../ui/card/grain.ts';
+// What the card fronts are made of, for the HUD: banded gold, grain and a notched double frame.
+import { grain } from '../card/grain.ts';
 import './material.css';
 
 /** The card border's two notched lines, as a nine-slice tile. */

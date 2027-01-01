@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { convergenceTip, type ConvergenceProps } from '../../model.ts';
+  import { convergenceTip, type ConvergenceProps } from '../../../../ui/hud/model.ts';
 
   let { value, size = 40 }: ConvergenceProps = $props();
   const numerals = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];

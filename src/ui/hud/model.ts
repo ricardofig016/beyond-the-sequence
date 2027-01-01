@@ -1,7 +1,8 @@
-// The contract between the run bar lab, the bar designs and the components they are built from.
+// The contract between the run bar and the components it is built from. The run bar lab shares it.
 import { Heart } from '@lucide/svelte';
+import type { Component } from 'svelte';
 import { finalSequence } from '../../engine/convergence.ts';
-import type { PathwayRef } from '../../ui/card/model.ts';
+import type { PathwayRef } from '../card/model.ts';
 import { health, type VitalColour } from './colours.ts';
 
 export type Icon = typeof Heart;
@@ -43,6 +44,16 @@ export interface VitalsProps { hud: HudModel; layout?: 'row' | 'column'; icon: I
 export interface ConvergenceProps { value: number; size?: number }
 export interface DeckProps { hud: HudModel; onclick: () => void; width?: number }
 export interface SettingsProps { onclick: () => void; size?: number }
+
+/** The components a run bar is assembled from. */
+export interface HudParts {
+  Item: Component<ItemProps>;
+  Vitals: Component<VitalsProps>;
+  Convergence: Component<ConvergenceProps>;
+  Deck: Component<DeckProps>;
+  Settings: Component<SettingsProps>;
+  stabilityIcon: Icon;
+}
 
 export const itemTip = ({ name, uses }: HudItem) => (uses ? `${name} · ${uses.left} of ${uses.max} uses` : name);
 

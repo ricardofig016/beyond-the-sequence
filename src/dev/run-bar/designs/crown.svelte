@@ -5,9 +5,9 @@
 <script lang="ts">
   import { Coins, Heart } from '@lucide/svelte';
   import SequenceCrest from '../../../ui/card/SequenceCrest.svelte';
-  import Count from '../Count.svelte';
+  import Count from '../../../ui/hud/Count.svelte';
   import { parts } from '../picks.svelte.ts';
-  import type { HudProps } from '../model.ts';
+  import type { HudProps } from '../../../ui/hud/model.ts';
 
   let { hud, onDeck, onSettings }: HudProps = $props();
 </script>

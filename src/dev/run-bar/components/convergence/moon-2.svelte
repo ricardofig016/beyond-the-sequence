@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { convergenceTip, type ConvergenceProps } from '../../model.ts';
+  import { convergenceTip, type ConvergenceProps } from '../../../../ui/hud/model.ts';
   // Cut from the moon in the game's sky painting.
   import moon from './blood-moon.webp';
 

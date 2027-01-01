@@ -36,7 +36,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 2rem 1rem;
+    padding: 1rem;
   }
 
   .numerals {

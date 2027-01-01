@@ -1,7 +1,7 @@
 <script lang="ts">
   import gsap from 'gsap';
   import { untrack } from 'svelte';
-  import { reduceMotion } from '../../ui/motion.ts';
+  import { reduceMotion } from '../motion.ts';
 
   /** A number that counts to its new value and flashes green or red on the way. */
   let { value }: { value: number } = $props();

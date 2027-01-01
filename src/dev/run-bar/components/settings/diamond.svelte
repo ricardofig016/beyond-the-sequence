@@ -4,7 +4,7 @@
 
 <script lang="ts">
   import { Cog } from '@lucide/svelte';
-  import type { SettingsProps } from '../../model.ts';
+  import type { SettingsProps } from '../../../../ui/hud/model.ts';
 
   let { onclick, size = 40 }: SettingsProps = $props();
 </script>

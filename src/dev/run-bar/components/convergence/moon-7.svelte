@@ -3,9 +3,9 @@
 </script>
 
 <script lang="ts">
-  import { convergenceTip, type ConvergenceProps } from '../../model.ts';
-  import { litPath } from './moon.ts';
-  import MoonSurface from './MoonSurface.svelte';
+  import { convergenceTip, type ConvergenceProps } from '../../../../ui/hud/model.ts';
+  import { litPath } from '../../../../ui/hud/moon.ts';
+  import MoonSurface from '../../../../ui/hud/MoonSurface.svelte';
 
   let { value, size = 40 }: ConvergenceProps = $props();
   const uid = $props.id();

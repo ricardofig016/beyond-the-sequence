@@ -2,7 +2,7 @@
 import { Anchor, Brain, Compass, FingerprintPattern, Flame, Hourglass, Lighthouse, Orbit, Scale, Sprout, VenetianMask } from '@lucide/svelte';
 import type { Component } from 'svelte';
 import { stabilityColours } from './colours.ts';
-import type { ConvergenceProps, DeckProps, Icon, ItemProps, SettingsProps, VitalsProps } from './model.ts';
+import type { ConvergenceProps, DeckProps, Icon, ItemProps, SettingsProps, VitalsProps } from '../../ui/hud/model.ts';
 
 export interface Variant<P extends Record<string, any>> { id: string; title: string; component: Component<P> }
 
