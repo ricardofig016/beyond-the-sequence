@@ -4,18 +4,20 @@
   import CardLab from './CardLab.svelte';
   import CursorLab from './CursorLab.svelte';
   import RunBarLab from './run-bar/RunBarLab.svelte';
+  import ScrollbarLab from './ScrollbarLab.svelte';
   import FaviconLab from './FaviconLab.svelte';
   import ItemLab from './ItemLab.svelte';
   import favicon from '../art/identity/liquid-garnet-glass-glint.svg';
 
-  let { page }: { page: 'hub' | 'run-bar' | 'cards' | 'card-design' | 'cursors' | 'favicons' | 'items' } = $props();
-  const titles = { hub: 'Dev workshop', 'run-bar': 'Run bar', cards: 'Cards', 'card-design': 'Card designs', cursors: 'Cursors', favicons: 'Favicons', items: 'Beyonder items' };
+  let { page }: { page: 'hub' | 'run-bar' | 'cards' | 'card-design' | 'cursors' | 'scrollbars' | 'favicons' | 'items' } = $props();
+  const titles = { hub: 'Dev workshop', 'run-bar': 'Run bar', cards: 'Cards', 'card-design': 'Card designs', cursors: 'Cursors', scrollbars: 'Scrollbars', favicons: 'Favicons', items: 'Beyonder items' };
   const gameUrl = import.meta.env.BASE_URL;
   const hubUrl = `${gameUrl}dev/`;
   const runBarUrl = `${hubUrl}run-bar`;
   const cardUrl = `${hubUrl}cards`;
   const designUrl = `${hubUrl}card-design`;
   const cursorUrl = `${hubUrl}cursors`;
+  const scrollbarUrl = `${hubUrl}scrollbars`;
   const faviconUrl = `${hubUrl}favicons`;
   const itemUrl = `${hubUrl}items`;
 </script>
@@ -35,6 +37,7 @@
     <a href={cardUrl} aria-current={page === 'cards' ? 'page' : undefined}>Cards</a>
     <a href={designUrl} aria-current={page === 'card-design' ? 'page' : undefined}>Card designs</a>
     <a href={cursorUrl} aria-current={page === 'cursors' ? 'page' : undefined}>Cursors</a>
+    <a href={scrollbarUrl} aria-current={page === 'scrollbars' ? 'page' : undefined}>Scrollbars</a>
     <a href={faviconUrl} aria-current={page === 'favicons' ? 'page' : undefined}>Favicons</a>
     <a href={itemUrl} aria-current={page === 'items' ? 'page' : undefined}>Beyonder items</a>
     <a class="game" href={gameUrl}>Back to game ↗</a>
@@ -67,6 +70,12 @@
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
+      <a class="entry" href={scrollbarUrl}>
+        <div>
+          <h2>Scrollbars</h2>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
       <a class="entry" href={faviconUrl}>
         <div>
           <h2>Favicons</h2>
@@ -87,6 +96,8 @@
       <CardDesignLab />
     {:else if page === 'cursors'}
       <CursorLab />
+    {:else if page === 'scrollbars'}
+      <ScrollbarLab />
     {:else if page === 'items'}
       <ItemLab />
     {:else}

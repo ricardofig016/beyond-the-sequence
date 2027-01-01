@@ -21,6 +21,7 @@ const devPages = new Map([
   [`${devRoot}/cards`, 'cards'],
   [`${devRoot}/card-design`, 'card-design'],
   [`${devRoot}/cursors`, 'cursors'],
+  [`${devRoot}/scrollbars`, 'scrollbars'],
   [`${devRoot}/favicons`, 'favicons'],
   [`${devRoot}/items`, 'items'],
 ] as const);
