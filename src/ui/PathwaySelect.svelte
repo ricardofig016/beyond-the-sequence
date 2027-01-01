@@ -145,7 +145,7 @@
 
   .title {
     margin-bottom: 0.4rem;
-    font-size: clamp(1.7rem, var(--room) * 0.042, 3.6rem);
+    font-size: clamp(1.3rem, var(--room) * 0.028, 2.2rem);
     line-height: 1.2;
     letter-spacing: 0.12em;
     text-transform: uppercase;
