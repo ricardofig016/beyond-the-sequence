@@ -2,6 +2,7 @@
 import { Heart } from '@lucide/svelte';
 import { finalSequence } from '../../engine/convergence.ts';
 import type { PathwayRef } from '../../ui/card/model.ts';
+import { health, type VitalColour } from './colours.ts';
 
 export type Icon = typeof Heart;
 
@@ -23,6 +24,7 @@ export interface HudModel {
   maxHp: number;
   stability: number;
   maxStability: number;
+  stabilityColour: VitalColour;
   money: number;
   floor: number;
   deck: number;
@@ -47,6 +49,8 @@ export const itemTip = ({ name, uses }: HudItem) => (uses ? `${name} · ${uses.l
 export const convergenceTip = (value: number) => `Convergence ${value} · Run ends at Sequence ${finalSequence(value)}`;
 
 export const vitalsOf = (hud: HudModel, stabilityIcon: Icon) => [
-  { label: 'Health', icon: Heart, value: hud.hp, max: hud.maxHp, tint: '#b0303a' },
-  { label: 'Stability', icon: stabilityIcon, value: hud.stability, max: hud.maxStability, tint: '#44689f' },
+  { label: 'Health', icon: Heart, value: hud.hp, max: hud.maxHp, tint: health.lit, ...shades(health) },
+  { label: 'Stability', icon: stabilityIcon, value: hud.stability, max: hud.maxStability, tint: hud.stabilityColour.lit, ...shades(hud.stabilityColour) },
 ];
+
+const shades = ({ deep, lit, sign }: VitalColour) => ({ deep, lit, sign });

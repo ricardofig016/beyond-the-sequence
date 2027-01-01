@@ -8,13 +8,11 @@
 
   let { hud, layout = 'row', icon }: VitalsProps = $props();
   const vitals = $derived(vitalsOf(hud, icon));
-  // Deep and lit shades of each liquid.
-  const liquid: Record<string, [string, string]> = { Health: ['#4d0a14', '#b52f3b'], Stability: ['#10254a', '#3f6fae'] };
 </script>
 
 <div class="vitals {layout}">
   {#each vitals as vital (vital.label)}
-    <div class="vital" style:--deep={liquid[vital.label][0]} style:--lit={liquid[vital.label][1]} style:--fill="{(vital.value / vital.max) * 100}%" data-tip="{vital.label} · {vital.value} of {vital.max}">
+    <div class="vital" style:--deep={vital.deep} style:--lit={vital.lit} style:--fill="{(vital.value / vital.max) * 100}%" data-tip="{vital.label} · {vital.value} of {vital.max}">
       <span class="sign"><vital.icon size={17} strokeWidth={2} /></span>
       <div class="tube">
         <i class="cap"></i>

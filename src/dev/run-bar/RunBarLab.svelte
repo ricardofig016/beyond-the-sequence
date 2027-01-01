@@ -9,12 +9,13 @@
   import { symbol } from '../../ui/theme.ts';
   import Stage from './Stage.svelte';
   import './material.ts';
+  import { stabilityColours } from './colours.ts';
   import { convergences, decks, items as frames, parts, pick, picks, settings, stabilityIcons, vitals, type Slot } from './picks.svelte.ts';
   import type { HudItem, HudModel, HudProps } from './model.ts';
 
   interface Module { default: Component<HudProps>; meta: { title: string } }
   // The user's ranking, best first; the game's own header stays last.
-  const order = ['spine-2', 'gilded-rail-2', 'pennant-2', 'spine', 'gilded-rail', 'pennant', 'corners', 'crown', 'current'];
+  const order = ['pennant-3', 'pennant-2', 'spine-2', 'gilded-rail-2', 'pennant', 'spine', 'gilded-rail', 'corners', 'crown', 'current'];
   const modules = import.meta.glob<Module>('./designs/*.svelte', { eager: true });
   const designs = Object.entries(modules)
     .map(([path, module]) => ({ id: path.slice('./designs/'.length, -'.svelte'.length), ...module }))
@@ -59,6 +60,7 @@
       },
       maxHp: MAX_HEALTH,
       maxStability: 100,
+      stabilityColour: parts.stabilityColour,
       items: take(itemPool, values.items),
       consumables: take(consumablePool, values.consumables).map((item, i) => ({ ...item, uses: { left: 3 - (i % 3), max: 3 } })),
     };
@@ -68,7 +70,7 @@
   let tab = $state<(typeof tabs)[number]>((sessionStorage.getItem('run-bar-tab') as (typeof tabs)[number] | null) ?? 'Bars');
   $effect(() => sessionStorage.setItem('run-bar-tab', tab));
   const slots: [Slot, string, { id: string; title: string }[]][] = [
-    ['item', 'Item frame', frames], ['vitals', 'Health and Stability', vitals], ['stabilityIcon', 'Stability icon', stabilityIcons],
+    ['item', 'Item frame', frames], ['vitals', 'Health and Stability', vitals], ['stabilityIcon', 'Stability icon', stabilityIcons], ['stabilityColour', 'Stability colour', stabilityColours],
     ['convergence', 'Convergence', convergences], ['deck', 'Deck button', decks], ['settings', 'Settings button', settings],
   ];
   const note = (message: string) => () => (opened = message);
@@ -125,7 +127,7 @@
     {@const Design = design.default}
     <section>
       {#if selected === 'all'}<h2><button onclick={() => { selected = design.id; scrollTo(0, 0); }}>{design.meta.title}</button></h2>{/if}
-      <Stage height={selected === 'all' ? (design.id.startsWith('spine') ? 540 : 300) : 600}>
+      <Stage height={selected === 'all' ? (design.id.startsWith('spine') ? 540 : design.id === 'pennant-3' ? 340 : 300) : 600}>
         <Design {hud} onDeck={note('Deck opened')} onSettings={note('Settings opened')} />
       </Stage>
     </section>
@@ -139,6 +141,12 @@
     </section>
   {/each}
 {:else if tab === 'Health and Stability'}
+  <div class="row icons">
+    <span>Stability colour</span>
+    {#each stabilityColours as entry (entry.id)}
+      <button class="use" aria-pressed={picks.stabilityColour === entry.id} onclick={() => pick('stabilityColour', entry.id)}><i class="swatch" style:background="linear-gradient({entry.lit}, {entry.deep})"></i> {entry.title}</button>
+    {/each}
+  </div>
   <div class="row icons">
     <span>Stability icon</span>
     {#each stabilityIcons as entry (entry.id)}
@@ -203,6 +211,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(27rem, 1fr)); gap: 1rem; }
   .tile { padding: 1rem; border: 1px solid var(--line); background: #140f15; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; min-height: 4.5rem; padding-top: .75rem; }
+  .swatch { width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid #c9a45c99; }
   .icons { min-height: 0; padding: 0 0 1rem; gap: .5rem; }
   .use { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 3px; background: none; color: var(--muted); font-family: var(--font-display); }
   .use[aria-pressed='true'] { color: var(--gold-bright); border-color: var(--gold); background: var(--panel-raised); }
