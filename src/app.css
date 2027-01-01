@@ -39,6 +39,30 @@ body {
   line-height: 1.45;
 }
 
+/* A thread of gold that fades out at both ends: there when looked for, otherwise unnoticed.
+   The lab's previews carry an `sb-` class to show their own bar instead. */
+:where(:not([class*='sb-']))::-webkit-scrollbar { width: 12px; height: 12px; }
+:where(:not([class*='sb-']))::-webkit-scrollbar-track,
+:where(:not([class*='sb-']))::-webkit-scrollbar-corner { background: transparent; }
+:where(:not([class*='sb-']))::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: solid transparent;
+  border-width: 2px 5px;
+  border-radius: 6px;
+  background: linear-gradient(transparent, #c9a45c88 30% 70%, transparent) padding-box;
+}
+:where(:not([class*='sb-']))::-webkit-scrollbar-thumb:horizontal {
+  min-width: 56px;
+  border-width: 5px 2px;
+  background-image: linear-gradient(90deg, transparent, #c9a45c88 30% 70%, transparent);
+}
+:where(:not([class*='sb-']))::-webkit-scrollbar-thumb:hover { filter: brightness(1.5); }
+
+/* Chrome ignores the rules above once these are set, so they are only for browsers without them. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: #c9a45c55 transparent; }
+}
+
 .skyline {
   position: fixed;
   inset: 0;
@@ -98,6 +122,12 @@ button:active { filter: brightness(1.2); }
 
 #app {
   min-height: 100vh;
+}
+
+/* The game scrolls inside the window rather than as the page, so that the city art runs on under the scrollbar. */
+#app:has(> .skyline) {
+  height: 100vh;
+  overflow: hidden auto;
 }
 
 h1,

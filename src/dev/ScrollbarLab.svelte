@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { tick } from 'svelte';
   import Card from '../ui/Card.svelte';
   import { pathways } from '../ui/pathwayCatalog';
   import { STARTING_DECK } from '../engine/deck.ts';
@@ -7,25 +6,22 @@
 
   const run = pathways.find((pathway) => pathway.id === 'fool')!;
 
-  // The design tried on the tab's own scrollbar. A reload brings the browser's back.
-  let active = $state('browser');
+  // The design tried on the tab's own scrollbar. A reload brings the game's back.
+  let active = $state('fading-thread');
 
-  async function tryOnTab(id: string) {
+  // One class per design, worn by its preview and, when tried, by the page.
+  const styles = scrollbars.map((design) => design.css(`.sb-${design.id}`)).join('\n');
+
+  function tryOnTab(id: string) {
     active = id;
-    await tick();
-    // Chrome keeps drawing the old bar when only the styles change, so take it away for one layout.
     const root = document.documentElement;
+    // Chrome takes the page's bar from the body if that has one, so both wear the class.
+    root.className = document.body.className = `sb-${id}`;
+    // It also keeps drawing the old bar when only the styles change, so take it away for one layout.
     root.style.overflow = 'hidden';
     void root.offsetHeight;
     root.style.overflow = '';
   }
-
-  const styles = $derived(
-    [
-      ...scrollbars.map((design) => design.css(`.sb-${design.id}`)),
-      scrollbars.find((design) => design.id === active)!.css('html'),
-    ].join('\n'),
-  );
 </script>
 
 <svelte:head>
