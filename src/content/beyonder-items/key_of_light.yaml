@@ -3,58 +3,24 @@ name: Key of Light
 gameplay: {}
 canon:
   types: [sefirah]
+  asOf:
+    book: circle_of_inevitability
   alternativeNames: [Buddhist Kingdom of Light]
-  description: One of the nine Sefirot on Earth, worshipped by every sect of the Western Continent's monastic community. Neither Pillar shattered its will or accommodated it.
-  composition:
-    constituents:
-      - kind: sefirah
-        name: Key of Light
-        sefirah: key_of_light
-    powerSources:
-      - description: The authority of the Sefirah itself.
-        origin: sefirah
-  origin:
-    formationMethods: null
-    sourceEntities: [Original Creator]
+  description: One of the nine Sefirot on Earth, worshipped by every sect of the Western Continent's monastic community. Neither Pillar shattered its will or accommodated it. Its consciousness is the Golden Buddha.
   appearance:
-    forms:
-      - name: Buddhist Kingdom of Light
-        description: A solemn Buddhist land decorated with glaze and amber. Countless Buddhas, Bodhisattvas, Arhats and Wisdom Kings sit atop Mount Sumeru, listening to a golden Buddha who fills the space between heaven and earth. Colorful clouds light the sky, flowers fall like rain and golden lotuses bloom from the ground.
+    - name: Buddhist Kingdom of Light
+      description: A solemn Buddhist land decorated with glaze and amber. Countless Buddhas, Bodhisattvas, Arhats and Wisdom Kings sit atop Mount Sumeru, listening to a golden Buddha who fills the space between heaven and earth. Colorful clouds light the sky, flowers fall like rain and golden lotuses bloom from the ground.
   functions:
     - name: Boons
       description: Served as the Sefirah of the monastic sects, whose cultivators drew on it through the Talisman Bestowal System.
-      target: Western Continent cultivators
     - name: Good fortune
       description: As the quasi-Key of Light, the Golden Buddha's good fortune helped him and his allies come through attacks by the Outer Deities.
-      domain: fate
-      correspondingLevel: above_the_sequence
-      conditions: [Shown by the Golden Buddha during the Apocalypse]
     - name: River of Fate control
-      description: The Golden Buddha conjured a tricolor wheel that drew out the Inextinguishable Ravings' River of Fate and steered it, keeping the Ravings from escaping a curse.
-      modes: [active]
-      domain: fate
-      correspondingLevel: above_the_sequence
-      conditions: [Shown by the Golden Buddha during the Apocalypse]
-  danger:
-    downsides:
-      - description: Borrowing its power inevitably corrupts the borrower, more or less.
-        triggeringConditions: [Borrowing the Sefirah's power]
-        affectedTargets: [Borrower]
-      - description: Learning more about it or things related to it causes reverse corruption, which forms a connection with it.
-        affectedTargets: [Those who study it]
-  mysticalAssociations:
-    pathways:
-      - pathway: wheel_of_fortune
-    domains: [fate, disorder]
-    symbolisms: [Fate, Endless Disorder]
-    sefirot: [key_of_light]
-    entities: [Original Creator, Golden Buddha, Holy Monk, Will Auceptin, Ouroboros]
-  livingCharacteristics:
-    present: true
-    sentient: true
-    consciousness: The Golden Buddha, shaped by generations of Dao Integrators. The spirits of past Integrators are the figures listening to his teaching.
-  possession:
-    location: Western Continent
+      description: During the Apocalypse, the Golden Buddha conjured a tricolor wheel that drew out the Inextinguishable Ravings' River of Fate and steered it, keeping the Ravings from escaping a curse.
+  downsides:
+    - Borrowing its power inevitably corrupts the borrower, more or less.
+    - Learning more about it or things related to it causes reverse corruption, which forms a connection with it.
+  pathways: [wheel_of_fortune]
   references:
     - source: Lord of the Mysteries Wiki
       url: https://lordofmysteries.wiki.gg/wiki/Key_of_Light_(Sefirah)

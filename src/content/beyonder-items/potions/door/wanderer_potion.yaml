@@ -3,17 +3,10 @@ name: Wanderer Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: door
-        sequences: [3]
+  downsides: null
+  pathways: [door]
   potion:
     pathway: door
-    targetSequence: 3
+    sequence: 3

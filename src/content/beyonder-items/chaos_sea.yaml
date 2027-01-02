@@ -3,59 +3,25 @@ name: Chaos Sea
 gameplay: {}
 canon:
   types: [sefirah]
+  asOf:
+    book: circle_of_inevitability
   description: One of the nine Sefirot on Earth, left behind by the Original Creator and first possessed by the Primordial God Almighty. It is the only Sefirah that merges the real and the illusory and has an entrance in the real world.
-  composition:
-    constituents:
-      - kind: sefirah
-        name: Chaos Sea
-        sefirah: chaos_sea
-    powerSources:
-      - description: The authority of the Sefirah itself.
-        origin: sefirah
-  origin:
-    formationMethods: null
-    sourceEntities: [Original Creator]
   appearance:
-    forms:
-      - name: sea
-        description: A chaotic and strange sea that seems to encompass all colors and all possibilities. It almost fills Earth's core and extends into a further layer.
+    - name: sea
+      description: A chaotic and strange sea that seems to encompass all colors and all possibilities. It almost fills Earth's core and extends into a further layer.
   functions:
     - name: Devouring
       description: Swallows an enemy to inflict immense damage, or swallows an enemy's attacks.
-      modes: [active]
     - name: Submerged protection
       description: Submerges and protects an area. Adam used it to shield the Protected Zones during the Apocalypse.
-      modes: [active]
-      target: An area
     - name: Blasphemy Slate formation
-      description: A portion of a dead God Almighty or quasi-God Almighty's body and will can form a Blasphemy Slate inside it.
-  danger:
-    downsides:
-      - description: It is a source of corruption beneath the world. Its underground pollution turned researchers in Chernobyl into black oil and drove others mad.
-      - description: Its pollution turned Sasrir into an evil spirit after the Ancient Sun God died.
-        affectedTargets: [Sasrir]
-      - description: Borrowing its power inevitably corrupts the borrower, though the degree can vary and be resisted.
-        triggeringConditions: [Borrowing the Sefirah's power]
-        affectedTargets: [Borrower]
-      - description: Learning more about it or things related to it causes reverse corruption and forms a connection.
-        triggeringConditions: [Deepening one's understanding of the Sefirah]
-  mysticalAssociations:
-    pathways:
-      - pathway: visionary
-      - pathway: sun
-      - pathway: tyrant
-      - pathway: white_tower
-      - pathway: hanged_man
-    symbolisms: [God Almighty, Chaos]
-    sefirot: [chaos_sea]
-    entities: [Original Creator, Primordial God Almighty, Ancient Sun God, Sasrir, Grisha Adam]
-  usage:
-    activationMethods:
-      - Use a Blasphemy Slate as a medium to control its power.
-  possession:
-    currentPossessors: ["Lumian Lee (partial, through the Primordial God Almighty's Chaotic Vortex Face)"]
-    previousPossessors: [Primordial God Almighty, Ancient Sun God, Grisha Adam]
-    location: Deep underground. Its known portal is beneath Chernobyl in the Forsaken Land of the Gods.
+      description: A portion of a dead God Almighty or quasi-God Almighty's body and will can form a Blasphemy Slate inside it. A Blasphemy Slate can be used as a medium to control the sea's power.
+  downsides:
+    - It is a source of corruption beneath the world. Its underground pollution turned researchers in Chernobyl into black oil and drove others mad.
+    - Its pollution turned Sasrir into an evil spirit after the Ancient Sun God died.
+    - Borrowing its power inevitably corrupts the borrower, though the degree can vary and be resisted.
+    - Learning more about it or things related to it causes reverse corruption and forms a connection.
+  pathways: [visionary, sun, tyrant, white_tower, hanged_man]
   references:
     - source: Lord of the Mysteries Wiki
       url: https://lordofmysteries.wiki.gg/wiki/Chaos_Sea

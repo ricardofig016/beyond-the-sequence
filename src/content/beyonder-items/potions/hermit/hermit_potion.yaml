@@ -4,43 +4,20 @@ gameplay: {}
 canon:
   types: [potion]
   description: The potion that advances a Knowledge Emperor to Hermit, Sequence 0 of the Hermit Pathway.
-  composition:
-    powerSources:
-      - pathway: hermit
-        sequence: 0
-        description: The Hermit Uniqueness and three Knowledge Emperor Beyonder characteristics.
-  origin:
-    formationMethods: [potion_concoction]
+  consumable: true
   appearance:
-    forms:
-      - name: eyeball
-        description: A gigantic eye concealing a world within it.
+    - name: eyeball
+      description: A gigantic eye concealing a world within it.
   functions:
     - name: Advancement
       description: Advances the drinker to Sequence 0 Hermit.
-      modes: [active]
-      pathway: hermit
-      correspondingSequence: 0
-      target: Sequence 1 Knowledge Emperor
-  danger:
-    downsides:
-      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
-      - description: During Hermit Pathway advancement, the Hidden Sage may attempt to force knowledge into the drinker while they are vulnerable.
-        triggeringConditions: [Advancing in the Hermit Pathway]
-        affectedTargets: [drinker]
-  mysticalAssociations:
-    pathways:
-      - pathway: hermit
-        sequences: [0]
-  usage:
-    activationMethods: [Drink it.]
-    consumable: true
+  downsides:
+    - The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted. Complete the advancement ritual and digest the preceding potion.
+    - During Hermit Pathway advancement, the Hidden Sage may attempt to force knowledge into the drinker while they are vulnerable.
+  pathways: [hermit]
   potion:
     pathway: hermit
-    targetSequence: 0
+    sequence: 0
     mainIngredients:
       - item: Hermit Uniqueness
         quantity: 1
@@ -48,7 +25,6 @@ canon:
         quantity: 3
     supplementaryIngredients:
       - item: Sufficient knowledge concerning the Great Old Ones
-    formula: Use the Hermit Uniqueness, all three Knowledge Emperor Beyonder characteristics and sufficient knowledge of the Great Old Ones.
     advancementRitual: Collect every trace of information about oneself left across the world, then find an appropriate location and method to conceal it so that no trace remains.
   references:
     - source: Lord of the Mysteries Wiki

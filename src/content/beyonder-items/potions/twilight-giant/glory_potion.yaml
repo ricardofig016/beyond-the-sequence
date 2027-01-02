@@ -4,43 +4,24 @@ gameplay: {}
 canon:
   types: [potion]
   description: The potion that advances a Silver Knight to Glory, Sequence 2 of the Twilight Giant Pathway.
-  composition:
-    powerSources:
-      - pathway: twilight_giant
-        sequence: 2
-        description: Crystallized power from a Glorious Giant, the Crown of Aurmir, or a Glory Beyonder characteristic.
-  origin:
-    formationMethods: [potion_concoction]
+  consumable: true
   appearance:
-    forms:
-      - name: liquid
-        description: A fluid made of intense, sacred light.
+    - name: liquid
+      description: A fluid made of intense, sacred light.
   functions:
     - name: Advancement
       description: Advances the drinker to Sequence 2 Glory.
-      modes: [active]
-      pathway: twilight_giant
-      correspondingSequence: 2
-      target: Sequence 3 Silver Knight
-  danger:
-    downsides:
-      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
-  mysticalAssociations:
-    pathways:
-      - pathway: twilight_giant
-        sequences: [2]
-  usage:
-    activationMethods: [Drink it.]
-    consumable: true
+  downsides:
+    - The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted. Complete the advancement ritual and digest the preceding potion.
+  pathways: [twilight_giant]
   potion:
     pathway: twilight_giant
-    targetSequence: 2
+    sequence: 2
     mainIngredients:
-      - item: Crystallization of a Glorious Giant
-      - item: Crown of Aurmir
+      - oneOf:
+          - - item: Crystallization of a Glorious Giant
+              note: Such as the One Eye of Bladel.
+          - - item: Crown of Aurmir
     supplementaryIngredients:
       - item: Blood of a Glorious Giant
         quantity: 300
@@ -51,7 +32,6 @@ canon:
         quantity: 1
       - item: Poem extolling the drinker, recited and passed down for at least ten years
         quantity: 1
-    formula: Choose the Glorious Giant crystallization, such as the One Eye of Bladel, the Crown of Aurmir, or a Glory Beyonder characteristic as the main ingredient. Use all four supplementary ingredients.
     advancementRitual: Choose either the Glorious ritual or the Glorifier ritual. The Glorious fights an Angel or an equally powerful creature without other combatants on their side, though Beyonder items are permitted. The Glorifier slays enough foes or blasphemers in the service of the god whose blessing they received.
   references:
     - source: Lord of the Mysteries Wiki

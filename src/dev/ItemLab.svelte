@@ -14,7 +14,6 @@
     .filter((item) => item.path.startsWith(prefix) && item.path.slice(prefix.length).includes('/'))
     .map((item) => item.path.slice(prefix.length).split('/')[0]))].sort());
   const selected = $derived(items.find((item) => item.id === selectedId));
-  const grade = $derived(selected?.canon.danger.classifications?.find(({ system }) => system === 'orthodox_churches'));
 
   function openFolder(path: string) {
     folder = path;
@@ -25,8 +24,8 @@
   const label = (token: string) => token.replaceAll('_', ' ');
   const tags = $derived([
     ...(selected?.canon.types ?? []).map(label),
-    ...(grade?.grade != null ? [`grade ${grade.grade}${grade.code ? ` (${grade.code})` : ''}`] : []),
-    ...(selected?.canon.mysticalAssociations?.pathways ?? []).map(({ pathway }) => label(pathway)),
+    ...(selected?.canon.grade != null ? [`grade ${selected.canon.grade}`] : []),
+    ...(selected?.canon.pathways ?? []).map(label),
   ]);
 </script>
 
@@ -86,7 +85,7 @@
 
     <h3>Appearance</h3>
     <ul>
-      {#each selected.canon.appearance.forms ?? [] as form (form.name)}
+      {#each selected.canon.appearance as form (form.name)}
         <li><strong>{form.name}.</strong> {form.description}</li>
       {:else}
         <li>Unknown</li>
@@ -104,10 +103,10 @@
 
     <h3>Downsides</h3>
     <ul>
-      {#each selected.canon.danger.downsides ?? [] as downside}
-        <li>{downside.description}</li>
+      {#each selected.canon.downsides ?? [] as downside}
+        <li>{downside}</li>
       {:else}
-        <li>{selected.canon.danger.downsides ? 'None' : 'Unknown'}</li>
+        <li>{selected.canon.downsides ? 'None' : 'Unknown'}</li>
       {/each}
     </ul>
 

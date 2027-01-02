@@ -3,17 +3,10 @@ name: Doctor Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: mother
-        sequences: [8]
+  downsides: null
+  pathways: [mother]
   potion:
     pathway: mother
-    targetSequence: 8
+    sequence: 8

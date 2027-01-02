@@ -3,67 +3,26 @@ name: Nation of Disorder
 gameplay: {}
 canon:
   types: [sefirah]
+  asOf:
+    book: circle_of_inevitability
   alternativeNames: [Country of Disorder, Thirty-Three Heavens]
-  description: One of the nine Sefirot on Earth, torn from the Son of Chaos's Sefirah. During the Apocalypse it received both of its Uniquenesses and came close to a Great Old One.
-  composition:
-    constituents:
-      - kind: sefirah
-        name: Nation of Disorder
-        sefirah: nation_of_disorder
-    powerSources:
-      - description: The authority of the Sefirah itself.
-        origin: sefirah
-  origin:
-    formationMethods: null
-    sourceEntities: [Son of Chaos]
-    creationProcess: Part of the Son of Chaos's Sefirah was torn away when the Original Creator split, went to Earth and completed itself into the Nation of Disorder.
+  description: One of the nine Sefirot on Earth, torn from the Son of Chaos's Sefirah. During the Apocalypse it received both of its Uniquenesses and came close to a Great Old One. Its consciousness, the Celestial Thearch, sides with order and is not yet a unified Great Old One.
   appearance:
-    forms:
-      - name: thirty-three heavens
-        description: Thirty-three layers of sky hidden in swirling smoke, each with faintly visible buildings and a grand palace on the highest. An enormous imperial figure wears a tall crown with strings of jade over a void where a face should be, with similar faceless figures behind. The layers light up azure when the figure heeds a request.
+    - name: thirty-three heavens
+      description: Thirty-three layers of sky hidden in swirling smoke, each with faintly visible buildings and a grand palace on the highest. An enormous imperial figure wears a tall crown with strings of jade over a void where a face should be, with similar faceless figures behind. The layers light up azure when the figure heeds a request.
   functions:
     - name: Boons
       description: Acted as a source of Boons on the Western Continent through the Talisman Bestowal System.
-      target: Western Continent cultivators
     - name: Granted corruption
       description: The Celestial Thearch answered Roselle's plea by sending the Sefirah's corruption into him, making him mystically closer to the Uncertain Mist and so helping him damage it.
-      target: Roselle Gustav
     - name: Distortion
-      description: As a quasi-Great Old One, the Celestial Thearch distorted the surrounding concepts, authorities and symbolisms.
-      modes: [active]
-      correspondingLevel: above_the_sequence
-      conditions: [Shown during the Apocalypse]
-      limitations: [He unleashed it wildly and irrationally.]
-  danger:
-    downsides:
-      - description: Borrowing its power inevitably corrupts the borrower, more or less.
-        triggeringConditions: [Borrowing the Sefirah's power]
-        affectedTargets: [Borrower]
-      - description: Learning more about it or things related to it causes reverse corruption, which forms a connection with it.
-        affectedTargets: [Those who study it]
-      - description: Beyonders of its Pathways must contend with a mixture of the Celestial Worthy's mental imprint, left when he accommodated it.
-        affectedTargets: [Beyonders of the Black Emperor and Justiciar Pathways]
-      - description: It corrupted the Justiciar Uniqueness, which became the Trunsoest Brass Book.
-        affectedTargets: [Justiciar Uniqueness]
-  mysticalAssociations:
-    pathways:
-      - pathway: black_emperor
-      - pathway: justiciar
-    domains: [order]
-    sefirot: [nation_of_disorder]
-    entities: [Son of Chaos, Celestial Worthy of Heaven and Earth for Blessings, Celestial Thearch, Genie, Roselle Gustav]
-  livingCharacteristics:
-    present: true
-    sentient: true
-    consciousness: The Celestial Thearch, shaped by generations of Dao Integrators. Too many external spirits are interwoven with it to become a unified Great Old One yet, which may take decades or centuries.
-    personality: Sides with order.
-  corruption:
-    mentalImprints:
-      - previousOwner: Celestial Worthy of Heaven and Earth for Blessings
-  possession:
-    currentPossessors: [Celestial Thearch]
-    previousPossessors: [Son of Chaos, Celestial Worthy of Heaven and Earth for Blessings]
-    location: Western Continent
+      description: As a quasi-Great Old One during the Apocalypse, the Celestial Thearch wildly distorted the surrounding concepts, authorities and symbolisms.
+  downsides:
+    - Borrowing its power inevitably corrupts the borrower, more or less.
+    - Learning more about it or things related to it causes reverse corruption, which forms a connection with it.
+    - Beyonders of its Pathways must contend with a mixture of the Celestial Worthy's mental imprint, left when he accommodated it.
+    - It corrupted the Justiciar Uniqueness, which became the Trunsoest Brass Book.
+  pathways: [black_emperor, justiciar]
   references:
     - source: Lord of the Mysteries Wiki
       url: https://lordofmysteries.wiki.gg/wiki/Nation_of_Disorder

@@ -3,17 +3,10 @@ name: Traveler Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: door
-        sequences: [5]
+  downsides: null
+  pathways: [door]
   potion:
     pathway: door
-    targetSequence: 5
+    sequence: 5

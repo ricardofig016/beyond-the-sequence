@@ -4,44 +4,20 @@ gameplay: {}
 canon:
   types: [potion]
   description: The potion that advances a Faceless to Marionettist, Sequence 5 of the Fool Pathway.
-  composition:
-    powerSources:
-      - description: The main ingredients, or a Marionettist Beyonder characteristic used in their place.
-        pathway: fool
-        sequence: 5
-  origin:
-    formationMethods: [potion_concoction]
+  consumable: true
   appearance:
-    forms:
-      - name: liquid
-        description: A completely black liquid with countless tiny worms squirming in it, unseen by the naked eye. It tastes somewhat bitter and musty.
+    - name: liquid
+      description: A completely black liquid with countless tiny worms squirming in it, unseen by the naked eye. It tastes somewhat bitter and musty.
   functions:
     - name: Advancement
       description: Advances the drinker to Sequence 5 Marionettist.
-      modes: [active]
-      pathway: fool
-      correspondingSequence: 5
-      target: Sequence 6 Faceless
-  danger:
-    downsides:
-      - description: The potion corrodes the drinker's own Spirit Body Threads. Most Faceless would lose control without the ritual.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods: [Listen to mermaids singing, or to a voice or Beyonder power with a similar effect.]
-      - description: The body becomes rigid and difficult to move, thoughts slow down, and tiny worms seem to bore into every cell and the Soul Body. During the recovery process, skin takes on a yellowish-brown appearance and tendrils squirm underneath it before the body returns to normal. Illusory ravings from the pathway also occur; Klein heard Antigonus's, much stronger than at earlier Sequences.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods: [The ritual's mermaid song stimulates desires and helps the drinker retain emotions and regain control of the body.]
-  mysticalAssociations:
-    pathways:
-      - pathway: fool
-        sequences: [5]
-  usage:
-    activationMethods: [Drink it.]
-    consumable: true
+  downsides:
+    - The potion corrodes the drinker's own Spirit Body Threads. Most Faceless would lose control without the ritual. Listen to mermaids singing or to a voice or Beyonder power with a similar effect.
+    - The body becomes rigid and difficult to move, thoughts slow down, and tiny worms seem to bore into every cell and the Soul Body. During the recovery process, skin takes on a yellowish-brown appearance and tendrils squirm underneath it before the body returns to normal. Illusory ravings from the pathway also occur; Klein heard Antigonus's, much stronger than at earlier Sequences. The ritual's mermaid song stimulates desires and helps the drinker retain emotions and regain control of the body.
+  pathways: [fool]
   potion:
     pathway: fool
-    targetSequence: 5
+    sequence: 5
     mainIngredients:
       - item: Dust of Ancient Wraiths
       - item: Six-Winged Gargoyle's Core Crystal
@@ -56,7 +32,6 @@ canon:
       - item: Six-Winged Gargoyle Eyes
         quantity: 1
         unit: pair
-    formula: A Marionettist Beyonder characteristic can replace both main ingredients.
     advancementRitual: Consume the potion while mermaids are singing. A voice or Beyonder ability with a similar balancing effect, such as that of an Ocean Songster, can theoretically substitute for their song.
   references:
     - source: Lord of the Mysteries Wiki

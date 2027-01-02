@@ -3,17 +3,10 @@ name: Parasite Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: error
-        sequences: [4]
+  downsides: null
+  pathways: [error]
   potion:
     pathway: error
-    targetSequence: 4
+    sequence: 4

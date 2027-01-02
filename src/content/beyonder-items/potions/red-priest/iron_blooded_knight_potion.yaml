@@ -3,17 +3,10 @@ name: Iron-blooded Knight Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: red_priest
-        sequences: [4]
+  downsides: null
+  pathways: [red_priest]
   potion:
     pathway: red_priest
-    targetSequence: 4
+    sequence: 4

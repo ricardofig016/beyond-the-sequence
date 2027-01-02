@@ -3,74 +3,31 @@ name: River of Eternal Darkness
 gameplay: {}
 canon:
   types: [sefirah]
+  asOf:
+    book: circle_of_inevitability
   alternativeNames: [Yellow Springs]
-  description: One of the nine Sefirot on Earth. It corresponds to Eternal Darkness and is a symbol of death, repose, destination, endpoint and darkness. The Haoli Lineage of the Western Continent held it for generations.
-  composition:
-    constituents:
-      - kind: sefirah
-        name: River of Eternal Darkness
-        sefirah: river_of_eternal_darkness
-    powerSources:
-      - description: The authority of the Sefirah itself.
-        origin: sefirah
-  origin:
-    formationMethods: null
-    sourceEntities: [Original Creator]
+  description: One of the nine Sefirot on Earth. It corresponds to Eternal Darkness and is a symbol of death, repose, destination, endpoint and darkness. The Haoli Lineage of the Western Continent held it for generations. Generations of Haoli Lineage Dao Integrators left it semi-activated.
   appearance:
-    forms:
-      - name: river
-        description: A broad, straight, dark and colorless river that flows silently and only moves forward. Figures dressed like the Haoli Sect Master float and sink in its illusory waters.
-      - name: distributary
-        description: River water whose color shifts between dark black and pale white.
-        manifestationCondition: In its distributaries, such as the Samaritan Women's Spring
+    - name: river
+      description: A broad, straight, dark and colorless river that flows silently and only moves forward. Figures dressed like the Haoli Sect Master float and sink in its illusory waters.
+    - name: distributary
+      description: River water whose color shifts between dark black and pale white.
   functions:
     - name: Death imprints
       description: Records every being's deaths and revivals as imprints that take the being's form and stay in the river.
-      modes: [passive]
-      target: All beings
     - name: River water
-      description: Can temporarily clear memories, heal essential damage to the spirit, improve spiritual perception, serve as a ritual ingredient and unlock various abilities.
-      target: Beyonders of the Darkness, Death and Twilight Giant Pathways
-      conditions: [The effect depends on how the water is used, the ritual and compatibility.]
+      description: Can temporarily clear memories, heal essential damage to the spirit, improve spiritual perception, serve as a ritual ingredient and unlock various abilities. For Darkness, Death and Twilight Giant Beyonders, with effects depending on use, ritual and compatibility.
     - name: Erasure
       description: Erases all of the user's memories and feelings, making them an entirely new person.
-      target: Beyonders of any Pathway
     - name: Oath of the River Styx
       description: Binds an oath that not even a Sequence 0 can undo, even after accommodating the river and becoming a Great Old One.
     - name: Manifested river
       description: The manifested river carries targets toward death, and even death dissipates in its currents. It can also submerge and destroy Loops.
-      modes: [active]
-  danger:
-    downsides:
-      - description: A being's death imprints try to drag the original into the river. After enough deaths, the true body may be drawn in to wander there forever.
-        triggeringConditions: [The original comes near its death imprints, Dying enough times]
-        cumulative: true
-      - description: Beyonders of its three Pathways must contend with some of the Celestial Worthy's godhood, left in the Sefirah after he accommodated it and died.
-        affectedTargets: [Darkness Pathway Beyonders, Death Pathway Beyonders, Twilight Giant Pathway Beyonders]
-      - description: Borrowing its power inevitably corrupts the borrower, though the degree can vary and be resisted.
-        triggeringConditions: [Borrowing the Sefirah's power]
-        affectedTargets: [Borrower]
-  mysticalAssociations:
-    pathways:
-      - pathway: darkness
-        relationship: Most similar to the river's exterior
-      - pathway: death
-        relationship: Closest to the river's essence
-      - pathway: twilight_giant
-        relationship: Can use the river slightly
-    symbolisms: [Death, Repose, Destination, Endpoint, Darkness]
-    sefirot: [river_of_eternal_darkness]
-    entities: [Original Creator, Celestial Worthy of Heaven and Earth for Blessings, Evernight Goddess, Underworld Daoist]
-  livingCharacteristics:
-    present: true
-    activationState: Semi-activated through the fusion and influence of generations of Haoli Lineage Dao Integrators.
-  possession:
-    currentPossessors: [Evernight Goddess]
-    previousPossessors: [Celestial Worthy of Heaven and Earth for Blessings, Haoli Lineage Dao Integrators]
-    currentAccommodator: Evernight Goddess
-    location: Its source was sealed in the Western Continent until the Apocalypse. Distributaries appeared in the Underworld, Underground Trier and Tizamo Town.
-  state:
-    accommodated: true
+  downsides:
+    - A being's death imprints try to drag the original into the river when it comes near them. After enough deaths, the true body may be drawn in to wander there forever.
+    - Beyonders of its three Pathways must contend with some of the Celestial Worthy's godhood, left in the Sefirah after he accommodated it and died.
+    - Borrowing its power inevitably corrupts the borrower, though the degree can vary and be resisted.
+  pathways: [darkness, death, twilight_giant]
   references:
     - source: Lord of the Mysteries Wiki
       url: https://lordofmysteries.wiki.gg/wiki/River_of_Eternal_Darkness

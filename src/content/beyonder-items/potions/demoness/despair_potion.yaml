@@ -3,17 +3,10 @@ name: Despair Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: demoness
-        sequences: [4]
+  downsides: null
+  pathways: [demoness]
   potion:
     pathway: demoness
-    targetSequence: 4
+    sequence: 4

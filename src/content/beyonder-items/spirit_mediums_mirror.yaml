@@ -3,44 +3,19 @@ name: Spirit Medium's Mirror
 gameplay: {}
 canon:
   types: [sealed_artifact]
-  alternativeNames: ["3-0217"]
+  alternativeNames: [3-0217]
   description: A mirror that brings danger to anyone who looks into it. It was ordinary until its owner, a Spirit Medium, committed suicide while looking into it.
-  composition: {}
-  origin:
-    formationMethods: null
+  grade: 3
   appearance:
-    forms:
-      - name: mirror
-        description: The back is plated in mercury and the front has three minor cracks.
-        materials: [mercury]
+    - name: mirror
+      description: The back is plated in mercury and the front has three minor cracks.
   functions:
     - name: Dangerous reflection
       description: Reflects something dangerous that the viewer then encounters. The image and its danger usually change, even for the same viewer.
-      target: Anyone who looks into the mirror
-      limitations: [It affects the user as well.]
-  danger:
-    downsides:
-      - description: The danger deals with the first person who looked into the mirror before anyone else, including the user. Seeing oneself is the most dangerous outcome.
-        triggeringConditions: [Looking into the mirror]
-        affectedTargets: [anyone who looks into it]
-      - description: An image surfaces by itself every three hours.
-        triggeringConditions: [There is light, Nobody looks at the mirror]
-        mitigationMethods: [Store it in absolute darkness.]
-    classifications:
-      - system: orthodox_churches
-        grade: 3
-        code: 3-0217
-        assigningChurch: Church of the Evernight Goddess
-  mysticalAssociations:
-    pathways:
-      - pathway: death
-  livingCharacteristics:
-    present: false
-  containment:
-    storageRequirements: [Store in absolute darkness.]
-    securityClearance: Official Nighthawk member or above
-  possession:
-    currentPossessors: [Church of the Evernight Goddess]
+  downsides:
+    - The danger deals with the first person who looked into the mirror before anyone else, including the user. Seeing oneself is the most dangerous outcome.
+    - When there is light and nobody looks at it, an image surfaces by itself every three hours. Storing it in absolute darkness prevents this.
+  pathways: [death]
   references:
     - source: Lord of the Mysteries Wiki
       url: https://lordofmysteries.wiki.gg/wiki/Spirit_Medium%27s_Mirror

@@ -3,17 +3,10 @@ name: Lawyer Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: black_emperor
-        sequences: [9]
+  downsides: null
+  pathways: [black_emperor]
   potion:
     pathway: black_emperor
-    targetSequence: 9
+    sequence: 9

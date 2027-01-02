@@ -3,17 +3,10 @@ name: Spirit Medium Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: death
-        sequences: [7]
+  downsides: null
+  pathways: [death]
   potion:
     pathway: death
-    targetSequence: 7
+    sequence: 7

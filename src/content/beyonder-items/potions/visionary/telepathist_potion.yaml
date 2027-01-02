@@ -4,44 +4,20 @@ gameplay: {}
 canon:
   types: [potion]
   description: The potion that advances a Spectator to Telepathist, Sequence 8 of the Visionary Pathway.
-  composition:
-    powerSources:
-      - pathway: visionary
-        sequence: 8
-        description: The Rainbow Salamander's pituitary gland and Farsman Rabbit's spinal fluid, or a Telepathist Beyonder characteristic.
-  origin:
-    formationMethods: [potion_concoction]
+  consumable: true
   appearance:
-    forms:
-      - name: liquid
-        description: A liquid whose iridescence continually shifts and seems able to illuminate the innermost thoughts and emotions of anyone nearby.
+    - name: liquid
+      description: A liquid whose iridescence continually shifts and seems able to illuminate the innermost thoughts and emotions of anyone nearby.
   functions:
     - name: Advancement
       description: Advances the drinker to Sequence 8 Telepathist.
-      modes: [active]
-      pathway: visionary
-      correspondingSequence: 8
-      target: Sequence 9 Spectator
-  danger:
-    downsides:
-      - description: The drinker temporarily blanks out and perceives their surroundings as indistinct, as though obscured by mist. This episode lasts substantially longer than the backlash of advancing to Spectator, but their perception eventually becomes clear again.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-      - description: The drinker faces the general advancement risk of losing control while accommodating the Beyonder characteristic.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods:
-          - Digest the preceding potion and concoct the new potion according to its formula.
-  mysticalAssociations:
-    pathways:
-      - pathway: visionary
-        sequences: [8]
-  usage:
-    activationMethods: [Drink it.]
-    consumable: true
+  downsides:
+    - The drinker temporarily blanks out and perceives their surroundings as indistinct, as though obscured by mist. This episode lasts substantially longer than the backlash of advancing to Spectator, but their perception eventually becomes clear again.
+    - The drinker faces the general advancement risk of losing control while accommodating the Beyonder characteristic. Digest the preceding potion and concoct the new potion according to its formula.
+  pathways: [visionary]
   potion:
     pathway: visionary
-    targetSequence: 8
+    sequence: 8
     mainIngredients:
       - item: Complete pituitary gland of a Rainbow Salamander (Phantom Netherdrake)
         quantity: 1
@@ -61,8 +37,6 @@ canon:
       - item: Purified Water
         quantity: 100
         unit: milliliters
-    formula: A Telepathist Beyonder characteristic can replace both main ingredients.
-    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
     advancementRitual: No advancement ritual is required at Sequence 8 in the standard human Potion System.
   references:
     - source: Lord of the Mysteries Wiki

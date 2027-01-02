@@ -3,17 +3,10 @@ name: Chained Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: chained
-        sequences: [0]
+  downsides: null
+  pathways: [chained]
   potion:
     pathway: chained
-    targetSequence: 0
+    sequence: 0

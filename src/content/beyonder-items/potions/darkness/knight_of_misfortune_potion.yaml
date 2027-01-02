@@ -3,17 +3,10 @@ name: Knight of Misfortune Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: darkness
-        sequences: [1]
+  downsides: null
+  pathways: [darkness]
   potion:
     pathway: darkness
-    targetSequence: 1
+    sequence: 1

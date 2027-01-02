@@ -7,15 +7,16 @@ export interface BeyonderItem {
   gameplay: Record<string, unknown>;
   canon: {
     types: string[] | null;
+    asOf?: { book: string; chapter?: number };
     description?: string;
-    appearance: { forms?: { name: string; description?: string }[] };
+    grade?: number;
+    consumable?: boolean;
+    alternativeNames?: string[];
+    appearance: { name: string; description: string }[];
     functions: { name?: string; description: string }[] | null;
-    danger: {
-      downsides: { description: string }[] | null;
-      classifications?: { system: string; grade: number | string | null; code?: string }[];
-    };
-    mysticalAssociations?: { pathways?: { pathway: string }[] };
-    potion?: { pathway: string; targetSequence: number };
+    downsides: string[] | null;
+    pathways: string[];
+    potion?: { pathway: string; sequence: number };
     references?: { url?: string }[];
   };
   image?: string;
@@ -33,7 +34,7 @@ export function loadBeyonderItems(records: Record<string, string>, art: Record<s
     byId.set(item.id, item);
     const recipe = item.canon?.potion;
     if (recipe) {
-      const key = `${recipe.pathway}:${recipe.targetSequence}`;
+      const key = `${recipe.pathway}:${recipe.sequence}`;
       if (byPotion.has(key)) throw new Error(`Duplicate potion: ${key}`);
       byPotion.set(key, item);
     }

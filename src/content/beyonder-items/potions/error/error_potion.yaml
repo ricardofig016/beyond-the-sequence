@@ -3,17 +3,10 @@ name: Error Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: error
-        sequences: [0]
+  downsides: null
+  pathways: [error]
   potion:
     pathway: error
-    targetSequence: 0
+    sequence: 0

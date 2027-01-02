@@ -3,17 +3,10 @@ name: Abomination Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: chained
-        sequences: [1]
+  downsides: null
+  pathways: [chained]
   potion:
     pathway: chained
-    targetSequence: 1
+    sequence: 1

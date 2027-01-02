@@ -3,17 +3,10 @@ name: Lightseeker Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: sun
-        sequences: [2]
+  downsides: null
+  pathways: [sun]
   potion:
     pathway: sun
-    targetSequence: 2
+    sequence: 2

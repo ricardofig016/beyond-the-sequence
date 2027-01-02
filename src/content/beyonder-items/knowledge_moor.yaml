@@ -3,57 +3,23 @@ name: Knowledge Moor
 gameplay: {}
 canon:
   types: [sefirah]
+  asOf:
+    book: circle_of_inevitability
   alternativeNames: [Knowledge Wilderness]
-  description: One of the nine Sefirot on Earth. It represents knowledge itself, which is discovered rather than invented, so all knowledge originally existed within it. It is the Sefirah of the Western Continent's Celestial Master's Sect.
-  composition:
-    constituents:
-      - kind: sefirah
-        name: Knowledge Moor
-        sefirah: knowledge_moor
-    powerSources:
-      - description: The authority of the Sefirah itself.
-        origin: sefirah
-  origin:
-    formationMethods: null
-    sourceEntities: [Original Creator]
+  description: One of the nine Sefirot on Earth. It represents knowledge itself, which is discovered rather than invented, so all knowledge originally existed within it. It is the Sefirah of the Western Continent's Celestial Master's Sect. Past Celestial Masters within it retain fragments of consciousness and spirit.
   appearance:
-    forms:
-      - name: wilderness
-        description: A desolate, boundless wilderness filled with countless decaying figures who wander and scream information.
-      - name: illusory wilderness
-        description: A mysterious, illusory wilderness through which a person can escape and vanish.
-        manifestationCondition: Partially manifested through the Celestial Master's sigh in Fourth Epoch Trier
+    - name: wilderness
+      description: A desolate, boundless wilderness filled with countless decaying figures who wander and scream information.
+    - name: illusory wilderness
+      description: A mysterious, illusory wilderness through which a person can escape and vanish.
   functions:
     - name: Pure knowledge
       description: The Celestial Master used pure knowledge to interfere with the outside world and mark Lumian Lee.
-      modes: [active]
-  danger:
-    downsides:
-      - description: Its remnant knowledge in Trier corrupted Kmerolo so severely that it eventually led to deaths.
-        triggeringConditions: [Exposure to its remnant knowledge]
-      - description: Accommodating it without the Celestial Master's bloodline brings backlash. The accommodator may fail to resolve the resentment of past masters, or be drawn in as a wandering spirit.
-        triggeringConditions: [Accommodating it without the required bloodline]
-        affectedTargets: [Accommodator]
-      - description: Borrowing its power inevitably corrupts the borrower, though the degree can vary and be resisted.
-        triggeringConditions: [Borrowing the Sefirah's power]
-        affectedTargets: [Borrower]
-  mysticalAssociations:
-    pathways:
-      - pathway: hermit
-      - pathway: paragon
-    symbolisms: [Knowledge]
-    sefirot: [knowledge_moor]
-    entities: [Original Creator, Celestial Master, Brood Hive, Hidden Sage]
-  usage:
-    activationRequirements:
-      - Full accommodation requires the Celestial Master's bloodline and completed cultivation, a condition imposed under the Brood Hive's influence.
-  livingCharacteristics:
-    present: true
-    consciousness: Past Celestial Masters within it still retain fragments of consciousness and spirit.
-  possession:
-    currentPossessors: [Celestial Master]
-    previousPossessors: [Brood Hive]
-    location: The Western Continent, with remnants in Fourth Epoch Trier and Avalon.
+  downsides:
+    - Its remnant knowledge in Trier corrupted Kmerolo so severely that it eventually led to deaths.
+    - Accommodating it without the Celestial Master's bloodline brings backlash. The accommodator may fail to resolve the resentment of past masters, or be drawn in as a wandering spirit. Full accommodation also requires completed cultivation.
+    - Borrowing its power inevitably corrupts the borrower, though the degree can vary and be resisted.
+  pathways: [hermit, paragon]
   references:
     - source: Lord of the Mysteries Wiki
       url: https://lordofmysteries.wiki.gg/wiki/Knowledge_Moor

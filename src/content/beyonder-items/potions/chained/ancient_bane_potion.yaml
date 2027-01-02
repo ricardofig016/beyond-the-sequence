@@ -3,17 +3,10 @@ name: Ancient Bane Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: chained
-        sequences: [2]
+  downsides: null
+  pathways: [chained]
   potion:
     pathway: chained
-    targetSequence: 2
+    sequence: 2

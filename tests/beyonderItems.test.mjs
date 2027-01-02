@@ -40,7 +40,7 @@ test('every pathway and sequence resolves a potion item with artwork', () => {
     for (let sequence = 0; sequence <= 9; sequence++) {
       const item = catalog.potion(pathway.id, sequence);
       assert.ok(item?.image, `${pathway.id} sequence ${sequence}`);
-      assert.equal(item.canon.potion.targetSequence, sequence);
+      assert.equal(item.canon.potion.sequence, sequence);
       assert.equal(item.canon.potion.pathway, pathway.id.replaceAll('-', '_'));
       assert.equal(item.name, `${sequence === 0 ? pathway.name : pathway.sequences[sequence]} Potion`);
       assert.ok(item.image.includes(`/potions/${pathway.id}/`));

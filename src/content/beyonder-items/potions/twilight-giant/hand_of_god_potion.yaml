@@ -4,45 +4,27 @@ gameplay: {}
 canon:
   types: [potion]
   description: The potion that advances a Glory to Hand of God, Sequence 1 of the Twilight Giant Pathway.
-  composition:
-    powerSources:
-      - pathway: twilight_giant
-        sequence: 1
-        description: One of Aurmir's or Badheil's hands, or a Hand of God Beyonder characteristic.
-  origin:
-    formationMethods: [potion_concoction]
+  consumable: true
   appearance:
-    forms:
-      - name: liquid
-        description: A blue-black fluid tinted by twilight colors and filled with many translucent faces.
+    - name: liquid
+      description: A blue-black fluid tinted by twilight colors and filled with many translucent faces.
   functions:
     - name: Advancement
       description: Advances the drinker to Sequence 1 Hand of God.
-      modes: [active]
-      pathway: twilight_giant
-      correspondingSequence: 1
-      target: Sequence 2 Glory
-  danger:
-    downsides:
-      - description: The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
-  mysticalAssociations:
-    pathways:
-      - pathway: twilight_giant
-        sequences: [1]
-  usage:
-    activationMethods: [Drink it.]
-    consumable: true
+  downsides:
+    - The drinker risks losing control while accommodating the high-sequence Beyonder characteristic, especially if the advancement ritual is omitted. Complete the advancement ritual and digest the preceding potion.
+  pathways: [twilight_giant]
   potion:
     pathway: twilight_giant
-    targetSequence: 1
+    sequence: 1
     mainIngredients:
-      - item: One of Aurmir's Hands
-        quantity: 1
-      - item: One of Badheil's Hands
-        quantity: 1
+      - oneOf:
+          - - item: One of Aurmir's Hands
+              quantity: 1
+              note: According to the First Blasphemy Slate.
+          - - item: One of Badheil's Hands
+              quantity: 1
+              note: According to the Second Blasphemy Slate.
     supplementaryIngredients:
       - item: True God's Blood without Beyonder Characteristics
         quantity: 100
@@ -52,7 +34,6 @@ canon:
         unit: drops
       - item: Religious text describing the drinker's legend and loyal deeds
       - item: Flower grown in a True God's Divine Kingdom
-    formula: Use one hand of Aurmir according to the First Blasphemy Slate, one hand of Badheil according to the Second Blasphemy Slate, or a Hand of God Beyonder characteristic. Combine the chosen main ingredient with all of the supplementary ingredients.
     advancementRitual: Pledge allegiance to a god, or become a Servant of the River Styx or of another tributary of the River of Eternal Darkness.
   references:
     - source: Lord of the Mysteries Wiki

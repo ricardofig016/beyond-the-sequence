@@ -4,49 +4,21 @@ gameplay: {}
 canon:
   types: [potion]
   description: The potion that advances a Telepathist to Psychiatrist, Sequence 7 of the Visionary Pathway.
-  composition:
-    powerSources:
-      - pathway: visionary
-        sequence: 7
-        description: Fruit of the Tree of Elders and a pair of Mirror Dragon eyes, or a Psychiatrist Beyonder characteristic.
-  origin:
-    formationMethods: [potion_concoction]
+  consumable: true
   appearance:
-    forms:
-      - name: liquid
-        description: A pale golden liquid whose rippling surface resembles a distorted, enormous pupil staring into people's hearts. It tastes cool and refreshing, reminiscent of ice cream.
+    - name: liquid
+      description: A pale golden liquid whose rippling surface resembles a distorted, enormous pupil staring into people's hearts. It tastes cool and refreshing, reminiscent of ice cream.
   functions:
     - name: Advancement
       description: Advances the drinker to Sequence 7 Psychiatrist.
-      modes: [active]
-      pathway: visionary
-      correspondingSequence: 7
-      target: Sequence 8 Telepathist
-  danger:
-    downsides:
-      - description: The drinker's hearing becomes unusually acute, allowing them to hear conversations down the corridor outside their room. They feel as if they have become an immaterial gas spreading through the room and overlapping nearby minds, while surfaces appear mirrorlike and reflect their own appearance.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-      - description: Scales grow on exposed skin and the eyes become faintly golden with vertical pupils. The drinker begins to lose mental clarity and feels something forcing its way painfully out of their body. The visible mutations can vary between individuals; Audrey develops golden scales.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods:
-          - Regain mental clarity and calm one's emotions by entering a detached Spectator state, observing oneself from an outside perspective until the scales and eye changes recede.
-      - description: The drinker faces the general advancement risk of losing control while accommodating the Beyonder characteristic.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods:
-          - Digest the preceding potion and concoct the new potion according to its formula.
-  mysticalAssociations:
-    pathways:
-      - pathway: visionary
-        sequences: [7]
-  usage:
-    activationMethods: [Drink it.]
-    consumable: true
+  downsides:
+    - The drinker's hearing becomes unusually acute, allowing them to hear conversations down the corridor outside their room. They feel as if they have become an immaterial gas spreading through the room and overlapping nearby minds, while surfaces appear mirrorlike and reflect their own appearance.
+    - Scales grow on exposed skin and the eyes become faintly golden with vertical pupils. The drinker begins to lose mental clarity and feels something forcing its way painfully out of their body. The visible mutations can vary between individuals; Audrey develops golden scales. Regain mental clarity and calm one's emotions by entering a detached Spectator state, observing oneself from an outside perspective until the scales and eye changes recede.
+    - The drinker faces the general advancement risk of losing control while accommodating the Beyonder characteristic. Digest the preceding potion and concoct the new potion according to its formula.
+  pathways: [visionary]
   potion:
     pathway: visionary
-    targetSequence: 7
+    sequence: 7
     mainIngredients:
       - item: Fruit of the Tree of Elders
         quantity: 1
@@ -66,8 +38,6 @@ canon:
       - item: Infant Hair
         quantity: 9
         unit: strands
-    formula: A Psychiatrist Beyonder characteristic can replace both main ingredients.
-    concoctionProcess: Mix the ingredients according to the recipe. No special flame, incantation or spiritual participation is required at this sequence.
     advancementRitual: No advancement ritual is required at Sequence 7 in the standard human Potion System.
   references:
     - source: Lord of the Mysteries Wiki

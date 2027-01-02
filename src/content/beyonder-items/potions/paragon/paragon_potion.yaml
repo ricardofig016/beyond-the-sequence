@@ -3,17 +3,10 @@ name: Paragon Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: paragon
-        sequences: [0]
+  downsides: null
+  pathways: [paragon]
   potion:
     pathway: paragon
-    targetSequence: 0
+    sequence: 0

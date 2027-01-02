@@ -3,17 +3,10 @@ name: Robot Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: wheel_of_fortune
-        sequences: [8]
+  downsides: null
+  pathways: [wheel_of_fortune]
   potion:
     pathway: wheel_of_fortune
-    targetSequence: 8
+    sequence: 8

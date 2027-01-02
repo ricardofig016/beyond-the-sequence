@@ -3,17 +3,10 @@ name: Sheriff Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: justiciar
-        sequences: [8]
+  downsides: null
+  pathways: [justiciar]
   potion:
     pathway: justiciar
-    targetSequence: 8
+    sequence: 8

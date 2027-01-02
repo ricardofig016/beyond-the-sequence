@@ -3,17 +3,10 @@ name: Hanged Man Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: hanged_man
-        sequences: [0]
+  downsides: null
+  pathways: [hanged_man]
   potion:
     pathway: hanged_man
-    targetSequence: 0
+    sequence: 0

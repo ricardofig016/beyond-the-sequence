@@ -4,48 +4,21 @@ gameplay: {}
 canon:
   types: [potion]
   description: The potion that advances a Magician to Faceless, Sequence 6 of the Fool Pathway.
-  composition:
-    powerSources:
-      - pathway: fool
-        sequence: 6
-        description: The main ingredients, or a Faceless Beyonder characteristic used in their place.
-  origin:
-    formationMethods: [potion_concoction]
+  consumable: true
   appearance:
-    forms:
-      - name: liquid
-        description: A dark green-black liquid that intermittently releases bubbles about the size of an eye and makes lifelike belching sounds. Bursting bubbles refract light into multicolored, face-shaped patterns. Drinking it causes a tingling sensation in the mouth and esophagus that becomes numbness.
+    - name: liquid
+      description: A dark green-black liquid that intermittently releases bubbles about the size of an eye and makes lifelike belching sounds. Bursting bubbles refract light into multicolored, face-shaped patterns. Drinking it causes a tingling sensation in the mouth and esophagus that becomes numbness.
   functions:
     - name: Advancement
       description: Advances the drinker to Sequence 6 Faceless.
-      modes: [active]
-      pathway: fool
-      correspondingSequence: 6
-      target: Sequence 7 Magician
-  danger:
-    downsides:
-      - description: The drinker becomes numb and loses sensation. Their consciousness seems to leave their body and they watch their face and head melt like scorched white wax in seconds, while the rest of the body also appears to dissolve. Continuing this way risks loss of control. The struggle to restore bodily sensation is mentally exhausting.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods:
-          - Draw consciousness back into the body, maintain Cogitation and repeatedly exert control over every small part of the dissolving body until it feels like one's own again.
-      - description: After the drinker regains control, the body remains coated in dense, pale granules for a time. Ordinary creatures that see them instinctively recoil or become numb, and particularly timid onlookers may lose their minds.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker, onlookers]
-        duration: About ten minutes before the granules merge with the flesh and the body returns to its former shape.
-      - description: The usual illusory murmurs can occur during the advancement. Klein's integration with the gray fog blocked Antigonus's ravings completely in his case.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-  mysticalAssociations:
-    pathways:
-      - pathway: fool
-        sequences: [6]
-  usage:
-    activationMethods: [Drink it.]
-    consumable: true
+  downsides:
+    - The drinker becomes numb and loses sensation. Their consciousness seems to leave their body and they watch their face and head melt like scorched white wax in seconds, while the rest of the body also appears to dissolve. Continuing this way risks loss of control. The struggle to restore bodily sensation is mentally exhausting. Draw consciousness back into the body, maintain Cogitation and repeatedly exert control over every small part of the dissolving body until it feels like one's own again.
+    - After the drinker regains control, the body remains coated in dense, pale granules for a time. Ordinary creatures that see them instinctively recoil or become numb, and particularly timid onlookers may lose their minds. About ten minutes before the granules merge with the flesh and the body returns to its former shape.
+    - The usual illusory murmurs can occur during the advancement. Klein's integration with the gray fog blocked Antigonus's ravings completely in his case.
+  pathways: [fool]
   potion:
     pathway: fool
-    targetSequence: 6
+    sequence: 6
     mainIngredients:
       - item: Mutated Pituitary Gland of a Thousand-faced Hunter
       - item: Human-Skinned Shadow's Characteristic
@@ -62,7 +35,6 @@ canon:
       - item: Deep-sea Naga Hair
         quantity: 3
         unit: strands
-    formula: A Faceless Beyonder characteristic can replace both main ingredients.
     advancementRitual: No advancement ritual is required at Sequence 6 in the standard human Potion System.
   references:
     - source: Lord of the Mysteries Wiki

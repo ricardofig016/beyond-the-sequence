@@ -3,17 +3,10 @@ name: Druid Potion
 gameplay: {}
 canon:
   types: [potion]
-  composition: {}
-  origin:
-    formationMethods: [potion_concoction]
-  appearance: {}
+  appearance: []
   functions: null
-  danger:
-    downsides: null
-  mysticalAssociations:
-    pathways:
-      - pathway: mother
-        sequences: [5]
+  downsides: null
+  pathways: [mother]
   potion:
     pathway: mother
-    targetSequence: 5
+    sequence: 5

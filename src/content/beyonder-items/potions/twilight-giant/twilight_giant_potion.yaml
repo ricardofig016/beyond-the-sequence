@@ -4,47 +4,25 @@ gameplay: {}
 canon:
   types: [potion]
   description: The potion that advances a Hand of God to Twilight Giant, Sequence 0 of the Twilight Giant Pathway.
-  composition:
-    powerSources:
-      - pathway: twilight_giant
-        sequence: 0
-        description: The Twilight Giant Uniqueness and three Hand of God Beyonder characteristics.
-  origin:
-    formationMethods: [potion_concoction]
+  consumable: true
   appearance:
-    forms:
-      - name: phantom
-        description: An immense orange-red apparition that seems to pull a twilight shadow behind it.
+    - name: phantom
+      description: An immense orange-red apparition that seems to pull a twilight shadow behind it.
   functions:
     - name: Advancement
       description: Advances the drinker to Sequence 0 Twilight Giant.
-      modes: [active]
-      pathway: twilight_giant
-      correspondingSequence: 0
-      target: Sequence 1 Hand of God
-  danger:
-    downsides:
-      - description: The drinker risks losing control during apotheosis while accommodating the Uniqueness and Sequence 1 characteristics, especially if the advancement ritual is omitted.
-        triggeringConditions: [Drinking the potion]
-        affectedTargets: [drinker]
-        mitigationMethods: [Complete the advancement ritual and digest the preceding potion.]
-  mysticalAssociations:
-    pathways:
-      - pathway: twilight_giant
-        sequences: [0]
-  usage:
-    activationMethods: [Drink it.]
-    consumable: true
+  downsides:
+    - The drinker risks losing control during apotheosis while accommodating the Uniqueness and Sequence 1 characteristics, especially if the advancement ritual is omitted. Complete the advancement ritual and digest the preceding potion.
+  pathways: [twilight_giant]
   potion:
     pathway: twilight_giant
-    targetSequence: 0
+    sequence: 0
     mainIngredients:
       - item: Twilight Giant Uniqueness
       - item: Hand of God Beyonder Characteristics
         quantity: 3
     supplementaryIngredients:
       - item: Remains of a True God
-    formula: Combine the Twilight Giant Uniqueness and all three Sequence 1 Hand of God Beyonder characteristics, together with the remains of a True God.
     advancementRitual: For apotheosis, experience and take part in the full history of a race or continent from its ascent, through its decline, to its ultimate extinction.
   references:
     - source: Lord of the Mysteries Wiki
