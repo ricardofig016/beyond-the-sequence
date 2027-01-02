@@ -20,7 +20,7 @@
     "CardOrigin": {
       "type": "object",
       "properties": {
-        "pathway": { "type": "string" },
+        "pathway": { "enum": ["abyss", "black-emperor", "chained", "darkness", "death", "demoness", "door", "error", "fool", "hanged-man", "hermit", "justiciar", "moon", "mother", "paragon", "red-priest", "sun", "twilight-giant", "tyrant", "visionary", "wheel-of-fortune", "white-tower"] },
         "sequence": { "type": "integer", "minimum": 1, "maximum": 9 }
       },
       "required": ["pathway", "sequence"],
