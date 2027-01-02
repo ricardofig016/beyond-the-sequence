@@ -20,5 +20,5 @@
 <style>
   .sefirah { display: contents; }
   /* Pennant IV with the pathway's Sefirah as its watermark. The disc fills its file, so it is drawn narrower than a pathway symbol. */
-  .sefirah :global(.watermark) { top: 68%; width: 105px; }
+  .sefirah :global(.watermark) { width: 105px; }
 </style>

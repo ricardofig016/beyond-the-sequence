@@ -15,7 +15,7 @@
 
   interface Module { default: Component<HudProps>; meta: { title: string } }
   // The user's ranking, best first; the game's own header stays last.
-  const order = ['pennant-4', 'pennant-4-sefirah', 'pennant-6', 'pennant-5', 'pennant-3', 'pennant-2', 'spine-2', 'gilded-rail-2', 'pennant', 'spine', 'gilded-rail', 'corners', 'crown', 'current'];
+  const order = ['pennant-4', 'pennant-6', 'pennant-5', 'pennant-3', 'pennant-2', 'spine-2', 'gilded-rail-2', 'pennant', 'spine', 'gilded-rail', 'corners', 'crown', 'pennant-4-sefirah', 'current'];
   const modules = import.meta.glob<Module>('./designs/*.svelte', { eager: true });
   const designs = Object.entries(modules)
     .map(([path, module]) => ({ id: path.slice('./designs/'.length, -'.svelte'.length), ...module }))
