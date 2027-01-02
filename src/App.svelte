@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { conceptMap, enterRoom, MAX_HEALTH, MAX_STABILITY, resolveRoom, startRoute } from './engine/route.ts';
+  import { conceptMap, enterRoom, resolveRoom, startRoute } from './engine/route.ts';
   import type { Pathway } from './content/pathways.ts';
   import type { RouteRun } from './engine/route.ts';
   import AdvancedView from './ui/AdvancedView.svelte';
@@ -14,6 +14,7 @@
   import Tooltips from './ui/Tooltips.svelte';
   import SettingsDialog from './ui/SettingsDialog.svelte';
   import { parallax } from './ui/motion.ts';
+  import { runRules } from './ui/runRules.ts';
   import { pathwayRef } from './ui/theme.ts';
 
   let run = $state.raw<RouteRun | null>(null);
@@ -24,9 +25,9 @@
     pathway: pathwayRef(run.pathway, run.sequence),
     convergence: run.convergence,
     hp: run.health,
-    maxHp: MAX_HEALTH,
+    maxHp: run.rules.maxHealth,
     stability: run.stability,
-    maxStability: MAX_STABILITY,
+    maxStability: run.rules.maxStability,
     stabilityColour: stability,
     money: run.money,
     floor: run.floor,
@@ -37,7 +38,7 @@
   });
 
   function start(pathway: Pathway, convergence: number) {
-    run = startRoute(pathway, convergence);
+    run = startRoute(runRules, pathway, convergence);
   }
 
   function restart() {

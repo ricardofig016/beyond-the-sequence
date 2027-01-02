@@ -6,7 +6,7 @@
   import { hasCardArt } from '../ui/CardArt.svelte';
   import { cardIds, getCardDefinition, getCardPath } from '../content/cards.ts';
   import { archetypes } from '../content/pathways.ts';
-  import { STARTING_DECK } from '../engine/deck.ts';
+  import { runRules } from '../ui/runRules.ts';
   import { pathways } from '../ui/pathwayCatalog';
   import CardCompare from './CardCompare.svelte';
   import CardStats from './CardStats.svelte';
@@ -25,7 +25,7 @@
   const byId = new Map(pathways.map((pathway) => [pathway.id, pathway]));
   const rank = new Map(pathways.map((pathway, index) => [pathway.id, index]));
   const capitalize = (word: string) => word[0].toUpperCase() + word.slice(1);
-  const startingCopies = (id: string) => STARTING_DECK.filter((cardId) => cardId === id).length;
+  const startingCopies = (id: string) => runRules.startingDeck.filter((cardId) => cardId === id).length;
   const poolNames = (card: CardRecord) =>
     card.origins.map(({ pathway, sequence }) => `${byId.get(pathway)?.name ?? pathway} ${sequence}`).join(', ') || 'Generic';
 

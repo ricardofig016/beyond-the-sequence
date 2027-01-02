@@ -1,6 +1,5 @@
 <script lang="ts">
   import gsap from 'gsap';
-  import { REST_HEALING } from '../engine/route.ts';
   import type { RouteRun } from '../engine/route.ts';
   import RoomIcon from './RoomIcon.svelte';
 
@@ -43,7 +42,7 @@
     <div class="reveal choices">
       <button class="btn" onclick={() => resolve('rest')}>
         Rest
-        <small>Restore up to {REST_HEALING} Health</small>
+        <small>Restore up to {run.rules.restHealing} Health</small>
       </button>
     </div>
   {:else}

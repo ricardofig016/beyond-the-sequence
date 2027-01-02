@@ -5,7 +5,7 @@
   import { startingCards } from '../engine/deck.ts';
   import { archetypes } from '../content/pathways.ts';
   import type { Pathway } from '../content/pathways.ts';
-  import { MAX_SPIRITUALITY, startingResources } from '../engine/route.ts';
+  import { runRules } from './runRules.ts';
   import Card from './Card.svelte';
   import { parallax } from './motion.ts';
   import { character, symbol } from './theme.ts';
@@ -24,12 +24,12 @@
   const article = $derived(/^[AEIOU]/.test(pathway.sequences[9]) ? 'an' : 'a');
 
   const stats = [
-    { name: 'Health', value: startingResources.health, tint: 'var(--health)' },
-    { name: 'Stability', value: startingResources.stability, tint: 'var(--stability)' },
-    { name: 'Spirituality', value: MAX_SPIRITUALITY, tint: 'var(--spirituality)' },
-    { name: 'Money', value: startingResources.money, tint: 'var(--money)' },
+    { name: 'Health', value: runRules.startingHealth, tint: 'var(--health)' },
+    { name: 'Stability', value: runRules.startingStability, tint: 'var(--stability)' },
+    { name: 'Spirituality', value: runRules.startingSpirituality, tint: 'var(--spirituality)' },
+    { name: 'Money', value: runRules.startingMoney, tint: 'var(--money)' },
   ];
-  const cards = $derived(startingCards(pathway));
+  const cards = $derived(startingCards(runRules.startingDeck, pathway));
   const deck = $derived([...new Set(cards)].map((cardId) => ({
     cardId, copies: cards.filter((id) => id === cardId).length,
   })));

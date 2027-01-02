@@ -1,7 +1,6 @@
 <script lang="ts">
   import gsap from 'gsap';
   import { untrack } from 'svelte';
-  import { MAX_HEALTH } from '../../engine/route.ts';
   import type { RouteRun } from '../../engine/route.ts';
 
   let { run, onDeck, onAbandon }: { run: RouteRun; onDeck: () => void; onAbandon: () => void } = $props();
@@ -33,7 +32,7 @@
   <dl class="resources" aria-live="polite">
     <div class="resource health" title="Health">
       <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8 2.8C20 15.8 12 21 12 21z" /></svg><span class="sr">Health</span></dt>
-      <dd><span bind:this={healthEl} class="value">{shown.health}</span>/{MAX_HEALTH}</dd>
+      <dd><span bind:this={healthEl} class="value">{shown.health}</span>/{run.rules.maxHealth}</dd>
     </div>
     <div class="resource stability" title="Stability">
       <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" fill="#0c0a0f" /></svg><span class="sr">Stability</span></dt>

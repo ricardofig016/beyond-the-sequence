@@ -8,12 +8,8 @@ export interface CardInstance {
 
 export type Deck = readonly CardInstance[];
 
-export const STARTING_DECK: readonly CardId[] = [
-  'punch', 'punch', 'revolver', 'caution', 'caution', 'insight', 'insight',
-];
-
-export function startingCards(pathway: Pathway): readonly CardId[] {
-  return [...STARTING_DECK, ...(pathway.startingCards ?? [])];
+export function startingCards(shared: readonly CardId[], pathway: Pathway): readonly CardId[] {
+  return [...shared, ...(pathway.startingCards ?? [])];
 }
 
 // Each copy needs its own instance ID so piles and animations can track one card among duplicates.

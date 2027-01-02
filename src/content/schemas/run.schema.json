@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Run rules",
+  "type": "object",
+  "properties": {
+    "startingHealth": { "$ref": "#/$defs/positive" },
+    "maxHealth": { "$ref": "#/$defs/positive" },
+    "startingStability": { "$ref": "#/$defs/positive" },
+    "maxStability": { "$ref": "#/$defs/positive" },
+    "startingSpirituality": { "$ref": "#/$defs/positive" },
+    "maxSpirituality": { "$ref": "#/$defs/positive" },
+    "startingMoney": { "type": "integer", "minimum": 0 },
+    "startingDeck": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+    "restHealing": { "description": "Health restored by resting in a Safe Haven.", "$ref": "#/$defs/positive" }
+  },
+  "required": [
+    "startingHealth", "maxHealth", "startingStability", "maxStability", "startingSpirituality", "maxSpirituality",
+    "startingMoney", "startingDeck", "restHealing"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "positive": { "type": "integer", "minimum": 1 }
+  }
+}

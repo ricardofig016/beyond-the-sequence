@@ -2,8 +2,7 @@
   import type { Component } from 'svelte';
   import { MAX_CONVERGENCE } from '../../engine/convergence.ts';
   import type { SequenceNumber } from '../../engine/convergence.ts';
-  import { MAX_HEALTH, startingResources } from '../../engine/route.ts';
-  import { STARTING_DECK } from '../../engine/deck.ts';
+  import { runRules } from '../../ui/runRules.ts';
   import { itemCatalog } from '../../ui/itemCatalog.ts';
   import { pathways } from '../../ui/pathwayCatalog.ts';
   import { pathwayRef } from '../../ui/theme.ts';
@@ -40,11 +39,11 @@
   let pathwayId = $state('visionary');
   let sequence = $state<SequenceNumber>(9);
   let values = $state({
-    convergence: 0, hp: 72, stability: startingResources.stability, money: startingResources.money,
-    floor: 3, deck: STARTING_DECK.length + 1, items: 4, consumables: 2,
+    convergence: 0, hp: 72, stability: runRules.startingStability, money: runRules.startingMoney,
+    floor: 3, deck: runRules.startingDeck.length + 1, items: 4, consumables: 2,
   });
   const sliders = [
-    ['hp', 'Health', MAX_HEALTH], ['stability', 'Stability', 100], ['money', 'Money', 999], ['convergence', 'Convergence', MAX_CONVERGENCE],
+    ['hp', 'Health', runRules.maxHealth], ['stability', 'Stability', runRules.maxStability], ['money', 'Money', 999], ['convergence', 'Convergence', MAX_CONVERGENCE],
     ['floor', 'Floor', 50], ['deck', 'Cards', 60], ['items', 'Items', 30], ['consumables', 'Consumables', 12],
   ] as const;
 
@@ -53,8 +52,8 @@
     return {
       ...values,
       pathway: pathwayRef(pathway, sequence),
-      maxHp: MAX_HEALTH,
-      maxStability: 100,
+      maxHp: runRules.maxHealth,
+      maxStability: runRules.maxStability,
       stabilityColour: parts.stabilityColour,
       items: take(itemPool, values.items),
       consumables: take(consumablePool, values.consumables).map((item, i) => ({ ...item, uses: { left: 3 - (i % 3), max: 3 } })),

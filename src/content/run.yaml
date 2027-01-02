@@ -1,0 +1,10 @@
+startingHealth: 100
+maxHealth: 100
+startingStability: 100
+maxStability: 100
+startingSpirituality: 3
+maxSpirituality: 3
+startingMoney: 100
+# Generic cards only. A pathway adds its own through startingCards.
+startingDeck: [punch, punch, revolver, caution, caution, insight, insight]
+restHealing: 10

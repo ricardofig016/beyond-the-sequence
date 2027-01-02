@@ -2,6 +2,7 @@ import { finalSequence } from './convergence.ts';
 import { createDeck, startingCards } from './deck.ts';
 import type { Deck } from './deck.ts';
 import type { Pathway } from '../content/pathways.ts';
+import type { RunRules } from '../content/run.ts';
 
 type Room = { readonly kind: 'safe-haven' } | { readonly kind: 'placeholder'; readonly healthCost?: number };
 
@@ -44,6 +45,7 @@ export const conceptMap: MapNode = {
 };
 
 interface RunResources {
+  readonly rules: RunRules;
   readonly pathway: Pathway;
   readonly convergence: number;
   readonly health: number;
@@ -65,18 +67,13 @@ export type RouteRun = RunResources & (
   | { readonly phase: 'advanced'; readonly sequence: 8 }
 );
 
-export const MAX_HEALTH = 100;
-export const MAX_STABILITY = 100;
-export const MAX_SPIRITUALITY = 3;
-export const REST_HEALING = 10;
-export const startingResources = { health: MAX_HEALTH, stability: MAX_STABILITY, money: 100 } as const;
-
-export function startRoute(pathway: Pathway, convergence = 0): RouteRun {
+export function startRoute(rules: RunRules, pathway: Pathway, convergence = 0): RouteRun {
   finalSequence(convergence);
 
   return {
-    pathway, convergence, ...startingResources, floor: 1,
-    deck: createDeck(startingCards(pathway)),
+    rules, pathway, convergence, floor: 1,
+    health: rules.startingHealth, stability: rules.startingStability, money: rules.startingMoney,
+    deck: createDeck(startingCards(rules.startingDeck, pathway)),
     phase: 'map', sequence: 9, current: conceptMap, cleared: [conceptMap.id],
   };
 }
@@ -91,14 +88,14 @@ export function enterRoom(run: RouteRun, nodeId: string): RouteRun {
 
 export function resolveRoom(run: RouteRun, nodeId: string, action: 'rest' | 'clear'): RouteRun {
   if (run.phase !== 'room' || run.active.id !== nodeId) return run;
-  const { active, pathway, convergence, stability, money, deck, cleared } = run;
+  const { active, rules, pathway, convergence, stability, money, deck, cleared } = run;
   const { room } = active;
   if (action !== (room.kind === 'safe-haven' ? 'rest' : 'clear')) return run;
 
   const health = room.kind === 'safe-haven'
-    ? Math.min(MAX_HEALTH, run.health + REST_HEALING)
+    ? Math.min(rules.maxHealth, run.health + rules.restHealing)
     : run.health - (room.healthCost ?? 0);
-  const resources = { pathway, convergence, health, stability, money, floor: run.floor + 1, deck };
+  const resources = { rules, pathway, convergence, health, stability, money, floor: run.floor + 1, deck };
 
   if (active.children.length === 0) return { ...resources, phase: 'advanced', sequence: 8 };
   return { ...resources, phase: 'map', sequence: 9, current: active, cleared: [...cleared, active.id] };

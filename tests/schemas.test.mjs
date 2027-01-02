@@ -30,6 +30,13 @@ for (const [schema, folder] of [['card', 'cards'], ['beyonder-item', 'beyonder-i
   });
 }
 
+test('run.yaml matches its schema and starts within its maximums', () => {
+  const validate = ajv.compile(JSON.parse(readFileSync(new URL('schemas/run.schema.json', content), 'utf8')));
+  const rules = parse(readFileSync(new URL('run.yaml', content), 'utf8'));
+  assert.ok(validate(rules), ajv.errorsText(validate.errors));
+  for (const name of ['Health', 'Stability', 'Spirituality']) assert.ok(rules[`starting${name}`] <= rules[`max${name}`], name);
+});
+
 test('every card has a unique ID and names real pathways', () => {
   const root = new URL('cards/', content);
   const ids = new Set();
