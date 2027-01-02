@@ -1,6 +1,7 @@
 id: manipulator_potion
 name: Manipulator Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Dreamwalker to Manipulator, Sequence 4 of the Visionary Pathway.

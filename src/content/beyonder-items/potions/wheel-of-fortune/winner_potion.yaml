@@ -1,6 +1,7 @@
 id: winner_potion
 name: Winner Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

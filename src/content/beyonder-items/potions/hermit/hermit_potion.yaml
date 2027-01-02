@@ -1,6 +1,7 @@
 id: hermit_potion
 name: Hermit Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Knowledge Emperor to Hermit, Sequence 0 of the Hermit Pathway.

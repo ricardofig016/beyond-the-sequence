@@ -1,6 +1,7 @@
 id: glory_potion
 name: Glory Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Silver Knight to Glory, Sequence 2 of the Twilight Giant Pathway.

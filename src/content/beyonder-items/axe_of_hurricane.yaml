@@ -1,6 +1,7 @@
 id: axe_of_hurricane
 name: Axe of Hurricane
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [weapon, beyonder_weapon]
   description: An axe Klein bought for Derrick Berg for 560 pounds at Eye of Wisdom's Beyonder gathering. Derrick later replaced it with the Thunder God's Roar.

@@ -1,6 +1,7 @@
 id: thunder_god_potion
 name: Thunder God Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

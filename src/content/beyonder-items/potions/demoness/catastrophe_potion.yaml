@@ -1,6 +1,7 @@
 id: catastrophe_potion
 name: Catastrophe Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

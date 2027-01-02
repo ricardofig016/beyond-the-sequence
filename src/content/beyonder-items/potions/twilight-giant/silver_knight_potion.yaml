@@ -1,6 +1,7 @@
 id: silver_knight_potion
 name: Silver Knight Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Demon Hunter to Silver Knight, Sequence 3 of the Twilight Giant Pathway.

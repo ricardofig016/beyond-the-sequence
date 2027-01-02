@@ -1,6 +1,7 @@
 id: unshadowed_potion
 name: Unshadowed Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

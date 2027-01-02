@@ -1,6 +1,7 @@
 id: sailor_potion
 name: Sailor Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

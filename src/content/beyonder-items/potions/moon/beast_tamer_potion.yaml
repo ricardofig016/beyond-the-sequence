@@ -1,6 +1,7 @@
 id: beast_tamer_potion
 name: Beast Tamer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances an Apothecary to Beast Tamer, Sequence 8 of the Moon Pathway.

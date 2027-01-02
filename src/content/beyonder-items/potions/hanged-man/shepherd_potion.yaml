@@ -1,6 +1,7 @@
 id: shepherd_potion
 name: Shepherd Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: warrior_potion
 name: Warrior Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances the drinker to Warrior, Sequence 9 of the Twilight Giant Pathway.

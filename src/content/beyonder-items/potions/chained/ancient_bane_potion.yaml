@@ -1,6 +1,7 @@
 id: ancient_bane_potion
 name: Ancient Bane Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

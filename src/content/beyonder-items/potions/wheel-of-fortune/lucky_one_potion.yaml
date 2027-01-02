@@ -1,6 +1,7 @@
 id: lucky_one_potion
 name: Lucky One Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

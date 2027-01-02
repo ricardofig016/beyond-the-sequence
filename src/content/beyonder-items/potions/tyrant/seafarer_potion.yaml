@@ -1,6 +1,7 @@
 id: seafarer_potion
 name: Seafarer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

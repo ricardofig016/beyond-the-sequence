@@ -1,6 +1,7 @@
 id: marionettist_potion
 name: Marionettist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Faceless to Marionettist, Sequence 5 of the Fool Pathway.

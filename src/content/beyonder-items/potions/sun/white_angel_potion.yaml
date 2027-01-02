@@ -1,6 +1,7 @@
 id: white_angel_potion
 name: White Angel Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

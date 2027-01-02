@@ -1,6 +1,7 @@
 id: twilight_giant_potion
 name: Twilight Giant Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Hand of God to Twilight Giant, Sequence 0 of the Twilight Giant Pathway.

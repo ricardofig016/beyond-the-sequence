@@ -1,6 +1,7 @@
 id: undying_potion
 name: Undying Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: briber_potion
 name: Briber Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

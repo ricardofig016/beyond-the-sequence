@@ -1,6 +1,7 @@
 id: trickmaster_potion
 name: Trickmaster Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

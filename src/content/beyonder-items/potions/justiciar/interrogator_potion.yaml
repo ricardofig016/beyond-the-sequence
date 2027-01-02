@@ -1,6 +1,7 @@
 id: interrogator_potion
 name: Interrogator Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

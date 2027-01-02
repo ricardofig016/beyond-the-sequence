@@ -1,6 +1,7 @@
 id: zombie_potion
 name: Zombie Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

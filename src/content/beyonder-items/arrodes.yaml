@@ -1,6 +1,7 @@
 id: arrodes
 name: Arrodes
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sealed_artifact]
   alternativeNames: [Magic Mirror, 2-111]

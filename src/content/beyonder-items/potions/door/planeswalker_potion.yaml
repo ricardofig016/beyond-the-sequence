@@ -1,6 +1,7 @@
 id: planeswalker_potion
 name: Planeswalker Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

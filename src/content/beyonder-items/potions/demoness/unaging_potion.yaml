@@ -1,6 +1,7 @@
 id: unaging_potion
 name: Unaging Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

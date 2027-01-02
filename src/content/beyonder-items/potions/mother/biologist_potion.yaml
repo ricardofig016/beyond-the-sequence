@@ -1,6 +1,7 @@
 id: biologist_potion
 name: Biologist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -16,11 +16,10 @@ const images = Object.fromEntries(artFiles.map((file) => [file, new URL(file, ar
 const catalog = loadBeyonderItems(sources, images);
 const items = Object.entries(sources).map(([file, source]) => ({ file, item: parse(source) }));
 
-test('every Beyonder item is filed under its ID and has no gameplay fields yet', () => {
+test('every Beyonder item is filed under its ID', () => {
   assert.ok(items.length > 0);
   for (const { file, item } of items) {
     assert.equal(file.split('/').at(-1), `${item.id}.yaml`);
-    assert.deepEqual(item.gameplay, {}, file);
   }
 });
 

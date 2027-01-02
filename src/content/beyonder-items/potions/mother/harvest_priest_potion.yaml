@@ -1,6 +1,7 @@
 id: harvest_priest_potion
 name: Harvest Priest Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

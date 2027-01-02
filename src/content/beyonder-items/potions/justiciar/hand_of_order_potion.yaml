@@ -1,6 +1,7 @@
 id: hand_of_order_potion
 name: Hand of Order Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

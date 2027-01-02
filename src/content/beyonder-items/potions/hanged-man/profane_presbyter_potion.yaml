@@ -1,6 +1,7 @@
 id: profane_presbyter_potion
 name: Profane Presbyter Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

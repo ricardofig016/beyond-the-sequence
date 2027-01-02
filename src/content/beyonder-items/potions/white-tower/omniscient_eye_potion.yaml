@@ -1,6 +1,7 @@
 id: omniscient_eye_potion
 name: Omniscient Eye Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

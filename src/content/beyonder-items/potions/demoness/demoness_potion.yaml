@@ -1,6 +1,7 @@
 id: demoness_potion
 name: Demoness Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

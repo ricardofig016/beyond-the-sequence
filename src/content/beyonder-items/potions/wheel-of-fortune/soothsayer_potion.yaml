@@ -1,6 +1,7 @@
 id: soothsayer_potion
 name: Soothsayer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

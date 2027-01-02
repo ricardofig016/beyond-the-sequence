@@ -1,6 +1,7 @@
 id: arcane_scholar_potion
 name: Arcane Scholar Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

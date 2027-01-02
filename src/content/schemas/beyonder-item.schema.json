@@ -8,7 +8,13 @@
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Matches the file name." },
     "name": { "type": "string", "minLength": 1 },
-    "gameplay": { "type": "object", "additionalProperties": false },
+    "gameplay": {
+      "type": "object",
+      "additionalProperties": false, "required": ["consumable"],
+      "properties": {
+        "consumable": { "description": "True when the game uses the item up. Independent of canon.consumable.", "type": "boolean" }
+      }
+    },
     "canon": {
       "type": "object",
       "additionalProperties": false,

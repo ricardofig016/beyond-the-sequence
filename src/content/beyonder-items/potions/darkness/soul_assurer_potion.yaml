@@ -1,6 +1,7 @@
 id: soul_assurer_potion
 name: Soul Assurer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

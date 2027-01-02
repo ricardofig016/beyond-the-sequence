@@ -1,6 +1,7 @@
 id: river_of_eternal_darkness
 name: River of Eternal Darkness
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

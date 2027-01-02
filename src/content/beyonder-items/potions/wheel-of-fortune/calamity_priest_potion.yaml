@@ -1,6 +1,7 @@
 id: calamity_priest_potion
 name: Calamity Priest Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

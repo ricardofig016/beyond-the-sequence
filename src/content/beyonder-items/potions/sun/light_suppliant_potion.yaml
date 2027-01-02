@@ -1,6 +1,7 @@
 id: light_suppliant_potion
 name: Light Suppliant Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

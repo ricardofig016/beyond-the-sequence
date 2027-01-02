@@ -1,6 +1,7 @@
 id: prince_of_abolition_potion
 name: Prince of Abolition Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

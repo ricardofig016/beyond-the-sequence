@@ -1,6 +1,7 @@
 id: mystery_pryer_potion
 name: Mystery Pryer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances the drinker to Mystery Pryer, Sequence 9 of the Hermit Pathway.

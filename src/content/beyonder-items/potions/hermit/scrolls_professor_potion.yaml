@@ -1,6 +1,7 @@
 id: scrolls_professor_potion
 name: Scrolls Professor Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Warlock to Scrolls Professor, Sequence 6 of the Hermit Pathway.

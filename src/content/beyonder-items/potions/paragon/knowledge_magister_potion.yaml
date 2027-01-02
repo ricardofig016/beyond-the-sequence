@@ -1,6 +1,7 @@
 id: knowledge_magister_potion
 name: Knowledge Magister Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

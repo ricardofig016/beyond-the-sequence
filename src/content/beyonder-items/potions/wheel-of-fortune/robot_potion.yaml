@@ -1,6 +1,7 @@
 id: robot_potion
 name: Robot Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

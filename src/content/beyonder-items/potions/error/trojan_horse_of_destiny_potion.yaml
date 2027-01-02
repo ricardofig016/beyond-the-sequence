@@ -1,6 +1,7 @@
 id: trojan_horse_of_destiny_potion
 name: Trojan Horse of Destiny Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

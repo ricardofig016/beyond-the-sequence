@@ -1,6 +1,7 @@
 id: brood_hive
 name: Brood Hive
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

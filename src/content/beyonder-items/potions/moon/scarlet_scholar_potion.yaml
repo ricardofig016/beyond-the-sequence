@@ -1,6 +1,7 @@
 id: scarlet_scholar_potion
 name: Scarlet Scholar Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Potions Professor to Scarlet Scholar, Sequence 5 of the Moon Pathway.

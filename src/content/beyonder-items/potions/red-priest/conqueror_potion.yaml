@@ -1,6 +1,7 @@
 id: conqueror_potion
 name: Conqueror Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

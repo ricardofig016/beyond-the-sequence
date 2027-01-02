@@ -1,6 +1,7 @@
 id: author_potion
 name: Author Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Discerner to Author, Sequence 1 of the Visionary Pathway.

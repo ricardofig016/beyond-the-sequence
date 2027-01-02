@@ -1,6 +1,7 @@
 id: misfortune_mage_potion
 name: Misfortune Mage Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

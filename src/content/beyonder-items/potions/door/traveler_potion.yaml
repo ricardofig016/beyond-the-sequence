@@ -1,6 +1,7 @@
 id: traveler_potion
 name: Traveler Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

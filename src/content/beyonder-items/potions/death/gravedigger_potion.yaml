@@ -1,6 +1,7 @@
 id: gravedigger_potion
 name: Gravedigger Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

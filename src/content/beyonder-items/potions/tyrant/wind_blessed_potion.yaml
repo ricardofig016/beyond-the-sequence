@@ -1,6 +1,7 @@
 id: wind_blessed_potion
 name: Wind-blessed Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: wanderer_potion
 name: Wanderer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

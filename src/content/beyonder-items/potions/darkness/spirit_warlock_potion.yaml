@@ -1,6 +1,7 @@
 id: spirit_warlock_potion
 name: Spirit Warlock Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

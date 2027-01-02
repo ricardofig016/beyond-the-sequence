@@ -1,6 +1,7 @@
 id: mentor_of_deceit_potion
 name: Mentor of Deceit Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

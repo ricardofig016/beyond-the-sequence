@@ -1,6 +1,7 @@
 id: clairvoyant_potion
 name: Clairvoyant Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Mysticologist to Clairvoyant, Sequence 3 of the Hermit Pathway.

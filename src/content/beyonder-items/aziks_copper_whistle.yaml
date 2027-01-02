@@ -1,6 +1,7 @@
 id: aziks_copper_whistle
 name: Azik's Copper Whistle
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [mystical_item]
   description: A whistle Azik Eggers gave Klein so Klein could contact him quickly and in secret.

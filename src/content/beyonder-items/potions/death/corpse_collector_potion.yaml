@@ -1,6 +1,7 @@
 id: corpse_collector_potion
 name: Corpse Collector Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

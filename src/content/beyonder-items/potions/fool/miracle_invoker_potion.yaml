@@ -1,6 +1,7 @@
 id: miracle_invoker_potion
 name: Miracle Invoker Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Scholar of Yore to Miracle Invoker, Sequence 2 of the Fool Pathway.

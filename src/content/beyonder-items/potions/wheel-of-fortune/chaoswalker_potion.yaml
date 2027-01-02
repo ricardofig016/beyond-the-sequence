@@ -1,6 +1,7 @@
 id: chaoswalker_potion
 name: Chaoswalker Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

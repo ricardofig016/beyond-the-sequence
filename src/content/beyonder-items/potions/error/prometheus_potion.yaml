@@ -1,6 +1,7 @@
 id: prometheus_potion
 name: Prometheus Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

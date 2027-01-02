@@ -1,6 +1,7 @@
 id: weapon_master_potion
 name: Weapon Master Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Pugilist to Weapon Master, Sequence 7 of the Twilight Giant Pathway.

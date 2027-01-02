@@ -1,6 +1,7 @@
 id: nightmare_potion
 name: Nightmare Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

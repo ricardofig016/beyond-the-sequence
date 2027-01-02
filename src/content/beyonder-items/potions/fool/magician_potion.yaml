@@ -1,6 +1,7 @@
 id: magician_potion
 name: Magician Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Clown to Magician, Sequence 7 of the Fool Pathway.

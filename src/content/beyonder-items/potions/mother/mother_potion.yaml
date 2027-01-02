@@ -1,6 +1,7 @@
 id: mother_potion
 name: Mother Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

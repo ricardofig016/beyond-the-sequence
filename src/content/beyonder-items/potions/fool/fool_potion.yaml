@@ -1,6 +1,7 @@
 id: fool_potion
 name: Fool Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances an Attendant of Mysteries to Fool, Sequence 0 of the Fool Pathway.

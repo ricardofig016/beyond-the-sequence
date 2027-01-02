@@ -1,6 +1,7 @@
 id: disciplinary_paladin_potion
 name: Disciplinary Paladin Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

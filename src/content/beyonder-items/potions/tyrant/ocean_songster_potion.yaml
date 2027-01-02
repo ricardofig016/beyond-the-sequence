@@ -1,6 +1,7 @@
 id: ocean_songster_potion
 name: Ocean Songster Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

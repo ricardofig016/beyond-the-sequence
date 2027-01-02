@@ -1,6 +1,7 @@
 id: planter_potion
 name: Planter Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

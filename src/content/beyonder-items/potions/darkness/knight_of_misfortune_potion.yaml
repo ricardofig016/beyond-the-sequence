@@ -1,6 +1,7 @@
 id: knight_of_misfortune_potion
 name: Knight of Misfortune Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

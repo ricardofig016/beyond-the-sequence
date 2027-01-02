@@ -1,6 +1,7 @@
 id: despair_potion
 name: Despair Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

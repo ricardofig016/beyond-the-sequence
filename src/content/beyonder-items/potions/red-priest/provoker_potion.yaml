@@ -1,6 +1,7 @@
 id: provoker_potion
 name: Provoker Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

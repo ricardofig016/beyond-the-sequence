@@ -1,6 +1,7 @@
 id: affliction_potion
 name: Affliction Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

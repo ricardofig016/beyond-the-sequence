@@ -1,6 +1,7 @@
 id: assassin_potion
 name: Assassin Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

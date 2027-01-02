@@ -1,6 +1,7 @@
 id: appraiser_potion
 name: Appraiser Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: life_giver_potion
 name: Life-Giver Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a High Summoner to Life-Giver, Sequence 2 of the Moon Pathway.

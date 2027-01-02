@@ -1,6 +1,7 @@
 id: frenzied_mage_potion
 name: Frenzied Mage Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

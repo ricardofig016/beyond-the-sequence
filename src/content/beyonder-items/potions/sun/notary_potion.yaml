@@ -1,6 +1,7 @@
 id: notary_potion
 name: Notary Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

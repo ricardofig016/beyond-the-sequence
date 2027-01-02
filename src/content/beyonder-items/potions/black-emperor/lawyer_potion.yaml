@@ -1,6 +1,7 @@
 id: lawyer_potion
 name: Lawyer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

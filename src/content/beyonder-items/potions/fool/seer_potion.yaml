@@ -1,6 +1,7 @@
 id: seer_potion
 name: Seer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances the drinker to Seer, Sequence 9 of the Fool Pathway.

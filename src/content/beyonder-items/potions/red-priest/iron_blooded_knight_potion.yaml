@@ -1,6 +1,7 @@
 id: iron_blooded_knight_potion
 name: Iron-blooded Knight Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

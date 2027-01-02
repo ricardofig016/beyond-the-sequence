@@ -1,6 +1,7 @@
 id: prisoner_potion
 name: Prisoner Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

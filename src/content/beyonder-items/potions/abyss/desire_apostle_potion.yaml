@@ -1,6 +1,7 @@
 id: desire_apostle_potion
 name: Desire Apostle Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

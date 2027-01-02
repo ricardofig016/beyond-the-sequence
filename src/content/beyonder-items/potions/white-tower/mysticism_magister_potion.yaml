@@ -1,6 +1,7 @@
 id: mysticism_magister_potion
 name: Mysticism Magister Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

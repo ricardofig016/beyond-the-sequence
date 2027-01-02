@@ -1,6 +1,7 @@
 id: mentor_of_disorder_potion
 name: Mentor of Disorder Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

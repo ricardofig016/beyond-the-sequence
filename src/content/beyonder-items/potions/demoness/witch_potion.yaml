@@ -1,6 +1,7 @@
 id: witch_potion
 name: Witch Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

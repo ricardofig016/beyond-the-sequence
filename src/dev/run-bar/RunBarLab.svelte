@@ -21,16 +21,14 @@
     .map(([path, module]) => ({ id: path.slice('./designs/'.length, -'.svelte'.length), ...module }))
     .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 
-  // Which items are consumables is not in the item data yet, so the lab decides.
-  const consumableIds = ['slumber_charm', 'aziks_copper_whistle'];
   // Art that fills its whole rectangle instead of being a cut-out object.
   const paintingIds = ['angel_of_concealment', 'spirit_mediums_mirror'];
   const withArt = itemCatalog.items.filter((item) => item.image && !item.canon?.potion);
   const itemPool = [
     ...withArt.filter(({ id }) => id === 'creeping_hunger'),
-    ...withArt.filter(({ id }) => id !== 'creeping_hunger' && !consumableIds.includes(id)),
+    ...withArt.filter(({ id, gameplay }) => id !== 'creeping_hunger' && !gameplay.consumable),
   ];
-  const consumablePool = consumableIds.map((id) => withArt.find((item) => item.id === id)!);
+  const consumablePool = withArt.filter(({ gameplay }) => gameplay.consumable);
   const take = (pool: typeof withArt, count: number): HudItem[] =>
     Array.from({ length: count }, (_, i) => {
       const item = pool[i % pool.length];

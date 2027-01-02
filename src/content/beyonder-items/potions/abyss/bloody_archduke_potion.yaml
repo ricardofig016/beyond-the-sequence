@@ -1,6 +1,7 @@
 id: bloody_archduke_potion
 name: Bloody Archduke Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

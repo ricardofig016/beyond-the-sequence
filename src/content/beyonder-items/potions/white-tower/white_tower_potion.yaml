@@ -1,6 +1,7 @@
 id: white_tower_potion
 name: White Tower Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

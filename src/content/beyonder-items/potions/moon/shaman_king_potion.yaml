@@ -1,6 +1,7 @@
 id: shaman_king_potion
 name: Shaman King Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Scarlet Scholar to Shaman King, Sequence 4 of the Moon Pathway.

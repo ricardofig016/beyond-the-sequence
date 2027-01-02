@@ -1,6 +1,7 @@
 id: conspirer_potion
 name: Conspirer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

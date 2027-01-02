@@ -1,6 +1,7 @@
 id: wheel_of_fortune_potion
 name: Wheel of Fortune Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

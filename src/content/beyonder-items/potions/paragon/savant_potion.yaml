@@ -1,6 +1,7 @@
 id: savant_potion
 name: Savant Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

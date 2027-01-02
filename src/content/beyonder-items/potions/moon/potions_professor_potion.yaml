@@ -1,6 +1,7 @@
 id: potions_professor_potion
 name: Potions Professor Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Vampire to Potions Professor, Sequence 6 of the Moon Pathway.

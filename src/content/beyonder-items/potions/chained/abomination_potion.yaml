@@ -1,6 +1,7 @@
 id: abomination_potion
 name: Abomination Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

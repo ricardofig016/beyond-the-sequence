@@ -1,6 +1,7 @@
 id: attendant_of_mysteries_potion
 name: Attendant of Mysteries Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Miracle Invoker to Attendant of Mysteries, Sequence 1 of the Fool Pathway.

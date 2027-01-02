@@ -1,6 +1,7 @@
 id: instigator_potion
 name: Instigator Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

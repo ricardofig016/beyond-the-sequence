@@ -1,6 +1,7 @@
 id: key_of_stars_potion
 name: Key of Stars Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

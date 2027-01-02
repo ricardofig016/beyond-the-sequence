@@ -1,6 +1,7 @@
 id: city_of_calamity
 name: City of Calamity
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

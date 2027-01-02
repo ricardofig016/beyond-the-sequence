@@ -1,6 +1,7 @@
 id: monster_potion
 name: Monster Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

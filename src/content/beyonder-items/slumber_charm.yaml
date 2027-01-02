@@ -1,6 +1,7 @@
 id: slumber_charm
 name: Slumber Charm
-gameplay: {}
+gameplay:
+  consumable: true
 canon:
   types: [charm]
   description: A silver charm that forces everyone in its area to sleep.

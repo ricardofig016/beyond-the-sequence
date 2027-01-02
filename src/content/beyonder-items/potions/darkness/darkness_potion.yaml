@@ -1,6 +1,7 @@
 id: darkness_potion
 name: Darkness Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

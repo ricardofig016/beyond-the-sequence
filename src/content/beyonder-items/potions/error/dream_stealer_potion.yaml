@@ -1,6 +1,7 @@
 id: dream_stealer_potion
 name: Dream Stealer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

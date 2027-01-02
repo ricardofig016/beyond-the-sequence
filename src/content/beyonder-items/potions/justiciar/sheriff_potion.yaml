@@ -1,6 +1,7 @@
 id: sheriff_potion
 name: Sheriff Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

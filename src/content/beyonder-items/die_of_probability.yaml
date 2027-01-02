@@ -1,6 +1,7 @@
 id: die_of_probability
 name: Die of Probability
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [uniqueness, sealed_artifact]
   description: The Uniqueness of the Wheel of Fortune Pathway in the form of a die. Its upward face decides the luck of its holder. It is alive and always swings between unlucky and lucky.

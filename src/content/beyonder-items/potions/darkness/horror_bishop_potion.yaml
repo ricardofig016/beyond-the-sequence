@@ -1,6 +1,7 @@
 id: horror_bishop_potion
 name: Horror Bishop Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

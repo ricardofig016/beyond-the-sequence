@@ -1,6 +1,7 @@
 id: sea_king_potion
 name: Sea King Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

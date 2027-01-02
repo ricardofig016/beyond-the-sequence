@@ -1,6 +1,7 @@
 id: knowledge_moor
 name: Knowledge Moor
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

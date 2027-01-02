@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 export interface BeyonderItem {
   id: string;
   name: string;
-  gameplay: Record<string, unknown>;
+  gameplay: { consumable: boolean };
   canon: {
     types: string[] | null;
     asOf?: { book: string; chapter?: number };

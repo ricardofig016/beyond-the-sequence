@@ -1,6 +1,7 @@
 id: spirit_mediums_mirror
 name: Spirit Medium's Mirror
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sealed_artifact]
   alternativeNames: [3-0217]

@@ -1,6 +1,7 @@
 id: bard_potion
 name: Bard Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

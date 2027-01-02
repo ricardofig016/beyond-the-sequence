@@ -1,6 +1,7 @@
 id: artisan_potion
 name: Artisan Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

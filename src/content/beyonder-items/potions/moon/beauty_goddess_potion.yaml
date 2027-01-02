@@ -1,6 +1,7 @@
 id: beauty_goddess_potion
 name: Beauty Goddess Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Life-Giver to Beauty Goddess, Sequence 1 of the Moon Pathway.

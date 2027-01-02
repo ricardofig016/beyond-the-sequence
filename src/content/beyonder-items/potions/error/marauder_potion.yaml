@@ -1,6 +1,7 @@
 id: marauder_potion
 name: Marauder Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: balancer_potion
 name: Balancer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

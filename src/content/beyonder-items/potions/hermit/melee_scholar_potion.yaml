@@ -1,6 +1,7 @@
 id: melee_scholar_potion
 name: Melee Scholar Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Mystery Pryer to Melee Scholar, Sequence 8 of the Hermit Pathway.

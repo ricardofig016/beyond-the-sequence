@@ -1,6 +1,7 @@
 id: listener_potion
 name: Listener Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

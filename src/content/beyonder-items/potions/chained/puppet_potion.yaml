@@ -1,6 +1,7 @@
 id: puppet_potion
 name: Puppet Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

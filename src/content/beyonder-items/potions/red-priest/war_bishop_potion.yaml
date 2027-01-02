@@ -1,6 +1,7 @@
 id: war_bishop_potion
 name: War Bishop Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

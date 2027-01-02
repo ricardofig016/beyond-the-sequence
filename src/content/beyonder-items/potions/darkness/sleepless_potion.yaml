@@ -1,6 +1,7 @@
 id: sleepless_potion
 name: Sleepless Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

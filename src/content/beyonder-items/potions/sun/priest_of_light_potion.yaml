@@ -1,6 +1,7 @@
 id: priest_of_light_potion
 name: Priest of Light Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

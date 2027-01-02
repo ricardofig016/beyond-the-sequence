@@ -1,6 +1,7 @@
 id: desolate_matriarch_potion
 name: Desolate Matriarch Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: magic_wishing_lamp
 name: Magic Wishing Lamp
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sealed_artifact]
   alternativeNames: [0-05]

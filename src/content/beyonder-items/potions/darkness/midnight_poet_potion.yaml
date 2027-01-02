@@ -1,6 +1,7 @@
 id: midnight_poet_potion
 name: Midnight Poet Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

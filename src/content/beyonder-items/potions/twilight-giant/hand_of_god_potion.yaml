@@ -1,6 +1,7 @@
 id: hand_of_god_potion
 name: Hand of God Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Glory to Hand of God, Sequence 1 of the Twilight Giant Pathway.

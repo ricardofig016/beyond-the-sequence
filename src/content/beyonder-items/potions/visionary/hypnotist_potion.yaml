@@ -1,6 +1,7 @@
 id: hypnotist_potion
 name: Hypnotist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Psychiatrist to Hypnotist, Sequence 6 of the Visionary Pathway.

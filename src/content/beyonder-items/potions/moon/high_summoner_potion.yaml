@@ -1,6 +1,7 @@
 id: high_summoner_potion
 name: High Summoner Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Shaman King to High Summoner, Sequence 3 of the Moon Pathway.

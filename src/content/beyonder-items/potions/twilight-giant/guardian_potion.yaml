@@ -1,6 +1,7 @@
 id: guardian_potion
 name: Guardian Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Dawn Paladin to Guardian, Sequence 5 of the Twilight Giant Pathway.

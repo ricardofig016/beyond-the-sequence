@@ -1,6 +1,7 @@
 id: constellations_master_potion
 name: Constellations Master Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Scrolls Professor to Constellations Master, Sequence 5 of the Hermit Pathway.

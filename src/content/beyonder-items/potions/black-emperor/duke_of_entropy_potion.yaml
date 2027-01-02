@@ -1,6 +1,7 @@
 id: duke_of_entropy_potion
 name: Duke of Entropy Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

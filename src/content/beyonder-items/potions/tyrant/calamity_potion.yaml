@@ -1,6 +1,7 @@
 id: calamity_potion
 name: Calamity Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

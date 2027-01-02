@@ -1,6 +1,7 @@
 id: nightwatcher_potion
 name: Nightwatcher Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

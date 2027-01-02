@@ -1,6 +1,7 @@
 id: criminal_potion
 name: Criminal Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

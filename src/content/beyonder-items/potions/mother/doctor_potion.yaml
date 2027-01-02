@@ -1,6 +1,7 @@
 id: doctor_potion
 name: Doctor Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: filthy_monarch_potion
 name: Filthy Monarch Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: prophet_potion
 name: Prophet Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

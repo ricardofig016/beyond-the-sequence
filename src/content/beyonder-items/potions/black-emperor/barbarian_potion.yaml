@@ -1,6 +1,7 @@
 id: barbarian_potion
 name: Barbarian Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

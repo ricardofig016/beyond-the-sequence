@@ -1,6 +1,7 @@
 id: detective_potion
 name: Detective Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

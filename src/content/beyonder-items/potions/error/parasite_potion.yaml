@@ -1,6 +1,7 @@
 id: parasite_potion
 name: Parasite Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

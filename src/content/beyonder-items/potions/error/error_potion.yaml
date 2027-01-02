@@ -1,6 +1,7 @@
 id: error_potion
 name: Error Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

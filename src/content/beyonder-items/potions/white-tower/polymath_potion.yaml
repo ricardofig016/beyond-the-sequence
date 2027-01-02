@@ -1,6 +1,7 @@
 id: polymath_potion
 name: Polymath Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

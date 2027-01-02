@@ -1,6 +1,7 @@
 id: student_of_ratiocination_potion
 name: Student of Ratiocination Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

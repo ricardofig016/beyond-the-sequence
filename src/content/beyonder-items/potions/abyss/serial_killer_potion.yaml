@@ -1,6 +1,7 @@
 id: serial_killer_potion
 name: Serial Killer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

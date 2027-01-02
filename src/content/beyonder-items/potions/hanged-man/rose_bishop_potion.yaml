@@ -1,6 +1,7 @@
 id: rose_bishop_potion
 name: Rose Bishop Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

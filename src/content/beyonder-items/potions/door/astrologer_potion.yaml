@@ -1,6 +1,7 @@
 id: astrologer_potion
 name: Astrologer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

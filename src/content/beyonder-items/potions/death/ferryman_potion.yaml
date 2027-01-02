@@ -1,6 +1,7 @@
 id: ferryman_potion
 name: Ferryman Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: gatekeeper_potion
 name: Gatekeeper Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

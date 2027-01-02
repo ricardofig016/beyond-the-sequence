@@ -1,6 +1,7 @@
 id: death_consul_potion
 name: Death Consul Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

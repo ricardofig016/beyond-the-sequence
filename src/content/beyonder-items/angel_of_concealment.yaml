@@ -1,6 +1,7 @@
 id: angel_of_concealment
 name: Angel of Concealment
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sealed_artifact]
   alternativeNames: [0-17, Mother of the Sky]

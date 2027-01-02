@@ -1,6 +1,7 @@
 id: servant_of_concealment_potion
 name: Servant of Concealment Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: lunatic_potion
 name: Lunatic Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

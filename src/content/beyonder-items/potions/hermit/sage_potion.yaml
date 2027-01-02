@@ -1,6 +1,7 @@
 id: sage_potion
 name: Sage Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Clairvoyant to Sage, Sequence 2 of the Hermit Pathway.

@@ -1,6 +1,7 @@
 id: scholar_of_yore_potion
 name: Scholar of Yore Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Bizarro Sorcerer to Scholar of Yore, Sequence 3 of the Fool Pathway.

@@ -1,6 +1,7 @@
 id: illuminator_potion
 name: Illuminator Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

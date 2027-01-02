@@ -1,6 +1,7 @@
 id: mysticologist_potion
 name: Mysticologist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Constellations Master to Mysticologist, Sequence 4 of the Hermit Pathway.

@@ -1,6 +1,7 @@
 id: chaos_sea
 name: Chaos Sea
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

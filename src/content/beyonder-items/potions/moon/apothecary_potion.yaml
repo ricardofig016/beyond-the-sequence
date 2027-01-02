@@ -1,6 +1,7 @@
 id: apothecary_potion
 name: Apothecary Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances the drinker to Apothecary, Sequence 9 of the Moon Pathway.

@@ -1,6 +1,7 @@
 id: archaeologist_potion
 name: Archaeologist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

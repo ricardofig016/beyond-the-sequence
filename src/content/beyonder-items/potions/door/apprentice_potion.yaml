@@ -1,6 +1,7 @@
 id: apprentice_potion
 name: Apprentice Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

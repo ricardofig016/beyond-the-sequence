@@ -1,6 +1,7 @@
 id: shadow_ascetic_potion
 name: Shadow Ascetic Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

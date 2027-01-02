@@ -1,6 +1,7 @@
 id: scribe_potion
 name: Scribe Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

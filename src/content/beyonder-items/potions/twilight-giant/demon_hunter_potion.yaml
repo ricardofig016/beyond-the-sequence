@@ -1,6 +1,7 @@
 id: demon_hunter_potion
 name: Demon Hunter Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Guardian to Demon Hunter, Sequence 4 of the Twilight Giant Pathway.

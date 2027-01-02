@@ -1,6 +1,7 @@
 id: paragon_potion
 name: Paragon Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: faceless_potion
 name: Faceless Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Magician to Faceless, Sequence 6 of the Fool Pathway.

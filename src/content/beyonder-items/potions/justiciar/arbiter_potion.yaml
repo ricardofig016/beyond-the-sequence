@@ -1,6 +1,7 @@
 id: arbiter_potion
 name: Arbiter Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

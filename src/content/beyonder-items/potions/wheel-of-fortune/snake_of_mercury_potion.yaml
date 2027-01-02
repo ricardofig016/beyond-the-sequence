@@ -1,6 +1,7 @@
 id: snake_of_mercury_potion
 name: Snake of Mercury Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

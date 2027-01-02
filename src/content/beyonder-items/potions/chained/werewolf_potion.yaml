@@ -1,6 +1,7 @@
 id: werewolf_potion
 name: Werewolf Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

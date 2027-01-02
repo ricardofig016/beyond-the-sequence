@@ -1,6 +1,7 @@
 id: abyss_potion
 name: Abyss Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

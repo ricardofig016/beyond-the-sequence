@@ -1,6 +1,7 @@
 id: door_potion
 name: Door Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: dream_weaver_potion
 name: Dream Weaver Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Manipulator to Dream Weaver, Sequence 3 of the Visionary Pathway.

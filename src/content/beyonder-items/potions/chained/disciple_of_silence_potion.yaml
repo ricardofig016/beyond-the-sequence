@@ -1,6 +1,7 @@
 id: disciple_of_silence_potion
 name: Disciple of Silence Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

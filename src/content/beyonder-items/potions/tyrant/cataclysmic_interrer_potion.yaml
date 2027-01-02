@@ -1,6 +1,7 @@
 id: cataclysmic_interrer_potion
 name: Cataclysmic Interrer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

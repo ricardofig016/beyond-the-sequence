@@ -1,6 +1,7 @@
 id: solar_high_priest_potion
 name: Solar High Priest Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

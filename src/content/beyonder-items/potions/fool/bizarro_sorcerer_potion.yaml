@@ -1,6 +1,7 @@
 id: bizarro_sorcerer_potion
 name: Bizarro Sorcerer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Marionettist to Bizarro Sorcerer, Sequence 4 of the Fool Pathway.

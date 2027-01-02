@@ -1,6 +1,7 @@
 id: swindler_potion
 name: Swindler Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

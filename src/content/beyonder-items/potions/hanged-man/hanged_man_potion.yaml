@@ -1,6 +1,7 @@
 id: hanged_man_potion
 name: Hanged Man Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

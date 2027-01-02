@@ -1,6 +1,7 @@
 id: chaos_hunter_potion
 name: Chaos Hunter Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

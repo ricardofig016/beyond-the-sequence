@@ -1,6 +1,7 @@
 id: red_priest_potion
 name: Red Priest Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

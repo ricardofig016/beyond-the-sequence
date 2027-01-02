@@ -1,6 +1,7 @@
 id: spirit_guide_potion
 name: Spirit Guide Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

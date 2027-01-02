@@ -1,6 +1,7 @@
 id: dawn_paladin_potion
 name: Dawn Paladin Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Weapon Master to Dawn Paladin, Sequence 6 of the Twilight Giant Pathway.

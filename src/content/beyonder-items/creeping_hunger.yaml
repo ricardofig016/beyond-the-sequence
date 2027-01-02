@@ -1,6 +1,7 @@
 id: creeping_hunger
 name: Creeping Hunger
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sealed_artifact]
   description: A glove that captures souls and lets its wearer use their Beyonder abilities. It is always hungry for flesh and souls and intensely afraid of mushrooms. This record describes it after it fused with Mr. A's characteristic and Azik sealed it for the second time.

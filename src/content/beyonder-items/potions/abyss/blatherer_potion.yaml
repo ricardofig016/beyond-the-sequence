@@ -1,6 +1,7 @@
 id: blatherer_potion
 name: Blatherer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

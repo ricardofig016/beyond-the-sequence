@@ -1,6 +1,7 @@
 id: key_of_light
 name: Key of Light
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

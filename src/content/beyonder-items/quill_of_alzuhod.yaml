@@ -1,6 +1,7 @@
 id: quill_of_alzuhod
 name: Quill of Alzuhod
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sealed_artifact]
   alternativeNames: [0-08]

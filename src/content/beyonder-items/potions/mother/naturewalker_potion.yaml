@@ -1,6 +1,7 @@
 id: naturewalker_potion
 name: Naturewalker Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: psychiatrist_potion
 name: Psychiatrist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Telepathist to Psychiatrist, Sequence 7 of the Visionary Pathway.

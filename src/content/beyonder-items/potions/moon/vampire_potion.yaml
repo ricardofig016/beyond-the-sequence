@@ -1,6 +1,7 @@
 id: vampire_potion
 name: Vampire Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Beast Tamer to Vampire, Sequence 7 of the Moon Pathway.

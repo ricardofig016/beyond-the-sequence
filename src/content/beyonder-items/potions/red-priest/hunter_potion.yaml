@@ -1,6 +1,7 @@
 id: hunter_potion
 name: Hunter Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

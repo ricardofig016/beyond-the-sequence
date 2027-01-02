@@ -1,6 +1,7 @@
 id: reader_potion
 name: Reader Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: sun_potion
 name: Sun Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: cognizer_potion
 name: Cognizer Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

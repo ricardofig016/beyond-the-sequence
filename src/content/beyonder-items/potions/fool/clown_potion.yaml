@@ -1,6 +1,7 @@
 id: clown_potion
 name: Clown Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Seer to Clown, Sequence 8 of the Fool Pathway.

@@ -1,6 +1,7 @@
 id: earl_of_the_fallen_potion
 name: Earl of the Fallen Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

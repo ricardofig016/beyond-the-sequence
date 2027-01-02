@@ -1,6 +1,7 @@
 id: sefirah_castle
 name: Sefirah Castle
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

@@ -1,6 +1,7 @@
 id: spectator_potion
 name: Spectator Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances the drinker to Spectator, Sequence 9 of the Visionary Pathway.

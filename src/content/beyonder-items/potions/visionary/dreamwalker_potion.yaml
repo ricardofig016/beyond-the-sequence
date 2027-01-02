@@ -1,6 +1,7 @@
 id: dreamwalker_potion
 name: Dreamwalker Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Hypnotist to Dreamwalker, Sequence 5 of the Visionary Pathway.

@@ -1,6 +1,7 @@
 id: pale_emperor_potion
 name: Pale Emperor Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

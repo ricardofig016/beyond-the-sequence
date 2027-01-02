@@ -1,6 +1,7 @@
 id: tyrant_potion
 name: Tyrant Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

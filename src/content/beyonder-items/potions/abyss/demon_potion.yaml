@@ -1,6 +1,7 @@
 id: demon_potion
 name: Demon Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

@@ -1,6 +1,7 @@
 id: tenebrous_world
 name: Tenebrous World
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

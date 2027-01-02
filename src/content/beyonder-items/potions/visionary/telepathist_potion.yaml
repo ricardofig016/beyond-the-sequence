@@ -1,6 +1,7 @@
 id: telepathist_potion
 name: Telepathist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Spectator to Telepathist, Sequence 8 of the Visionary Pathway.

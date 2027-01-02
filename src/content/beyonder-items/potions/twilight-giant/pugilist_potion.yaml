@@ -1,6 +1,7 @@
 id: pugilist_potion
 name: Pugilist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   alternativeNames: [Gladiator Potion]

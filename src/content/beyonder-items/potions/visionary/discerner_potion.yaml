@@ -1,6 +1,7 @@
 id: discerner_potion
 name: Discerner Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   description: The potion that advances a Dream Weaver to Discerner, Sequence 2 of the Visionary Pathway.

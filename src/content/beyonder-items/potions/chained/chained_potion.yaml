@@ -1,6 +1,7 @@
 id: chained_potion
 name: Chained Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

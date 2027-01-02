@@ -1,6 +1,7 @@
 id: ancient_alchemist_potion
 name: Ancient Alchemist Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

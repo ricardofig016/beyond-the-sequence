@@ -1,6 +1,7 @@
 id: gift_of_the_land
 name: Gift of the Land
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sealed_artifact]
   description: The corpse of Giant Queen Omebella. It fed the City of Silver in the Forsaken Land of the Gods for thousands of years, at the price of turning its dead into Evil Spirits. It is sentient and was revived in 1359 of the Fifth Epoch.

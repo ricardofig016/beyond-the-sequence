@@ -1,6 +1,7 @@
 id: nation_of_disorder
 name: Nation of Disorder
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [sefirah]
   asOf:

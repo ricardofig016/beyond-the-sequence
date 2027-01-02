@@ -1,6 +1,7 @@
 id: reaper_potion
 name: Reaper Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

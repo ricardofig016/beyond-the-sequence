@@ -1,6 +1,7 @@
 id: folk_of_rage_potion
 name: Folk of Rage Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []

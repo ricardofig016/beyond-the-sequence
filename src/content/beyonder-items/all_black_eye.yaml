@@ -1,6 +1,7 @@
 id: all_black_eye
 name: All-Black Eye
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [beyonder_characteristic, sealed_artifact]
   description: Rosago's Marionettist characteristic, contaminated by the True Creator. Klein purified it and used it in his Sequence 5 potion.

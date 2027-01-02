@@ -1,6 +1,7 @@
 id: trinity_templar_potion
 name: Trinity Templar Potion
-gameplay: {}
+gameplay:
+  consumable: false
 canon:
   types: [potion]
   appearance: []
