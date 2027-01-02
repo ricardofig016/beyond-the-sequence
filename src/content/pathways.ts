@@ -15,6 +15,8 @@ export interface Pathway {
   readonly id: string;
   readonly name: string;
   readonly archetype: Archetype;
+  /** ID of the Sefirah of the pathway's group. */
+  readonly sefirah: string;
   readonly earlyPowers: string;
   readonly color: string;
   /** Cards added to the shared starting deck, one entry per copy. */
@@ -38,6 +40,7 @@ export function loadPathways(records: Record<string, string>): readonly Pathway[
     const invalid = [
       !isText(data.name) && 'name',
       !Object.hasOwn(archetypes, data.archetype) && 'archetype',
+      !isText(data.sefirah) && 'sefirah',
       !isText(data.earlyPowers) && 'earlyPowers',
       !/^#[0-9a-f]{6}$/i.test(data.color) && 'color',
       data.startingCards !== undefined && !(Array.isArray(data.startingCards) && data.startingCards.every(isText)) && 'startingCards',

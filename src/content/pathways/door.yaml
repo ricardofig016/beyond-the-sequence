@@ -1,5 +1,6 @@
 name: Door
 archetype: Adaptation
+sefirah: sefirah_castle
 earlyPowers: Opening passages and magical tricks
 color: "#52B1CA"
 character:

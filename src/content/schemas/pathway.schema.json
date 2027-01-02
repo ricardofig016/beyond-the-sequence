@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pathway",
+  "type": "object",
+  "properties": {
+    "name": { "description": "The Sequence 0 name. The file name is the pathway ID.", "$ref": "#/$defs/text" },
+    "archetype": { "enum": ["Combat", "Control", "Adaptation", "Mysticism", "Empowerment"] },
+    "sefirah": {
+      "description": "The Sefirah of the pathway's group. Matches a Beyonder item ID and a folder in src/art/sefirot.",
+      "enum": [
+        "sefirah_castle", "chaos_sea", "river_of_eternal_darkness", "brood_hive", "knowledge_moor",
+        "tenebrous_world", "key_of_light", "city_of_calamity", "nation_of_disorder"
+      ]
+    },
+    "earlyPowers": { "$ref": "#/$defs/text" },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "startingCards": {
+      "description": "Cards added to the shared starting deck, one entry per copy.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "character": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "face": { "description": "How far across the image the face sits, in percent.", "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "required": ["name", "face"],
+      "additionalProperties": false
+    },
+    "sequences": {
+      "description": "Sequence names from 9 to 1.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[1-9]$" },
+      "minProperties": 9,
+      "additionalProperties": { "$ref": "#/$defs/text" }
+    }
+  },
+  "required": ["name", "archetype", "sefirah", "earlyPowers", "color", "sequences"],
+  "additionalProperties": false,
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 }
+  }
+}

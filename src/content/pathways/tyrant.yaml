@@ -1,5 +1,6 @@
 name: Tyrant
 archetype: Combat
+sefirah: chaos_sea
 earlyPowers: Physical enhancement and rage
 color: "#6E99E3"
 character:

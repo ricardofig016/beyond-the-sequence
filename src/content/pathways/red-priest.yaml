@@ -1,5 +1,6 @@
 name: Red Priest
 archetype: Combat
+sefirah: city_of_calamity
 earlyPowers: Tracking, traps and provocation
 color: "#BC352D"
 character:

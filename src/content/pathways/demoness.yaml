@@ -1,5 +1,6 @@
 name: Demoness
 archetype: Combat
+sefirah: city_of_calamity
 earlyPowers: Stealth and assassination
 color: "#EE9DC8"
 character:

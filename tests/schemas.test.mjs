@@ -12,7 +12,7 @@ const content = new URL('../src/content/', import.meta.url);
 const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
 
-for (const [schema, folder] of [['card', 'cards'], ['beyonder-item', 'beyonder-items']]) {
+for (const [schema, folder] of [['card', 'cards'], ['beyonder-item', 'beyonder-items'], ['pathway', 'pathways']]) {
   test(`every file in ${folder} matches the ${schema} schema`, () => {
     const validate = ajv.compile(JSON.parse(readFileSync(new URL(`schemas/${schema}.schema.json`, content), 'utf8')));
     const root = new URL(`${folder}/`, content);
