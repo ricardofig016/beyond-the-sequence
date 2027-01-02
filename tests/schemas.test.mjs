@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
@@ -14,8 +16,11 @@ for (const [schema, folder] of [['card', 'cards'], ['beyonder-item', 'beyonder-i
   test(`every file in ${folder} matches the ${schema} schema`, () => {
     const validate = ajv.compile(JSON.parse(readFileSync(new URL(`schemas/${schema}.schema.json`, content), 'utf8')));
     const root = new URL(`${folder}/`, content);
-    const files = readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.yaml'));
+    const files = readdirSync(root, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => relative(fileURLToPath(root), join(entry.parentPath, entry.name)));
     assert.ok(files.length > 0);
+    assert.deepEqual(files.filter((file) => !file.endsWith('.yaml')), [], 'the game only loads .yaml files');
     const errors = files.flatMap((file) => {
       const path = file.replaceAll('\\', '/');
       if (validate(parse(readFileSync(new URL(path, root), 'utf8')))) return [];
