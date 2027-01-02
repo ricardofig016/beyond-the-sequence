@@ -12,8 +12,8 @@
 
   const chosen: HudParts = { Item, Vitals: VitalTubes, Convergence: CrimsonMoon, Deck: CardPile, Settings: GearButton, stabilityIcon: Brain };
 
-  // The lab passes its own parts to try others in the same bar.
-  let { hud, onDeck, onSettings, parts = chosen }: HudProps & { parts?: HudParts } = $props();
+  // The lab passes its own parts and watermark to try others in the same bar.
+  let { hud, onDeck, onSettings, parts = chosen, watermark = hud.pathway.symbol.line }: HudProps & { parts?: HudParts; watermark?: string } = $props();
 </script>
 
 <div class="hud" style:--way={hud.pathway.color}>
@@ -23,7 +23,7 @@
     <div class="hang">
       <div class="trim">
         <div class="cloth">
-          <img class="watermark" src={hud.pathway.symbol.line} alt="" />
+          <img class="watermark" src={watermark} alt="" />
           <div class="crest" class:saint={hud.pathway.sequence === 1}>
             <SequenceCrest pathway={hud.pathway} size={hud.pathway.sequence === 1 ? 68 : 78} />
           </div>
