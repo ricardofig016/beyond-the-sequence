@@ -8,7 +8,7 @@
   import { createDeck } from '../../../engine/deck.ts';
   import type { RouteRun } from '../../../engine/route.ts';
   import { pathways } from '../../../ui/pathwayCatalog.ts';
-  import { runRules } from '../../../ui/runRules.ts';
+  import { runRules } from '../../../content/run.ts';
   import type { HudProps } from '../../../ui/hud/model.ts';
 
   let { hud, onDeck }: HudProps = $props();

@@ -5,7 +5,7 @@
   import { startingCards } from '../engine/deck.ts';
   import { archetypes } from '../content/pathways.ts';
   import type { Pathway } from '../content/pathways.ts';
-  import { runRules } from './runRules.ts';
+  import { runRules } from '../content/run.ts';
   import Card from './Card.svelte';
   import { parallax } from './motion.ts';
   import { character, symbol } from './theme.ts';

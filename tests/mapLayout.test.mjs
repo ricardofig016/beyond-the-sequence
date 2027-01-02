@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { conceptMap } from '../src/engine/route.ts';
 import { layoutMap } from '../src/ui/mapLayout.ts';
 

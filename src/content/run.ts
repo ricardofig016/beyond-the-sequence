@@ -1,5 +1,6 @@
 import { parse } from 'yaml';
 import type { CardId } from './cards';
+import source from './run.yaml?raw';
 
 export interface RunRules {
   readonly startingHealth: number;
@@ -13,5 +14,4 @@ export interface RunRules {
   readonly restHealing: number;
 }
 
-/** Takes the file's contents, so that Vite and Node tests can share it. */
-export const loadRunRules = (source: string) => parse(source) as RunRules;
+export const runRules = parse(source) as RunRules;

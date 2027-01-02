@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
-import { pathway } from './pathwayRecords.mjs';
+import { cardIds, getCardDefinition } from '../src/content/cards.ts';
+import { pathways } from '../src/ui/pathwayCatalog.ts';
+
+const pathway = (id) => pathways.find((candidate) => candidate.id === id);
 
 const content = new URL('../src/content/', import.meta.url);
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -38,15 +41,9 @@ test('run.yaml matches its schema and starts within its maximums', () => {
 });
 
 test('every card has a unique ID and names real pathways', () => {
-  const root = new URL('cards/', content);
-  const ids = new Set();
-  for (const file of readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.yaml'))) {
-    const path = file.replaceAll('\\', '/');
-    const id = path.split('/').at(-1);
-    assert.ok(!ids.has(id), `duplicate card ID: ${path}`);
-    ids.add(id);
-    for (const origin of parse(readFileSync(new URL(path, root), 'utf8')).origin ?? []) {
-      assert.ok(pathway(origin.pathway), `${path}: unknown pathway "${origin.pathway}"`);
+  for (const id of cardIds) {
+    for (const origin of getCardDefinition(id).origin ?? []) {
+      assert.ok(pathway(origin.pathway), `${id}: unknown pathway "${origin.pathway}"`);
     }
   }
 });

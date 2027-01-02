@@ -31,7 +31,7 @@ export interface Pathway {
 
 const isText = (value: unknown) => typeof value === 'string' && value !== '';
 
-/** Takes file contents keyed by path, so that Vite, Node tests and scripts can share it. */
+/** Takes file contents keyed by path, so that tests can pass invalid records. */
 export function loadPathways(records: Record<string, string>): readonly Pathway[] {
   const pathways = Object.entries(records).map(([path, source]): Pathway => {
     const id = path.slice(path.lastIndexOf('/') + 1, -'.yaml'.length);

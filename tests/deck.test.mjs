@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
-import { test } from 'node:test';
-import { parse } from 'yaml';
+import { test } from 'vitest';
 import { createDeck, startingCards } from '../src/engine/deck.ts';
-import { loadRunRules } from '../src/content/run.ts';
-import { pathways } from './pathwayRecords.mjs';
+import { getCardDefinition } from '../src/content/cards.ts';
+import { runRules } from '../src/content/run.ts';
+import { pathways } from '../src/ui/pathwayCatalog.ts';
 
-const { startingDeck } = loadRunRules(readFileSync(new URL('../src/content/run.yaml', import.meta.url), 'utf8'));
+const { startingDeck } = runRules;
 
 test('each copy of a card gets a unique instance ID', () => {
   assert.deepEqual(createDeck(['punch', 'caution', 'punch']), [
@@ -17,20 +16,12 @@ test('each copy of a card gets a unique instance ID', () => {
   assert.deepEqual(createDeck([]), []);
 });
 
-const root = new URL('../src/content/cards/', import.meta.url);
-const files = readdirSync(root, { recursive: true }).map((file) => file.replaceAll('\\', '/'));
-const findCard = (cardId) => files.find((path) => path.split('/').at(-1) === `${cardId}.yaml`);
-
 test('the shared starting deck uses existing generic cards', () => {
-  for (const cardId of new Set(startingDeck)) {
-    const file = findCard(cardId);
-    assert.ok(file, cardId);
-    assert.equal(parse(readFileSync(new URL(file, root), 'utf8')).origin, undefined, cardId);
-  }
+  for (const cardId of new Set(startingDeck)) assert.equal(getCardDefinition(cardId).origin, undefined, cardId);
 });
 
 test('every pathway starting card exists', () => {
   for (const pathway of pathways) {
-    for (const cardId of startingCards(startingDeck, pathway)) assert.ok(findCard(cardId), `${pathway.id}: ${cardId}`);
+    for (const cardId of startingCards(startingDeck, pathway)) assert.doesNotThrow(() => getCardDefinition(cardId), `${pathway.id}: ${cardId}`);
   }
 });

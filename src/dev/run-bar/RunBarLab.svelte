@@ -2,7 +2,7 @@
   import type { Component } from 'svelte';
   import { MAX_CONVERGENCE } from '../../engine/convergence.ts';
   import type { SequenceNumber } from '../../engine/convergence.ts';
-  import { runRules } from '../../ui/runRules.ts';
+  import { runRules } from '../../content/run.ts';
   import { itemCatalog } from '../../ui/itemCatalog.ts';
   import { pathways } from '../../ui/pathwayCatalog.ts';
   import { pathwayRef } from '../../ui/theme.ts';

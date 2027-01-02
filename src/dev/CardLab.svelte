@@ -6,7 +6,7 @@
   import { hasCardArt } from '../ui/CardArt.svelte';
   import { cardIds, getCardDefinition, getCardPath } from '../content/cards.ts';
   import { archetypes } from '../content/pathways.ts';
-  import { runRules } from '../ui/runRules.ts';
+  import { runRules } from '../content/run.ts';
   import { pathways } from '../ui/pathwayCatalog';
   import CardCompare from './CardCompare.svelte';
   import CardStats from './CardStats.svelte';

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { parse } from 'yaml';
 import { loadBeyonderItems } from '../src/content/beyonderItems.ts';
-import { pathways } from './pathwayRecords.mjs';
+import { pathways } from '../src/ui/pathwayCatalog.ts';
 
 const records = new URL('../src/content/beyonder-items/', import.meta.url);
 const art = new URL('../src/art/beyonder-items/', import.meta.url);

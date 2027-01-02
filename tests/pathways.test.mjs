@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { loadPathways } from '../src/content/pathways.ts';
 import { character, symbol } from '../src/ui/theme.ts';
-import { pathways } from './pathwayRecords.mjs';
+import { pathways } from '../src/ui/pathwayCatalog.ts';
 
 test('the roster has all 22 pathways, filed under their documented archetype', () => {
   assert.equal(pathways.length, 22);

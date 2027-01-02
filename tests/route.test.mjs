@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { conceptMap, enterRoom, nodeStatus, resolveRoom, startRoute } from '../src/engine/route.ts';
-import { pathway, pathways } from './pathwayRecords.mjs';
+import { pathways } from '../src/ui/pathwayCatalog.ts';
+
+const pathway = (id) => pathways.find((candidate) => candidate.id === id);
 
 // Fixed here, so that rebalancing run.yaml leaves these tests alone.
 const rules = {

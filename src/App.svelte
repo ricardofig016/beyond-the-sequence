@@ -14,7 +14,7 @@
   import Tooltips from './ui/Tooltips.svelte';
   import SettingsDialog from './ui/SettingsDialog.svelte';
   import { parallax } from './ui/motion.ts';
-  import { runRules } from './ui/runRules.ts';
+  import { runRules } from './content/run.ts';
   import { pathwayRef } from './ui/theme.ts';
 
   let run = $state.raw<RouteRun | null>(null);
